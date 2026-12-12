@@ -1,0 +1,281 @@
+Trial: detached HEAD 9adff022b3fd896e2192d85ec11274dd936baa5a
+Command: git -c core.hooksPath=/dev/null rebase --onto 29465e3a71c4289c638d3b1a812a8c62c9c70913 857a995cb65c48ee4844c1ce7ee79fb9facc63ad
+Result: exit 1 at first replay f98ca4b (1/7); later commits untested.
+
+UU native/CMakeLists.txt
+M  native/src/core/arena.h
+M  native/src/models/h3/dit_sampler.cpp
+M  native/src/models/qwen3vl/qwen3vl.h
+A  native/src/models/qwen3vl/qwen3vl_config.cpp
+M  native/src/models/qwen3vl/qwen3vl_weights.cpp
+A  native/src/nn/bounds.cpp
+M  native/src/nn/norm.cpp
+A  native/src/nn/norm_layer.cpp
+UU native/src/plan/make.cpp
+A  native/src/plan/options.cpp
+UU native/tests/cpu/core_arena.cpp
+
+diff --cc native/CMakeLists.txt
+index cc0deed,aaf5bfe..0000000
+--- a/native/CMakeLists.txt
++++ b/native/CMakeLists.txt
+@@@ -161,33 -161,35 +161,39 @@@ if(_tela_kernel_120a_sources AND TELA_H
+        )
+      endforeach()
+    else()
+ -    set(_h3_120_real_archs)
+ -    foreach(_a IN LISTS _h3_120a_archs)
+ -      list(APPEND _h3_120_real_archs "${_a}a-real")
+ +    set(_tela_120_real_archs)
+ +    foreach(_a IN LISTS _tela_120a_archs)
+ +      list(APPEND _tela_120_real_archs "${_a}a-real")
+      endforeach()
+ -    set_target_properties(h3_kernels_120a PROPERTIES CUDA_ARCHITECTURES "${_h3_120_real_archs}")
+ +    set_target_properties(tela_kernels_120a PROPERTIES CUDA_ARCHITECTURES "${_tela_120_real_archs}")
+    endif()
+ -  target_link_libraries(h3_kernels_120a PRIVATE h3_core)
+ -  h3_apply_warnings(h3_kernels_120a)
+ -  target_compile_definitions(h3_kernels PRIVATE H3_HAVE_SM120_ARCH=1)
+ -  target_sources(h3_kernels PRIVATE $<TARGET_OBJECTS:h3_kernels_120a>)
+ +  target_link_libraries(tela_kernels_120a PRIVATE tela_core)
+ +  tela_apply_warnings(tela_kernels_120a)
+ +  target_compile_definitions(tela_kernels PRIVATE TELA_HAVE_SM120_ARCH=1)
+ +  target_sources(tela_kernels PRIVATE $<TARGET_OBJECTS:tela_kernels_120a>)
+  endif()
+
+ -file(GLOB h3_spark_sources CONFIGURE_DEPENDS src/kernels/attn/spark/*.cu)
+ -list(FILTER h3_spark_sources EXCLUDE REGEX "reblock(_project)?\\.cu$")
+ -set_source_files_properties(${h3_spark_sources} PROPERTIES COMPILE_OPTIONS --use_fast_math)
+ +file(GLOB tela_spark_sources CONFIGURE_DEPENDS src/kernels/attn/spark/*.cu)
+ +list(FILTER tela_spark_sources EXCLUDE REGEX "reblock(_project)?\\.cu$")
+ +set_source_files_properties(${tela_spark_sources} PROPERTIES COMPILE_OPTIONS --use_fast_math)
+
+ -h3_library(h3_gpu src/gpu/*.cpp)
+ -target_link_libraries(h3_gpu PUBLIC h3_kernels)
+ +tela_library(tela_gpu src/gpu/*.cpp)
+ +target_link_libraries(tela_gpu PUBLIC tela_kernels)
+
+ -h3_library(h3_plan src/plan/*.cpp src/plan/*.cu)
+ -target_link_libraries(h3_plan PUBLIC h3_kernels)
+ +tela_library(tela_plan src/plan/*.cpp src/plan/*.cu)
+ +target_link_libraries(tela_plan PUBLIC tela_kernels)
+
+ -h3_library(h3_lora src/lora/*.cpp src/lora/*.cu)
+ -target_link_libraries(h3_lora PUBLIC h3_kernels)
+ -target_include_directories(h3_lora SYSTEM PRIVATE third_party)
+ +tela_library(tela_lora src/lora/*.cpp src/lora/*.cu)
+ +target_link_libraries(tela_lora PUBLIC tela_kernels)
+ +target_include_directories(tela_lora SYSTEM PRIVATE third_party)
+
+++<<<<<<< HEAD
+ +add_library(tela_nn STATIC
+++=======
++ add_library(h3_nn STATIC
++   src/nn/bounds.cpp
++   src/nn/norm_layer.cpp
+++>>>>>>> f98ca4b (refactor(native): share bounded slots, norm layers, option parsing and Qwen config)
+    src/nn/norm.cpp
+    src/nn/linear.cpp
+    src/nn/mlp.cpp
+@@@ -273,17 -273,11 +279,22 @@@ add_library(tela_h3_audio_vae STATI
+    src/models/h3/audio_vae_weights.cpp
+    src/models/h3/kernels/audio_vae_kernels.cu
+  )
+ -target_link_libraries(h3_audio_vae PUBLIC h3_common)
+ -h3_apply_warnings(h3_audio_vae)
+ +target_link_libraries(tela_h3_audio_vae PUBLIC tela_common)
+ +tela_apply_warnings(tela_h3_audio_vae)
+
+++<<<<<<< HEAD
+ +add_library(tela_h3_latent_upscaler STATIC
+ +  src/models/h3/latent_upscaler.cpp
+ +  src/models/h3/kernels/latent_upscaler_kernels.cu
+ +)
+ +target_link_libraries(tela_h3_latent_upscaler PUBLIC tela_common)
+ +tela_apply_warnings(tela_h3_latent_upscaler)
+ +
+ +add_library(tela_qwen3vl STATIC
+++=======
++ add_library(h3_qwen3vl STATIC
++   src/models/qwen3vl/qwen3vl_config.cpp
+++>>>>>>> f98ca4b (refactor(native): share bounded slots, norm layers, option parsing and Qwen config)
+    src/models/qwen3vl/qwen3vl.cpp
+    src/models/qwen3vl/qwen3vl_weights.cpp
+    src/models/qwen3vl/qwen3vl_tokens.cpp
+diff --cc native/src/plan/make.cpp
+index feb481a,1b23657..0000000
+--- a/native/src/plan/make.cpp
++++ b/native/src/plan/make.cpp
+@@@ -416,111 -352,5 +356,114 @@@ void finish(const Settings&, const Posi
+    if (resources.reblock_cache) resources.reblock_cache->wait_d2h(stream);
+  }
+
+++<<<<<<< HEAD
+ +CudaGraph parse_cuda_graph(std::string_view key, std::string_view value) {
+ +  const std::string v = parse::ascii_lower(value);
+ +  if (v.empty() || v == "on" || v == "1" || v == "true") return CudaGraph::on;
+ +  if (v == "off" || v == "0" || v == "false") return CudaGraph::off;
+ +  if (v == "auto") return CudaGraph::auto_;
+ +  fail(key, value, "off, on, or auto");
+ +}
+ +
+ +bool set(Settings& settings, std::string_view key, std::string_view value, int max_blocks) {
+ +  std::string k(key);
+ +  std::replace(k.begin(), k.end(), '_', '-');
+ +  const int default_reuse = max_blocks > 0 ? scaled_blocks(k_default_reuse_ratio, max_blocks) : k_reuse_auto;
+ +  auto set_default_reuse = [&](bool enable_adaptive) {
+ +    if (settings.reuse_explicit) return;
+ +    settings.reuse_blocks = enable_adaptive ? default_reuse : 0;
+ +    settings.reuse_adaptive = enable_adaptive;
+ +  };
+ +  if (k == "spark") {
+ +    settings.variant = parse_on_off(key, value) ? Variant::spark : Variant::dense;
+ +  } else if (k == "spark-warmup") {
+ +    const float v = number<float>(key, value, value);
+ +    if (!(v >= 0.f && v <= 1.f)) fail(key, value, "must be in [0, 1]");
+ +    settings.warmup = v;
+ +  } else if (k == "spark-min-rows") {
+ +    const int v = number<int>(key, value, value);
+ +    if (v < 0) fail(key, value, "must be 0 or more");
+ +    settings.min_rows = v;
+ +  } else if (k == "spark-topk") {
+ +    const float v = number<float>(key, value, value);
+ +    if (!(v > 0.f && v < 1.f)) fail(key, value, "must be in (0, 1)");
+ +    settings.topk = v;
+ +  } else if (k == "spark-tau") {
+ +    const float v = number<float>(key, value, value);
+ +    if (!(v > 0.f && v < std::numeric_limits<float>::infinity())) fail(key, value, "must be positive and finite");
+ +    settings.tau = v;
+ +  } else if (k == "spark-reblock-reuse") {
+ +    settings.reblock_reuse = parse_on_off(key, value);
+ +  } else if (k == "step-cache") {
+ +    if (value == "off") {
+ +      settings.step_cache = StepCache::off;
+ +      settings.reuse_blocks = 0;
+ +      settings.reuse_adaptive = settings.reuse_explicit = false;
+ +    } else if (value == "reuse") {
+ +      settings.step_cache = StepCache::reuse;
+ +      set_default_reuse(true);
+ +    } else if (value == "tea" || value == "reuse+tea") {
+ +      settings.step_cache = StepCache::tea;
+ +      set_default_reuse(value == "reuse+tea");
+ +    } else if (value == "taylor" || value == "reuse+taylor") {
+ +      settings.step_cache = StepCache::taylor;
+ +      set_default_reuse(value == "reuse+taylor");
+ +    } else {
+ +      fail(key, value, "off, reuse, tea, taylor, reuse+tea or reuse+taylor");
+ +    }
+ +  } else if (k == "step-cache-thresh") {
+ +    const float v = number<float>(key, value, value);
+ +    if (!(v > 0.f && std::isfinite(v))) fail(key, value, "must be positive and finite");
+ +    settings.tea_threshold = v;
+ +  } else if (k == "step-cache-alpha") {
+ +    const float v = number<float>(key, value, value);
+ +    if (!(std::isfinite(v) && v >= -1.f && v <= 2.f)) fail(key, value, "must be finite and in [-1, 2]");
+ +    settings.taylor_alpha = v;
+ +  } else if (k == "qkv-chunk") {
+ +    if (value == "auto") settings.qkv_chunk = -1;
+ +    else if (value == "off" || value == "0" || value == "false") settings.qkv_chunk = 0;
+ +    else {
+ +      const int n = number<int>(key, value, value);
+ +      if (n < 64 || (n % 64) != 0) fail(key, value, "must be auto, off, or a positive multiple of 64");
+ +      settings.qkv_chunk = n;
+ +    }
+ +  } else if (k == "swiglu-quant") {
+ +    settings.swiglu_quant = parse_on_off(key, value);
+ +  } else if (k == "reuse-schedule") {
+ +    if (value != "adaptive" && value != "flat") fail(key, value, "adaptive or flat");
+ +    const bool adaptive = (value == "adaptive");
+ +    settings.reuse_adaptive = adaptive;
+ +    settings.reuse_explicit = !adaptive;
+ +    settings.reuse_blocks = (!adaptive && settings.reuse_blocks != 0) ? settings.reuse_blocks : default_reuse;
+ +    if (settings.step_cache == StepCache::off) settings.step_cache = StepCache::reuse;
+ +  } else if (k == "reuse") {
+ +    const bool on = parse_on_off(key, value);
+ +    settings.reuse_explicit = on;
+ +    settings.reuse_adaptive = false;
+ +    settings.reuse_blocks = on ? (settings.reuse_blocks != 0 ? settings.reuse_blocks : default_reuse) : 0;
+ +    if (on && settings.step_cache == StepCache::off) settings.step_cache = StepCache::reuse;
+ +    else if (!on && settings.step_cache == StepCache::reuse) settings.step_cache = StepCache::off;
+ +  } else if (k == "reuse-blocks") {
+ +    const int n = number<int>(key, value, value);
+ +    if (n < 0 || (max_blocks > 0 && n > max_blocks))
+ +      fail(key, value, max_blocks > 0 ? ("must be in [0, " + std::to_string(max_blocks) + "]") : "must be 0 or more");
+ +    settings.reuse_blocks = n;
+ +    settings.reuse_adaptive = false;
+ +    settings.reuse_explicit = n > 0;
+ +    if (n > 0 && settings.step_cache == StepCache::off) settings.step_cache = StepCache::reuse;
+ +    else if (n == 0 && settings.step_cache == StepCache::reuse) settings.step_cache = StepCache::off;
+ +  } else if (k == "reuse-anchor") {
+ +    const int n = number<int>(key, value, value);
+ +    if (n < 0) fail(key, value, "must be 0 or more");
+ +    settings.reuse_anchor = n;
+ +  } else if (k == "ref-cache") {
+ +    parse_ref_cache(settings, key, value);
+ +  } else {
+ +    return false;
+ +  }
+ +  return true;
+ +}
+++=======
+++>>>>>>> f98ca4b (refactor(native): share bounded slots, norm layers, option parsing and Qwen config)
+
+  }
+diff --cc native/tests/cpu/core_arena.cpp
+index 47de42d,02db3c6..0000000
+--- a/native/tests/cpu/core_arena.cpp
++++ b/native/tests/cpu/core_arena.cpp
+@@@ -88,22 -105,43 +105,47 @@@ int main()
+      require(reinterpret_cast<std::byte*>(pa) == backing + 256 && reinterpret_cast<std::byte*>(pb) == backing + 256,
+              "forked branches alias at aligned offset");
+      require(b.offset == m.offset, "over matches measure size");
+ -    require(!check::error_of([&] { h3::Bump::over(backing, m.offset - 1).alloc<std::byte>(m.offset); }).empty(),
+ +    require(!check::error_of([&] { tela::Bump::over(backing, m.offset - 1).alloc<std::byte>(m.offset); }).empty(),
+              "overflow throws");
+ -    require(!check::error_of([&] { (void)h3::Bump::over(nullptr, 16); }).empty(), "null base throws");
+ +    require(!check::error_of([&] { (void)tela::Bump::over(nullptr, 16); }).empty(), "null base throws");
+
+++<<<<<<< HEAD
+ +    const tela::Placement empty_p = tela::arena::pack_slots({});
+++=======
++     for (int failure = 0; failure < 2; ++failure) {
++       h3::Slots transactional;
++       float* pointer = nullptr;
++       allocation_fault::remaining = failure;
++       bool rejected = false;
++       try { transactional.add(pointer, 64, 0, 1); } catch (const std::bad_alloc&) { rejected = true; }
++       allocation_fault::remaining = -1;
++       require(rejected && transactional.peak() == 0, "typed slots preserve state on either allocation failure");
++       transactional.add(pointer, 64, 0, 1);
++       require(transactional.peak() == 256, "typed slots recover after allocation failure");
++     }
++     h3::Slots typed;
++     float* typed_pointer = nullptr;
++     require(!check::error_of([&] { typed.add(typed_pointer, std::numeric_limits<std::size_t>::max(), 0, 1); }).empty(),
++             "typed slots reject element-byte multiplication overflow");
++     require(!check::error_of([&] { typed.add(typed_pointer, 1, 2, 1); }).empty(),
++             "typed slots reject inverted lifetime before mutation");
++     typed.add(typed_pointer, 0, 0, 0);
++     require(typed_pointer == nullptr && typed.peak() == 0, "zero typed slot has no placement");
++     typed.add(typed_pointer, 64, 0, 1);
++     require(typed.peak() == 64 * sizeof(float), "typed slot measures actual bytes");
++     const h3::Placement empty_p = h3::arena::pack_slots({});
+++>>>>>>> f98ca4b (refactor(native): share bounded slots, norm layers, option parsing and Qwen config)
+      require(empty_p.offsets.empty() && empty_p.peak == 0, "empty slots pack to empty placement with peak=0");
+      const std::vector<Slot> one_slot = {{64, 0, 1}};
+ -    require(!check::error_of([&] { (void)h3::arena::pack_slots(one_slot, 0); }).empty(),
+ +    require(!check::error_of([&] { (void)tela::arena::pack_slots(one_slot, 0); }).empty(),
+              "align_bytes=0 must throw");
+ -    require(!check::error_of([&] { (void)h3::arena::pack_slots(one_slot, 3); }).empty(),
+ +    require(!check::error_of([&] { (void)tela::arena::pack_slots(one_slot, 3); }).empty(),
+              "non-power-of-two align_bytes must throw");
+      const std::vector<Slot> bad_range = {{64, 2, 1}};
+ -    require(!check::error_of([&] { (void)h3::arena::pack_slots(bad_range); }).empty(),
+ +    require(!check::error_of([&] { (void)tela::arena::pack_slots(bad_range); }).empty(),
+              "inverted slot lifetime must throw");
+      const std::vector<Slot> huge = {{std::numeric_limits<std::size_t>::max(), 0, 0}, {256, 0, 0}};
+ -    require(!check::error_of([&] { (void)h3::arena::pack_slots(huge); }).empty(),
+ +    require(!check::error_of([&] { (void)tela::arena::pack_slots(huge); }).empty(),
+              "SIZE_MAX slot overflow must throw");
+    });
+  }

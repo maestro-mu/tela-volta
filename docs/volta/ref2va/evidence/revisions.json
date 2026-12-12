@@ -1,0 +1,10 @@
+{
+  "survey_date": "2026-12-13",
+  "timezone": "Asia/Tokyo",
+  "revisions": {
+    "volta": "9adff022b3fd896e2192d85ec11274dd936baa5a",
+    "verified_t2va": "6b3d9166bce353e1746ba210826c9a701accc5b6",
+    "base": "857a995cb65c48ee4844c1ce7ee79fb9facc63ad",
+    "upstream": "29465e3a71c4289c638d3b1a812a8c62c9c70913"
+  }
+}

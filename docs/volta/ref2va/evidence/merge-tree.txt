@@ -1,0 +1,31 @@
+exit_code=1
+fc7fd6e3aea3e80aa4690765409fc4efa19f9486
+100644 750d584ac92325a29689e8d8fe8071698d23f31f 1	.github/workflows/ci.yml
+100644 61b886e1250cfb06488f28803d26d0b76c3ab393 2	.github/workflows/ci.yml
+100644 4edc30418d2cf3a0b925d8724725e2ccbe99d086 3	.github/workflows/ci.yml
+100644 9e65ee16a77316fc448886b4ef1ef599e593c811 1	README.md
+100644 5521fa2e9f8f2bc980e3b1e409c17e395588489d 2	README.md
+100644 a9360550df6aabb07bc4ff1c25c5287a8c8591f9 3	README.md
+100644 b14ab23cf7b11d9eb7d87a0f59fc93ce54eddaed 1	native/src/plan/make.cpp
+100644 7ab44773d1beb4ff0b54eb936107754fff68905a 2	native/src/plan/make.cpp
+100644 feb481a6af1a3f2affcb41e8557aba968af8a760 3	native/src/plan/make.cpp
+
+Auto-merging .github/workflows/ci.yml
+CONFLICT (content): Merge conflict in .github/workflows/ci.yml
+Auto-merging README.md
+CONFLICT (content): Merge conflict in README.md
+Auto-merging native/CMakeLists.txt
+Auto-merging native/include/tela/engine.h
+Auto-merging native/src/engine/engine.cpp
+Auto-merging native/src/gpu/profile.cpp
+Auto-merging native/src/gpu/profile.h
+Auto-merging native/src/models/h3/codecs.cpp
+Auto-merging native/src/models/h3/dit_sampler.cpp
+Auto-merging native/src/models/h3/options.cpp
+Auto-merging native/src/models/h3/options.h
+Auto-merging native/src/models/h3/pipeline.cpp
+Auto-merging native/src/models/h3/stages.h
+Auto-merging native/src/plan/make.cpp
+CONFLICT (content): Merge conflict in native/src/plan/make.cpp
+Auto-merging native/tests/cpu/engine_options.cpp
+Auto-merging native/tests/cpu/gpu_pick.cpp
