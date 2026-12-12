@@ -35,6 +35,9 @@ if(TELA_VOLTA_FMHA_ROOT OR TELA_VOLTA_CUTLASS_ROOT)
     src/models/common/graph.cpp
     src/models/h3/dense.cpp
     src/models/h3/trajectory.cpp
+    src/models/h3/dit_linears.cpp
+    src/models/h3/dit_io.cpp
+    src/models/h3/dit_step.cpp
     src/models/h3/timestep.cpp
     src/models/h3/layout.cpp
     src/models/h3/checkpoint.cpp

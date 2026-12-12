@@ -345,8 +345,9 @@ void mask_input(const Request& request, const Latents& latents, int step, const 
 void mask_output(const Latents& latents, float* denoised, cudaStream_t stream);
 void mask_output(const Request& request, const Latents& latents, int step, float* denoised, cudaStream_t stream);
 
+struct StepNoiseStage;
 void step_sampler(const Request& request, const Latents& latents, int step, const float* denoised, const float* prev,
-                  const float* prev2, float* x, cudaStream_t stream);
+                  const float* prev2, float* x, cudaStream_t stream, StepNoiseStage* stage = nullptr);
 
 Result render(Model& model, const Request& request, const plan::Settings& attention, cudaStream_t stream);
 

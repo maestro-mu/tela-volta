@@ -1,5 +1,6 @@
 #include "models/h3/dit_graph.h"
 #include "models/h3/dit.h"
+#include "models/h3/dit_io.h"
 #include "models/h3/controlnet.h"
 #include "models/h3/hessian_h3.h"
 #include "models/h3/dit_sampler.h"
@@ -34,18 +35,6 @@ namespace tela::model {
 namespace {
 
 constexpr int k_inner = heads * head_dim;
-
-void add_block_linears(std::vector<lora::Linear>& out, const std::string& prefix) {
-  out.push_back({prefix + "attn.qkv_proj", 3 * k_inner, hidden});
-  out.push_back({prefix + "attn.out_proj", hidden, k_inner});
-  out.push_back({prefix + "mlp.fc1", 2 * ffn, hidden});
-  out.push_back({prefix + "mlp.fc2", hidden, ffn});
-}
-
-void require_audio_stream(bool available) {
-  if (!available)
-    throw std::runtime_error("evaluate: image-only checkpoint has no audio stream (pass --frames 1 --audio none)");
-}
 
 int count_ranges(const Modulation& mod, int rows) {
   return int(std::count_if(mod.ranges.begin(), mod.ranges.end(), [&](const norm::Range& r) { return r.begin < rows; }));
@@ -312,50 +301,6 @@ void run_full_attn(Model& model, const Block& block, const plan::Position& at, c
   plan::finish(attention, at, plan, model.plan, b.plan_state, b.attn, stream);
 }
 
-void embed_layout_inputs(const Weights& w, const Buffers& b, const Request& request, float sigma, const float* x_in,
-                         cudaStream_t stream) {
-  const bool drop_kf = request.use_no_kf_layout(sigma);
-  const layout::Layout& layout = drop_kf ? request.layout_no_kf : request.layout;
-  const float* x_audio = x_in + b.latents.video_floats;
-  const float sigma_v = std::max(sigma, 1e-6f);
-  const float carry =
-      request.audio_scale == 1.f ? 1.f : shift_sigma(sigma_v, request.shift_video, request.shift_audio) / sigma_v;
-  embed::patchify(x_in, request.video_t, request.video_h, request.video_w, b.video_rows, stream);
-  if (request.audio_t > 0) embed::pack_audio(x_audio, request.audio_t, carry, b.audio_rows, stream);
-
-  int cond_video = drop_kf ? request.cond_video_no_kf_rows : 0, cond_audio = 0;
-  for (const layout::Segment& segment : layout.segments) {
-    const int n = segment.end - segment.begin;
-    __nv_bfloat16* to = b.h + std::size_t(layout.engine_row[segment.begin]) * hidden;
-    switch (segment.kind) {
-      case layout::Kind::text:
-        CUDA_CHECK(cudaMemcpyAsync(to, b.text, std::size_t(n) * hidden * sizeof(__nv_bfloat16), cudaMemcpyDeviceToDevice,
-                                   stream));
-        break;
-      case layout::Kind::cond:
-      case layout::Kind::ref_img:
-        embed::project(b.cond_video + std::size_t(cond_video) * video_in, n, video_in, w.io.video_patch,
-                       w.io.video_patch_bias, to, stream);
-        cond_video += n;
-        break;
-      case layout::Kind::cond_audio:
-      case layout::Kind::ref_audio:
-        require_audio_stream(w.io.audio_patch != nullptr);
-        embed::project(b.cond_audio + std::size_t(cond_audio) * audio_in, n, audio_in, w.io.audio_patch,
-                       w.io.audio_patch_bias, to, stream);
-        cond_audio += n;
-        break;
-      case layout::Kind::audio:
-        require_audio_stream(w.io.audio_patch != nullptr);
-        embed::project(b.audio_rows, n, audio_in, w.io.audio_patch, w.io.audio_patch_bias, to, stream);
-        break;
-      case layout::Kind::video:
-        embed::project(b.video_rows, n, video_in, w.io.video_patch, w.io.video_patch_bias, to, stream);
-        break;
-    }
-  }
-}
-
 void run_block_impl(Model& model, const Block& block_in, const plan::Position& at, const Modulation& mod,
                     const plan::Settings& attention, __nv_bfloat16* h, cudaStream_t stream,
                     const layout::Layout* h3_layout, Ring* linear_ring, int linear_p_base);
@@ -453,12 +398,11 @@ void capture_head_outputs(const Weights& w, const Buffers& b, const Request& req
                       stream);
   const int v_rows = video.end - video.begin;
   const bool per_row_head = (b.video_head_t != nullptr && b.video_head_stride == v_rows);
-  const float* shift = per_row_head ? b.head_adaln : (b.head_adaln + std::size_t(mod.video_t) * 2 * hidden);
   const std::int32_t* head_row_t = per_row_head ? (b.video_head_t + std::size_t(eval_idx) * b.video_head_stride) : nullptr;
   const StepInterval v_iv{sigma, sigma_next, request.shift_video, request.shift_video};
   const HeadView vh = select_head(w.head, false, v_iv, b.head_scratch, stream);
-  embed::run_head(b.h + std::size_t(video.begin) * hidden, v_rows, w.head_norm,
-                  eps, shift, shift + hidden, vh.weight, vh.bias, video_in, b.head_rows, stream, head_row_t);
+  project_output(request, sigma, layout::Kind::video, b.h, w.head_norm, b.head_adaln, mod.video_t, vh,
+                  b.head_rows, stream, head_row_t);
   const float* vel_mask = (!request.diff_diffusion && b.latents.mask != nullptr && !request.mask_video.empty())
                               ? b.latents.mask
                               : nullptr;
@@ -474,13 +418,11 @@ void capture_head_outputs(const Weights& w, const Buffers& b, const Request& req
                                stream));
     return;
   }
-  const auto audio = layout::output_segment(layout, layout::Kind::audio);
-  const float* ashift = b.head_adaln + std::size_t(mod.audio_t) * 2 * hidden;
   const float audio_shift_to = request.audio_scale == 1.f ? request.shift_video : request.shift_audio;
   const StepInterval a_iv{sigma, sigma_next, request.shift_video, audio_shift_to};
   const HeadView ah = select_head(w.head, true, a_iv, b.head_scratch, stream);
-  embed::run_head(b.h + std::size_t(audio.begin) * hidden, audio.end - audio.begin, w.head_norm,
-                  eps, ashift, ashift + hidden, ah.weight, ah.bias, audio_in, b.head_rows, stream);
+  project_output(request, sigma, layout::Kind::audio, b.h, w.head_norm, b.head_adaln, mod.audio_t, ah,
+                  b.head_rows, stream);
   const float sigma_v = std::max(sigma, 1e-6f);
   const float sigma_a =
       request.audio_scale == 1.f ? sigma_v : shift_sigma(sigma_v, request.shift_video, request.shift_audio);
@@ -645,47 +587,6 @@ DitScratchBytes measure_dit_scratch(const Model& model, int rows, int text, int 
   return out;
 }
 
-}
-
-H3Linears linears_for(bool has_audio, int pdd_steps, int pdd_audio_steps) {
-  H3Linears h{};
-  h.all.reserve(264);
-  h.block_gemms_begin = 0;
-  for (int block = 0; block < block_count; ++block)
-    add_block_linears(h.all, "diffusion_model.blocks." + std::to_string(block) + ".");
-  h.block_gemms_count = h.all.size() - h.block_gemms_begin;
-
-  h.block_adalns_begin = h.all.size();
-  for (int block = 0; block < block_count; ++block) {
-    h.all.push_back({"diffusion_model.blocks." + std::to_string(block) + ".adaln_proj.linear",
-                     6 * modalities * hidden, curve_dim, 0, lora::BranchKind::shadow_fold, true});
-  }
-  h.block_adalns_count = h.all.size() - h.block_adalns_begin;
-
-  h.refiner_gemms_begin = h.all.size();
-  for (int block = 0; block < refiner_block_count; ++block)
-    add_block_linears(h.all, "diffusion_model.token_refiner.blocks." + std::to_string(block) + ".");
-  h.refiner_gemms_count = h.all.size() - h.refiner_gemms_begin;
-
-  h.condition_idx = h.all.size();
-  h.all.push_back({"diffusion_model.condition_proj", hidden, text_dim, 0, lora::BranchKind::kernel, true});
-
-  h.head_io_begin = h.all.size();
-  h.all.push_back({"diffusion_model.video_patch_proj", hidden, video_in, 0, lora::BranchKind::shadow_fold, true});
-  if (has_audio)
-    h.all.push_back({"diffusion_model.audio_patch_proj", hidden, audio_in, 0, lora::BranchKind::shadow_fold, true});
-  h.all.push_back({"diffusion_model.final_layer.adaln_proj.linear", 2 * hidden, curve_dim, 0,
-                   lora::BranchKind::shadow_fold, true});
-  const int v_steps = std::max(1, pdd_steps);
-  h.all.push_back({"diffusion_model.final_layer.video_out", v_steps * video_in, hidden, video_in,
-                   lora::BranchKind::shadow_fold, true});
-  if (has_audio) {
-    const int a_steps = std::max(1, pdd_audio_steps);
-    h.all.push_back({"diffusion_model.final_layer.audio_out", a_steps * audio_in, hidden, audio_in,
-                     lora::BranchKind::shadow_fold, true});
-  }
-  h.head_io_count = h.all.size() - h.head_io_begin;
-  return h;
 }
 
 H3Linears linears_for(const Safetensors& ckpt) {
@@ -1025,7 +926,8 @@ void evaluate_with_capture(Model& model, const Request& request, int eval_idx, i
     throw std::runtime_error("evaluate: step out of range for request.sigmas");
   if (request.audio_t > 0 || !request.cond_audio.empty()) require_audio_stream(w.has_audio);
   const Modulation mod = assign_modulation(request, eval.sigma, diff_threshold_for_step(request, eval.step));
-  embed_layout_inputs(w, b, request, eval.sigma, x_in, stream);
+  embed_layout_inputs(w.io, InputBuffers{b.h, b.text, b.cond_video, b.cond_audio, b.video_rows, b.audio_rows,
+                                        b.latents.video_floats}, request, eval.sigma, x_in, stream);
   run_dit_blocks(model, request, eval_idx, eval_count, eval.sigma, mod, attention, stream);
   capture_head_outputs(w, b, request, eval_idx, eval.sigma, eval.sigma_next, mod, x_in, denoised, capture, stream);
 }

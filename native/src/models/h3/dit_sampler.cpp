@@ -1,4 +1,5 @@
 #include "models/h3/dit_sampler_internal.h"
+#include "models/h3/dit_step.h"
 #include "models/h3/controlnet.h"
 
 #include "core/bump.h"
@@ -134,77 +135,6 @@ plan::Settings apply_skip_reuse(const plan::Settings& attention, bool skip_reuse
   out.reuse_adaptive = false;
   if (out.step_cache == plan::StepCache::reuse) out.step_cache = plan::StepCache::off;
   return out;
-}
-
-struct StepNoiseStage {
-  std::unique_ptr<Pinned> pinned;
-  std::array<float*, 2> slots{};
-  std::array<gpu::Event, 2> done{};
-  std::array<bool, 2> busy{false, false};
-
-  void init(std::size_t floats) {
-    if (floats == 0) return;
-    const std::size_t stride = round_up(floats, std::size_t(64));
-    pinned = try_pin(2 * stride * sizeof(float), os::host_pin_headroom_bytes());
-    if (!pinned || !pinned->is_pinned()) {
-      pinned.reset();
-      return;
-    }
-    done = {gpu::Event::create(), gpu::Event::create()};
-    float* base = reinterpret_cast<float*>(pinned->data());
-    slots[0] = base;
-    slots[1] = base + stride;
-  }
-
-  ~StepNoiseStage() noexcept {
-    if (!pinned) return;
-    for (int i = 0; i < 2; ++i) {
-      if (busy[i]) done[i].sync_nothrow();
-    }
-  }
-};
-
-void stage_step_noise(const Request& request, const Latents& latents, int step, cudaStream_t stream,
-                      StepNoiseStage* stage = nullptr) {
-  if (latents.step_noise == nullptr)
-    throw std::runtime_error("step_sampler: step noise device buffer is missing");
-  if (step < 0 || std::size_t(step) >= request.step_noise_video.size())
-    throw std::runtime_error("step_sampler: step " + std::to_string(step) + " has no step noise (the request has " +
-                             std::to_string(request.step_noise_video.size()) + ")");
-  const std::vector<float>& nv = request.step_noise_video[step];
-  if (nv.size() != latents.video_floats)
-    throw std::runtime_error("step_sampler: step_noise_video[" + std::to_string(step) + "] size mismatch");
-  const std::size_t audio_floats = latents.floats - latents.video_floats;
-  if (audio_floats > 0 &&
-      (std::size_t(step) >= request.step_noise_audio.size() || request.step_noise_audio[step].size() != audio_floats))
-    throw std::runtime_error("step_sampler: step_noise_audio[" + std::to_string(step) + "] size mismatch");
-  if (stage && stage->pinned) {
-    const int slot = step & 1;
-    if (stage->busy[slot]) stage->done[slot].sync();
-    float* dst = stage->slots[slot];
-    std::memcpy(dst, nv.data(), latents.video_floats * sizeof(float));
-    if (audio_floats > 0)
-      std::memcpy(dst + latents.video_floats, request.step_noise_audio[step].data(), audio_floats * sizeof(float));
-    CUDA_CHECK(cudaMemcpyAsync(latents.step_noise, dst, latents.floats * sizeof(float), cudaMemcpyHostToDevice, stream));
-    stage->done[slot].record(stream);
-    stage->busy[slot] = true;
-    return;
-  }
-  detail::upload(latents.step_noise, nv, stream);
-  if (audio_floats > 0)
-    detail::upload(latents.step_noise + latents.video_floats, request.step_noise_audio[step], stream);
-}
-
-void step_sampler_staged(const Request& request, const Latents& latents, int step, const float* denoised,
-                         const float* prev, const float* prev2, float* x, cudaStream_t stream,
-                         StepNoiseStage* stage) {
-  const StepCoeffs c = step_coeffs(request.sampler, request.sigmas, step, request.shift_video);
-  const float* eps = nullptr;
-  if (c.c_eps != 0.f) {
-    stage_step_noise(request, latents, step, stream, stage);
-    eps = latents.step_noise;
-  }
-  steps::linear(x, denoised, prev, prev2, eps, latents.floats, c, stream);
 }
 
 enum Phase : int { setup, refiner, inputs, attention_in, attend, attention_out, mlp, head };
@@ -451,7 +381,7 @@ struct StepCacheRunner {
       plan::forecast_x0_gpu(prev_dev, prev2_dev, b.denoised, active_floats, attention.taylor_alpha, stream);
     }
     mask_output(request, b.latents, step, b.denoised, stream);
-    step_sampler_staged(request, b.latents, step, b.denoised, hist.d1(step), hist.d2(step), b.x, stream, noise_stage);
+    step_sampler(request, b.latents, step, b.denoised, hist.d1(step), hist.d2(step), b.x, stream, noise_stage);
     if (step + 1 < steps) hist.push(b.denoised, b.latents.floats, stream);
     ++consec_skips;
   }
@@ -1063,10 +993,10 @@ void run_denoise_loop(Model& model, const Request& request, const plan::Settings
       steps::linear(b.denoised, b.x, nullptr, nullptr, nullptr, floats, {sc.w0, sc.c_x, 0.f, 0.f, 0.f}, stream);
       eval_model(eval_idx + 1, evals[std::size_t(eval_idx + 1)], b.denoised, !stop_here && step == steps - 1);
       if (!stop_here)
-        step_sampler_staged(request, b.latents, step, b.denoised, b.res_prev, nullptr, b.x, stream, &noise_stage);
+        step_sampler(request, b.latents, step, b.denoised, b.res_prev, nullptr, b.x, stream, &noise_stage);
     } else if (!stop_here) {
       if (step + 1 < run_steps) cache.snapshot(b, stream);
-      step_sampler_staged(request, b.latents, step, b.denoised, hist.d1(step), hist.d2(step), b.x, stream, &noise_stage);
+      step_sampler(request, b.latents, step, b.denoised, hist.d1(step), hist.d2(step), b.x, stream, &noise_stage);
       if (step + 1 < run_steps && history_count(request.sampler) > 0) hist.push(b.denoised, floats, stream);
     }
     cache.consec_skips = 0;
@@ -1153,11 +1083,6 @@ void mask_output(const Latents& latents, float* denoised, cudaStream_t stream) {
 void mask_output(const Request& request, const Latents& latents, int step, float* denoised, cudaStream_t stream) {
   steps::mask_output(latents.clean, latents.mask, denoised, latents.floats, stream,
                      diff_threshold_for_step(request, step, true), latents.video_floats);
-}
-
-void step_sampler(const Request& request, const Latents& latents, int step, const float* denoised, const float* prev,
-                  const float* prev2, float* x, cudaStream_t stream) {
-  step_sampler_staged(request, latents, step, denoised, prev, prev2, x, stream, nullptr);
 }
 
 FitEstimate estimate_fit(const Model& model, int rows, int text, int ref_rows, int max_sparse_rows,

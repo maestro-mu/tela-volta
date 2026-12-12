@@ -303,6 +303,9 @@ add_library(tela_h3_dit STATIC
   src/models/h3/step_head.cpp
   src/models/h3/timestep.cpp
   src/models/h3/dit.cpp
+  src/models/h3/dit_linears.cpp
+  src/models/h3/dit_io.cpp
+  src/models/h3/dit_step.cpp
   src/models/h3/dit_branch.cpp
   src/models/h3/dit_graph.cpp
   src/models/h3/dit_quantize.cpp
