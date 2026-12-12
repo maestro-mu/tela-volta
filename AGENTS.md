@@ -85,4 +85,4 @@ commitは小さく論理的に独立させ、型/意味処理/数値kernel/build
 - **Phase 3B.3-7: 機能的完了** — 通常CLI/C API、V100 32 GiB、Native Ref2VA、数値・生成品質・性能・memory検証、T2VA回帰合格。
 - **Phase 3B.3-8: アーキテクチャ的完了** — T2VA/Ref2VAが共有Pipelineを使い、不要なpipeline_dense/registry_dense、trajectoryの重複制御/sampler/weight管理、Volta CMake早期分岐/重複targetを解消し、検証済みFP32/A16/Attentionを明示backendに配置する。kernel自体の廃止は要求しない。
 - Ref2VAプロジェクト全体の完了には両方を要する。Phase 3B.3-7だけで全体完了としない。
-- Phase 3B.3-1は規約・baseline・モデル要件の固定まで。**Phase 3B.3-2の実装は、今回の成果物に対する依頼者のレビュー・承認後に開始する。**
+- Phase 3B.3-2は共有文章状態型・Request保存/cache・共有host意味処理・現行Volta T2VAへの接続まで。**Phase 3B.3-3は、Phase 3B.3-2の成果物に対する依頼者のレビュー・承認後に開始する。**
