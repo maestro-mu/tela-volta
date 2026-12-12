@@ -4,6 +4,8 @@
 
 #include <filesystem>
 
+namespace tela::model { struct Request; }
+
 namespace tela::model::dense {
 
 enum class WeightSource { pageable, pinned, staged };
@@ -41,6 +43,11 @@ struct TrajectoryInput {
   std::span<const double> positions;
   std::span<const std::int32_t> row_mod;
 };
+
+void check_request(const Request& request);
+TrajectoryResult denoise(const std::filesystem::path& checkpoint, const Request& request,
+                         int device, cudaStream_t stream, TrajectoryOptions options = {},
+                         const std::filesystem::path& diagnostic_output = {});
 
 TrajectoryResult denoise(const std::filesystem::path& checkpoint, const TrajectoryInput& input,
                          int device, cudaStream_t stream, TrajectoryOptions options = {},

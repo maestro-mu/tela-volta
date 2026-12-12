@@ -2,6 +2,7 @@
 #include "models/h3/options.h"
 #include "models/h3/pack.h"
 #include "models/h3/request.h"
+#include "models/h3/cache.h"
 #include "models/h3/trajectory.h"
 #include "models/h3/prompt_format.h"
 #include "models/h3/video_vae_fp16.h"
@@ -91,40 +92,10 @@ void check_input(const tela_inputs& in) {
     throw std::runtime_error("Volta native: refs/vision/audio inputs/CFG2/H3-Image are not implemented");
 }
 
-void check_request(const model::Request& request) {
-  if (!request.control_latent.empty() || !request.cond_video.empty() || !request.cond_audio.empty() || !request.mask_video.empty() ||
-    !request.mask_audio.empty() || !std::isfinite(request.cfg_scale) || request.cfg_scale>1.f || request.sampler!=model::Sampler::lcm ||
-    request.shift_video!=model::shift_video || request.shift_audio!=model::shift_audio ||
-    request.audio_scale!=model::shift_video/model::shift_audio || !request.text_uncond.empty() ||
-    request.layout_uncond.rows || !request.extra_layouts.empty() || request.layout_no_kf.rows ||
-    request.layout_uncond_no_kf.rows || !request.dwd_adapter.empty() || request.diff_diffusion ||
-    request.keyframe_until!=0.f)
-    throw std::runtime_error("Volta native: unsupported packed request features");
-  const auto& lay=request.layout;
-  const auto bad=[] { throw std::runtime_error("Volta native: packed request requires contiguous text/audio/video with identity row order and bounded geometry"); };
-  if (request.video_t<=0 || request.video_t>8192 || request.video_h<=0 || request.video_h>8192 ||
-      request.video_w<=0 || request.video_w>8192 || request.video_h%2 || request.video_w%2 ||
-      request.audio_t<=0 || request.audio_t>1000000 || request.text.empty() ||
-      request.text.size()%model::text_dim || request.sigmas.size()<2 || request.sigmas.size()>1001)
-    bad();
-  const auto nt=request.text.size()/model::text_dim;
-  const auto na=std::int64_t(request.audio_t)*model::audio_streams;
-  const auto nv=std::int64_t(request.video_t)*(request.video_h/2)*(request.video_w/2);
-  const auto rows=nt+na+nv;
-  if (rows>1000000 || lay.rows!=int(rows) || lay.segments.size()!=3 ||
-      lay.engine_row.size()!=rows || lay.positions.size()!=rows*3) bad();
-  const std::array<layout::Kind,3> kinds{layout::Kind::text,layout::Kind::audio,layout::Kind::video};
-  const std::array<int,4> ends{0,int(nt),int(nt+na),int(rows)};
-  for (int i=0;i<3;++i) {
-    const auto& seg=lay.segments[i];
-    if (seg.kind!=kinds[i] || seg.begin!=ends[i] || seg.end!=ends[i+1] || seg.is_sparse) bad();
-  }
-  for (int i=0;i<lay.rows;++i) if (lay.engine_row[i]!=i) bad();
-}
 
 struct PromptCache {
   std::string prompt;
-  std::vector<float> states;
+  TextStates states;
 };
 
 class DensePipeline final : public engine::Pipeline {
@@ -143,6 +114,7 @@ class DensePipeline final : public engine::Pipeline {
     encoder_=std::move(encoder);
     tokenizer_=std::move(tokenizer);
     cache_={};
+    ++weight_generation_;
   }
   void free_vram(cudaStream_t) override { if (encoder_) encoder_->release_gpu(); }
   engine::RenderResult render(const tela_inputs& in,cudaStream_t stream,tela_progress_fn fn,void* ctx) override {
@@ -158,7 +130,7 @@ class DensePipeline final : public engine::Pipeline {
     int progress_steps=int(options_.pack.knots.size())-1, packed_rows=0;
     if (captured) {
       request=engine::request::read(in.request);
-      check_request(request);
+      model::dense::check_request(request);
       geometry.width=request.video_w*16; geometry.height=request.video_h*16;
       geometry.video_t=request.video_t; geometry.audio_t=request.audio_t;
       geometry.frames=vae::decode_frame_count(request.video_t);
@@ -190,54 +162,39 @@ class DensePipeline final : public engine::Pipeline {
     if (!captured) emit(TELA_STAGE_ENCODE_START);
     text_encoder::Tokens tokens;
     if (!captured) tokens=model::prompt_format::format_clip(*tokenizer_,{.prompt=in.prompt},encoder_->config(),0,0);
-    std::vector<float> states;
     if (captured) {
-      states.reserve(request.text.size());
-      for (const auto value:request.text.bf16()) states.push_back(text_encoder::detail::bf16_to_f32(value));
+      if (request.text.dtype() == Dtype::bf16) {
+        std::vector<float> values;
+        values.reserve(request.text.size());
+        for (auto value : request.text.bf16()) values.push_back(text_encoder::detail::bf16_to_f32(value));
+        request.text = TextStates(std::move(values), request.text.rows(), model::text_dim);
+      }
       out.encode_ms=elapsed(start);
       start=Clock::now();
     } else {
-      const std::string prompt=in.prompt;
-      if (options_.is_cache && prompt==cache_.prompt && !cache_.states.empty()) {
-        states=cache_.states; out.is_cache_hit=1;
+      const text_encoder::Clip clip{.prompt=in.prompt};
+      const auto key=engine::prompt_blob_key({.text_encoder=options_.text_encoder, .tokenizer_dir=options_.tokenizer,
+          .text_precision=options_.text_precision, .clip=&clip,
+          .encoding={Dtype::f32, model::text_dim, "volta-a16", weight_generation_, int(tokens.ids.size())}});
+      engine::Encoded encoded;
+      if (options_.is_cache && key==cache_.prompt && !cache_.states.empty()) {
+        encoded.prompt.states=cache_.states; out.is_cache_hit=1;
       } else {
-        const auto fresh=encoder_->encode(tokens,stream,cancel_);
-        states.assign(fresh.fp32().begin(),fresh.fp32().end());
-        if (options_.is_cache) { PromptCache staged{prompt,states}; cache_=std::move(staged); }
+        encoded.prompt.states=encoder_->encode(tokens,stream,cancel_);
+        if (options_.is_cache) { PromptCache staged{key,encoded.prompt.states}; cache_=std::move(staged); }
       }
       capture_peak();
       out.encode_ms=elapsed(start);
       emit(TELA_STAGE_ENCODE_DONE,out.encode_ms);
       encoder_->release_gpu();
       start=Clock::now();
-      engine::Encoded encoded;
       encoded.prompt.tags=tokens.tags;
-      std::vector<__nv_bfloat16> packed_states;
-      for (const auto value:states) packed_states.push_back(text_encoder::detail::f32_to_bf16(value));
-      encoded.prompt.states=TextStates(std::move(packed_states),int(tokens.tags.size()),model::text_dim);
       encoded.prompt.keep.assign(tokens.ids.size(),1);
-      request=engine::pack(encoded,in,options_.pack);
+      request=engine::pack(std::move(encoded),in,options_.pack);
     }
-    check_request(request);
-    const int steps=int(request.sigmas.size())-1, rows=request.layout.rows;
+    model::dense::check_request(request);
+    const int rows=request.layout.rows;
     packed_rows=rows;
-    std::vector<float> times,noise;
-    std::vector<std::int32_t> mods;
-    const int text=int(states.size()/model::text_dim), audio=request.audio_t*model::audio_streams;
-    for (int step=0;step<steps;++step) {
-      const float tv=1.f-request.sigmas[step];
-      const float ta=1.f-model::shift_sigma(request.sigmas[step],request.shift_video,request.shift_audio);
-      times.push_back(std::min(tv,ta)); times.push_back(std::max(tv,ta));
-      const int iv=tv<=ta ? 0 : 1, ia=ta<=tv ? 0 : 1;
-      for (int row=0;row<rows;++row)
-        mods.push_back(row<text ? iv*model::modalities+1 : row<text+audio ? ia*model::modalities+2 : iv*model::modalities);
-      if (step<steps-1) {
-        noise.insert(noise.end(),request.step_noise_video.at(step).begin(),request.step_noise_video.at(step).end());
-        noise.insert(noise.end(),request.step_noise_audio.at(step).begin(),request.step_noise_audio.at(step).end());
-      }
-    }
-    const model::dense::TrajectoryInput input{request.video_t,request.video_h,request.video_w,request.audio_t,
-        request.video,request.audio,states,request.sigmas,times,noise,request.layout.positions,mods};
     out.pack_ms=elapsed(start);
     model::dense::TrajectoryOptions run;
     run.cap_bytes=options_.vram_budget_bytes;
@@ -249,7 +206,7 @@ class DensePipeline final : public engine::Pipeline {
     run.on_step_x0=[&](int step,const float* values,double ms) { emit(TELA_STAGE_STEP_X0,ms,step,0,values); };
     emit(TELA_STAGE_SAMPLE_START);
     start=Clock::now();
-    auto latent=model::dense::denoise(options_.checkpoint,input,options_.device,stream,run);
+    auto latent=model::dense::denoise(options_.checkpoint,request,options_.device,stream,run);
     out.sample_ms=elapsed(start);
     out.peak_bytes=std::max(out.peak_bytes,latent.total_bytes-latent.free_peak);
     for (const auto& step:latent.steps) out.step_ms.push_back(step.wall_ms);
@@ -298,6 +255,7 @@ class DensePipeline final : public engine::Pipeline {
   }
   std::string gpu_name_;
   PromptCache cache_;
+  std::uint64_t weight_generation_=0;
   const std::atomic<bool>* cancel_=nullptr;
 };
 

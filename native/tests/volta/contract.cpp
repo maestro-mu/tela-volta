@@ -1,6 +1,8 @@
 #include "check.h"
 #include "gpu/capability.h"
 #include "kernels/norm/f32.h"
+#include "models/h3/dit.h"
+#include "models/h3/trajectory.h"
 
 #include <limits>
 #include <array>
@@ -9,6 +11,30 @@ using namespace tela;
 
 int main() {
   return check::run("volta_contract", [] {
+    {
+      model::Request r;
+      r.video_t=1; r.video_h=2; r.video_w=2; r.audio_t=1;
+      r.shift_video=model::shift_video; r.shift_audio=model::shift_audio; r.audio_scale=4.f;
+      r.sigmas={1.f,0.5f,0.f};
+      r.text=TextStates(std::vector<float>(std::size_t(2)*model::text_dim),2,model::text_dim);
+      const std::array<layout::Segment,3> segs{{{0,2,layout::Kind::text},{2,4,layout::Kind::audio},
+          {4,5,layout::Kind::video,1,1,1}}};
+      r.layout=layout::regroup(segs,std::vector<double>(15),std::vector<std::uint8_t>(2,1));
+      model::dense::check_request(r);
+      for (int defect=0;defect<8;++defect) {
+        auto bad=r;
+        if (defect==0) bad.layout.tags[0]=0;
+        if (defect==1) bad.stop_after_step=1;
+        if (defect==2) bad.min_timesteps=4;
+        if (defect==3) bad.force_row_mod=true;
+        if (defect==4) bad.force_video_head_t=true;
+        if (defect==5) bad.cond_video.push_back(1.f);
+        if (defect==6) bad.text=TextStates(std::vector<float>(2),2,1);
+        if (defect==7) bad.cond_video_no_kf_rows=1;
+        check::require(!check::error_of([&] { model::dense::check_request(bad); }).empty(),
+                       "unsupported packed features rejected before GPU execution");
+      }
+    }
     alignas(16) std::array<float, 32> values{};
     alignas(16) unsigned status = 0;
     const norm::f32::Rows map{.mods=1,.stride=4};

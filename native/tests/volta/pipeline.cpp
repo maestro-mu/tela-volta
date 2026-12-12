@@ -69,7 +69,7 @@ void no_audio_latent(tela_engine* engine) {
       "audio latent optional output pointers may be null");
 }
 // Derived small safety fixture from the approved tensors; no rendered-quality/timing claim.
-void diagnostic(tela_engine* engine,const tela::Safetensors& source,const std::filesystem::path& directory) {
+void diagnostic(tela_engine* engine,const tela::Safetensors& source,const std::filesystem::path& directory,bool fp32=false) {
   using namespace tela;
   model::Request r;
   r.video_t=1;r.video_h=2;r.video_w=2;r.audio_t=5;
@@ -90,7 +90,9 @@ void diagnostic(tela_engine* engine,const tela::Safetensors& source,const std::f
   r.audio=crop_audio(read_as<float>(source,"initial_audio"));
   r.noise_video=r.video;r.noise_audio=r.audio;
   r.clean_video.assign(r.video.size(),0);r.clean_audio.assign(r.audio.size(),0);
-  r.text=read_as<__nv_bfloat16>(source,"text_states");
+  const int text_rows=int(source.at("text_states").shape[0]);
+  r.text=fp32 ? TextStates(read_as<float>(source,"text_states"),text_rows,model::text_dim) :
+                TextStates(read_as<__nv_bfloat16>(source,"text_states"),text_rows,model::text_dim);
   const int text=int(r.text.size()/model::text_dim);
   const auto positions=check::read<double>(source,"positions");
   std::vector<double> selected;
@@ -222,7 +224,8 @@ int main(int argc,char** argv) {
       std::array<const char*,5> data;
       for (int i=0;i<5;++i) data[i]=changed[i].c_str();
       check::require(tela_set(engine.get(),data.data(),int(data.size()))==0,"bare tokenizer name resolves under explicit model root");
-      diagnostic(engine.get(),fixture,argv[4]);
+      diagnostic(engine.get(),fixture,std::filesystem::path(argv[4])/"bf16");
+      diagnostic(engine.get(),fixture,std::filesystem::path(argv[4])/"fp32",true);
       no_audio_latent(engine.get());
       check::require(tela_free_vram(engine.get())==0,"request result can release VRAM");
       no_audio_latent(engine.get());return;
