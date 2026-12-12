@@ -1,0 +1,22 @@
+========= COMPUTE-SANITIZER
+block oracle rows=17 rel_l2=7.32494534e-06
+block oracle rows=17 rel_l2=0.000249192676
+block oracle rows=17 rel_l2=7.32494534e-06
+block oracle rows=17 rel_l2=0.000249192676
+block oracle rows=17 rel_l2=7.32494534e-06
+block oracle rows=17 rel_l2=0.000249192676
+block oracle rows=129 rel_l2=5.4133483e-06
+block oracle rows=129 rel_l2=0.000126569255
+block oracle rows=129 rel_l2=5.4133483e-06
+block oracle rows=129 rel_l2=0.000126569255
+block oracle rows=129 rel_l2=5.4133483e-06
+block oracle rows=129 rel_l2=0.000126569255
+block oracle rows=17 rel_l2=7.32494534e-06
+block oracle rows=17 rel_l2=0.000249192676
+block oracle rows=17 rel_l2=7.32494534e-06
+block oracle rows=17 rel_l2=0.000249192676
+block oracle rows=17 rel_l2=7.32494534e-06
+block oracle rows=17 rel_l2=0.000249192676
+volta_integration ok
+========= LEAK SUMMARY: 0 bytes leaked in 0 allocations
+========= ERROR SUMMARY: 0 errors

@@ -1,0 +1,120 @@
+[
+  {
+    "run_index": 1,
+    "seconds": 38.805743733013514,
+    "files": [
+      {
+        "path": "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+        "bytes": 20197375632,
+        "sha256": "267331410282a5dab628632d62db1fbac4e96f4e3f8d488099cf33a58bb8e1d2"
+      },
+      {
+        "path": "/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+        "bytes": 27141342152,
+        "sha256": "bc2ced0fbea64757fa9acddccfc0b3f4819d1dcf1da6c124d690d368be283923"
+      },
+      {
+        "path": "/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors",
+        "bytes": 5207808496,
+        "sha256": "7c1f131492e7eddacaac9069a61b81bdd39de5cc96561e677c5eab1cdce5e522"
+      },
+      {
+        "path": "/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors",
+        "bytes": 605254808,
+        "sha256": "8e505d95dd1561d47abd43d4238fd40d9bb1ae9e147ed0a4cba778d76ae4db48"
+      },
+      {
+        "path": "/home/mune/tela-phase3b3-2/build-sm70/tela",
+        "bytes": 9120160,
+        "sha256": "73fa7a7111175ddf91ca4812d01639280b31995c39abd62834bd013e88998eb8"
+      },
+      {
+        "path": "/home/mune/tela-phase3b3-2/build-sm70/libtela.so",
+        "bytes": 7328704,
+        "sha256": "c590f2c2b04aacf08f0e05129859afd26f69de13d4518f99545829a8d5fc102b"
+      },
+      {
+        "path": "/home/mune/tela-phase3b3-2/source/native/assets/qwen2-tokenizer/MANIFEST.json",
+        "bytes": 401,
+        "sha256": "bcf4baf543f424a695ad596fe608b90f543055c162d797dcf5dec73354dab2cb"
+      },
+      {
+        "path": "/home/mune/tela-phase3b3-2/source/native/assets/qwen2-tokenizer/vocab.json",
+        "bytes": 2776833,
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      {
+        "path": "/home/mune/tela-phase3b3-2/source/native/assets/qwen2-tokenizer/tokenizer_config.json",
+        "bytes": 10868,
+        "sha256": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399"
+      },
+      {
+        "path": "/home/mune/tela-phase3b3-2/source/native/assets/qwen2-tokenizer/merges.txt",
+        "bytes": 1671839,
+        "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+      }
+    ],
+    "fincore_exit": 0,
+    "fincore": "{\n   \"fincore\": [\n      {\n         \"res\": 20197376000,\n         \"pages\": 4931000,\n         \"size\": 20197375632,\n         \"file\": \"/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors\"\n      },{\n         \"res\": 27141345280,\n         \"pages\": 6626305,\n         \"size\": 27141342152,\n         \"file\": \"/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors\"\n      },{\n         \"res\": 5207810048,\n         \"pages\": 1271438,\n         \"size\": 5207808496,\n         \"file\": \"/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors\"\n      },{\n         \"res\": 605257728,\n         \"pages\": 147768,\n         \"size\": 605254808,\n         \"file\": \"/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors\"\n      }\n   ]\n}\n",
+    "fincore_error": ""
+  },
+  {
+    "run_index": 2,
+    "seconds": 37.72870924894232,
+    "files": [
+      {
+        "path": "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+        "bytes": 20197375632,
+        "sha256": "267331410282a5dab628632d62db1fbac4e96f4e3f8d488099cf33a58bb8e1d2"
+      },
+      {
+        "path": "/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+        "bytes": 27141342152,
+        "sha256": "bc2ced0fbea64757fa9acddccfc0b3f4819d1dcf1da6c124d690d368be283923"
+      },
+      {
+        "path": "/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors",
+        "bytes": 5207808496,
+        "sha256": "7c1f131492e7eddacaac9069a61b81bdd39de5cc96561e677c5eab1cdce5e522"
+      },
+      {
+        "path": "/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors",
+        "bytes": 605254808,
+        "sha256": "8e505d95dd1561d47abd43d4238fd40d9bb1ae9e147ed0a4cba778d76ae4db48"
+      },
+      {
+        "path": "/home/mune/tela-phase3b3-2/build-sm70/tela",
+        "bytes": 9120160,
+        "sha256": "73fa7a7111175ddf91ca4812d01639280b31995c39abd62834bd013e88998eb8"
+      },
+      {
+        "path": "/home/mune/tela-phase3b3-2/build-sm70/libtela.so",
+        "bytes": 7328704,
+        "sha256": "c590f2c2b04aacf08f0e05129859afd26f69de13d4518f99545829a8d5fc102b"
+      },
+      {
+        "path": "/home/mune/tela-phase3b3-2/source/native/assets/qwen2-tokenizer/MANIFEST.json",
+        "bytes": 401,
+        "sha256": "bcf4baf543f424a695ad596fe608b90f543055c162d797dcf5dec73354dab2cb"
+      },
+      {
+        "path": "/home/mune/tela-phase3b3-2/source/native/assets/qwen2-tokenizer/vocab.json",
+        "bytes": 2776833,
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      {
+        "path": "/home/mune/tela-phase3b3-2/source/native/assets/qwen2-tokenizer/tokenizer_config.json",
+        "bytes": 10868,
+        "sha256": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399"
+      },
+      {
+        "path": "/home/mune/tela-phase3b3-2/source/native/assets/qwen2-tokenizer/merges.txt",
+        "bytes": 1671839,
+        "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+      }
+    ],
+    "fincore_exit": 0,
+    "fincore": "{\n   \"fincore\": [\n      {\n         \"res\": 20197376000,\n         \"pages\": 4931000,\n         \"size\": 20197375632,\n         \"file\": \"/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors\"\n      },{\n         \"res\": 27141345280,\n         \"pages\": 6626305,\n         \"size\": 27141342152,\n         \"file\": \"/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors\"\n      },{\n         \"res\": 5207810048,\n         \"pages\": 1271438,\n         \"size\": 5207808496,\n         \"file\": \"/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors\"\n      },{\n         \"res\": 605257728,\n         \"pages\": 147768,\n         \"size\": 605254808,\n         \"file\": \"/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors\"\n      }\n   ]\n}\n",
+    "fincore_error": ""
+  }
+]

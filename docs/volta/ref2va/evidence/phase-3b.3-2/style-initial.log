@@ -1,0 +1,20 @@
+=== TELA 0-TOKEN STYLE & DUPLICATE PRE-SCAN ===
+  1_kernels           :   0 / 107 dirty files (skip 107 clean files!)
+  2_models_nn         :   1 / 202 dirty files (skip 201 clean files!)
+  3_core_engine_cli   :   0 /  74 dirty files (skip 74 clean files!)
+  4_tests_build_docs  :   0 / 255 dirty files (skip 255 clean files!)
+
+Rule hit counts:
+  stutter_name          : 1
+
+Cross-file same-name duplicate helpers: 8
+  bf16_to_f32: native/src/kernels/norm/norm.cu:1003, native/src/models/qwen3vl/qwen3vl.h:424
+  f32_to_bf16: native/src/kernels/norm/norm.cu:994, native/src/models/qwen3vl/qwen3vl.h:432
+  family: native/src/models/h3/pipeline.cpp:1084, native/src/models/h3/pipeline_dense.cpp:264, native/src/models/relayvsr/pipeline.cpp:409, native/src/models/seedvr2/pipeline.cpp:549
+  parse_u64: native/src/core/check.cpp:42, native/src/models/common/quantize_cache.cpp:12
+  patchify: native/src/models/h3/kernels/dit_embed.cu:297, native/src/models/h3/pack.cpp:159, native/src/models/qwen3vl/qwen3vl.cpp:1393
+  render: native/src/engine/engine.cpp:525, native/src/models/h3/dit_sampler.cpp:1191
+  shift_ptr: native/src/lora/keys.cpp:16, native/src/models/h3/dit.cpp:128
+  upload: native/src/models/h3/dit_sampler_internal.h:81, native/src/models/h3/dit_sampler_internal.h:87, native/src/models/h3/dit_weights.cpp:264, native/src/models/h3/dit_weights.cpp:290
+
+Cross-file 7-line copy-paste pairs: 0

@@ -1,0 +1,307 @@
+{
+  "start_commit": "23016efa5856ddcca410337f5c7411fc2c48338d",
+  "implementation_end_commit": "2ea9a9153b7849f5d9bf6f87fed842fe4bd18fd5",
+  "native_tree_matches_t2va_baseline_at_start": true,
+  "c_api_header_and_source_unchanged": true,
+  "cuda_kernel_sources_unchanged": true,
+  "files_changed": 59,
+  "added": 1492,
+  "deleted": 740,
+  "files": [
+    {
+      "path": "native/CMakeLists.txt",
+      "added": 6,
+      "deleted": 0
+    },
+    {
+      "path": "native/apps/volta/text.cpp",
+      "added": 2,
+      "deleted": 2
+    },
+    {
+      "path": "native/cmake/Volta.cmake",
+      "added": 2,
+      "deleted": 0
+    },
+    {
+      "path": "native/cmake/VoltaPipeline.cmake",
+      "added": 16,
+      "deleted": 1
+    },
+    {
+      "path": "native/src/models/common/quantize.cpp",
+      "added": 0,
+      "deleted": 35
+    },
+    {
+      "path": "native/src/models/common/quantize_cache.cpp",
+      "added": 48,
+      "deleted": 0
+    },
+    {
+      "path": "native/src/models/common/text_states.h",
+      "added": 76,
+      "deleted": 0
+    },
+    {
+      "path": "native/src/models/h3/audio_splice.cpp",
+      "added": 57,
+      "deleted": 0
+    },
+    {
+      "path": "native/src/models/h3/cache.cpp",
+      "added": 70,
+      "deleted": 50
+    },
+    {
+      "path": "native/src/models/h3/cache.h",
+      "added": 12,
+      "deleted": 2
+    },
+    {
+      "path": "native/src/models/h3/codecs.cpp",
+      "added": 3,
+      "deleted": 48
+    },
+    {
+      "path": "native/src/models/h3/dit.cpp",
+      "added": 7,
+      "deleted": 208
+    },
+    {
+      "path": "native/src/models/h3/dit.h",
+      "added": 4,
+      "deleted": 2
+    },
+    {
+      "path": "native/src/models/h3/dit_sampler.cpp",
+      "added": 6,
+      "deleted": 7
+    },
+    {
+      "path": "native/src/models/h3/dit_sampler.h",
+      "added": 1,
+      "deleted": 1
+    },
+    {
+      "path": "native/src/models/h3/dit_sampler_internal.h",
+      "added": 14,
+      "deleted": 2
+    },
+    {
+      "path": "native/src/models/h3/dit_window_request.cpp",
+      "added": 200,
+      "deleted": 0
+    },
+    {
+      "path": "native/src/models/h3/dit_windowed.cpp",
+      "added": 10,
+      "deleted": 169
+    },
+    {
+      "path": "native/src/models/h3/layout.cpp",
+      "added": 46,
+      "deleted": 2
+    },
+    {
+      "path": "native/src/models/h3/layout.h",
+      "added": 3,
+      "deleted": 0
+    },
+    {
+      "path": "native/src/models/h3/pack.cpp",
+      "added": 20,
+      "deleted": 6
+    },
+    {
+      "path": "native/src/models/h3/pack.h",
+      "added": 1,
+      "deleted": 1
+    },
+    {
+      "path": "native/src/models/h3/pipeline_dense.cpp",
+      "added": 24,
+      "deleted": 63
+    },
+    {
+      "path": "native/src/models/h3/request.cpp",
+      "added": 54,
+      "deleted": 8
+    },
+    {
+      "path": "native/src/models/h3/stages.h",
+      "added": 2,
+      "deleted": 1
+    },
+    {
+      "path": "native/src/models/h3/timestep.cpp",
+      "added": 232,
+      "deleted": 0
+    },
+    {
+      "path": "native/src/models/h3/trajectory.cpp",
+      "added": 110,
+      "deleted": 45
+    },
+    {
+      "path": "native/src/models/h3/trajectory.h",
+      "added": 7,
+      "deleted": 0
+    },
+    {
+      "path": "native/src/models/qwen3vl/f32.cpp",
+      "added": 2,
+      "deleted": 2
+    },
+    {
+      "path": "native/src/models/qwen3vl/f32.h",
+      "added": 1,
+      "deleted": 1
+    },
+    {
+      "path": "native/src/models/qwen3vl/qwen3vl.cpp",
+      "added": 4,
+      "deleted": 3
+    },
+    {
+      "path": "native/src/models/qwen3vl/qwen3vl.h",
+      "added": 3,
+      "deleted": 1
+    },
+    {
+      "path": "native/tests/cpu/cli_combinations.cpp",
+      "added": 1,
+      "deleted": 1
+    },
+    {
+      "path": "native/tests/cpu/engine_cache.cpp",
+      "added": 7,
+      "deleted": 5
+    },
+    {
+      "path": "native/tests/cpu/engine_codecopsd.cpp",
+      "added": 7,
+      "deleted": 5
+    },
+    {
+      "path": "native/tests/cpu/engine_geometry.cpp",
+      "added": 1,
+      "deleted": 1
+    },
+    {
+      "path": "native/tests/cpu/engine_inpaint.cpp",
+      "added": 16,
+      "deleted": 8
+    },
+    {
+      "path": "native/tests/cpu/engine_modalities_samplers.cpp",
+      "added": 1,
+      "deleted": 1
+    },
+    {
+      "path": "native/tests/cpu/engine_pack.cpp",
+      "added": 14,
+      "deleted": 11
+    },
+    {
+      "path": "native/tests/cpu/engine_request.cpp",
+      "added": 4,
+      "deleted": 4
+    },
+    {
+      "path": "native/tests/cpu/model_blob_store.cpp",
+      "added": 7,
+      "deleted": 10
+    },
+    {
+      "path": "native/tests/cpu/model_modulation.cpp",
+      "added": 69,
+      "deleted": 1
+    },
+    {
+      "path": "native/tests/cpu/model_refmod.cpp",
+      "added": 1,
+      "deleted": 1
+    },
+    {
+      "path": "native/tests/cpu/text_precision.cpp",
+      "added": 208,
+      "deleted": 0
+    },
+    {
+      "path": "native/tests/cpu/text_states.cpp",
+      "added": 48,
+      "deleted": 0
+    },
+    {
+      "path": "native/tests/l0/model_cuda_graph.cpp",
+      "added": 6,
+      "deleted": 4
+    },
+    {
+      "path": "native/tests/l1/branch_heap_lifecycle.cu",
+      "added": 1,
+      "deleted": 1
+    },
+    {
+      "path": "native/tests/l1/controlnet_stream_parity.cpp",
+      "added": 3,
+      "deleted": 2
+    },
+    {
+      "path": "native/tests/l1/engine_render.cpp",
+      "added": 3,
+      "deleted": 3
+    },
+    {
+      "path": "native/tests/l1/model_controlnet_oracle.cpp",
+      "added": 1,
+      "deleted": 1
+    },
+    {
+      "path": "native/tests/l1/model_sampler.cpp",
+      "added": 2,
+      "deleted": 1
+    },
+    {
+      "path": "native/tests/l1/qwen3vl_prefix_hotswap.cu",
+      "added": 3,
+      "deleted": 3
+    },
+    {
+      "path": "native/tests/l1/text_encoder_encode.cpp",
+      "added": 6,
+      "deleted": 6
+    },
+    {
+      "path": "native/tests/l1/text_encoder_nvfp4_parity.cpp",
+      "added": 3,
+      "deleted": 3
+    },
+    {
+      "path": "native/tests/l1/text_encoder_w4a8_parity.cpp",
+      "added": 3,
+      "deleted": 3
+    },
+    {
+      "path": "native/tests/text_encoder_test.h",
+      "added": 1,
+      "deleted": 1
+    },
+    {
+      "path": "native/tests/volta/contract.cpp",
+      "added": 26,
+      "deleted": 0
+    },
+    {
+      "path": "native/tests/volta/pipeline.cpp",
+      "added": 6,
+      "deleted": 3
+    },
+    {
+      "path": "native/tests/volta/text.cpp",
+      "added": 1,
+      "deleted": 1
+    }
+  ]
+}

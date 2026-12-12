@@ -2,7 +2,7 @@
 
 現状はV100 32 GiBでT2VAが動作し、CLI/C APIとNative映像・音声出力を使える。画像参照はまだ使えず、対応には参照を含む行配置、可変の処理時刻、Vision、Video Encoderが必要になる。本計画は、既存FP32演算を先に固定し、共有Requestと制御へ順に接続する。工数は相対規模と不確実性で示す。Ref2VAの所要秒数、画質、ピークVRAMは測っていないため確定値を置かない。
 
-Phase 3B.3-0（`d240ed5`）の案Cは依頼者承認済み。Phase 3B.3-1で規約・保存証拠・モデル要件を固定した。今回の成果物のレビュー・承認前にPhase 3B.3-2を開始しない。今回は推論コード変更、rebase、build、GPU実行を行っていない。文書commit/pushは今回の指示範囲で行う。
+Phase 3B.3-0（`d240ed5`）の案Cは依頼者承認済み。Phase 3B.3-1で規約・保存証拠・モデル要件を固定し、2026-12-13の依頼書で承認された。Phase 3B.3-2の実装と検証は[報告書](phase-3b.3-2-report.md)に記録する。Phase 3B.3-3はその成果物の依頼者レビュー・承認後に開始する。本書の過去の実測値は元revisionの基準であり、Phase 3B.3-2の測定値とは区別する。
 
 ## 1. 最初の対応範囲
 
@@ -47,8 +47,8 @@ Phase 3B.3-0（`d240ed5`）の案Cは依頼者承認済み。Phase 3B.3-1で規�
 | Phase | 実装対象・主な関数 | 依存 / 規模・不確実性 | 受入条件 / rollback |
 | --- | --- | --- | --- |
 | 3B.3-0 | 調査・設計・Git差分・rebase予測 | d240ed5、案C承認済み | 4文書と根拠を保存。実行コード変更なし |
-| 3B.3-1（今回）: 規約・基準固定 | fork運用規約、保存branch証拠、baseline manifest、モデル要件、完了条件 | 旧証拠を復元。S〜M。原binary/個別metric対応等の不足は明記 | 文書・JSON・source hash検査と監査。成果物を依頼者レビューへ提出しpush。GPU再生成なし |
-| 3B.3-2: 共有意味処理 | `assign_modulation`、segment traversal、Request文章型、pack/cache/request保存 | -1成果物の依頼者承認後。M〜L。保存形式・cacheが主リスク | CPU mapping/serializationとT2VA bit-exact。新cache namespaceを隔離し旧版へ戻せる |
+| 3B.3-1（承認済）: 規約・基準固定 | fork運用規約、保存branch証拠、baseline manifest、モデル要件、完了条件 | 旧証拠を復元。S〜M。原binary/個別metric対応等の不足は明記 | 文書・JSON・source hash検査と監査。成果物を依頼者レビューへ提出しpush。GPU再生成なし |
+| 3B.3-2（実装済・レビュー対象）: 共有意味処理 | `assign_modulation`、segment traversal、Request文章型、pack/cache/request保存 | -1承認済。実装・検証結果はPhase 3B.3-2報告書。保存形式・cacheを型接続と併せて検査 | CPU mapping/serializationとT2VA bit-exact。新cache namespaceを隔離し旧版へ戻せる |
 | 3B.3-3: 固定Request DiT | `prepare/evaluate/render`のFP32接続、可変時刻・row/head mapping、共有sampler、loader接続 | -2。L。全モデル＋参照行が難所 | Encoderと独立した参照付きpacked requestで固定参照不変、Oracle/T2VA合格。旧数値backendを残す |
 | 3B.3-4: 本家API整合 | Uの必要変更を取り込み用branchで統合、特にConv統計API、build source集合 | -2と依存を確認して実施。M〜L。自動merge後の意味整合が不確定 | T2VA再現。Conv leaf着手前に基準APIを固定。実開発履歴を書換えない |
 | 3B.3-5: Video Encoder | 共有`video_vae_encode`＋SM70 `conv::convolve` leaf、stats/prepare | -4。L。production Conv shape・数値・scratchが難所 | 画像1枚の全層FP32/FP64参照、latent差分、メモリ上限、sanitizer。新leaf単独revert可 |

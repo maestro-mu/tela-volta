@@ -1,0 +1,37 @@
+{
+  "diff-check": {
+    "argv": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit_code": 0
+  },
+  "style": {
+    "argv": [
+      "python3",
+      "scripts/style_scan.py",
+      ".",
+      "--include-tests",
+      "--strict"
+    ],
+    "exit_code": 0
+  },
+  "perf": {
+    "argv": [
+      "python3",
+      "scripts/perf_lint.py",
+      "--strict"
+    ],
+    "exit_code": 0
+  },
+  "diff-check-staged": {
+    "argv": [
+      "git",
+      "diff",
+      "--cached",
+      "--check"
+    ],
+    "exit_code": 0
+  }
+}

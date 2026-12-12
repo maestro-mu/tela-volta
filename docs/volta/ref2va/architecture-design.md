@@ -2,7 +2,7 @@
 
 現行Volta版は、FP32の文章・DiT状態、FP16を使う行列演算、Native映像・音声DecoderでT2VAを実行できる。参照入力を加えるだけで独立Pipelineを伸ばすと、本家の入力処理や新機能を継続して二重実装することになる。採用案は、検証済み演算を残したままRequestとモデル制御を共有し、必要な型拡張を順に入れる案Cである（Phase3B.3-0、d240ed5について依頼者承認済み）。長期的には案Bへ近づけるが、全面書換えやFP32状態の低精度化を前提にしない。Ref2VAの速度・品質・32 GiB適合は今後の実測ゲートであり、今回の設計で保証した値ではない。
 
-対象revisionと関数根拠は[codebase-survey.md](codebase-survey.md)。以下の新しい型名・signature・commit境界は提案で、実装済みAPIではない。
+対象revisionと関数根拠は[codebase-survey.md](codebase-survey.md)。本書の初版は設計提案である。Phase 3B.3-2では共有`TextStates`、Request/Promptの所有、dtype付き保存/cache、Layout/Modulationのhost処理、現行Volta T2VAへの接続を実装した。実装済みAPIと検証範囲は[Phase 3B.3-2報告](phase-3b.3-2-report.md)を正本とし、後続の共有Pipeline・参照付きGPU演算の提案と区別する。
 
 ## 1. 3案の比較
 

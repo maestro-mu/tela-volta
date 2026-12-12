@@ -1,0 +1,514 @@
+{
+  "schema_version": 1,
+  "phase": "3B.3-2",
+  "recorded_date_jst": "2026-12-13",
+  "status": "completion candidate; requester review pending",
+  "git": {
+    "repository": "maestro-mu/tela-volta",
+    "branch": "feature/volta-ref2va",
+    "start": "23016efa5856ddcca410337f5c7411fc2c48338d",
+    "implementation_end": "2ea9a9153b7849f5d9bf6f87fed842fe4bd18fd5",
+    "candidate_inference_build_commit": "e41cfae",
+    "inference_unchanged_by_final_test_only_commit": true,
+    "baseline_native": "6b3d9166bce353e1746ba210826c9a701accc5b6",
+    "start_native_tree_equals_baseline": true,
+    "report_commits_are_separate_from_measured_source": true,
+    "source_identity_evidence": "source-integrity.json",
+    "changes": "source-changes.json"
+  },
+  "environment": {
+    "host": "sweet",
+    "gpu": "Tesla V100 PCIe 32 GB",
+    "arch": "sm_70 only",
+    "driver": "580.196.07",
+    "cuda": "12.9.86",
+    "cxx": "GCC 14.3.0",
+    "gpu_lock": "/tmp/tela-volta-phase2a.lock",
+    "independent_services_exclusion": "requester reserved the validation interval",
+    "maximum_build_parallelism": 4,
+    "build_during_gpu_measurement": false,
+    "configuration_and_binary_identities": "provenance.json",
+    "clean_pinned_dependencies": [
+      {
+        "path": "/home/mune/tela-phase2c-1cat",
+        "revision": "d02a050666497ba88c9c048f656f46ae544fc170",
+        "tracked_status": ""
+      },
+      {
+        "path": "/home/mune/tela-phase2c-cutlass",
+        "revision": "da5e086dab31d63815acafdac9a9c5893b1c69e2",
+        "tracked_status": ""
+      }
+    ],
+    "c_abi_version": 5,
+    "c_exports_equal_count": 21
+  },
+  "fixture": {
+    "manifest": "../../baseline-manifest.json",
+    "prompt": "native/tests/fixtures/volta_t2va.txt",
+    "prompt_sha256": "c199f6442aec8387cd62021c5f047a191a933d00e3eb61637c7417a781aef1b5",
+    "width": 640,
+    "height": 1152,
+    "frames": 141,
+    "fps": 24,
+    "seed": 702026,
+    "steps": 8,
+    "sampler": "LCM",
+    "cfg": 1,
+    "shift": "12/3",
+    "attention": "Dense",
+    "spark": "off",
+    "reuse": "off",
+    "lora": "none",
+    "cuda_graph": "off",
+    "model_and_tokenizer_identities": "prewarm.json",
+    "exact_cli_argv": [
+      "/home/mune/tela-phase3b3-2/build-sm70/tela",
+      "render",
+      "--checkpoint",
+      "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+      "--models",
+      "/home/mune/ComfyUI/models",
+      "--prompt",
+      "@/home/mune/tela-phase3b3-2/source/native/tests/fixtures/volta_t2va.txt",
+      "--size",
+      "640x1152",
+      "--frames",
+      "141",
+      "--seed",
+      "702026",
+      "--sampler",
+      "lcm",
+      "--knots",
+      "1,0.9882352948188782,0.9729729890823364,0.9523809552192688,0.9230769276618958,0.8780487775802612,0.800000011920929,0.6315789222717285,0",
+      "--cfg",
+      "1",
+      "--shift",
+      "12/3",
+      "--spark",
+      "off",
+      "--reuse",
+      "off",
+      "--audio",
+      "generate",
+      "--lora",
+      "none",
+      "--quant",
+      "dit=int8",
+      "--quant",
+      "text=int8",
+      "--quant",
+      "vae-video-dec=fp16",
+      "--cuda-graph",
+      "off",
+      "-o",
+      "/home/mune/tela-phase3b3-2/native.mp4"
+    ],
+    "fresh_native_fp32": {
+      "request.safetensors": {
+        "bytes": 119328454,
+        "text_dtype": "F32",
+        "text_shape": [
+          91,
+          5120
+        ],
+        "text_sha256": "8992710926bb2ad87c0ce7028633a1c129c2e02f8fe70b14816f0c9d12da7770",
+        "text_values_with_precision_beyond_bf16": 465892,
+        "sha256": "c8ad4e4a6bce95b89ed8287e7964a7fa69370d7e80907dae222759d798e76e76"
+      },
+      "inputs.safetensors": {
+        "bytes": 96967844,
+        "text_dtype": "F32",
+        "text_shape": [
+          91,
+          5120
+        ],
+        "text_sha256": "8992710926bb2ad87c0ce7028633a1c129c2e02f8fe70b14816f0c9d12da7770",
+        "text_values_with_precision_beyond_bf16": 465892,
+        "sha256": "2ad9c7359fc225216255c8667787396558808f00d06d82f56d8e60f9026dba23"
+      }
+    }
+  },
+  "checks": {
+    "sm70_release_build": "PASS; CLI, shared library, required CPU and L0 targets",
+    "cpu": {
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "log": "cpu-final.log"
+    },
+    "focused_inpaint_pack": {
+      "passed": true,
+      "log": "inpaint-pack.log"
+    },
+    "host_asan_ubsan_lsan": {
+      "passed": 7,
+      "failed": 0,
+      "expected_guard_mutation_failures_detected": 2,
+      "evidence": "host-sanitizers.json"
+    },
+    "modern_debug_sm86_changed_callers": {
+      "passed": 38,
+      "failed": 0,
+      "evidence": "modern-callers.json"
+    },
+    "modern_release": "NOT PASS: existing build_h3_modes GCC14 stringop-overflow warning reproduced at start baseline",
+    "l0": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "log": "l0.log"
+    },
+    "focused_gpu_sanitizers": {
+      "runs": 24,
+      "errors": 0,
+      "hazards": 0,
+      "evidence": "gpu-commands.json"
+    },
+    "actual_model_request_lifecycle": {
+      "dtypes": [
+        "BF16",
+        "F32"
+      ],
+      "cancel_retry": "PASS",
+      "memcheck_errors": 0,
+      "leaked_bytes": 0,
+      "evidence": [
+        "request-lifecycle.log",
+        "memcheck-request-lifecycle.log"
+      ]
+    },
+    "spills": {
+      "hot": 0,
+      "allowlisted_cold": 1,
+      "kernel_arch_entries": 200,
+      "arches": [
+        "sm_70"
+      ],
+      "binary_resource_and_sass_read_check": "PASS;8 binaries",
+      "evidence": [
+        "spills.json",
+        "spill-read-check.json"
+      ]
+    },
+    "actual_native_fp32_disk_and_memory_cache": "PASS; bit-exact fresh vs hit; encoder callback once; fresh-cache.log",
+    "old_reader_fp32_rejection": "PASS; expected nonzero dtype error; old-reader.json",
+    "source_audits": "Simplicity/Maintainability/Extensibility PASS; Unslop APPROVE; audits.md",
+    "static": "static-checks.json"
+  },
+  "numeric_regression": {
+    "all_bit_exact": true,
+    "video_latent": {
+      "baseline": {
+        "path": "/home/mune/tela-phase3b3-2/baseline-latents/video.safetensors",
+        "bytes": 11612248,
+        "dtype": "F32",
+        "shape": [
+          1,
+          24,
+          42,
+          72,
+          40
+        ],
+        "payload_bytes": 11612160,
+        "payload_sha256": "27b3c806bba93feaf399063962ec830cdbb7b5b83aacce945cbc6c368f68b77f",
+        "file_sha256": "75f862b17ebafef33a7d72be1db3cf96e04fa2e406adb39c6185adce59ca06ce"
+      },
+      "candidate": {
+        "path": "/home/mune/tela-phase3b3-2/candidate-latents/video.safetensors",
+        "bytes": 11612248,
+        "dtype": "F32",
+        "shape": [
+          1,
+          24,
+          42,
+          72,
+          40
+        ],
+        "payload_bytes": 11612160,
+        "payload_sha256": "27b3c806bba93feaf399063962ec830cdbb7b5b83aacce945cbc6c368f68b77f",
+        "file_sha256": "75f862b17ebafef33a7d72be1db3cf96e04fa2e406adb39c6185adce59ca06ce"
+      },
+      "bit_exact": true
+    },
+    "audio_latent": {
+      "baseline": {
+        "path": "/home/mune/tela-phase3b3-2/baseline-latents/audio.safetensors",
+        "bytes": 60240,
+        "dtype": "F32",
+        "shape": [
+          1,
+          32,
+          2,
+          235
+        ],
+        "payload_bytes": 60160,
+        "payload_sha256": "65c6ae9d26405e5a47a5e7727cec06dace74f3fa6f2eeef953fd84e0dd2c5404",
+        "file_sha256": "eb0e977def9c5046f512cfa158267c382128a3938d9591768bbd984b4a9e65da"
+      },
+      "candidate": {
+        "path": "/home/mune/tela-phase3b3-2/candidate-latents/audio.safetensors",
+        "bytes": 60240,
+        "dtype": "F32",
+        "shape": [
+          1,
+          32,
+          2,
+          235
+        ],
+        "payload_bytes": 60160,
+        "payload_sha256": "65c6ae9d26405e5a47a5e7727cec06dace74f3fa6f2eeef953fd84e0dd2c5404",
+        "file_sha256": "eb0e977def9c5046f512cfa158267c382128a3938d9591768bbd984b4a9e65da"
+      },
+      "bit_exact": true
+    },
+    "media_repeats": [
+      {
+        "repeat": 1,
+        "actual_cli_output": "/home/mune/tela-phase3b3-2/native.mp4",
+        "path": "/home/mune/tela-phase3b3-2/native-repeat-1.mp4",
+        "bytes": 3420016,
+        "file_sha256": "616809fb4f50028897688a4bbef116862402276e7c1415b4e20119fff2e7db92",
+        "rgb24_sha256": "6605f4ba14a5463067799ce5a15946313f9a63b8de012512dff7adc6af52ed28",
+        "frame_count": 141,
+        "every_frame_nonblank": true,
+        "moving": true,
+        "pcm_f32le_sha256": "258c6fec92a6c0176e14aab7288fff63f6c4d3549e2b9393e8c4a2d386124b30",
+        "pcm_floats": 376832,
+        "pcm_finite": true,
+        "pcm_peak": 0.0060316757299005985,
+        "pcm_rms": 0.0010950909553708906,
+        "comparison": {
+          "file_sha256": true,
+          "rgb24_sha256": true,
+          "frame_count": true,
+          "frame_sha256": true,
+          "pcm_f32le_sha256": true,
+          "pcm_floats": true
+        }
+      },
+      {
+        "repeat": 2,
+        "actual_cli_output": "/home/mune/tela-phase3b3-2/native_00001.mp4",
+        "path": "/home/mune/tela-phase3b3-2/native-repeat-2.mp4",
+        "bytes": 3420016,
+        "file_sha256": "616809fb4f50028897688a4bbef116862402276e7c1415b4e20119fff2e7db92",
+        "rgb24_sha256": "6605f4ba14a5463067799ce5a15946313f9a63b8de012512dff7adc6af52ed28",
+        "frame_count": 141,
+        "every_frame_nonblank": true,
+        "moving": true,
+        "pcm_f32le_sha256": "258c6fec92a6c0176e14aab7288fff63f6c4d3549e2b9393e8c4a2d386124b30",
+        "pcm_floats": 376832,
+        "pcm_finite": true,
+        "pcm_peak": 0.0060316757299005985,
+        "pcm_rms": 0.0010950909553708906,
+        "comparison": {
+          "file_sha256": true,
+          "rgb24_sha256": true,
+          "frame_count": true,
+          "frame_sha256": true,
+          "pcm_f32le_sha256": true,
+          "pcm_floats": true
+        }
+      }
+    ],
+    "all_141_per_frame_hashes": "media-comparison.json",
+    "comparison_basis": "fresh real Native FP32 input for old/candidate latent boundary; saved 6b3d916 media hashes for two distinct actual CLI outputs",
+    "oracle_tolerances_changed": false,
+    "cuda_kernel_sources_changed": false
+  },
+  "performance": {
+    "units": {
+      "time": "seconds",
+      "memory_and_io": "MiB, including profiler keys ending in _mb"
+    },
+    "historical_baseline": {
+      "source": "pr1-api-migration-results/matched-pair.json",
+      "json_pointer": "/runs/1",
+      "measurement_start_jst": "2026-12-11T13:16:47.712262+09:00",
+      "source_commit": "6b3d9166bce353e1746ba210826c9a701accc5b6",
+      "installed_cli_sha256": "c78549a477c61a5d84f2a594849ed6c0784933c4151cd24de5f0cb62a7e8680b",
+      "log_sha256": "78f0db56c4d8968d604eba6999eb1932b9ddd5bbbfe911b02922c76a13901c91",
+      "process_wall_s_raw": 451.2675,
+      "historical_display_s": "451.267",
+      "display_note": "Historical shortened display; keep raw451.2675, ordinary rounding to3 decimals is451.268. Not a new run.",
+      "stage_seconds": {
+        "encode": 2.682610513,
+        "dit": 414.307326043,
+        "decode": 31.984818316000002,
+        "cli_interval": 450.637071
+      },
+      "memory_mib": {
+        "peak_rss_mb": 19988.08,
+        "peak_pss_mb": 19970.07,
+        "peak_vm_mb": 79119.2,
+        "peak_swap_mb": 0.0,
+        "baseline_vram_mb": 931.8,
+        "peak_vram_mb": 27454.0,
+        "peak_gpu_delta_mb": 27454.0,
+        "peak_gpu_total_mb": 28385.8,
+        "vram_leak_mb": 0
+      },
+      "memory_note": "Profiler labels _mb use MiB. 27454 is process/delta metric; total device peak28385.8 includes baseline. Peak virtual address size is not RSS.",
+      "io_mib": {
+        "read_mb": 0.0,
+        "write_mb": 7.98,
+        "cancelled_write_mb": 1.44
+      },
+      "orphan_count": 0,
+      "ram_cap": null,
+      "cache": {
+        "method": "Warm the same known binaries/shared libraries/tokenizers/presets and stream/hash the exact four model files before EACH run. Existing fincore verifies model residency after prewarm. No drop_caches/tool installation/clock change. No concurrent task build or sanitizer.",
+        "all_model_pages_resident_before_run": true,
+        "cache_prewarm_s_excluded_from_process_wall": 39.686306342016906
+      },
+      "matched_pair": {
+        "old_commit": "1c02110bad18a7e6bd49c61b697b4c7642a7779b",
+        "old_process_wall_s": 451.4941,
+        "new_commit": "6b3d9166bce353e1746ba210826c9a701accc5b6",
+        "delta_s": -0.226600000000019,
+        "pairs": 1,
+        "interpretation": "One predeclared pair only; no statistical or causal claim and no post-hoc tolerance. First unmatched sample remains separately reported."
+      },
+      "not_the_unmatched_first_render": true,
+      "profiler_sha256": "7527c377001eba69198c10b96e6094c570a7924fdf6af31564749e0f79d2b187"
+    },
+    "candidate_runs": [
+      {
+        "run_index": 1,
+        "label": "cold",
+        "exit_code": 0,
+        "signal_name": null,
+        "status": "OK",
+        "timed_out": false,
+        "oom_killed": false,
+        "cgroup_oom_kills": 0,
+        "wall_s": 449.1026,
+        "cpu_user_s": 208.0243,
+        "cpu_sys_s": 257.8976,
+        "peak_rss_mb": 19986.84,
+        "peak_pss_mb": 19941.81,
+        "peak_private_dirty_mb": 1256.93,
+        "peak_swap_mb": 0.0,
+        "peak_vm_mb": 79118.33,
+        "cgroup_peak_mb": null,
+        "major_faults": 0,
+        "minor_faults": 638080,
+        "read_mb": 0.0,
+        "write_mb": 7.99,
+        "cancelled_write_mb": 1.44,
+        "rchar_mb": 28744.15,
+        "wchar_mb": 311.89,
+        "syscr": 20237,
+        "syscw": 103,
+        "fs_in_mb": 0.0,
+        "fs_out_mb": 4.72,
+        "cgroup_io_read_mb": null,
+        "cgroup_io_write_mb": null,
+        "peak_fds": 50,
+        "peak_vmas": 1554,
+        "peak_threads": 104,
+        "orphan_pids": [],
+        "orphan_count": 0,
+        "gpu_available": true,
+        "gpu_index": 0,
+        "baseline_vram_mb": 585.8,
+        "peak_vram_mb": 27454.0,
+        "peak_gpu_delta_mb": 27454.0,
+        "peak_gpu_total_mb": 28039.8,
+        "vram_leak_mb": 0,
+        "failures": [],
+        "stages": {
+          "actual_output": "/home/mune/tela-phase3b3-2/native.mp4",
+          "prompt_cache_hit": false,
+          "encode_s": 2.667218246,
+          "dit_sample_s": 412.49622268499996,
+          "decode_s": 31.857429068000002,
+          "cli_interval_s": 448.47136
+        }
+      },
+      {
+        "run_index": 2,
+        "label": "warm-1",
+        "exit_code": 0,
+        "signal_name": null,
+        "status": "OK",
+        "timed_out": false,
+        "oom_killed": false,
+        "cgroup_oom_kills": 0,
+        "wall_s": 449.1359,
+        "cpu_user_s": 206.8706,
+        "cpu_sys_s": 259.7577,
+        "peak_rss_mb": 19987.59,
+        "peak_pss_mb": 19941.76,
+        "peak_private_dirty_mb": 1265.38,
+        "peak_swap_mb": 0.0,
+        "peak_vm_mb": 79118.34,
+        "cgroup_peak_mb": null,
+        "major_faults": 0,
+        "minor_faults": 641190,
+        "read_mb": 0.0,
+        "write_mb": 4.72,
+        "cancelled_write_mb": 1.44,
+        "rchar_mb": 28441.89,
+        "wchar_mb": 305.37,
+        "syscr": 15110,
+        "syscw": 72,
+        "fs_in_mb": 0.0,
+        "fs_out_mb": 4.72,
+        "cgroup_io_read_mb": null,
+        "cgroup_io_write_mb": null,
+        "peak_fds": 50,
+        "peak_vmas": 1548,
+        "peak_threads": 104,
+        "orphan_pids": [],
+        "orphan_count": 0,
+        "gpu_available": true,
+        "gpu_index": 0,
+        "baseline_vram_mb": 585.8,
+        "peak_vram_mb": 27454.0,
+        "peak_gpu_delta_mb": 27454.0,
+        "peak_gpu_total_mb": 28039.8,
+        "vram_leak_mb": 0,
+        "failures": [],
+        "stages": {
+          "actual_output": "/home/mune/tela-phase3b3-2/native_00001.mp4",
+          "prompt_cache_hit": false,
+          "encode_s": 2.668713667,
+          "dit_sample_s": 412.43294307699995,
+          "decode_s": 31.92730702,
+          "cli_interval_s": 448.53844
+        }
+      }
+    ],
+    "candidate_profiler": "native-memory.json",
+    "prewarm": "prewarm.json",
+    "prewarm_and_output_copy_excluded_from_wall": true,
+    "all_four_model_pages_resident_before_each_run": true,
+    "stage_boundary_note": "noise flatten and host Modulation preparation moved from pack into sample; sample is not kernel-only",
+    "finding": "No observed unacceptable performance/memory regression; two candidate samples vs one historical sample do not establish statistical speedup",
+    "new_arbitrary_percentage_tolerance": null
+  },
+  "visual_review": {
+    "five_frame_strip_and_native_crop": "viewed; no image corruption seen; old/candidate PNGs bit-exact",
+    "evidence": "visual-evidence.json",
+    "owner_full_playback_and_listening_approval": "PENDING"
+  },
+  "not_run_or_inherited_open": {
+    "full_sm70_suites": [
+      "engine_inpaint",
+      "engine_codecopsd",
+      "engine_modalities_samplers"
+    ],
+    "optional_external_capture": "p01 not run",
+    "modern_full_link_and_gpu": "not run",
+    "windows_runtime": "not run",
+    "official_goldens_and_full_model_cfg_graph": "not run",
+    "full_pipeline_racecheck": "not completed; focused suites are separate",
+    "block49_custom_raw_row_lse_gate": "historical FAIL; approved deferral remains",
+    "ref2va_gpu_vision_and_vae_encoders": "not implemented in this phase",
+    "pipeline_dense_and_trajectory_full_unification": "later phases",
+    "phase_3b3_3": "not started; requester review/approval required",
+    "overall_ref2va_project": "not complete; requires both 3B.3-7 and 3B.3-8"
+  }
+}

@@ -1,0 +1,70 @@
+START gpu-before
+END gpu-before 0 0.032
+START gpu-processes-before
+END gpu-processes-before 0 0.032
+START l0
+END l0 0 6.028
+START memcheck-a16
+END memcheck-a16 0 0.967
+START memcheck-component
+END memcheck-component 0 5.126
+START memcheck-integration
+END memcheck-integration 0 5.427
+START memcheck-text
+END memcheck-text 0 0.766
+START memcheck-trajectory
+END memcheck-trajectory 0 0.616
+START memcheck-video_ops
+END memcheck-video_ops 0 0.415
+START initcheck-a16
+END initcheck-a16 0 0.866
+START initcheck-component
+END initcheck-component 0 4.975
+START initcheck-integration
+END initcheck-integration 0 3.722
+START initcheck-text
+END initcheck-text 0 0.766
+START initcheck-trajectory
+END initcheck-trajectory 0 0.465
+START initcheck-video_ops
+END initcheck-video_ops 0 0.415
+START racecheck-a16
+END racecheck-a16 0 10.286
+START racecheck-component
+END racecheck-component 0 62.088
+START racecheck-integration
+END racecheck-integration 0 549.278
+START racecheck-text
+END racecheck-text 0 4.172
+START racecheck-trajectory
+END racecheck-trajectory 0 38.352
+START racecheck-video_ops
+END racecheck-video_ops 0 1.017
+START synccheck-a16
+END synccheck-a16 0 0.766
+START synccheck-component
+END synccheck-component 0 5.226
+START synccheck-integration
+END synccheck-integration 0 5.978
+START synccheck-text
+END synccheck-text 0 0.766
+START synccheck-trajectory
+END synccheck-trajectory 0 0.465
+START synccheck-video_ops
+END synccheck-video_ops 0 0.415
+START request-lifecycle
+END request-lifecycle 0 16.802
+START memcheck-request-lifecycle
+END memcheck-request-lifecycle 0 209.64
+START fresh-fp32-request
+END fresh-fp32-request 0 3.873
+START baseline-latents
+END baseline-latents 0 412.8
+START candidate-latents
+END candidate-latents 0 413.135
+START native-repeat2
+END native-repeat2 0 975.006
+START gpu-after
+END gpu-after 0 0.032
+START gpu-processes-after
+END gpu-processes-after 0 0.032

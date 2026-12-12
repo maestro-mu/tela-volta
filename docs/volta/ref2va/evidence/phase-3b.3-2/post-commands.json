@@ -1,0 +1,62 @@
+[
+  {
+    "label": "evidence-tools-final",
+    "argv": [
+      "bash",
+      "/home/mune/tela-phase3b3-2/build-evidence-tools.sh",
+      "/home/mune/tela-phase3b3-2"
+    ],
+    "exit_code": 0,
+    "wall_s": 11.840737147023901
+  },
+  {
+    "label": "fresh-cache",
+    "argv": [
+      "/home/mune/tela-phase3b3-2/fresh-cache",
+      "/home/mune/tela-phase3b3-2/fresh-fixture/request.safetensors",
+      "/home/mune/tela-phase3b3-2/actual-native-prompt-cache"
+    ],
+    "exit_code": 0,
+    "wall_s": 0.21473550697555766
+  },
+  {
+    "label": "media-compare",
+    "argv": [
+      "python3",
+      "/home/mune/tela-phase3b3-2/media-compare.py",
+      "/home/mune/tela-phase3b3-2"
+    ],
+    "exit_code": 0,
+    "wall_s": 2.018841180950403
+  },
+  {
+    "label": "visual-evidence",
+    "argv": [
+      "python3",
+      "/home/mune/tela-phase3b3-2/visual-evidence.py",
+      "/home/mune/tela-phase3b3-2"
+    ],
+    "exit_code": 0,
+    "wall_s": 2.76960764802061
+  },
+  {
+    "label": "provenance",
+    "argv": [
+      "python3",
+      "/home/mune/tela-phase3b3-2/provenance.py",
+      "/home/mune/tela-phase3b3-2"
+    ],
+    "exit_code": 0,
+    "wall_s": 0.26497002702672035
+  },
+  {
+    "label": "old-reader-check",
+    "argv": [
+      "python3",
+      "/home/mune/tela-phase3b3-2/old-reader-check.py",
+      "/home/mune/tela-phase3b3-2"
+    ],
+    "exit_code": 0,
+    "wall_s": 0.5153887750348076
+  }
+]

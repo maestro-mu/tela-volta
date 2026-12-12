@@ -1,0 +1,6 @@
+cache prompt=miss sheet=miss guide=miss sound=miss
+cache prompt=hit sheet=hit guide=hit sound=hit
+cache prompt=miss sheet=hit guide=hit sound=hit
+cache prompt=hit sheet=hit guide=hit sound=hit
+cache prompt=miss sheet=miss guide=miss sound=miss
+text_precision FAILED: bad encoder row metadata fails before cache commit

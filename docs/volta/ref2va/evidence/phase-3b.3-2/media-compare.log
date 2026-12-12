@@ -1,0 +1,31 @@
+{
+  "all_bit_exact": true,
+  "latents": {
+    "video": true,
+    "audio": true
+  },
+  "media": [
+    {
+      "repeat": 1,
+      "comparison": {
+        "file_sha256": true,
+        "rgb24_sha256": true,
+        "frame_count": true,
+        "pcm_f32le_sha256": true,
+        "pcm_floats": true
+      },
+      "all_141_frames": true
+    },
+    {
+      "repeat": 2,
+      "comparison": {
+        "file_sha256": true,
+        "rgb24_sha256": true,
+        "frame_count": true,
+        "pcm_f32le_sha256": true,
+        "pcm_floats": true
+      },
+      "all_141_frames": true
+    }
+  ]
+}

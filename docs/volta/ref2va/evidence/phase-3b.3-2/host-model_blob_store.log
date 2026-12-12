@@ -1,0 +1,2 @@
+blob_store swept 1 stale orphan .tmp file(s) from /home/mune/tela-phase3b3-2/tmp/tela-test/626917-model_blob_store/sweep
+[tela:perf] event=blob_store_skip reason=write_failed dir=/home/mune/tela-phase3b3-2/tmp/tela-test/626917-model_blob_store/blocker_file/prompts

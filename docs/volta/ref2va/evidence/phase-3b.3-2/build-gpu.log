@@ -1,0 +1,33 @@
+[0/1] Re-running CMake...
+-- Volta: native Dense pipeline with FP32 text/DiT and native video/audio codecs
+-- Configuring done (0.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/mune/tela-phase3b3-2/build-sm70
+[1/29] Building CXX object CMakeFiles/tela.dir/src/engine/engine.cpp.o
+[2/29] Building CXX object CMakeFiles/tela.dir/src/engine/registry_dense.cpp.o
+[3/29] Building CXX object CMakeFiles/tela.dir/src/engine/c_api.cpp.o
+[4/29] Building CXX object CMakeFiles/tela-volta-text.dir/apps/volta/text.cpp.o
+[5/29] Building CXX object CMakeFiles/tela_volta_pipeline.dir/src/models/h3/cache.cpp.o
+[6/29] Building CXX object CMakeFiles/tela_volta_pipeline.dir/src/models/h3/pack.cpp.o
+[7/29] Building CXX object CMakeFiles/tela_volta_dit.dir/src/models/h3/trajectory.cpp.o
+[8/29] Linking CXX static library libtela_volta_dit.a
+[9/29] Linking CXX static library libtela_volta_pipeline.a
+[10/29] Building CXX object CMakeFiles/test_volta_contract.dir/tests/volta/contract.cpp.o
+[11/29] Building CXX object CMakeFiles/tela-volta-trajectory.dir/apps/volta/trajectory.cpp.o
+[12/29] Building CXX object CMakeFiles/test_volta_a16.dir/tests/volta/a16.cpp.o
+[13/29] Building CXX object CMakeFiles/test_volta_text.dir/tests/volta/text.cpp.o
+[14/29] Linking CXX shared library libtela.so
+[15/29] Building CXX object CMakeFiles/test_volta_trajectory.dir/tests/volta/trajectory.cpp.o
+[16/29] Linking CXX executable tela-volta-text
+[17/29] Linking CXX executable tela-volta-trajectory
+[18/29] Linking CXX executable test_volta_contract
+[19/29] Linking CXX executable test_volta_a16
+[20/29] Linking CXX executable test_volta_text
+[21/29] Linking CXX executable test_volta_trajectory
+[22/29] Linking CXX executable tela
+[23/29] Building CXX object CMakeFiles/test_volta_integration.dir/tests/volta/integration.cpp.o
+[24/29] Linking CXX executable test_volta_integration
+[25/29] Building CXX object CMakeFiles/test_volta_pipeline.dir/tests/volta/pipeline.cpp.o
+[26/29] Linking CXX executable test_volta_pipeline
+[27/29] Building CXX object CMakeFiles/test_volta_component.dir/tests/volta/component.cpp.o
+[28/29] Linking CXX executable test_volta_component

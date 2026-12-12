@@ -1,0 +1,9 @@
+schedule source=default steps=6 shift=12/3 s0=(1.0000,1.0000) s1=(0.9730,0.9000)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=default steps=6 shift=12/3 s0=(1.0000,1.0000) s1=(0.9730,0.9000)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+tela: /home/mune/tela-phase3b3-2/request-lifecycle/fp32/diagnostic-request.safetensors: text has another dtype than the request format's

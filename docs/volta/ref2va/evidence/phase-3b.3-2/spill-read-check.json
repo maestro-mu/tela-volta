@@ -1,0 +1,138 @@
+[
+  {
+    "path": "/home/mune/tela-phase3b3-2/build-sm70/tela",
+    "--dump-resource-usage": {
+      "exit_code": 0,
+      "entries": 200,
+      "arches": [
+        "sm_70"
+      ]
+    },
+    "--dump-sass": {
+      "exit_code": 0,
+      "entries": 200,
+      "arches": [
+        "sm_70"
+      ]
+    }
+  },
+  {
+    "path": "/home/mune/tela-phase3b3-2/build-sm70/libtela.so",
+    "--dump-resource-usage": {
+      "exit_code": 0,
+      "entries": 200,
+      "arches": [
+        "sm_70"
+      ]
+    },
+    "--dump-sass": {
+      "exit_code": 0,
+      "entries": 200,
+      "arches": [
+        "sm_70"
+      ]
+    }
+  },
+  {
+    "path": "/home/mune/tela-phase3b3-2/build-sm70/test_volta_a16",
+    "--dump-resource-usage": {
+      "exit_code": 0,
+      "entries": 13,
+      "arches": [
+        "sm_70"
+      ]
+    },
+    "--dump-sass": {
+      "exit_code": 0,
+      "entries": 13,
+      "arches": [
+        "sm_70"
+      ]
+    }
+  },
+  {
+    "path": "/home/mune/tela-phase3b3-2/build-sm70/test_volta_component",
+    "--dump-resource-usage": {
+      "exit_code": 0,
+      "entries": 20,
+      "arches": [
+        "sm_70"
+      ]
+    },
+    "--dump-sass": {
+      "exit_code": 0,
+      "entries": 20,
+      "arches": [
+        "sm_70"
+      ]
+    }
+  },
+  {
+    "path": "/home/mune/tela-phase3b3-2/build-sm70/test_volta_integration",
+    "--dump-resource-usage": {
+      "exit_code": 0,
+      "entries": 38,
+      "arches": [
+        "sm_70"
+      ]
+    },
+    "--dump-sass": {
+      "exit_code": 0,
+      "entries": 38,
+      "arches": [
+        "sm_70"
+      ]
+    }
+  },
+  {
+    "path": "/home/mune/tela-phase3b3-2/build-sm70/test_volta_text",
+    "--dump-resource-usage": {
+      "exit_code": 0,
+      "entries": 38,
+      "arches": [
+        "sm_70"
+      ]
+    },
+    "--dump-sass": {
+      "exit_code": 0,
+      "entries": 38,
+      "arches": [
+        "sm_70"
+      ]
+    }
+  },
+  {
+    "path": "/home/mune/tela-phase3b3-2/build-sm70/test_volta_trajectory",
+    "--dump-resource-usage": {
+      "exit_code": 0,
+      "entries": 129,
+      "arches": [
+        "sm_70"
+      ]
+    },
+    "--dump-sass": {
+      "exit_code": 0,
+      "entries": 129,
+      "arches": [
+        "sm_70"
+      ]
+    }
+  },
+  {
+    "path": "/home/mune/tela-phase3b3-2/build-sm70/test_volta_video_ops",
+    "--dump-resource-usage": {
+      "exit_code": 0,
+      "entries": 20,
+      "arches": [
+        "sm_70"
+      ]
+    },
+    "--dump-sass": {
+      "exit_code": 0,
+      "entries": 20,
+      "arches": [
+        "sm_70"
+      ]
+    }
+  }
+]

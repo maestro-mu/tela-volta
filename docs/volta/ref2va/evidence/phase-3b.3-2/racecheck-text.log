@@ -1,0 +1,5 @@
+========= COMPUTE-SANITIZER
+text coded=0 relative_l2=0.000115510778 max_abs=0.000414131535
+text coded=1 relative_l2=0.000114451616 max_abs=0.000569082435
+volta_text ok
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)

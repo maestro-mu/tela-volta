@@ -1,0 +1,34 @@
+========= COMPUTE-SANITIZER
+a16 coded=1 k=256 gain=1 all=527 rel_l2=0.000304392907 max_abs=0.0208268699 graph_diff=0
+a16 coded=0 k=513 gain=1 all=527 rel_l2=0.000207949969 max_abs=0.00960406382 graph_diff=0
+a16 coded=1 k=256 gain=200000 all=527 rel_l2=0.00028560188 max_abs=3498.61535 graph_diff=0
+a16 coded=0 k=513 gain=200000 all=527 rel_l2=0.00020032264 max_abs=1631.52394 graph_diff=0
+a16 coded=1 k=256 gain=7.34683969e-40 all=527 rel_l2=1.54760895e-41 max_abs=1.53184707e-41 graph_diff=0
+a16 coded=0 k=513 gain=7.34683969e-40 all=527 rel_l2=7.21338152e-42 max_abs=6.30486875e-42 graph_diff=0
+a16 coded=1 k=256 gain=1 all=527 rel_l2=0.000228937887 max_abs=0.0128069147 graph_diff=0
+a16 coded=0 k=513 gain=1 all=527 rel_l2=5.75530713e-08 max_abs=3.4570694e-06 graph_diff=0
+a16 coded=1 k=256 gain=200000 all=527 rel_l2=0.000264904341 max_abs=2803.19531 graph_diff=0
+a16 coded=0 k=513 gain=200000 all=527 rel_l2=6.14066961e-08 max_abs=0.5859375 graph_diff=0
+a16 coded=1 k=256 gain=7.34683969e-40 all=527 rel_l2=0 max_abs=0 graph_diff=0
+a16 coded=0 k=513 gain=7.34683969e-40 all=527 rel_l2=0 max_abs=0 graph_diff=0
+a16 policy_rounding coded=1 snapshot_quality=0 bf16_input=0 policy=0 status=0 warning=0 rel_l2=3.70334874e-10 max_abs=2.84417183e-07
+a16 policy_rounding coded=1 snapshot_quality=0 bf16_input=0 policy=2 status=0 warning=2 rel_l2=3.70334874e-10 max_abs=2.84417183e-07
+a16 policy_rounding coded=0 snapshot_quality=0 bf16_input=0 policy=0 status=0 warning=0 rel_l2=5.74268774e-07 max_abs=0.0012477194
+a16 policy_rounding coded=0 snapshot_quality=0 bf16_input=0 policy=2 status=0 warning=2 rel_l2=5.74268774e-07 max_abs=0.0012477194
+a16 policy_rounding coded=0 snapshot_quality=1 bf16_input=0 policy=0 status=0 warning=0 rel_l2=3.09400304e-10 max_abs=2.86097929e-07
+a16 policy_rounding coded=0 snapshot_quality=1 bf16_input=0 policy=2 status=0 warning=2 rel_l2=3.09400304e-10 max_abs=2.86097929e-07
+a16 policy_rounding coded=1 snapshot_quality=0 bf16_input=1 policy=0 status=0 warning=0 rel_l2=3.71073838e-10 max_abs=2.84984708e-07
+a16 policy_rounding coded=1 snapshot_quality=0 bf16_input=1 policy=2 status=0 warning=2 rel_l2=3.71073838e-10 max_abs=2.84984708e-07
+a16 policy_rounding coded=0 snapshot_quality=0 bf16_input=1 policy=0 status=0 warning=0 rel_l2=5.75880269e-07 max_abs=0.0012512207
+a16 policy_rounding coded=0 snapshot_quality=0 bf16_input=1 policy=2 status=0 warning=2 rel_l2=5.75880269e-07 max_abs=0.0012512207
+a16 policy_rounding coded=0 snapshot_quality=1 bf16_input=1 policy=0 status=0 warning=0 rel_l2=3.09400304e-10 max_abs=2.86097929e-07
+a16 policy_rounding coded=0 snapshot_quality=1 bf16_input=1 policy=2 status=0 warning=2 rel_l2=3.09400304e-10 max_abs=2.86097929e-07
+a16 policy_graph coded=0 policy=0 transitions=5 status_warning_reset=pass poison_isolation=pass
+a16 policy_graph coded=1 policy=0 transitions=5 status_warning_reset=pass poison_isolation=pass
+a16 policy_graph coded=0 policy=1 transitions=5 status_warning_reset=pass poison_isolation=pass
+a16 policy_graph coded=1 policy=1 transitions=5 status_warning_reset=pass poison_isolation=pass
+a16 policy_graph coded=0 policy=2 transitions=5 status_warning_reset=pass poison_isolation=pass
+a16 policy_graph coded=1 policy=2 transitions=5 status_warning_reset=pass poison_isolation=pass
+memory_recovery injected=32 retries=32 delta_free=0 total=34072559616
+volta_a16 ok
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)

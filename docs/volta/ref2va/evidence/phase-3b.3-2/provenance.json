@@ -1,0 +1,81 @@
+{
+  "host": "sweet",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+  "compiler": "g++-14 (Ubuntu 14.3.0-14ubuntu1.1) 14.3.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+  "cuda": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Tue_May_27_02:21:03_PDT_2025\nCuda compilation tools, release 12.9, V12.9.86\nBuild cuda_12.9.r12.9/compiler.36037853_0",
+  "cmake": "cmake version 4.2.3\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).",
+  "cmake_cache": [
+    "CMAKE_BUILD_TYPE:STRING=Release",
+    "CMAKE_CUDA_ARCHITECTURES:UNINITIALIZED=70",
+    "CMAKE_CUDA_COMPILER:STRING=/usr/local/cuda-12.9/bin/nvcc",
+    "CMAKE_CUDA_COMPILER_LAUNCHER:UNINITIALIZED=ccache",
+    "CMAKE_CXX_COMPILER:STRING=/usr/bin/g++-14",
+    "CMAKE_CXX_COMPILER_LAUNCHER:UNINITIALIZED=ccache",
+    "TELA_VOLTA_CUTLASS_ROOT:PATH=/home/mune/tela-phase2c-cutlass",
+    "TELA_VOLTA_FMHA_ROOT:PATH=/home/mune/tela-phase2c-1cat"
+  ],
+  "binaries": [
+    {
+      "path": "/home/mune/tela-phase3b3-2/build-sm70/tela",
+      "bytes": 9120160,
+      "sha256": "73fa7a7111175ddf91ca4812d01639280b31995c39abd62834bd013e88998eb8"
+    },
+    {
+      "path": "/home/mune/tela-phase3b3-2/build-sm70/libtela.so",
+      "bytes": 7328704,
+      "sha256": "c590f2c2b04aacf08f0e05129859afd26f69de13d4518f99545829a8d5fc102b"
+    },
+    {
+      "path": "/home/mune/tela-phase3b3-2/baseline-sm70/tela-volta-trajectory",
+      "bytes": 4926920,
+      "sha256": "f8ff8f6d1f400f6950a08221a86d63aa1397a9b88b7a3b7d2d9728dc0057ba7f"
+    },
+    {
+      "path": "/home/mune/tela-pr1-api-migration/candidate/install-sm70/bin/tela",
+      "bytes": 9003800,
+      "sha256": "c78549a477c61a5d84f2a594849ed6c0784933c4151cd24de5f0cb62a7e8680b"
+    },
+    {
+      "path": "/home/mune/tela-pr1-api-migration/candidate/install-sm70/lib/libtela.so",
+      "bytes": 7212072,
+      "sha256": "00d20e61fb400020def05dcd448772083f66ace862a90d3547e915ef54aa7eb5"
+    }
+  ],
+  "dependencies": [
+    {
+      "path": "/home/mune/tela-phase2c-1cat",
+      "revision": "d02a050666497ba88c9c048f656f46ae544fc170",
+      "tracked_status": ""
+    },
+    {
+      "path": "/home/mune/tela-phase2c-cutlass",
+      "revision": "da5e086dab31d63815acafdac9a9c5893b1c69e2",
+      "tracked_status": ""
+    }
+  ],
+  "c_api_exports_equal": true,
+  "c_api_exports": [
+    "tela_abi_version",
+    "tela_audio_ref_bytes",
+    "tela_cancel",
+    "tela_close",
+    "tela_error",
+    "tela_free_vram",
+    "tela_get_audio_latent",
+    "tela_get_output_spec",
+    "tela_inputs_bytes",
+    "tela_open",
+    "tela_open_ex",
+    "tela_output_spec_bytes",
+    "tela_outputs_bytes",
+    "tela_picture_bytes",
+    "tela_preview_mode",
+    "tela_progress_event_bytes",
+    "tela_quantize_checkpoint",
+    "tela_render",
+    "tela_set",
+    "tela_set_progress",
+    "tela_video_bytes"
+  ],
+  "baseline_and_candidate_abi_version": 5
+}

@@ -1,0 +1,3 @@
+cache prompt=miss sheet=miss guide=miss sound=miss
+cache prompt=hit sheet=hit guide=hit sound=hit
+native_fp32_cache_exact rows=91 features=5120 calls=1 state_sha256=8992710926bb2ad87c0ce7028633a1c129c2e02f8fe70b14816f0c9d12da7770 blob_sha256=a42ce27908ba5e696b0bd12b4e985d51967f788bf2c31413ba741a38736a90d4

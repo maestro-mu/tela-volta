@@ -1,0 +1,113 @@
+{
+  "frames": [
+    0,
+    35,
+    70,
+    105,
+    140
+  ],
+  "strip_frame_size": [
+    320,
+    576
+  ],
+  "native_crop": {
+    "frame": 70,
+    "xywh": [
+      160,
+      416,
+      320,
+      320
+    ]
+  },
+  "records": [
+    {
+      "source": "/home/mune/tela-pr1-api-migration/matched-pair/new.mp4",
+      "kind": "strip",
+      "path": "/home/mune/tela-phase3b3-2/visuals/baseline-strip.png",
+      "argv": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-y",
+        "-threads",
+        "1",
+        "-i",
+        "/home/mune/tela-pr1-api-migration/matched-pair/new.mp4",
+        "-vf",
+        "select='eq(n,0)+eq(n,35)+eq(n,70)+eq(n,105)+eq(n,140)',scale=320:576,tile=5x1",
+        "-frames:v",
+        "1",
+        "/home/mune/tela-phase3b3-2/visuals/baseline-strip.png"
+      ],
+      "bytes": 1204993,
+      "sha256": "473dc3b77565fcf5ba316a7c306c039453fcfba0b5b9639cbad9943342100a4a"
+    },
+    {
+      "source": "/home/mune/tela-pr1-api-migration/matched-pair/new.mp4",
+      "kind": "native-crop",
+      "path": "/home/mune/tela-phase3b3-2/visuals/baseline-native-crop.png",
+      "argv": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-y",
+        "-threads",
+        "1",
+        "-i",
+        "/home/mune/tela-pr1-api-migration/matched-pair/new.mp4",
+        "-vf",
+        "select='eq(n,70)',crop=320:320:160:416",
+        "-frames:v",
+        "1",
+        "/home/mune/tela-phase3b3-2/visuals/baseline-native-crop.png"
+      ],
+      "bytes": 114908,
+      "sha256": "1d134695d5576e8df84c59af1d7bdf7c5861fc4526c67af9ad4544af90632a8b"
+    },
+    {
+      "source": "/home/mune/tela-phase3b3-2/native_00001.mp4",
+      "kind": "strip",
+      "path": "/home/mune/tela-phase3b3-2/visuals/candidate-strip.png",
+      "argv": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-y",
+        "-threads",
+        "1",
+        "-i",
+        "/home/mune/tela-phase3b3-2/native_00001.mp4",
+        "-vf",
+        "select='eq(n,0)+eq(n,35)+eq(n,70)+eq(n,105)+eq(n,140)',scale=320:576,tile=5x1",
+        "-frames:v",
+        "1",
+        "/home/mune/tela-phase3b3-2/visuals/candidate-strip.png"
+      ],
+      "bytes": 1204993,
+      "sha256": "473dc3b77565fcf5ba316a7c306c039453fcfba0b5b9639cbad9943342100a4a"
+    },
+    {
+      "source": "/home/mune/tela-phase3b3-2/native_00001.mp4",
+      "kind": "native-crop",
+      "path": "/home/mune/tela-phase3b3-2/visuals/candidate-native-crop.png",
+      "argv": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-y",
+        "-threads",
+        "1",
+        "-i",
+        "/home/mune/tela-phase3b3-2/native_00001.mp4",
+        "-vf",
+        "select='eq(n,70)',crop=320:320:160:416",
+        "-frames:v",
+        "1",
+        "/home/mune/tela-phase3b3-2/visuals/candidate-native-crop.png"
+      ],
+      "bytes": 114908,
+      "sha256": "1d134695d5576e8df84c59af1d7bdf7c5861fc4526c67af9ad4544af90632a8b"
+    }
+  ],
+  "pair_images_bit_exact": true
+}

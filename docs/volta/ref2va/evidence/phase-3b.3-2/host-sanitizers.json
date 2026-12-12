@@ -1,0 +1,74 @@
+[
+  {
+    "label": "text_states",
+    "argv": [
+      "/home/mune/tela-phase3b3-2/host-sanitizers/text_states"
+    ],
+    "exit_code": 0,
+    "expected_failure": false
+  },
+  {
+    "label": "text_precision",
+    "argv": [
+      "/home/mune/tela-phase3b3-2/host-sanitizers/text_precision"
+    ],
+    "exit_code": 0,
+    "expected_failure": false
+  },
+  {
+    "label": "layout_regroup",
+    "argv": [
+      "/home/mune/tela-phase3b3-2/host-sanitizers/layout_regroup"
+    ],
+    "exit_code": 0,
+    "expected_failure": false
+  },
+  {
+    "label": "model_modulation",
+    "argv": [
+      "/home/mune/tela-phase3b3-2/host-sanitizers/model_modulation"
+    ],
+    "exit_code": 0,
+    "expected_failure": false
+  },
+  {
+    "label": "engine_request",
+    "argv": [
+      "/home/mune/tela-phase3b3-2/host-sanitizers/engine_request"
+    ],
+    "exit_code": 0,
+    "expected_failure": false
+  },
+  {
+    "label": "engine_cache",
+    "argv": [
+      "/home/mune/tela-phase3b3-2/host-sanitizers/engine_cache"
+    ],
+    "exit_code": 0,
+    "expected_failure": false
+  },
+  {
+    "label": "model_blob_store",
+    "argv": [
+      "/home/mune/tela-phase3b3-2/host-sanitizers/model_blob_store"
+    ],
+    "exit_code": 0,
+    "expected_failure": false
+  },
+  {
+    "label": "request-before-fix",
+    "argv": [
+      "/home/mune/tela-phase3b3-2/host-sanitizers/request-before-fix"
+    ],
+    "exit_code": 1,
+    "expected_failure": true
+  },
+  {
+    "label": "cache-before-fix",
+    "argv": [
+      "/home/mune/tela-phase3b3-2/host-sanitizers/cache-before-fix"
+    ],
+    "exit_code": 1,
+    "expected_failure": true
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "file": "baseline-modern-release.log",
+  "operation": "strip trailing horizontal whitespace for git diff --check",
+  "raw_remote_path": "/home/mune/tela-phase3b3-2/logs/baseline-modern-release.log",
+  "raw_sha256": "17e8e39a9ae3028e3df760d8e569df775ccf0b1c8a4baa269bc5c308630ddc78",
+  "stored_sha256": "28d233ac253a2a1f5fb12a95060a5ae3abd804937f0bbf785ed3c9740b6dc048",
+  "bytes_removed": 1
+}

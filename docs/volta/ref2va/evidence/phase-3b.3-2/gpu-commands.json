@@ -1,0 +1,502 @@
+[
+  {
+    "label": "gpu-before",
+    "argv": [
+      "nvidia-smi",
+      "--query-gpu=name,driver_version,memory.used,memory.total,utilization.gpu,clocks.sm,clocks.mem,power.limit,temperature.gpu",
+      "--format=csv,noheader"
+    ],
+    "exit_code": 0,
+    "wall_s": 0.03241671499563381
+  },
+  {
+    "label": "gpu-processes-before",
+    "argv": [
+      "nvidia-smi",
+      "--query-compute-apps=pid,process_name,used_gpu_memory",
+      "--format=csv,noheader"
+    ],
+    "exit_code": 0,
+    "wall_s": 0.032053311995696276
+  },
+  {
+    "label": "l0",
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "/home/mune/tela-phase3b3-2/build-sm70",
+      "--output-on-failure",
+      "-L",
+      "l0",
+      "--no-tests=error"
+    ],
+    "exit_code": 0,
+    "wall_s": 6.027513611014001
+  },
+  {
+    "label": "memcheck-a16",
+    "argv": [
+      "/usr/local/cuda-12.9/bin/compute-sanitizer",
+      "--tool",
+      "memcheck",
+      "--error-exitcode",
+      "99",
+      "--leak-check",
+      "full",
+      "/home/mune/tela-phase3b3-2/build-sm70/test_volta_a16"
+    ],
+    "exit_code": 0,
+    "wall_s": 0.9665084250154905
+  },
+  {
+    "label": "memcheck-component",
+    "argv": [
+      "/usr/local/cuda-12.9/bin/compute-sanitizer",
+      "--tool",
+      "memcheck",
+      "--error-exitcode",
+      "99",
+      "--leak-check",
+      "full",
+      "/home/mune/tela-phase3b3-2/build-sm70/test_volta_component"
+    ],
+    "exit_code": 0,
+    "wall_s": 5.125773015024606
+  },
+  {
+    "label": "memcheck-integration",
+    "argv": [
+      "/usr/local/cuda-12.9/bin/compute-sanitizer",
+      "--tool",
+      "memcheck",
+      "--error-exitcode",
+      "99",
+      "--leak-check",
+      "full",
+      "/home/mune/tela-phase3b3-2/build-sm70/test_volta_integration"
+    ],
+    "exit_code": 0,
+    "wall_s": 5.427070171048399
+  },
+  {
+    "label": "memcheck-text",
+    "argv": [
+      "/usr/local/cuda-12.9/bin/compute-sanitizer",
+      "--tool",
+      "memcheck",
+      "--error-exitcode",
+      "99",
+      "--leak-check",
+      "full",
+      "/home/mune/tela-phase3b3-2/build-sm70/test_volta_text"
+    ],
+    "exit_code": 0,
+    "wall_s": 0.7657445580116473
+  },
+  {
+    "label": "memcheck-trajectory",
+    "argv": [
+      "/usr/local/cuda-12.9/bin/compute-sanitizer",
+      "--tool",
+      "memcheck",
+      "--error-exitcode",
+      "99",
+      "--leak-check",
+      "full",
+      "/home/mune/tela-phase3b3-2/build-sm70/test_volta_trajectory"
+    ],
+    "exit_code": 0,
+    "wall_s": 0.6155450769583695
+  },
+  {
+    "label": "memcheck-video_ops",
+    "argv": [
+      "/usr/local/cuda-12.9/bin/compute-sanitizer",
+      "--tool",
+      "memcheck",
+      "--error-exitcode",
+      "99",
+      "--leak-check",
+      "full",
+      "/home/mune/tela-phase3b3-2/build-sm70/test_volta_video_ops"
+    ],
+    "exit_code": 0,
+    "wall_s": 0.41492172196740285
+  },
+  {
+    "label": "initcheck-a16",
+    "argv": [
+      "/usr/local/cuda-12.9/bin/compute-sanitizer",
+      "--tool",
+      "initcheck",
+      "--error-exitcode",
+      "99",
+      "/home/mune/tela-phase3b3-2/build-sm70/test_volta_a16"
+    ],
+    "exit_code": 0,
+    "wall_s": 0.8659770740196109
+  },
+  {
+    "label": "initcheck-component",
+    "argv": [
+      "/usr/local/cuda-12.9/bin/compute-sanitizer",
+      "--tool",
+      "initcheck",
+      "--error-exitcode",
+      "99",
+      "/home/mune/tela-phase3b3-2/build-sm70/test_volta_component"
+    ],
+    "exit_code": 0,
+    "wall_s": 4.9754318940103985
+  },
+  {
+    "label": "initcheck-integration",
+    "argv": [
+      "/usr/local/cuda-12.9/bin/compute-sanitizer",
+      "--tool",
+      "initcheck",
+      "--error-exitcode",
+      "99",
+      "/home/mune/tela-phase3b3-2/build-sm70/test_volta_integration"
+    ],
+    "exit_code": 0,
+    "wall_s": 3.722145111998543
+  },
+  {
+    "label": "initcheck-text",
+    "argv": [
+      "/usr/local/cuda-12.9/bin/compute-sanitizer",
+      "--tool",
+      "initcheck",
+      "--error-exitcode",
+      "99",
+      "/home/mune/tela-phase3b3-2/build-sm70/test_volta_text"
+    ],
+    "exit_code": 0,
+    "wall_s": 0.766072993981652
+  },
+  {
+    "label": "initcheck-trajectory",
+    "argv": [
+      "/usr/local/cuda-12.9/bin/compute-sanitizer",
+      "--tool",
+      "initcheck",
+      "--error-exitcode",
+      "99",
+      "/home/mune/tela-phase3b3-2/build-sm70/test_volta_trajectory"
+    ],
+    "exit_code": 0,
+    "wall_s": 0.4650566960335709
+  },
+  {
+    "label": "initcheck-video_ops",
+    "argv": [
+      "/usr/local/cuda-12.9/bin/compute-sanitizer",
+      "--tool",
+      "initcheck",
+      "--error-exitcode",
+      "99",
+      "/home/mune/tela-phase3b3-2/build-sm70/test_volta_video_ops"
+    ],
+    "exit_code": 0,
+    "wall_s": 0.4150679050362669
+  },
+  {
+    "label": "racecheck-a16",
+    "argv": [
+      "/usr/local/cuda-12.9/bin/compute-sanitizer",
+      "--tool",
+      "racecheck",
+      "--error-exitcode",
+      "99",
+      "/home/mune/tela-phase3b3-2/build-sm70/test_volta_a16"
+    ],
+    "exit_code": 0,
+    "wall_s": 10.285865647019818
+  },
+  {
+    "label": "racecheck-component",
+    "argv": [
+      "/usr/local/cuda-12.9/bin/compute-sanitizer",
+      "--tool",
+      "racecheck",
+      "--error-exitcode",
+      "99",
+      "/home/mune/tela-phase3b3-2/build-sm70/test_volta_component"
+    ],
+    "exit_code": 0,
+    "wall_s": 62.08786827203585
+  },
+  {
+    "label": "racecheck-integration",
+    "argv": [
+      "/usr/local/cuda-12.9/bin/compute-sanitizer",
+      "--tool",
+      "racecheck",
+      "--error-exitcode",
+      "99",
+      "/home/mune/tela-phase3b3-2/build-sm70/test_volta_integration"
+    ],
+    "exit_code": 0,
+    "wall_s": 549.2776449940284
+  },
+  {
+    "label": "racecheck-text",
+    "argv": [
+      "/usr/local/cuda-12.9/bin/compute-sanitizer",
+      "--tool",
+      "racecheck",
+      "--error-exitcode",
+      "99",
+      "/home/mune/tela-phase3b3-2/build-sm70/test_volta_text"
+    ],
+    "exit_code": 0,
+    "wall_s": 4.172402184980456
+  },
+  {
+    "label": "racecheck-trajectory",
+    "argv": [
+      "/usr/local/cuda-12.9/bin/compute-sanitizer",
+      "--tool",
+      "racecheck",
+      "--error-exitcode",
+      "99",
+      "/home/mune/tela-phase3b3-2/build-sm70/test_volta_trajectory"
+    ],
+    "exit_code": 0,
+    "wall_s": 38.35153884097235
+  },
+  {
+    "label": "racecheck-video_ops",
+    "argv": [
+      "/usr/local/cuda-12.9/bin/compute-sanitizer",
+      "--tool",
+      "racecheck",
+      "--error-exitcode",
+      "99",
+      "/home/mune/tela-phase3b3-2/build-sm70/test_volta_video_ops"
+    ],
+    "exit_code": 0,
+    "wall_s": 1.016557244991418
+  },
+  {
+    "label": "synccheck-a16",
+    "argv": [
+      "/usr/local/cuda-12.9/bin/compute-sanitizer",
+      "--tool",
+      "synccheck",
+      "--error-exitcode",
+      "99",
+      "/home/mune/tela-phase3b3-2/build-sm70/test_volta_a16"
+    ],
+    "exit_code": 0,
+    "wall_s": 0.766134905978106
+  },
+  {
+    "label": "synccheck-component",
+    "argv": [
+      "/usr/local/cuda-12.9/bin/compute-sanitizer",
+      "--tool",
+      "synccheck",
+      "--error-exitcode",
+      "99",
+      "/home/mune/tela-phase3b3-2/build-sm70/test_volta_component"
+    ],
+    "exit_code": 0,
+    "wall_s": 5.225888120010495
+  },
+  {
+    "label": "synccheck-integration",
+    "argv": [
+      "/usr/local/cuda-12.9/bin/compute-sanitizer",
+      "--tool",
+      "synccheck",
+      "--error-exitcode",
+      "99",
+      "/home/mune/tela-phase3b3-2/build-sm70/test_volta_integration"
+    ],
+    "exit_code": 0,
+    "wall_s": 5.978033480991144
+  },
+  {
+    "label": "synccheck-text",
+    "argv": [
+      "/usr/local/cuda-12.9/bin/compute-sanitizer",
+      "--tool",
+      "synccheck",
+      "--error-exitcode",
+      "99",
+      "/home/mune/tela-phase3b3-2/build-sm70/test_volta_text"
+    ],
+    "exit_code": 0,
+    "wall_s": 0.7663475660374388
+  },
+  {
+    "label": "synccheck-trajectory",
+    "argv": [
+      "/usr/local/cuda-12.9/bin/compute-sanitizer",
+      "--tool",
+      "synccheck",
+      "--error-exitcode",
+      "99",
+      "/home/mune/tela-phase3b3-2/build-sm70/test_volta_trajectory"
+    ],
+    "exit_code": 0,
+    "wall_s": 0.4651553519652225
+  },
+  {
+    "label": "synccheck-video_ops",
+    "argv": [
+      "/usr/local/cuda-12.9/bin/compute-sanitizer",
+      "--tool",
+      "synccheck",
+      "--error-exitcode",
+      "99",
+      "/home/mune/tela-phase3b3-2/build-sm70/test_volta_video_ops"
+    ],
+    "exit_code": 0,
+    "wall_s": 0.4151932910317555
+  },
+  {
+    "label": "request-lifecycle",
+    "argv": [
+      "/home/mune/tela-phase3b3-2/build-sm70/test_volta_pipeline",
+      "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+      "/home/mune/ComfyUI/models",
+      "/home/mune/tela-phase3b3-2/source/native/tests/fixtures/volta_t2va.txt",
+      "/home/mune/tela-phase3b3-2/request-lifecycle",
+      "/home/mune/tela-phase3a/build-phase3a/reference/tensors/inputs.safetensors",
+      "--request-only"
+    ],
+    "exit_code": 0,
+    "wall_s": 16.802391962031834
+  },
+  {
+    "label": "memcheck-request-lifecycle",
+    "argv": [
+      "/usr/local/cuda-12.9/bin/compute-sanitizer",
+      "--tool",
+      "memcheck",
+      "--error-exitcode",
+      "99",
+      "--leak-check",
+      "full",
+      "/home/mune/tela-phase3b3-2/build-sm70/test_volta_pipeline",
+      "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+      "/home/mune/ComfyUI/models",
+      "/home/mune/tela-phase3b3-2/source/native/tests/fixtures/volta_t2va.txt",
+      "/home/mune/tela-phase3b3-2/request-memcheck",
+      "/home/mune/tela-phase3a/build-phase3a/reference/tensors/inputs.safetensors",
+      "--request-only"
+    ],
+    "exit_code": 0,
+    "wall_s": 209.63966841599904
+  },
+  {
+    "label": "fresh-fp32-request",
+    "argv": [
+      "/home/mune/tela-phase3b3-2/native-request",
+      "encode",
+      "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+      "/home/mune/ComfyUI/models",
+      "/home/mune/tela-phase3b3-2/source/native/tests/fixtures/volta_t2va.txt",
+      "/home/mune/tela-phase3a/build-phase3a/reference/tensors/inputs.safetensors",
+      "/home/mune/tela-phase3b3-2/fresh-fixture"
+    ],
+    "exit_code": 0,
+    "wall_s": 3.873281339998357
+  },
+  {
+    "label": "baseline-latents",
+    "argv": [
+      "/home/mune/tela-phase3b3-2/baseline-sm70/tela-volta-trajectory",
+      "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+      "/home/mune/tela-phase3b3-2/fresh-fixture",
+      "/home/mune/tela-phase3b3-2/baseline-latents"
+    ],
+    "exit_code": 0,
+    "wall_s": 412.8001687040087
+  },
+  {
+    "label": "candidate-latents",
+    "argv": [
+      "/home/mune/tela-phase3b3-2/native-request",
+      "run",
+      "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+      "/home/mune/tela-phase3b3-2/fresh-fixture/request.safetensors",
+      "/home/mune/tela-phase3b3-2/candidate-latents"
+    ],
+    "exit_code": 0,
+    "wall_s": 413.1348183559603
+  },
+  {
+    "label": "native-repeat2",
+    "argv": [
+      "/usr/bin/python3",
+      "/home/mune/tela-phase3b3-2/profile-repeat.py",
+      "/home/mune/tela-phase3b3-2",
+      "/home/mune/tela-phase3b3-2/build-sm70/tela",
+      "render",
+      "--checkpoint",
+      "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+      "--models",
+      "/home/mune/ComfyUI/models",
+      "--prompt",
+      "@/home/mune/tela-phase3b3-2/source/native/tests/fixtures/volta_t2va.txt",
+      "--size",
+      "640x1152",
+      "--frames",
+      "141",
+      "--seed",
+      "702026",
+      "--sampler",
+      "lcm",
+      "--knots",
+      "1,0.9882352948188782,0.9729729890823364,0.9523809552192688,0.9230769276618958,0.8780487775802612,0.800000011920929,0.6315789222717285,0",
+      "--cfg",
+      "1",
+      "--shift",
+      "12/3",
+      "--spark",
+      "off",
+      "--reuse",
+      "off",
+      "--audio",
+      "generate",
+      "--lora",
+      "none",
+      "--quant",
+      "dit=int8",
+      "--quant",
+      "text=int8",
+      "--quant",
+      "vae-video-dec=fp16",
+      "--cuda-graph",
+      "off",
+      "-o",
+      "/home/mune/tela-phase3b3-2/native.mp4"
+    ],
+    "exit_code": 0,
+    "wall_s": 975.0056428880198
+  },
+  {
+    "label": "gpu-after",
+    "argv": [
+      "nvidia-smi",
+      "--query-gpu=name,memory.used,utilization.gpu",
+      "--format=csv,noheader"
+    ],
+    "exit_code": 0,
+    "wall_s": 0.03242664999561384
+  },
+  {
+    "label": "gpu-processes-after",
+    "argv": [
+      "nvidia-smi",
+      "--query-compute-apps=pid,process_name,used_gpu_memory",
+      "--format=csv,noheader"
+    ],
+    "exit_code": 0,
+    "wall_s": 0.032112184970173985
+  }
+]
