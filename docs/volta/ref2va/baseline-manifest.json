@@ -1,0 +1,1826 @@
+{
+  "schema_version": 1,
+  "phase": "3B.3-1",
+  "recorded_date_jst": "2026-12-13",
+  "kind": "historical_t2va_regression_baseline",
+  "new_gpu_measurements_this_phase": false,
+  "approved_design": {
+    "commit": "d240ed5b636604ec6d0da3f10eb98e7d4a5e1c88",
+    "choice": "C",
+    "approval": "requester approved staged sharing; not audiovisual approval"
+  },
+  "git": {
+    "development_branch": "feature/volta-ref2va",
+    "development_start_commit": "d240ed5b636604ec6d0da3f10eb98e7d4a5e1c88",
+    "measured_t2va_commit": "6b3d9166bce353e1746ba210826c9a701accc5b6",
+    "historical_measurement_branch": "pr/volta-sm70-t2va",
+    "baseline_tag": "baseline/t2va-native",
+    "baseline_tag_resolved_commit": "6b3d9166bce353e1746ba210826c9a701accc5b6",
+    "archive_branches": {
+      "archive/volta-t2va-pr": "e17d5b3a811f12083a70fa0b858fef33de36a622",
+      "archive/volta-sm70": "38a2566ca4577f383fe3019eaaa85592d1e5df2f"
+    },
+    "phase3b2_tag": "baseline/phase-3b2",
+    "phase3b2_archive_is_not_exact_measured_worktree": true,
+    "frozen_upstream_base": "857a995cb65c48ee4844c1ce7ee79fb9facc63ad",
+    "measured_tree": "8b6cce6b9647501f5bb6ae23fccfa06e53d718bc",
+    "measured_native_tree": "7fad3cf156af81b74f253e47bbf6a7a92963f0dd"
+  },
+  "models": [
+    {
+      "path_from_model_root": "diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+      "bytes": 20197375632,
+      "sha256": "267331410282a5dab628632d62db1fbac4e96f4e3f8d488099cf33a58bb8e1d2",
+      "evidence": "pr1-api-migration-results/model-identity.json#/diffusion_models~110Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+      "hash_status": "historically_full_file_hashed; archived_manifest_rechecked_now; no_current_full_file_rehash"
+    },
+    {
+      "path_from_model_root": "text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+      "bytes": 27141342152,
+      "sha256": "bc2ced0fbea64757fa9acddccfc0b3f4819d1dcf1da6c124d690d368be283923",
+      "evidence": "pr1-api-migration-results/model-identity.json#/text_encoders~1qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+      "hash_status": "historically_full_file_hashed; archived_manifest_rechecked_now; no_current_full_file_rehash"
+    },
+    {
+      "path_from_model_root": "vae/minimax_h3_video_vae_fp16.safetensors",
+      "bytes": 5207808496,
+      "sha256": "7c1f131492e7eddacaac9069a61b81bdd39de5cc96561e677c5eab1cdce5e522",
+      "evidence": "pr1-api-migration-results/model-identity.json#/vae~1minimax_h3_video_vae_fp16.safetensors",
+      "hash_status": "historically_full_file_hashed; archived_manifest_rechecked_now; no_current_full_file_rehash"
+    },
+    {
+      "path_from_model_root": "vae/minimax_h3_audio_vae_fp32.safetensors",
+      "bytes": 605254808,
+      "sha256": "8e505d95dd1561d47abd43d4238fd40d9bb1ae9e147ed0a4cba778d76ae4db48",
+      "evidence": "pr1-api-migration-results/model-identity.json#/vae~1minimax_h3_audio_vae_fp32.safetensors",
+      "hash_status": "historically_full_file_hashed; archived_manifest_rechecked_now; no_current_full_file_rehash"
+    }
+  ],
+  "build": {
+    "scope": "historical candidate SM70 Release, not rebuilt now",
+    "toolchain": {
+      "cuda": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Tue_May_27_02:21:03_PDT_2025\nCuda compilation tools, release 12.9, V12.9.86\nBuild cuda_12.9.r12.9/compiler.36037853_0",
+      "gcc": "g++-14 (Ubuntu 14.3.0-14ubuntu1) 14.3.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+      "cmake": "cmake version 4.2.3\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).",
+      "gpu": "Tesla V100-PCIE-32GB, 580.196.07, 32768 MiB"
+    },
+    "host": "sweet",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "gpu": "Tesla V100-PCIE-32GB",
+    "driver": "580.196.07",
+    "configure_source": "pr1-api-migration-results/commands.json#/runs (label=candidate-sm70-configure)",
+    "cmake_generator": "Ninja",
+    "options": {
+      "CMAKE_BUILD_TYPE": "Release",
+      "TELA_TESTS": "ON",
+      "CMAKE_CUDA_ARCHITECTURES": "70",
+      "CMAKE_CUDA_COMPILER": "/usr/local/cuda-12.9/bin/nvcc",
+      "CMAKE_CXX_COMPILER": "/usr/bin/g++-14",
+      "CMAKE_CUDA_HOST_COMPILER": "/usr/bin/g++-14",
+      "CMAKE_CXX_COMPILER_LAUNCHER": "/usr/bin/ccache",
+      "CMAKE_CUDA_COMPILER_LAUNCHER": "/usr/bin/ccache",
+      "TELA_VOLTA_FMHA_ROOT": "{existing pinned 1Cat checkout}",
+      "TELA_VOLTA_CUTLASS_ROOT": "{existing pinned CUTLASS checkout}"
+    },
+    "configure_log_sha256": "71a37fc4b501ae33c09df0b071caf88bd1fb602fc6398c9f841735d7aa43bcc4",
+    "dependencies": {
+      "1Cat": {
+        "sha": "d02a050666497ba88c9c048f656f46ae544fc170",
+        "tracked_clean": true
+      },
+      "CUTLASS": {
+        "sha": "da5e086dab31d63815acafdac9a9c5893b1c69e2",
+        "tracked_clean": true
+      }
+    },
+    "installed_binaries": [
+      {
+        "path": "candidate/install-sm70/bin/tela",
+        "bytes": 9003800,
+        "sha256": "c78549a477c61a5d84f2a594849ed6c0784933c4151cd24de5f0cb62a7e8680b"
+      },
+      {
+        "path": "candidate/install-sm70/lib/libtela.so",
+        "bytes": 7212072,
+        "sha256": "00d20e61fb400020def05dcd448772083f66ace862a90d3547e915ef54aa7eb5"
+      }
+    ],
+    "installed_cli_sha256": "c78549a477c61a5d84f2a594849ed6c0784933c4151cd24de5f0cb62a7e8680b",
+    "source_manifest_sha256": "c8d8c0661fc291f3ac694c83b9712d36d4cbf1f6dfab941d8be67d765da8e291",
+    "current_binary_rehash": false
+  },
+  "fixture": {
+    "prompt_file": "native/tests/fixtures/volta_t2va.txt",
+    "bytes": 424,
+    "sha256": "c199f6442aec8387cd62021c5f047a191a933d00e3eb61637c7417a781aef1b5",
+    "prompt_text": "subject_definitions: A blue wooden toy boat on clear water in a white basin.\nsummary: The boat drifts slowly across the basin.\nretention_analysis: Keep the same boat and basin throughout the shot.\ndetailed_description: A fixed camera shows the whole basin in flat overcast daylight with deep focus. Small ripples move around the boat.\noverall_soundscape: Gentle water ripples. No speech or singing.\nnon_diegetic_music: None.",
+    "seed": 702026,
+    "width": 640,
+    "height": 1152,
+    "frames": 141,
+    "fps": 24,
+    "sampler": "lcm",
+    "steps": 8,
+    "knots": [
+      1.0,
+      0.9882352948188782,
+      0.9729729890823364,
+      0.9523809552192688,
+      0.9230769276618958,
+      0.8780487775802612,
+      0.800000011920929,
+      0.6315789222717285,
+      0.0
+    ],
+    "knots_cli_exact": "1,0.9882352948188782,0.9729729890823364,0.9523809552192688,0.9230769276618958,0.8780487775802612,0.800000011920929,0.6315789222717285,0",
+    "cfg": 1,
+    "shift_video": 12,
+    "shift_audio": 3,
+    "attention": "Dense compatibility",
+    "spark": "off",
+    "reuse": "off",
+    "audio": "generate",
+    "lora": "none",
+    "quant": {
+      "dit": "int8",
+      "text": "int8",
+      "vae-video-dec": "fp16"
+    },
+    "cuda_graph": "off",
+    "reference_count": 0,
+    "canonical_showcase": false,
+    "reproduction_argv_template": [
+      "{TELA_BIN}",
+      "render",
+      "--checkpoint",
+      "{MODELS}/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+      "--models",
+      "{MODELS}",
+      "--prompt",
+      "@native/tests/fixtures/volta_t2va.txt",
+      "--size",
+      "640x1152",
+      "--frames",
+      "141",
+      "--seed",
+      "702026",
+      "--sampler",
+      "lcm",
+      "--knots",
+      "1,0.9882352948188782,0.9729729890823364,0.9523809552192688,0.9230769276618958,0.8780487775802612,0.800000011920929,0.6315789222717285,0",
+      "--cfg",
+      "1",
+      "--shift",
+      "12/3",
+      "--spark",
+      "off",
+      "--reuse",
+      "off",
+      "--audio",
+      "generate",
+      "--lora",
+      "none",
+      "--quant",
+      "dit=int8",
+      "--quant",
+      "text=int8",
+      "--quant",
+      "vae-video-dec=fp16",
+      "--cuda-graph",
+      "off",
+      "-o",
+      "{OUTPUT_MP4}"
+    ],
+    "measurement_changes_to_template": "Only known binary/model/output root paths substituted; prompt path is repo-relative. No added sampler flags."
+  },
+  "latest_t2va": {
+    "source": "pr1-api-migration-results/matched-pair.json",
+    "json_pointer": "/runs/1",
+    "measurement_start_jst": "2026-12-11T13:16:47.712262+09:00",
+    "source_commit": "6b3d9166bce353e1746ba210826c9a701accc5b6",
+    "installed_cli_sha256": "c78549a477c61a5d84f2a594849ed6c0784933c4151cd24de5f0cb62a7e8680b",
+    "log_sha256": "78f0db56c4d8968d604eba6999eb1932b9ddd5bbbfe911b02922c76a13901c91",
+    "process_wall_s_raw": 451.2675,
+    "historical_display_s": "451.267",
+    "display_note": "Historical shortened display; keep raw451.2675, ordinary rounding to3 decimals is451.268. Not a new run.",
+    "stage_seconds": {
+      "encode": 2.682610513,
+      "dit": 414.307326043,
+      "decode": 31.984818316000002,
+      "cli_interval": 450.637071
+    },
+    "memory_mib": {
+      "peak_rss_mb": 19988.08,
+      "peak_pss_mb": 19970.07,
+      "peak_vm_mb": 79119.2,
+      "peak_swap_mb": 0.0,
+      "baseline_vram_mb": 931.8,
+      "peak_vram_mb": 27454.0,
+      "peak_gpu_delta_mb": 27454.0,
+      "peak_gpu_total_mb": 28385.8,
+      "vram_leak_mb": 0
+    },
+    "memory_note": "Profiler labels _mb use MiB. 27454 is process/delta metric; total device peak28385.8 includes baseline. Peak virtual address size is not RSS.",
+    "io_mib": {
+      "read_mb": 0.0,
+      "write_mb": 7.98,
+      "cancelled_write_mb": 1.44
+    },
+    "orphan_count": 0,
+    "ram_cap": null,
+    "cache": {
+      "method": "Warm the same known binaries/shared libraries/tokenizers/presets and stream/hash the exact four model files before EACH run. Existing fincore verifies model residency after prewarm. No drop_caches/tool installation/clock change. No concurrent task build or sanitizer.",
+      "all_model_pages_resident_before_run": true,
+      "cache_prewarm_s_excluded_from_process_wall": 39.686306342016906
+    },
+    "matched_pair": {
+      "old_commit": "1c02110bad18a7e6bd49c61b697b4c7642a7779b",
+      "old_process_wall_s": 451.4941,
+      "new_commit": "6b3d9166bce353e1746ba210826c9a701accc5b6",
+      "delta_s": -0.226600000000019,
+      "pairs": 1,
+      "interpretation": "One predeclared pair only; no statistical or causal claim and no post-hoc tolerance. First unmatched sample remains separately reported."
+    },
+    "not_the_unmatched_first_render": true,
+    "profiler_sha256": "7527c377001eba69198c10b96e6094c570a7924fdf6af31564749e0f79d2b187"
+  },
+  "phase3b2": {
+    "archive_commit": "38a2566ca4577f383fe3019eaaa85592d1e5df2f",
+    "historical_display_s": "450.66",
+    "process_wall_s_raw": 450.6637,
+    "stage_seconds": {
+      "encode": 2.6991815470000002,
+      "dit": 413.815436282,
+      "decode": 31.974964033,
+      "cli_interval": 450.103821
+    },
+    "source_commit_label": "b5fbd1f47ae7a19151413438a41989c668f4a4f9",
+    "source_identity_scope": "source file hashes authoritative for measured uncommitted implementation; ending commit is in git log/report",
+    "source_files_manifest": "benchmarks/phase-3b.2-identity.json#/source_files",
+    "frozen_binary_sha256": [
+      "c47ca4b2a43bbf7f40ce9bed514fc1b514530e2c80555745d2774543164f497a  build-final/tela",
+      "738a5e412b7cd91706b8ff872cc956181e64741369ff8cc75aef137bc5b000b8  build-final/libh3.so",
+      "b7ca09aa2031a55a6798169aea9e7dc17620657826fed3e491ff42a3c890e7d8  build-final/test_volta_pipeline"
+    ],
+    "unfrozen_binary_sha256": [
+      "a39d4c08c97d0ba748d3fc95490b265c16bf049c2b920ab2f06f941c726eeb09  build/tela",
+      "7a47f4b898f6e0e8c972dd6af42444d385f2fa6c241cd18b8cd8c1b3e8755a07  build/libh3.so",
+      "828f476a9058914f403ba8924803f70439b9f974ef2bc58beac6b276b7fa185c  build/test_volta_pipeline"
+    ],
+    "fixture": {
+      "seed": 702026,
+      "width": 640,
+      "height": 1152,
+      "frames": 141,
+      "fps": 24,
+      "sampler": "LCM/simple8, CFG1, Dense, shift12/3",
+      "input_sha256": "66a656b6d9bfc394c8929aef4e382464295f9e121eef18ab368d8abf8fe4cbed",
+      "dit_sha256": "267331410282a5dab628632d62db1fbac4e96f4e3f8d488099cf33a58bb8e1d2",
+      "video_vae_sha256": "7c1f131492e7eddacaac9069a61b81bdd39de5cc96561e677c5eab1cdce5e522",
+      "audio_vae_sha256": "8e505d95dd1561d47abd43d4238fd40d9bb1ae9e147ed0a4cba778d76ae4db48",
+      "initial_native_video_sha256": "e19ea84dd8509f1bb4eca708760735146a5d5b64645e28c859edc502d2211e91",
+      "initial_native_audio_sha256": "6b0f95ef30f637248b25e4b8dcdac6247ba6ce1c5b98d5c26f3b09ccd3dbc784"
+    },
+    "same_manifest_bytes_in_both_archives": true
+  },
+  "accuracy": {
+    "source": "benchmarks/phase-3b.2-quality.json",
+    "measurement_identity": "benchmarks/phase-3b.2-identity.json",
+    "measurement_source_commit_label": "b5fbd1f47ae7a19151413438a41989c668f4a4f9",
+    "identity_scope": "source file hashes authoritative for measured uncommitted implementation; ending commit is in git log/report",
+    "scope": "Same positive states / same final Phase3A native latents / fixed stock VAEs. Audio has no node gain. Full native CLI uses tela RNG; no paired full-pipeline PSNR claim.",
+    "method": {
+      "video": "same native Phase3A latent; stock FP16 decoder float RGB vs native FP16 float RGB; all141frames; Gaussian SSIM sigma1.5,truncate3.5,5px valid crop; metrics identical to Phase3B.1 compare.py",
+      "audio": "stock PCM before node gain vs native FP32 PCM; no time/gain alignment; STFT Hann1024/hop256/32kHz",
+      "text": "positive inputs.safetensors::text_states, not overwritten zero negative text-input::states; same fixed INT8 checkpoint/prompt",
+      "official_gate": "Not run; stock float comparison is not the official quantized VAE fixture or canonical gate",
+      "human_quality": "3B.1 requester-approved; new native full output pending requester review"
+    },
+    "text": {
+      "shape": [
+        91,
+        5120
+      ],
+      "relative_l2": 0.0001254834359408357,
+      "cosine": 0.9999999925699741,
+      "max_abs": 0.544921875,
+      "reference_rms": 25.60591378806087,
+      "native_rms": 25.605151403575956
+    },
+    "video": {
+      "pixel_mae": 0.00013408448902632066,
+      "pixel_rms": 0.0001965618252518417,
+      "global_psnr_db": 74.13001647395365,
+      "per_frame_psnr_db": {
+        "mean": 74.14817251639231,
+        "min": 73.02424147555516,
+        "max": 74.84542553574279
+      },
+      "per_frame_ssim": {
+        "mean": 0.9999875117563148,
+        "min": 0.9999845118033315,
+        "max": 0.9999900415731869
+      }
+    },
+    "audio": {
+      "shape": [
+        1,
+        2,
+        188000
+      ],
+      "sample_rate": 32000,
+      "duration_s": 5.875,
+      "sides": {
+        "reference": {
+          "rms": 0.00653942533477105,
+          "peak": 0.036748673766851425,
+          "clipped_fraction": 0.0,
+          "sample_silent_fraction_below_1e_4": 0.03553989361702128,
+          "window_silent_fraction_rms_below_1e_4": 0.004251700680272109,
+          "per_channel_rms": [
+            [
+              0.004528993876109655,
+              0.00806327364587437
+            ]
+          ],
+          "channel_correlation": 0.9588202382600953
+        },
+        "tela": {
+          "rms": 0.0065394249770396535,
+          "peak": 0.03674870356917381,
+          "clipped_fraction": 0.0,
+          "sample_silent_fraction_below_1e_4": 0.03553989361702128,
+          "window_silent_fraction_rms_below_1e_4": 0.004251700680272109,
+          "per_channel_rms": [
+            [
+              0.004528994152093724,
+              0.00806327291060928
+            ]
+          ],
+          "channel_correlation": 0.9588202299573696
+        }
+      },
+      "relative_l2": 1.1310014948082037e-06,
+      "correlation": 0.9999999999993643,
+      "stft_magnitude_relative_l2_per_channel": [
+        1.0986924580930005e-06,
+        7.18707703392191e-07
+      ],
+      "alignment": "unaltered gain, time, length, channels; no alignment search"
+    },
+    "diagnostic_codec_file_sha256": {
+      "video_output_sha256": "fec7450319b2947807242417eed1ad40c50a8d935b3c2c2f1755fcc32a959c0b",
+      "audio_output_sha256": "e357d0bbeac5874753bf2753fa8e97b8caebdf7ad94bbae719ebc218c720990d",
+      "same_file_before_after_metadata_refactor": true
+    },
+    "repeated_in": "pr1-results/verification.json#/quality",
+    "not_measured_again_at_latest_t2va_commit": true,
+    "component_executable_hash_binding": "Historical identity lists build and frozen binaries, but does not uniquely assign an executable hash to every quality metric. Retain source-file/fixture/manifest binding; do not invent missing per-component binary identities."
+  },
+  "api_migration_bit_exact": {
+    "source": "pr1-api-migration-results/media-comparison.json",
+    "identities": {
+      "old_candidate": "1c02110bad18a7e6bd49c61b697b4c7642a7779b",
+      "new_candidate": "6b3d9166bce353e1746ba210826c9a701accc5b6"
+    },
+    "old_commit": "1c02110bad18a7e6bd49c61b697b4c7642a7779b",
+    "new_commit": "6b3d9166bce353e1746ba210826c9a701accc5b6",
+    "comparison": {
+      "mp4_container_bit_exact": true,
+      "decoded_rgb24_bit_exact": true,
+      "decoded_pcm_f32_bit_exact": true
+    },
+    "new_and_old_artifact_hashes_equal": true,
+    "artifact_hashes": {
+      "file_sha256": "616809fb4f50028897688a4bbef116862402276e7c1415b4e20119fff2e7db92",
+      "streams": [
+        {
+          "codec_type": "video",
+          "codec_name": "h264",
+          "width": 640,
+          "height": 1152,
+          "r_frame_rate": "24/1",
+          "nb_frames": "141",
+          "duration": "5.875000"
+        },
+        {
+          "codec_type": "audio",
+          "codec_name": "aac",
+          "r_frame_rate": "0/0",
+          "nb_frames": "185",
+          "sample_rate": "32000",
+          "channels": 2,
+          "duration": "5.875000"
+        }
+      ],
+      "rgb24_sha256": "6605f4ba14a5463067799ce5a15946313f9a63b8de012512dff7adc6af52ed28",
+      "frame_count": 141,
+      "every_frame_nonblank": true,
+      "moving": true,
+      "frame_sha256": [
+        "252e760d91da76f28d0e9cecc329917d1b5c4935915d4dea1fa5da30fbe9e85c",
+        "8386e33dc7876f007f5b9637023b64147abf76396724866465bf0cb4c47bf9f4",
+        "b5c39d85d52efc9bdf5bb31f9bbed90fad44f20162556189abff33aafc837fd7",
+        "2c86a9c3eb1588ad843895d160934d619a86010a4baa45def7edd4ed866922bf",
+        "73c1965caec7500fd1a92903a5b5368406455074a2172f756e033da08ddf96f4",
+        "a80089c457e1a2ad98ef525447fa0f3eff3bd2461ed0ab982928a502cda521e1",
+        "2239b1d6e5942e6d93189fed218211cd32bd65dd2450223b78f23ebcc62fbb70",
+        "49c03c5d54d4f5d08732acd65bbe72986542b6ce007daa4fc5d244077e0d5f39",
+        "b96b981c3f3f093bb05b24860c519a98f9ed39eb5deb7fbf9d9888d8d221401b",
+        "5861076bc15a9f933da2dc1a9fbdc6a15bfa477d476c824cb752ee0cf2079c2e",
+        "792a3b5af09e0e23b7524403148bd3c9597f376434e92d86066d978a2a95d6de",
+        "407b6261d494a8ecee1e60b0fa20a7f07c2ef96a63391b193cf6a41c36b9999d",
+        "f60cc5c94e7d3428cba9aff4be00dd69f22195843abe0e5d83ab7b0f9110e571",
+        "af933ea92b14d33d591e3f9729335f7627c17404c372f6f5868038511c0471f7",
+        "432c0fd6ed25cb6ce74014e4ae5d16467325c2277916cbf8569e56a224647027",
+        "869753afcf0df1b4e850e311b83de2cd1e526a5b88991cc40530b25b5c189325",
+        "76192d80820d05af5ca82fb46b241b1c53e2666e25e7ecb5d12e6bc9be3c20ea",
+        "1fa3159f0b4b8a5a602f795fa59aa81344183038a7c32713cbe9d4e76c16f17a",
+        "706bf30d034670c0a9c09d70da70b7317b60c7faf29cb52efc8c7de8a78244d2",
+        "9cc6d876d0da08d1ab530566cf73d171232324940e45844ef33961b839a85a98",
+        "a05c1684fa6e633a0e1e40760419cf339cd4380723858484fd3a10a718f39b9f",
+        "35ba7193f61530ab4232e80bf4cea65716cf1ad5838679e5adb853a7790d3e26",
+        "becd6eaa0dd8581e3c3a9c3a0fbb81e6e437cbb21064ef8ac6d96cebec0e708f",
+        "9ef8dd90631115bb9be512400e7957a8d1d9f2028d51f9a6ce0fb150cb1a8571",
+        "066be259fa251266285962daea910cafd1f0e4e770e3a5725275c50555949854",
+        "397dc4d10c1bc115526b316bcbc75b08924246aa0b07356298f4b43c36b7e193",
+        "77aab6fdd2026327a86bc1c58a36f45a77bd4cb38c81c89ed5cad2f3c736ef1c",
+        "15a96e6c5ec90f08ecc401912ce3f71b473479e49f11c1938771664551c530e9",
+        "8bb20f7f348210db6201ea95bd5a5a18bb9ebd9b57316dab4bd9fe51ca1e3f6c",
+        "671ef82f0a3ef700f88f07020d187b1fe957dbf057605cc50e356b7d99c06e3f",
+        "763c9b5db921f70ab5030d8335bb3cc52838c0ad720b2c68377c31687edae66a",
+        "300e29c08d6105d29158ac4ac3172db8d1dd21f7cc13129125257c8eeaa16800",
+        "4fc352e7a9d6fa580ff4bf20de08f6630ce52a6d951e3aff1887ff578da7cbd7",
+        "ea928488ce564d8c04f7fb8200d86d1012c970822665f5d3f130b804d7737918",
+        "b6c71654bb04d971bf9dd74b894ce65ca57427905ffa1447d1f44225beaf03c7",
+        "efdbc8bb507d02d6162436b94fc62390a8c8adc5778a6f236bd516901650eed1",
+        "a2df80d0215147694f2a50196a62bbbfb5f186c34ed7cdc7fe278ec58f576ff9",
+        "bab075589a61b5ee26bdc8fa3a8d54fb57516e735b43a82510b484fb427cd2c1",
+        "c0d0c29b35246436b481eb97f26691201a9487a173d64f1373f00ca7382fe16c",
+        "e51a808ed9417c811bfe859cb53eca74258182de837b5734b323e8c18bb85e8f",
+        "f7b4e03caec4fe4d3336e65a283c1458a712664dd8ddd39ffc8da84a35641826",
+        "d7ce0d4e2e0469e58f6feb6a356d357bdbcdaf7c5185cf9fbea5dc72918e8ee6",
+        "311ff0f21a5ad441812002722397f20fc313efb349dd231e7759603046fd03d2",
+        "5a6dadc6497f43b4ae0bc74e03bd85a37cac8677d07b07cbe829b82d406427c0",
+        "236296f493692078cbe95a6f8082188c4df3e68d50bddfc8c4f4f6068296ed9c",
+        "9bb4608e962c5060bd78e77f7021fc9191b822130bca6f2f2b8b21e58b0ab190",
+        "54a714b5492836034f9e8d418a448b5211c16140b2ead8dbd8947e66c925acc0",
+        "63d57d1cea1715b9ac1ebb2a810c1491e00c74fda5bd2351f63e9759d646657f",
+        "2ea5564590b1052946c3800586cd391e688a8bfd5181c8db31a71c0dc385748e",
+        "8579d4b6f9db3ab2f8e51c98d9b6268769bce38fd984fd715a14775e806bfa22",
+        "dd09e00b105d3b613c38ced53a3e11af329591cc7bee210571584de49df5c592",
+        "3264e2b6c1a1212bec385715b7683889c0c5e32af84fc5ed58c6d2bb69ea30ef",
+        "43d919d90e4468a4ab1137ce5f3b0b38321d43513a4e168b25ff0c72b7287a40",
+        "f0e7bf4fe9b1e91622c5c7af88eb31af7c943fec72c3898311a68e6c1fb4fabf",
+        "f6726cea7b7aeee890bf5da69a0885dffffbaeb596ee38830482153adf53f5a2",
+        "792a48322c3109f40c064dfa3798f135fc9a88e92f024ae33810b412c4256756",
+        "8412d23b0c0150dd8d0c699706f46db84c2e1e9b3d3c48ce94adad28942d4d5e",
+        "a60df9b840add575f01ccf69f428807b9d5d7fa6c8c78a711169b556e3765c51",
+        "af70f2befd6a2db143780438e0822c7761625a6a06fb12f898ce49a22d2651d0",
+        "4e1dfea1cb25bb8c1d8cb8676a59c0a2ee1f87542b668bf90f9cd4f89c125603",
+        "fb4845af3ab4aa6542154d010240d04a6973fdbc1e825e8dd62fdf67fa7ab107",
+        "fad2fa8e729ec780785038d4e9da8147dd5a39be9950a3f97a915a7a0f139616",
+        "229f102992ec095ad4dfac578b3d536473e6c45cdcb6cb34a5bce217bd0b8906",
+        "3de5a2773ec934e9110258a21c0c99dee5df7aff016ded3201fdb23dc441313f",
+        "b7bc99bcc47bc2c0ea5e5393473c3c3c487828c02835f7e12f31d80e033061a9",
+        "98a883e5de07a1e45e3ff90f2408df86ed85c12fdce2f33f33e332761db62383",
+        "5f332b7718390f4473c60c09d71a8ec19d1580ae28a0b9f10d29c9d107d760ba",
+        "ac580c9626883f97b1aad5140f7068e3cee9aa966debd3d1792da025e0b513ab",
+        "ba730a1466d2a8e38c5141055e57e3e76aa7b72bd0e50b23ad4c75cf36532b31",
+        "39321784479fab453d200aba4fdba2be6d91bb8ba1975eb27b0132e29e411eb1",
+        "2052196be9d40f29f8deaf96dad0427530b1e5af4bc78adba42495b2b78d7ac1",
+        "4ceb590efc8a092154b7ed0d8a252c9c5b6e53c46b3f748ee721a2c6a139e86e",
+        "0bcbf7c65e13b0cdd90bd9d60e2520c4816a98d433b1da61323ed5757cf762cf",
+        "c50eb7501f544659f074eeaf720f75fa50e32b168e9f8f763531dd765914ae3e",
+        "f743f634ffa0108548f4e57833e9e9322d78400ebf24fb4879f1a3bee8889e49",
+        "d18088bee632cdfa2af3123afaa283d641ff5eacb6379cff9881793a0087f03c",
+        "c6bb5980e0623ec4816fbc9dabaf5651e702db3a7c366577e4889e3ddb2e9134",
+        "4bad4d622b2ac48e8ec58f084b3642e751b857885cb7415d23bb81e64435a99a",
+        "d605164538dbeb799e1b9963f3a6f49f16267d7a7664ac8c7c407d3a67b9e885",
+        "3deedcf44108cd1449fd34a2bab26a45fe9398315a3338bad3a31b937602e876",
+        "1fc83059e30c29d94162a69a731395aa8410716c63e8fd4c7a92d4567a5ad173",
+        "fc397bb57179b704f7edc64249439c946fca9d63fefb3d12bcdf0226d4902deb",
+        "5c8bd0f4e1ecb72ca51b9c330445f931c234ba70c4c96e0d9a1fb3c83692a666",
+        "e6aec548ea2713329e10ee8f797a007864a6d96f905acdc502aaa0f1d977cb8c",
+        "e55e5e5a31ae6c701bf21d2bc68ea0e5963fd1aaea0ef3e498557aa01168e17a",
+        "8650f7579184e62f3a05ea92af1ade48d31cc87c07751df1b7242d70f36c8146",
+        "45c4da45d273daa9f310ba7d7fb9215f0702c8c068315d92cafae807d24abb61",
+        "6aa85abeb5be6478bcc181879df04915ca0d83b27904e70f56b6a5a4b0031b98",
+        "24e5beced242e2e77181d7b68b0bda730e6f91c504be90ff50a20129dd8f3cde",
+        "7293f30eb8156e8c1e8d2fd269b871900242bfd5f91355a8628eea55f0d9a98b",
+        "c3ced78a596f71cedd58d69203c6cbc9aebb434f82628a554f6d3987108b4d78",
+        "4cccf260a1ed6fc95543c10ef74592b6ce5fb2a478df7c219421eaeaca66118e",
+        "e54be4630ceb54710ee06d79886ff0cfd0de3150fff9b6cf8d5a6327fba343ab",
+        "3eb0150a12c587f709e155d708a36cbddc9cd03c26c12194492bf32032b02618",
+        "5405fe3be3805c35c405d50ccc571a53d409ae7f846c059a3d8338d7cf772dd6",
+        "6b345ebeed76b8a4b09396a4606c3eeae5899d769fa1a911721d26bb8ffc6544",
+        "4ce0568c76548d08c69989d0ba65a381a46244112c2155311d70654c2b474377",
+        "db9a94a1590badf16919f8ccd472068004bb73a47d5d9fac4013142e9b54e78e",
+        "920a6eb6e4203ff7b5a093743d95154ebb8b2e845285800bc651d2e89d924a24",
+        "1b969e378266b1516be6eca1e4002da25e51d9255970328054f71f1c547c57ef",
+        "4fe672985b2f7a3494538d1cbc8582a6eafa0094f89abec3f2ace7cbde566da4",
+        "c08448955f3be82033c64181a246afd95445c059ab04626a496191d98945dc66",
+        "2251c148195a182c90f3ca508cfc724a234e3d0859b7623f6857098834e7b2a1",
+        "2f6189d8373e922d4bf36d346c3e21a4236e57304961462f0edf19fcadb42fdc",
+        "488e49c2957ef18bbf7634ab4655755f39a158b1081c0ac3846bce7d39e6c3a7",
+        "ff389e5e4343017f881986fe8d86bfca901a4b9a8451c30cf877583e4513dd31",
+        "530dc9ec237c54816690ab8975866605423e8675b9dc63311791a56d09662c87",
+        "39eb0ce5d7fa279cfb78368ad62d5b8542d4192e01ddda11b34507780200e166",
+        "36a57caba6f412f5dde066e2bdfa4bc3596ac4de1d1e1bee2a151a0d4e7dc9dc",
+        "3c33bcea7d52e039a6d07d90e8ec8cec44fbe565559cf2ad93117994fe086eaf",
+        "4ac7d356efcbcfcf11d649644d5befd1a052df0bba70afdb2edba12d1ce63184",
+        "c10f56d2526094b8c0038ca3580f43c60f085e9eed0551aae6ee207eee05a125",
+        "fff5f40eb7cf7d8257fb8271ecb97ab973a22a494fa82181fb2fc95ac5ab0c96",
+        "c7eb4c2dbe2b3f5a70fb4bf86dedb5fc5c8cb4cd70ae93d8a16aca2565342b31",
+        "d7c4e6a7463dee984b5c70bf759c197cbb5adc2dcd895b2cb9995ba221f13545",
+        "8f8eb31084a08c0ecc75e6273e4a1c8b59d17e642ac0ed460b74005a9ff3b15a",
+        "cd8489396283cd0b17d71cf3d74986dd12230cda89eb382dc38c8b5f77a8e180",
+        "713897fd14cbd54c1dff53314a6667c9525252832b08bb21ac34eff3a2e048bd",
+        "8b5988b5c79784320ff9466db671c9e959fd5156707311026387b5327d13a165",
+        "0b5da846a2f506bfa8f9d6467fb00772fc7fc148c4576d512950153c9963e2e0",
+        "4bdeea8541ca3fecf9703dca9499d2631e59aa93af5ae83be43387fd6e10a1b8",
+        "1eeae2f61d6968a88cbbf0098f529a0eae047e0cdc280c2f6937c72f8320015c",
+        "36b45fcc4eb5a586ff3f381842a803eaa9a76f10c7d766c1fbaea41dca87a58f",
+        "a916c4fc9135b78bbd6074d1f412e3a2e2dca1154ef1b2f1dea88df4dee3894e",
+        "b2c12efb2868ce1637f991a02be4ff00d37e9ca347214287ec9195ac8f983868",
+        "427c4dcb1e82ca5091ca63ff2f580c81860bdc22992c9c10b6c42ddf3053b20d",
+        "4ed279195fa6636e8ce40e9ffb1d44c34ae860e55295fcb1c89c17e5767eed56",
+        "7d652e7d32fc0768f7bffecc793250300c1dfd88d1bfeba9872341f5e9d0e017",
+        "682462449c000f27b23014aa5a3a5eb7604917e26fff9edd3dd2893e9ba1cbbb",
+        "30cd70b628b080203f7df23e7b0a156170d152dfe983cf4b6945efc7359cfe31",
+        "d487d2737f98f01801e5b5c6087b6439092a1ecbbcdf1c71e1625b2791357f7f",
+        "85fc354ef5202de5e6aeea0a7da14c19cde6c241d1fdd17ac436b647471d7f32",
+        "1e235b76230ad56a1e608f0d56120061e13e9da4b5211c73e9bf39d3e901a6ba",
+        "06d9e46dd86ea2f991bc8a156c5fbc0da23ed34e34013673ede7dbdb3ed05560",
+        "d403873f1cd36be47977f664a93621868232d78511881f78c1235484519decee",
+        "c9f974b554faf3aa93b1fc94cc56cec041167f7692dc51033887782f9ba34998",
+        "cca80ca87c0f986116a4fd8c696d7b6abf0b940ca5c5b92f7aa337df4161320b",
+        "bdae3366015085732923ab29c96df456715f9b2abd48e8ad814763339c191b12",
+        "4d2f3f8ae5f09d2a3d076a23232812c65372a4166954d3ecd79fa1964b78171d",
+        "8f603182e807edabeacee9a95fc78f4f8195a2fbb4e2634e684acf5d7c4e8867",
+        "459ef56875e16c3c52fa8525ae482a35a7fc61f0e82a12ec375627aa295e842c"
+      ],
+      "pcm_f32le_sha256": "258c6fec92a6c0176e14aab7288fff63f6c4d3549e2b9393e8c4a2d386124b30",
+      "pcm_floats": 376832,
+      "pcm_finite": true,
+      "pcm_peak": 0.0060316757299005985,
+      "pcm_rms": 0.0010950909553708906
+    },
+    "static_review_record": {
+      "inspected": [
+        "new-strip.png",
+        "new-detail.png"
+      ],
+      "frame_indices": [
+        0,
+        35,
+        70,
+        105,
+        140
+      ],
+      "native_crop": "320x320 at frame70, no scaling",
+      "result": "Current strip/native crop inspected; all decoded frame hashes also equal previous candidate. Full owner audiovisual approval remains pending."
+    },
+    "decoded_pcm_scope": "AAC-decoded f32le with padding:376832floats. Distinct from same-latent raw PCM quality comparison shape[1,2,188000]=376000floats.",
+    "current_artifact_access": "none; stored hashes rechecked in tracked archive only"
+  },
+  "evidence_inheritance": {
+    "api_predecessor": "1c02110bad18a7e6bd49c61b697b4c7642a7779b",
+    "api_candidate": "6b3d9166bce353e1746ba210826c9a701accc5b6",
+    "api_policy": "Historical measurements retain original source/test/binary/host identities. Renamed files do not have raw source hash equality. Only explicit normalized equality carries compute contracts; fresh API/build/sanitizer/media tests bridge new naming/admission.",
+    "api_groups": {
+      "a16_w8_w16": {
+        "historical_group": {
+          "files": [
+            {
+              "path": "native/src/kernels/linear/compat/a16.cu",
+              "old_sha256": "1740eddc74e4b0f6d1f495b76ce2de996e87f4d383e5603749321695b8024960",
+              "new_sha256": "1740eddc74e4b0f6d1f495b76ce2de996e87f4d383e5603749321695b8024960",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/kernels/linear/compat/a16.h",
+              "old_sha256": "6f667873034d8b23c85930d53711297af9cbea1ba4878597aeff287ee7941513",
+              "new_sha256": "6f667873034d8b23c85930d53711297af9cbea1ba4878597aeff287ee7941513",
+              "unchanged": true
+            },
+            {
+              "path": "native/tests/volta/a16.cpp",
+              "old_sha256": "be2c89c2eeddf4fc2d8ac235db3c1d119feb8a4f6db8ce3934f1aecdf090c7f1",
+              "new_sha256": "be2c89c2eeddf4fc2d8ac235db3c1d119feb8a4f6db8ce3934f1aecdf090c7f1",
+              "unchanged": true
+            }
+          ],
+          "all_unchanged": true
+        },
+        "current_correspondence": [
+          {
+            "old_path": "native/src/kernels/linear/compat/a16.cu",
+            "path": "native/src/kernels/linear/compat/a16.cu",
+            "old_sha256": "1740eddc74e4b0f6d1f495b76ce2de996e87f4d383e5603749321695b8024960",
+            "normalized_old_sha256": "1ad636e8831d465cab764afbc3421dec05577a795503cb9886e51bfaeeda3f82",
+            "candidate_sha256": "1ad636e8831d465cab764afbc3421dec05577a795503cb9886e51bfaeeda3f82",
+            "classification": "mechanical-rename"
+          },
+          {
+            "old_path": "native/src/kernels/linear/compat/a16.h",
+            "path": "native/src/kernels/linear/compat/a16.h",
+            "old_sha256": "6f667873034d8b23c85930d53711297af9cbea1ba4878597aeff287ee7941513",
+            "normalized_old_sha256": "34385d145d99aeab89032d7f9e0f134687e457702f190867212555701da2c427",
+            "candidate_sha256": "34385d145d99aeab89032d7f9e0f134687e457702f190867212555701da2c427",
+            "classification": "mechanical-rename"
+          },
+          {
+            "old_path": "native/tests/volta/a16.cpp",
+            "path": "native/tests/volta/a16.cpp",
+            "old_sha256": "be2c89c2eeddf4fc2d8ac235db3c1d119feb8a4f6db8ce3934f1aecdf090c7f1",
+            "normalized_old_sha256": "a6d508ea5ccd2d02fd8238a109c37fed0344ca75a3641776eca9d1a69ecbe4f4",
+            "candidate_sha256": "a6d508ea5ccd2d02fd8238a109c37fed0344ca75a3641776eca9d1a69ecbe4f4",
+            "classification": "mechanical-rename"
+          }
+        ],
+        "reinterpretation": "No historical measurement is relabeled with the new revision. Source/test mapping and fresh L0/API/media checks bound applicability."
+      },
+      "attention": {
+        "historical_group": {
+          "files": [
+            {
+              "path": "native/src/kernels/attn/compat/component.cpp",
+              "old_sha256": "4428debb539f98c1db7ce698b4786f39022630ca506d47fea7dabdf682f1f00d",
+              "new_sha256": "4428debb539f98c1db7ce698b4786f39022630ca506d47fea7dabdf682f1f00d",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/kernels/attn/compat/component.h",
+              "old_sha256": "138391f6ca159130679480b1d056bc65d3f52bd4cf9744aa501184ac87901267",
+              "new_sha256": "138391f6ca159130679480b1d056bc65d3f52bd4cf9744aa501184ac87901267",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/kernels/attn/compat/prepare.cu",
+              "old_sha256": "62488f998a8e2acbdd84bd6bdd676e6aba4f49ebac56113e7d26d2ed629f4488",
+              "new_sha256": "62488f998a8e2acbdd84bd6bdd676e6aba4f49ebac56113e7d26d2ed629f4488",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/kernels/attn/compat/leaf.cu",
+              "old_sha256": "3f8960a483f1a7531360a0909a62c44614e31e1eff018c2df6494b08b581fbfd",
+              "new_sha256": "3f8960a483f1a7531360a0909a62c44614e31e1eff018c2df6494b08b581fbfd",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/kernels/attn/compat/kernel.cuh",
+              "old_sha256": "ec0170f7278a403bf43011ee0e9f77aa668a0a5b033b0ee765c5a742123655c9",
+              "new_sha256": "ec0170f7278a403bf43011ee0e9f77aa668a0a5b033b0ee765c5a742123655c9",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/kernels/attn/compat/layout.h",
+              "old_sha256": "2accc383afd9f5cff8743d171d05fed737540e6d8bcd2fee2f0eca5ebbe780f3",
+              "new_sha256": "2accc383afd9f5cff8743d171d05fed737540e6d8bcd2fee2f0eca5ebbe780f3",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/kernels/attn/compat/numeric.cuh",
+              "old_sha256": "e358884151158d7c2d500ff3825f5b5bd9871f1865bf73e99e5f8f442c9d4692",
+              "new_sha256": "e358884151158d7c2d500ff3825f5b5bd9871f1865bf73e99e5f8f442c9d4692",
+              "unchanged": true
+            },
+            {
+              "path": "native/tests/volta/component.cpp",
+              "old_sha256": "899b701e0da6ce457cf3a7cb04395941b42cfe1d90fa90d4fb372cb6208e4c16",
+              "new_sha256": "899b701e0da6ce457cf3a7cb04395941b42cfe1d90fa90d4fb372cb6208e4c16",
+              "unchanged": true
+            },
+            {
+              "path": "native/tests/volta/component_oracle.h",
+              "old_sha256": "5759f029d14ba5f5a9f085106ee4b8e139d66320808e289cbe091ccc11a93e26",
+              "new_sha256": "5759f029d14ba5f5a9f085106ee4b8e139d66320808e289cbe091ccc11a93e26",
+              "unchanged": true
+            }
+          ],
+          "all_unchanged": true
+        },
+        "current_correspondence": [
+          {
+            "old_path": "native/src/kernels/attn/compat/component.cpp",
+            "path": "native/src/kernels/attn/compat/component.cpp",
+            "old_sha256": "4428debb539f98c1db7ce698b4786f39022630ca506d47fea7dabdf682f1f00d",
+            "normalized_old_sha256": "5a5601c75a8e111399929f9b1b18c192742fd9cfebfec5f1003e3dc89fce14b9",
+            "candidate_sha256": "5a5601c75a8e111399929f9b1b18c192742fd9cfebfec5f1003e3dc89fce14b9",
+            "classification": "mechanical-rename"
+          },
+          {
+            "old_path": "native/src/kernels/attn/compat/component.h",
+            "path": "native/src/kernels/attn/compat/component.h",
+            "old_sha256": "138391f6ca159130679480b1d056bc65d3f52bd4cf9744aa501184ac87901267",
+            "normalized_old_sha256": "45b21565b7c33e0af5767620bd7c55dbae3e5b5c6d8692c00a6a89a399530160",
+            "candidate_sha256": "45b21565b7c33e0af5767620bd7c55dbae3e5b5c6d8692c00a6a89a399530160",
+            "classification": "mechanical-rename"
+          },
+          {
+            "old_path": "native/src/kernels/attn/compat/prepare.cu",
+            "path": "native/src/kernels/attn/compat/prepare.cu",
+            "old_sha256": "62488f998a8e2acbdd84bd6bdd676e6aba4f49ebac56113e7d26d2ed629f4488",
+            "normalized_old_sha256": "51822f07816d752dec3f267c13a53ec955a55de42c0f6aea4a07781fdd088edf",
+            "candidate_sha256": "51822f07816d752dec3f267c13a53ec955a55de42c0f6aea4a07781fdd088edf",
+            "classification": "mechanical-rename"
+          },
+          {
+            "old_path": "native/src/kernels/attn/compat/leaf.cu",
+            "path": "native/src/kernels/attn/compat/leaf.cu",
+            "old_sha256": "3f8960a483f1a7531360a0909a62c44614e31e1eff018c2df6494b08b581fbfd",
+            "normalized_old_sha256": "788895e5a996c16616ae21d97ee6b9c56b33d5806fb3dc9768dc1c163fef0310",
+            "candidate_sha256": "788895e5a996c16616ae21d97ee6b9c56b33d5806fb3dc9768dc1c163fef0310",
+            "classification": "mechanical-rename"
+          },
+          {
+            "old_path": "native/src/kernels/attn/compat/kernel.cuh",
+            "path": "native/src/kernels/attn/compat/kernel.cuh",
+            "old_sha256": "ec0170f7278a403bf43011ee0e9f77aa668a0a5b033b0ee765c5a742123655c9",
+            "normalized_old_sha256": "1de063351d72c39e09eb6696b1d1625694b826b9835c09d6be5c3dc2fecc1790",
+            "candidate_sha256": "1de063351d72c39e09eb6696b1d1625694b826b9835c09d6be5c3dc2fecc1790",
+            "classification": "mechanical-rename"
+          },
+          {
+            "old_path": "native/src/kernels/attn/compat/layout.h",
+            "path": "native/src/kernels/attn/compat/layout.h",
+            "old_sha256": "2accc383afd9f5cff8743d171d05fed737540e6d8bcd2fee2f0eca5ebbe780f3",
+            "normalized_old_sha256": "8c13505e11c9e953587d857acec2e03c0527acc06f6c93e99c7cd1201b7eafe2",
+            "candidate_sha256": "8c13505e11c9e953587d857acec2e03c0527acc06f6c93e99c7cd1201b7eafe2",
+            "classification": "mechanical-rename"
+          },
+          {
+            "old_path": "native/src/kernels/attn/compat/numeric.cuh",
+            "path": "native/src/kernels/attn/compat/numeric.cuh",
+            "old_sha256": "e358884151158d7c2d500ff3825f5b5bd9871f1865bf73e99e5f8f442c9d4692",
+            "normalized_old_sha256": "e703b9041fab835a4fdc6f9d617a093d7e58cd4b1dca8d9e9454d2d948644e07",
+            "candidate_sha256": "e703b9041fab835a4fdc6f9d617a093d7e58cd4b1dca8d9e9454d2d948644e07",
+            "classification": "mechanical-rename"
+          },
+          {
+            "old_path": "native/tests/volta/component.cpp",
+            "path": "native/tests/volta/component.cpp",
+            "old_sha256": "899b701e0da6ce457cf3a7cb04395941b42cfe1d90fa90d4fb372cb6208e4c16",
+            "normalized_old_sha256": "d9dfd48f9e0d57fd817c9c26d0276aed4c4e525a086812d5c5b4ebdee40d0518",
+            "candidate_sha256": "d9dfd48f9e0d57fd817c9c26d0276aed4c4e525a086812d5c5b4ebdee40d0518",
+            "classification": "mechanical-rename"
+          },
+          {
+            "old_path": "native/tests/volta/component_oracle.h",
+            "path": "native/tests/volta/component_oracle.h",
+            "old_sha256": "5759f029d14ba5f5a9f085106ee4b8e139d66320808e289cbe091ccc11a93e26",
+            "normalized_old_sha256": "8479bcd606424688bfaf1b70b12be362dd553e5c6e636ba36b2e6e9c2716d659",
+            "candidate_sha256": "8479bcd606424688bfaf1b70b12be362dd553e5c6e636ba36b2e6e9c2716d659",
+            "classification": "mechanical-rename"
+          }
+        ],
+        "reinterpretation": "No historical measurement is relabeled with the new revision. Source/test mapping and fresh L0/API/media checks bound applicability."
+      },
+      "fp32_state_trajectory": {
+        "historical_group": {
+          "files": [
+            {
+              "path": "native/src/models/h3/dense.cpp",
+              "old_sha256": "bbf7a86750f8fc7b2e569565551f3019573a483d658c64ad50f0e371629ab7d4",
+              "new_sha256": "bbf7a86750f8fc7b2e569565551f3019573a483d658c64ad50f0e371629ab7d4",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/models/h3/dense.h",
+              "old_sha256": "27254c9f4b2a6d44e5218d9aefbfa03bb0929707ac03e590c29045de6d64c7d8",
+              "new_sha256": "27254c9f4b2a6d44e5218d9aefbfa03bb0929707ac03e590c29045de6d64c7d8",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/models/h3/trajectory.cpp",
+              "old_sha256": "cd309cc388683d3c62492ca548528ac3a0fae2895c8cfd07a27e0f857b1df469",
+              "new_sha256": "cd309cc388683d3c62492ca548528ac3a0fae2895c8cfd07a27e0f857b1df469",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/models/h3/trajectory.h",
+              "old_sha256": "7810f038387a35061a963338e454f7f6193d3c174008399a0da04379128fbd4c",
+              "new_sha256": "7810f038387a35061a963338e454f7f6193d3c174008399a0da04379128fbd4c",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/models/h3/checkpoint.cpp",
+              "old_sha256": "e28d75cd2c558ea3f5c24eabdf82cf93c5e49292805b963f3a20ad3a36f779c5",
+              "new_sha256": "e28d75cd2c558ea3f5c24eabdf82cf93c5e49292805b963f3a20ad3a36f779c5",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/kernels/norm/f32.cu",
+              "old_sha256": "b6481b266ae5dda1d55941549836dfa41c57619985aef36e850ec64ee439c883",
+              "new_sha256": "b6481b266ae5dda1d55941549836dfa41c57619985aef36e850ec64ee439c883",
+              "unchanged": true
+            },
+            {
+              "path": "native/tests/volta/trajectory.cpp",
+              "old_sha256": "ba520b3b06dcc9cf45a3d2d4fba20235c733f05bff0ec1d835f45fad132f9e5e",
+              "new_sha256": "ba520b3b06dcc9cf45a3d2d4fba20235c733f05bff0ec1d835f45fad132f9e5e",
+              "unchanged": true
+            },
+            {
+              "path": "native/tests/volta/integration.cpp",
+              "old_sha256": "26a70bf07e25edea240034723e21153ecba2b7f324b0b5a0efe61c49fd374be6",
+              "new_sha256": "26a70bf07e25edea240034723e21153ecba2b7f324b0b5a0efe61c49fd374be6",
+              "unchanged": true
+            }
+          ],
+          "all_unchanged": true
+        },
+        "current_correspondence": [
+          {
+            "old_path": "native/src/models/h3/dense.cpp",
+            "path": "native/src/models/h3/dense.cpp",
+            "old_sha256": "bbf7a86750f8fc7b2e569565551f3019573a483d658c64ad50f0e371629ab7d4",
+            "normalized_old_sha256": "d2b523629c14a56f239af19d353ef82ae763e23a67f22489484d05dacdfb719d",
+            "candidate_sha256": "d2b523629c14a56f239af19d353ef82ae763e23a67f22489484d05dacdfb719d",
+            "classification": "mechanical-rename"
+          },
+          {
+            "old_path": "native/src/models/h3/dense.h",
+            "path": "native/src/models/h3/dense.h",
+            "old_sha256": "27254c9f4b2a6d44e5218d9aefbfa03bb0929707ac03e590c29045de6d64c7d8",
+            "normalized_old_sha256": "d6d7faf2e44e27c8a0d001e0d67b8a4ddb84cd9caba9760d5d9a9c1edf89665b",
+            "candidate_sha256": "d6d7faf2e44e27c8a0d001e0d67b8a4ddb84cd9caba9760d5d9a9c1edf89665b",
+            "classification": "mechanical-rename"
+          },
+          {
+            "old_path": "native/src/models/h3/trajectory.cpp",
+            "path": "native/src/models/h3/trajectory.cpp",
+            "old_sha256": "cd309cc388683d3c62492ca548528ac3a0fae2895c8cfd07a27e0f857b1df469",
+            "normalized_old_sha256": "83065165d52db98cd61c5286d8d1e051ad60f9ee42d1e17c2daa7e8c33d0ee70",
+            "candidate_sha256": "83065165d52db98cd61c5286d8d1e051ad60f9ee42d1e17c2daa7e8c33d0ee70",
+            "classification": "mechanical-rename"
+          },
+          {
+            "old_path": "native/src/models/h3/trajectory.h",
+            "path": "native/src/models/h3/trajectory.h",
+            "old_sha256": "7810f038387a35061a963338e454f7f6193d3c174008399a0da04379128fbd4c",
+            "normalized_old_sha256": "74fa30b6d6fd7bd179596d5e548a2c77c3c405f143bb1ce56e9e70aae56bf97b",
+            "candidate_sha256": "74fa30b6d6fd7bd179596d5e548a2c77c3c405f143bb1ce56e9e70aae56bf97b",
+            "classification": "mechanical-rename"
+          },
+          {
+            "old_path": "native/src/models/h3/checkpoint.cpp",
+            "path": "native/src/models/h3/checkpoint.cpp",
+            "old_sha256": "e28d75cd2c558ea3f5c24eabdf82cf93c5e49292805b963f3a20ad3a36f779c5",
+            "normalized_old_sha256": "5f2d4034190ede56e650107b506729fcfc31c9e1efd5d329b11fbd34e9218798",
+            "candidate_sha256": "5f2d4034190ede56e650107b506729fcfc31c9e1efd5d329b11fbd34e9218798",
+            "classification": "mechanical-rename"
+          },
+          {
+            "old_path": "native/src/kernels/norm/f32.cu",
+            "path": "native/src/kernels/norm/f32.cu",
+            "old_sha256": "b6481b266ae5dda1d55941549836dfa41c57619985aef36e850ec64ee439c883",
+            "normalized_old_sha256": "7b0fdfa77f86bc1c6afe445760087fe45449dd012d8ec77925455591f73e4846",
+            "candidate_sha256": "7b0fdfa77f86bc1c6afe445760087fe45449dd012d8ec77925455591f73e4846",
+            "classification": "mechanical-rename"
+          },
+          {
+            "old_path": "native/tests/volta/trajectory.cpp",
+            "path": "native/tests/volta/trajectory.cpp",
+            "old_sha256": "ba520b3b06dcc9cf45a3d2d4fba20235c733f05bff0ec1d835f45fad132f9e5e",
+            "normalized_old_sha256": "32b409b459f2d1238a00bf9a94011b4dbbf69798dac14486daeedbcd308a4f14",
+            "candidate_sha256": "32b409b459f2d1238a00bf9a94011b4dbbf69798dac14486daeedbcd308a4f14",
+            "classification": "mechanical-rename"
+          },
+          {
+            "old_path": "native/tests/volta/integration.cpp",
+            "path": "native/tests/volta/integration.cpp",
+            "old_sha256": "26a70bf07e25edea240034723e21153ecba2b7f324b0b5a0efe61c49fd374be6",
+            "normalized_old_sha256": "03e512d0d187bf9323b963d1483ed8ae731f037f107e7fab57a706b29dd4ad01",
+            "candidate_sha256": "03e512d0d187bf9323b963d1483ed8ae731f037f107e7fab57a706b29dd4ad01",
+            "classification": "mechanical-rename"
+          }
+        ],
+        "reinterpretation": "No historical measurement is relabeled with the new revision. Source/test mapping and fresh L0/API/media checks bound applicability."
+      },
+      "native_text": {
+        "historical_group": {
+          "files": [
+            {
+              "path": "native/src/models/qwen3vl/f32.cpp",
+              "old_sha256": "853a79381affe51e93e670c6277f3647c3523eafb190553da06a47be49b3e50f",
+              "new_sha256": "853a79381affe51e93e670c6277f3647c3523eafb190553da06a47be49b3e50f",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/models/qwen3vl/f32.h",
+              "old_sha256": "a3820b02e66217c08a0f0a993ba9c49dafbba597d2e0e739c5e1fe1000b0b000",
+              "new_sha256": "a3820b02e66217c08a0f0a993ba9c49dafbba597d2e0e739c5e1fe1000b0b000",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/models/qwen3vl/qwen3vl_config.cpp",
+              "old_sha256": "daa168280d81d2f51aa474a46cf925982b77b9eaab4c6bcf874639865cb30345",
+              "new_sha256": "daa168280d81d2f51aa474a46cf925982b77b9eaab4c6bcf874639865cb30345",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/models/qwen3vl/qwen3vl_tokens.cpp",
+              "old_sha256": "7fdbf2d80f2c8e7eb25900675cd3e074012357946d8108c8ee7c9fbfb79b29a8",
+              "new_sha256": "7fdbf2d80f2c8e7eb25900675cd3e074012357946d8108c8ee7c9fbfb79b29a8",
+              "unchanged": true
+            },
+            {
+              "path": "native/tests/volta/text.cpp",
+              "old_sha256": "164c60e899bfe8c1cf8511f38e3adcf0bb8dc5b2daf676d7382bf05c1830edde",
+              "new_sha256": "164c60e899bfe8c1cf8511f38e3adcf0bb8dc5b2daf676d7382bf05c1830edde",
+              "unchanged": true
+            }
+          ],
+          "all_unchanged": true
+        },
+        "current_correspondence": [
+          {
+            "old_path": "native/src/models/qwen3vl/f32.cpp",
+            "path": "native/src/models/qwen3vl/f32.cpp",
+            "old_sha256": "853a79381affe51e93e670c6277f3647c3523eafb190553da06a47be49b3e50f",
+            "normalized_old_sha256": "2e889fd531824e20406c466b6ea29c70cf17d557ed231c09a8490677b784da0a",
+            "candidate_sha256": "2e889fd531824e20406c466b6ea29c70cf17d557ed231c09a8490677b784da0a",
+            "classification": "mechanical-rename"
+          },
+          {
+            "old_path": "native/src/models/qwen3vl/f32.h",
+            "path": "native/src/models/qwen3vl/f32.h",
+            "old_sha256": "a3820b02e66217c08a0f0a993ba9c49dafbba597d2e0e739c5e1fe1000b0b000",
+            "normalized_old_sha256": "437eecfb8c051b8e4d93ef4c1b271b549b009d2afd92041198ee1d20ac992715",
+            "candidate_sha256": "437eecfb8c051b8e4d93ef4c1b271b549b009d2afd92041198ee1d20ac992715",
+            "classification": "mechanical-rename"
+          },
+          {
+            "old_path": "native/src/models/qwen3vl/qwen3vl_config.cpp",
+            "path": "native/src/models/qwen3vl/qwen3vl_config.cpp",
+            "old_sha256": "daa168280d81d2f51aa474a46cf925982b77b9eaab4c6bcf874639865cb30345",
+            "normalized_old_sha256": "5905e57b3332da5a8bd56a6f25fc1a1276e7c803ddbd21c1ed6964f01ce94a9a",
+            "candidate_sha256": "5905e57b3332da5a8bd56a6f25fc1a1276e7c803ddbd21c1ed6964f01ce94a9a",
+            "classification": "mechanical-rename"
+          },
+          {
+            "path": "native/src/models/qwen3vl/qwen3vl_tokens.cpp",
+            "historical_correspondence": {
+              "path": "native/src/models/qwen3vl/qwen3vl_tokens.cpp",
+              "old_sha256": "7fdbf2d80f2c8e7eb25900675cd3e074012357946d8108c8ee7c9fbfb79b29a8",
+              "new_sha256": "7fdbf2d80f2c8e7eb25900675cd3e074012357946d8108c8ee7c9fbfb79b29a8",
+              "unchanged": true
+            },
+            "treatment": "upstream shared owner; see current source manifest/classification"
+          },
+          {
+            "old_path": "native/tests/volta/text.cpp",
+            "path": "native/tests/volta/text.cpp",
+            "old_sha256": "164c60e899bfe8c1cf8511f38e3adcf0bb8dc5b2daf676d7382bf05c1830edde",
+            "normalized_old_sha256": "b2a9324b7d1a89ebc955f6eca48a631d0cde499b601a1b1e47586f4445195269",
+            "candidate_sha256": "b2a9324b7d1a89ebc955f6eca48a631d0cde499b601a1b1e47586f4445195269",
+            "classification": "mechanical-rename"
+          }
+        ],
+        "reinterpretation": "No historical measurement is relabeled with the new revision. Source/test mapping and fresh L0/API/media checks bound applicability."
+      },
+      "native_video_audio": {
+        "historical_group": {
+          "files": [
+            {
+              "path": "native/src/models/h3/video_vae_fp16.cpp",
+              "old_sha256": "1cb813a2b0b3aeba6d473a0392e5bdf4a3ab40be3650534233aba5b8da72b003",
+              "new_sha256": "1cb813a2b0b3aeba6d473a0392e5bdf4a3ab40be3650534233aba5b8da72b003",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/models/h3/video_vae_fp16.h",
+              "old_sha256": "c96c2a64587a210607952132e4452aa5206ba8d32b881356ea42c936e2e45708",
+              "new_sha256": "c96c2a64587a210607952132e4452aa5206ba8d32b881356ea42c936e2e45708",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/models/h3/video_vae_plan.h",
+              "old_sha256": "71f77e51f6e389928c6de41376c899da1b47e6db61fec6a3d13e3664b1cfb73a",
+              "new_sha256": "71f77e51f6e389928c6de41376c899da1b47e6db61fec6a3d13e3664b1cfb73a",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/models/h3/video_vae_blend.cpp",
+              "old_sha256": "d936b06e0f07a1388bbbc1632d730a2f2a4eef7427d90a3c8659cfc5250de5ac",
+              "new_sha256": "d936b06e0f07a1388bbbc1632d730a2f2a4eef7427d90a3c8659cfc5250de5ac",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/models/h3/audio_vae.cpp",
+              "old_sha256": "c364ae5d8879aee0731cc5d83c725e0a970f53ed9ef05f4997dcc200f865d116",
+              "new_sha256": "c364ae5d8879aee0731cc5d83c725e0a970f53ed9ef05f4997dcc200f865d116",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/models/h3/audio_vae_weights.cpp",
+              "old_sha256": "48193530e685f53d11fc126ee05de05597a346668d195c12e0f985516e50ae60",
+              "new_sha256": "48193530e685f53d11fc126ee05de05597a346668d195c12e0f985516e50ae60",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/models/h3/kernels/video_vae_patch.cu",
+              "old_sha256": "561d09873f1822ab6aecb2ab710f3ef6485b64643be53cce058d841234dd8b73",
+              "new_sha256": "561d09873f1822ab6aecb2ab710f3ef6485b64643be53cce058d841234dd8b73",
+              "unchanged": true
+            },
+            {
+              "path": "native/tests/volta/video_ops.cpp",
+              "old_sha256": "e6057dd11eba7657688c2d3ffe2b134df0cbc4fb355bdb0e536a67013db65652",
+              "new_sha256": "e6057dd11eba7657688c2d3ffe2b134df0cbc4fb355bdb0e536a67013db65652",
+              "unchanged": true
+            },
+            {
+              "path": "native/tests/volta/video_plan.cpp",
+              "old_sha256": "319711c624163c49a1107c57c09df94b6cbbcd6c920fdc3ab1cf0631bcf7705b",
+              "new_sha256": "319711c624163c49a1107c57c09df94b6cbbcd6c920fdc3ab1cf0631bcf7705b",
+              "unchanged": true
+            }
+          ],
+          "all_unchanged": true
+        },
+        "current_correspondence": [
+          {
+            "old_path": "native/src/models/h3/video_vae_fp16.cpp",
+            "path": "native/src/models/h3/video_vae_fp16.cpp",
+            "old_sha256": "1cb813a2b0b3aeba6d473a0392e5bdf4a3ab40be3650534233aba5b8da72b003",
+            "normalized_old_sha256": "e0f01682bf85c75eb370e82232ace25d9a744a6101d165574c89ddf501bef332",
+            "candidate_sha256": "e0f01682bf85c75eb370e82232ace25d9a744a6101d165574c89ddf501bef332",
+            "classification": "mechanical-rename"
+          },
+          {
+            "old_path": "native/src/models/h3/video_vae_fp16.h",
+            "path": "native/src/models/h3/video_vae_fp16.h",
+            "old_sha256": "c96c2a64587a210607952132e4452aa5206ba8d32b881356ea42c936e2e45708",
+            "normalized_old_sha256": "ae44a8c95cd2179b94516634124e9c6e6d1bbfed8f68fb6cbf69fe2a8a4c40c2",
+            "candidate_sha256": "ae44a8c95cd2179b94516634124e9c6e6d1bbfed8f68fb6cbf69fe2a8a4c40c2",
+            "classification": "mechanical-rename"
+          },
+          {
+            "old_path": "native/src/models/h3/video_vae_plan.h",
+            "path": "native/src/models/h3/video_vae_plan.h",
+            "old_sha256": "71f77e51f6e389928c6de41376c899da1b47e6db61fec6a3d13e3664b1cfb73a",
+            "normalized_old_sha256": "dfc12f0329ebde7680953b952d44f3eb2bb1788f22d23fe1a13571418a6e5ed5",
+            "candidate_sha256": "dfc12f0329ebde7680953b952d44f3eb2bb1788f22d23fe1a13571418a6e5ed5",
+            "classification": "mechanical-rename"
+          },
+          {
+            "old_path": "native/src/models/h3/video_vae_blend.cpp",
+            "path": "native/src/models/h3/video_vae_blend.cpp",
+            "old_sha256": "d936b06e0f07a1388bbbc1632d730a2f2a4eef7427d90a3c8659cfc5250de5ac",
+            "normalized_old_sha256": "27f3013d9154a3f1ff08093e2b01c4486e11d193d01d5b4e986582892f982119",
+            "candidate_sha256": "27f3013d9154a3f1ff08093e2b01c4486e11d193d01d5b4e986582892f982119",
+            "classification": "mechanical-rename"
+          },
+          {
+            "path": "native/src/models/h3/audio_vae.cpp",
+            "historical_correspondence": {
+              "path": "native/src/models/h3/audio_vae.cpp",
+              "old_sha256": "c364ae5d8879aee0731cc5d83c725e0a970f53ed9ef05f4997dcc200f865d116",
+              "new_sha256": "c364ae5d8879aee0731cc5d83c725e0a970f53ed9ef05f4997dcc200f865d116",
+              "unchanged": true
+            },
+            "treatment": "upstream shared owner; see current source manifest/classification"
+          },
+          {
+            "old_path": "native/src/models/h3/audio_vae_weights.cpp",
+            "path": "native/src/models/h3/audio_vae_weights.cpp",
+            "old_sha256": "48193530e685f53d11fc126ee05de05597a346668d195c12e0f985516e50ae60",
+            "normalized_old_sha256": "bc28515b7c8c4069889ca63501bb72ffa62fd24f97009223ea72525436fc9c87",
+            "candidate_sha256": "bc28515b7c8c4069889ca63501bb72ffa62fd24f97009223ea72525436fc9c87",
+            "classification": "mechanical-rename"
+          },
+          {
+            "old_path": "native/src/models/h3/kernels/video_vae_patch.cu",
+            "path": "native/src/models/h3/kernels/video_vae_patch.cu",
+            "old_sha256": "561d09873f1822ab6aecb2ab710f3ef6485b64643be53cce058d841234dd8b73",
+            "normalized_old_sha256": "a1d4d477269d07cdad3bebc2ac36096e2b1ff046c546186257aaef17d25723bf",
+            "candidate_sha256": "a1d4d477269d07cdad3bebc2ac36096e2b1ff046c546186257aaef17d25723bf",
+            "classification": "mechanical-rename"
+          },
+          {
+            "old_path": "native/tests/volta/video_ops.cpp",
+            "path": "native/tests/volta/video_ops.cpp",
+            "old_sha256": "e6057dd11eba7657688c2d3ffe2b134df0cbc4fb355bdb0e536a67013db65652",
+            "normalized_old_sha256": "71fd9419d9894a709b9309887fde73f9bc5170af39d4656507374fdb5f6824e0",
+            "candidate_sha256": "71fd9419d9894a709b9309887fde73f9bc5170af39d4656507374fdb5f6824e0",
+            "classification": "mechanical-rename"
+          },
+          {
+            "old_path": "native/tests/volta/video_plan.cpp",
+            "path": "native/tests/volta/video_plan.cpp",
+            "old_sha256": "319711c624163c49a1107c57c09df94b6cbbcd6c920fdc3ab1cf0631bcf7705b",
+            "normalized_old_sha256": "cc53db59bd7414d8976c8a03f530580433bf6684622c79e87f11352f3833c782",
+            "candidate_sha256": "cc53db59bd7414d8976c8a03f530580433bf6684622c79e87f11352f3833c782",
+            "classification": "mechanical-rename"
+          }
+        ],
+        "reinterpretation": "No historical measurement is relabeled with the new revision. Source/test mapping and fresh L0/API/media checks bound applicability."
+      },
+      "build_and_dependencies": {
+        "historical_group": {
+          "files": [
+            {
+              "path": "native/cmake/Volta.cmake",
+              "old_sha256": "741ca34ec8160c06c6be72e252bfbc8a4c97e2405faf98bc05f03fc84c80f27f",
+              "new_sha256": "741ca34ec8160c06c6be72e252bfbc8a4c97e2405faf98bc05f03fc84c80f27f",
+              "unchanged": true
+            },
+            {
+              "path": "native/cmake/VoltaDense.cmake",
+              "old_sha256": "cfc00f274174f8bea69150fd108a0a412d69f85a3e9e5cba87f8e8c66f4e7ce4",
+              "new_sha256": "cfc00f274174f8bea69150fd108a0a412d69f85a3e9e5cba87f8e8c66f4e7ce4",
+              "unchanged": true
+            },
+            {
+              "path": "native/cmake/VoltaPipeline.cmake",
+              "old_sha256": "2e4e66615f45e65963847a0991743b32466a65e495c1a153a0e3b3d655d38b58",
+              "new_sha256": "2e4e66615f45e65963847a0991743b32466a65e495c1a153a0e3b3d655d38b58",
+              "unchanged": true
+            },
+            {
+              "path": "THIRD_PARTY_NOTICES.txt",
+              "old_sha256": "8912e67bb6e6a9d30bbb4e390c611842a031849a6eac25c7e34a219452363800",
+              "new_sha256": "8912e67bb6e6a9d30bbb4e390c611842a031849a6eac25c7e34a219452363800",
+              "unchanged": true
+            }
+          ],
+          "all_unchanged": true
+        },
+        "current_correspondence": [
+          {
+            "old_path": "native/cmake/Volta.cmake",
+            "path": "native/cmake/Volta.cmake",
+            "old_sha256": "741ca34ec8160c06c6be72e252bfbc8a4c97e2405faf98bc05f03fc84c80f27f",
+            "normalized_old_sha256": "6b9213fd43d8368d4841491208b1a292961954623b0795c41503c7ed374bf594",
+            "candidate_sha256": "6b9213fd43d8368d4841491208b1a292961954623b0795c41503c7ed374bf594",
+            "classification": "mechanical-rename"
+          },
+          {
+            "old_path": "native/cmake/VoltaDense.cmake",
+            "path": "native/cmake/VoltaDense.cmake",
+            "old_sha256": "cfc00f274174f8bea69150fd108a0a412d69f85a3e9e5cba87f8e8c66f4e7ce4",
+            "normalized_old_sha256": "712072d3cbd997f8660a4cb97666f1e1c12f070ffe00f3d4e249be7472f3d440",
+            "candidate_sha256": "712072d3cbd997f8660a4cb97666f1e1c12f070ffe00f3d4e249be7472f3d440",
+            "classification": "mechanical-rename"
+          },
+          {
+            "old_path": "native/cmake/VoltaPipeline.cmake",
+            "path": "native/cmake/VoltaPipeline.cmake",
+            "old_sha256": "2e4e66615f45e65963847a0991743b32466a65e495c1a153a0e3b3d655d38b58",
+            "normalized_old_sha256": "57e196666cf6c95a92c0d978bcbf0c96f9d6ef29f4172046faaa371e3bf48de5",
+            "candidate_sha256": "6fc27cdd4b30bc924d8cc4031f7963c605af8080f25b8ccf98f79e2874cd75df",
+            "classification": "build-ownership"
+          },
+          {
+            "old_path": "THIRD_PARTY_NOTICES.txt",
+            "path": "THIRD_PARTY_NOTICES.txt",
+            "old_sha256": "8912e67bb6e6a9d30bbb4e390c611842a031849a6eac25c7e34a219452363800",
+            "normalized_old_sha256": "8912e67bb6e6a9d30bbb4e390c611842a031849a6eac25c7e34a219452363800",
+            "candidate_sha256": "8912e67bb6e6a9d30bbb4e390c611842a031849a6eac25c7e34a219452363800",
+            "classification": "mechanical-rename"
+          }
+        ],
+        "reinterpretation": "No historical measurement is relabeled with the new revision. Source/test mapping and fresh L0/API/media checks bound applicability."
+      }
+    },
+    "scope_limits": [
+      "Old h3_* ABI/export results do not establish the Tela API; new exports and all struct offsets are measured afresh.",
+      "Old 452.809s render and repeat2 memory results are not new measurements.",
+      "Old full-request racecheck ended exit9 and remains NOT COMPLETED.",
+      "Old official oracle/Block49 and modern GPU gates remain pending.",
+      "Fresh targeted host sanitizer suites are not full current sanitizer matrix passes.",
+      "Fresh MP4 PCM-f32 is decoded AAC including padding, distinct from historical raw C API PCM oracle.",
+      "WSL historical driver-signature failures remain recorded; no fresh Windows/MSVC or full WSL proof."
+    ],
+    "previous_carryforward": {
+      "old_candidate": "55bb9b517f91b6d39e60cd311c5cfe9d2f624ef3",
+      "candidate": "1c02110bad18a7e6bd49c61b697b4c7642a7779b",
+      "groups": {
+        "a16_w8_w16": {
+          "files": [
+            {
+              "path": "native/src/kernels/linear/compat/a16.cu",
+              "old_sha256": "1740eddc74e4b0f6d1f495b76ce2de996e87f4d383e5603749321695b8024960",
+              "new_sha256": "1740eddc74e4b0f6d1f495b76ce2de996e87f4d383e5603749321695b8024960",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/kernels/linear/compat/a16.h",
+              "old_sha256": "6f667873034d8b23c85930d53711297af9cbea1ba4878597aeff287ee7941513",
+              "new_sha256": "6f667873034d8b23c85930d53711297af9cbea1ba4878597aeff287ee7941513",
+              "unchanged": true
+            },
+            {
+              "path": "native/tests/volta/a16.cpp",
+              "old_sha256": "be2c89c2eeddf4fc2d8ac235db3c1d119feb8a4f6db8ce3934f1aecdf090c7f1",
+              "new_sha256": "be2c89c2eeddf4fc2d8ac235db3c1d119feb8a4f6db8ce3934f1aecdf090c7f1",
+              "unchanged": true
+            }
+          ],
+          "all_unchanged": true
+        },
+        "attention": {
+          "files": [
+            {
+              "path": "native/src/kernels/attn/compat/component.cpp",
+              "old_sha256": "4428debb539f98c1db7ce698b4786f39022630ca506d47fea7dabdf682f1f00d",
+              "new_sha256": "4428debb539f98c1db7ce698b4786f39022630ca506d47fea7dabdf682f1f00d",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/kernels/attn/compat/component.h",
+              "old_sha256": "138391f6ca159130679480b1d056bc65d3f52bd4cf9744aa501184ac87901267",
+              "new_sha256": "138391f6ca159130679480b1d056bc65d3f52bd4cf9744aa501184ac87901267",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/kernels/attn/compat/prepare.cu",
+              "old_sha256": "62488f998a8e2acbdd84bd6bdd676e6aba4f49ebac56113e7d26d2ed629f4488",
+              "new_sha256": "62488f998a8e2acbdd84bd6bdd676e6aba4f49ebac56113e7d26d2ed629f4488",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/kernels/attn/compat/leaf.cu",
+              "old_sha256": "3f8960a483f1a7531360a0909a62c44614e31e1eff018c2df6494b08b581fbfd",
+              "new_sha256": "3f8960a483f1a7531360a0909a62c44614e31e1eff018c2df6494b08b581fbfd",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/kernels/attn/compat/kernel.cuh",
+              "old_sha256": "ec0170f7278a403bf43011ee0e9f77aa668a0a5b033b0ee765c5a742123655c9",
+              "new_sha256": "ec0170f7278a403bf43011ee0e9f77aa668a0a5b033b0ee765c5a742123655c9",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/kernels/attn/compat/layout.h",
+              "old_sha256": "2accc383afd9f5cff8743d171d05fed737540e6d8bcd2fee2f0eca5ebbe780f3",
+              "new_sha256": "2accc383afd9f5cff8743d171d05fed737540e6d8bcd2fee2f0eca5ebbe780f3",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/kernels/attn/compat/numeric.cuh",
+              "old_sha256": "e358884151158d7c2d500ff3825f5b5bd9871f1865bf73e99e5f8f442c9d4692",
+              "new_sha256": "e358884151158d7c2d500ff3825f5b5bd9871f1865bf73e99e5f8f442c9d4692",
+              "unchanged": true
+            },
+            {
+              "path": "native/tests/volta/component.cpp",
+              "old_sha256": "899b701e0da6ce457cf3a7cb04395941b42cfe1d90fa90d4fb372cb6208e4c16",
+              "new_sha256": "899b701e0da6ce457cf3a7cb04395941b42cfe1d90fa90d4fb372cb6208e4c16",
+              "unchanged": true
+            },
+            {
+              "path": "native/tests/volta/component_oracle.h",
+              "old_sha256": "5759f029d14ba5f5a9f085106ee4b8e139d66320808e289cbe091ccc11a93e26",
+              "new_sha256": "5759f029d14ba5f5a9f085106ee4b8e139d66320808e289cbe091ccc11a93e26",
+              "unchanged": true
+            }
+          ],
+          "all_unchanged": true
+        },
+        "fp32_state_trajectory": {
+          "files": [
+            {
+              "path": "native/src/models/h3/dense.cpp",
+              "old_sha256": "bbf7a86750f8fc7b2e569565551f3019573a483d658c64ad50f0e371629ab7d4",
+              "new_sha256": "bbf7a86750f8fc7b2e569565551f3019573a483d658c64ad50f0e371629ab7d4",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/models/h3/dense.h",
+              "old_sha256": "27254c9f4b2a6d44e5218d9aefbfa03bb0929707ac03e590c29045de6d64c7d8",
+              "new_sha256": "27254c9f4b2a6d44e5218d9aefbfa03bb0929707ac03e590c29045de6d64c7d8",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/models/h3/trajectory.cpp",
+              "old_sha256": "cd309cc388683d3c62492ca548528ac3a0fae2895c8cfd07a27e0f857b1df469",
+              "new_sha256": "cd309cc388683d3c62492ca548528ac3a0fae2895c8cfd07a27e0f857b1df469",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/models/h3/trajectory.h",
+              "old_sha256": "7810f038387a35061a963338e454f7f6193d3c174008399a0da04379128fbd4c",
+              "new_sha256": "7810f038387a35061a963338e454f7f6193d3c174008399a0da04379128fbd4c",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/models/h3/checkpoint.cpp",
+              "old_sha256": "e28d75cd2c558ea3f5c24eabdf82cf93c5e49292805b963f3a20ad3a36f779c5",
+              "new_sha256": "e28d75cd2c558ea3f5c24eabdf82cf93c5e49292805b963f3a20ad3a36f779c5",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/kernels/norm/f32.cu",
+              "old_sha256": "b6481b266ae5dda1d55941549836dfa41c57619985aef36e850ec64ee439c883",
+              "new_sha256": "b6481b266ae5dda1d55941549836dfa41c57619985aef36e850ec64ee439c883",
+              "unchanged": true
+            },
+            {
+              "path": "native/tests/volta/trajectory.cpp",
+              "old_sha256": "ba520b3b06dcc9cf45a3d2d4fba20235c733f05bff0ec1d835f45fad132f9e5e",
+              "new_sha256": "ba520b3b06dcc9cf45a3d2d4fba20235c733f05bff0ec1d835f45fad132f9e5e",
+              "unchanged": true
+            },
+            {
+              "path": "native/tests/volta/integration.cpp",
+              "old_sha256": "26a70bf07e25edea240034723e21153ecba2b7f324b0b5a0efe61c49fd374be6",
+              "new_sha256": "26a70bf07e25edea240034723e21153ecba2b7f324b0b5a0efe61c49fd374be6",
+              "unchanged": true
+            }
+          ],
+          "all_unchanged": true
+        },
+        "native_text": {
+          "files": [
+            {
+              "path": "native/src/models/qwen3vl/f32.cpp",
+              "old_sha256": "853a79381affe51e93e670c6277f3647c3523eafb190553da06a47be49b3e50f",
+              "new_sha256": "853a79381affe51e93e670c6277f3647c3523eafb190553da06a47be49b3e50f",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/models/qwen3vl/f32.h",
+              "old_sha256": "a3820b02e66217c08a0f0a993ba9c49dafbba597d2e0e739c5e1fe1000b0b000",
+              "new_sha256": "a3820b02e66217c08a0f0a993ba9c49dafbba597d2e0e739c5e1fe1000b0b000",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/models/qwen3vl/qwen3vl_config.cpp",
+              "old_sha256": "daa168280d81d2f51aa474a46cf925982b77b9eaab4c6bcf874639865cb30345",
+              "new_sha256": "daa168280d81d2f51aa474a46cf925982b77b9eaab4c6bcf874639865cb30345",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/models/qwen3vl/qwen3vl_tokens.cpp",
+              "old_sha256": "7fdbf2d80f2c8e7eb25900675cd3e074012357946d8108c8ee7c9fbfb79b29a8",
+              "new_sha256": "7fdbf2d80f2c8e7eb25900675cd3e074012357946d8108c8ee7c9fbfb79b29a8",
+              "unchanged": true
+            },
+            {
+              "path": "native/tests/volta/text.cpp",
+              "old_sha256": "164c60e899bfe8c1cf8511f38e3adcf0bb8dc5b2daf676d7382bf05c1830edde",
+              "new_sha256": "164c60e899bfe8c1cf8511f38e3adcf0bb8dc5b2daf676d7382bf05c1830edde",
+              "unchanged": true
+            }
+          ],
+          "all_unchanged": true
+        },
+        "native_video_audio": {
+          "files": [
+            {
+              "path": "native/src/models/h3/video_vae_fp16.cpp",
+              "old_sha256": "1cb813a2b0b3aeba6d473a0392e5bdf4a3ab40be3650534233aba5b8da72b003",
+              "new_sha256": "1cb813a2b0b3aeba6d473a0392e5bdf4a3ab40be3650534233aba5b8da72b003",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/models/h3/video_vae_fp16.h",
+              "old_sha256": "c96c2a64587a210607952132e4452aa5206ba8d32b881356ea42c936e2e45708",
+              "new_sha256": "c96c2a64587a210607952132e4452aa5206ba8d32b881356ea42c936e2e45708",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/models/h3/video_vae_plan.h",
+              "old_sha256": "71f77e51f6e389928c6de41376c899da1b47e6db61fec6a3d13e3664b1cfb73a",
+              "new_sha256": "71f77e51f6e389928c6de41376c899da1b47e6db61fec6a3d13e3664b1cfb73a",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/models/h3/video_vae_blend.cpp",
+              "old_sha256": "d936b06e0f07a1388bbbc1632d730a2f2a4eef7427d90a3c8659cfc5250de5ac",
+              "new_sha256": "d936b06e0f07a1388bbbc1632d730a2f2a4eef7427d90a3c8659cfc5250de5ac",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/models/h3/audio_vae.cpp",
+              "old_sha256": "c364ae5d8879aee0731cc5d83c725e0a970f53ed9ef05f4997dcc200f865d116",
+              "new_sha256": "c364ae5d8879aee0731cc5d83c725e0a970f53ed9ef05f4997dcc200f865d116",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/models/h3/audio_vae_weights.cpp",
+              "old_sha256": "48193530e685f53d11fc126ee05de05597a346668d195c12e0f985516e50ae60",
+              "new_sha256": "48193530e685f53d11fc126ee05de05597a346668d195c12e0f985516e50ae60",
+              "unchanged": true
+            },
+            {
+              "path": "native/src/models/h3/kernels/video_vae_patch.cu",
+              "old_sha256": "561d09873f1822ab6aecb2ab710f3ef6485b64643be53cce058d841234dd8b73",
+              "new_sha256": "561d09873f1822ab6aecb2ab710f3ef6485b64643be53cce058d841234dd8b73",
+              "unchanged": true
+            },
+            {
+              "path": "native/tests/volta/video_ops.cpp",
+              "old_sha256": "e6057dd11eba7657688c2d3ffe2b134df0cbc4fb355bdb0e536a67013db65652",
+              "new_sha256": "e6057dd11eba7657688c2d3ffe2b134df0cbc4fb355bdb0e536a67013db65652",
+              "unchanged": true
+            },
+            {
+              "path": "native/tests/volta/video_plan.cpp",
+              "old_sha256": "319711c624163c49a1107c57c09df94b6cbbcd6c920fdc3ab1cf0631bcf7705b",
+              "new_sha256": "319711c624163c49a1107c57c09df94b6cbbcd6c920fdc3ab1cf0631bcf7705b",
+              "unchanged": true
+            }
+          ],
+          "all_unchanged": true
+        },
+        "build_and_dependencies": {
+          "files": [
+            {
+              "path": "native/cmake/Volta.cmake",
+              "old_sha256": "741ca34ec8160c06c6be72e252bfbc8a4c97e2405faf98bc05f03fc84c80f27f",
+              "new_sha256": "741ca34ec8160c06c6be72e252bfbc8a4c97e2405faf98bc05f03fc84c80f27f",
+              "unchanged": true
+            },
+            {
+              "path": "native/cmake/VoltaDense.cmake",
+              "old_sha256": "cfc00f274174f8bea69150fd108a0a412d69f85a3e9e5cba87f8e8c66f4e7ce4",
+              "new_sha256": "cfc00f274174f8bea69150fd108a0a412d69f85a3e9e5cba87f8e8c66f4e7ce4",
+              "unchanged": true
+            },
+            {
+              "path": "native/cmake/VoltaPipeline.cmake",
+              "old_sha256": "2e4e66615f45e65963847a0991743b32466a65e495c1a153a0e3b3d655d38b58",
+              "new_sha256": "2e4e66615f45e65963847a0991743b32466a65e495c1a153a0e3b3d655d38b58",
+              "unchanged": true
+            },
+            {
+              "path": "THIRD_PARTY_NOTICES.txt",
+              "old_sha256": "8912e67bb6e6a9d30bbb4e390c611842a031849a6eac25c7e34a219452363800",
+              "new_sha256": "8912e67bb6e6a9d30bbb4e390c611842a031849a6eac25c7e34a219452363800",
+              "unchanged": true
+            }
+          ],
+          "all_unchanged": true
+        }
+      },
+      "memory_lifetime": {
+        "normal_dense_pipeline_class": "unchanged; checked() adds early unsupported guards only",
+        "shared_type_changes": "empty audio_latent vector/shape/rank; modern upscaler state unreachable in SM70",
+        "repeat2_evidence": "carry old repeat2 with original SHA/binary identity; fresh CLI + request cancel/retry/cleanup bridge new shared engine/pack types; independently audited",
+        "rerun_required_if": "normal full-pipeline lifetime, allocation, residency or codec policy changes; no such change found"
+      }
+    },
+    "scope": "Carried evidence stays on original measured source/binary/input, never relabelled as fresh6b3 or current docs-commit measurement"
+  },
+  "historical_gates": {
+    "source": "pr1-api-migration-results/verification.json",
+    "results": [
+      [
+        "Modern Release / full CPU",
+        "Base 68/68; candidate 69/69; skips0; CUDA12.9/GCC14,86/89/120(+120f)"
+      ],
+      [
+        "SM70 fresh Release / install / default tests",
+        "8/8; skips0; ordinary installed CLI/doctor"
+      ],
+      [
+        "C11 ABI / exports / layouts",
+        "6shared/static consumers PASS; ABI5;21exports;7struct sizes/alignments;104field offsets equal"
+      ],
+      [
+        "Strict style / perf / Git diff",
+        "PASS;0dirty files,0perf violations; informational duplicate groups are not claimed absent"
+      ],
+      [
+        "SM70 strict spills",
+        "0hot / 1allowlisted cold; 200kernel-arch entries"
+      ],
+      [
+        "Modern strict spills",
+        "FAIL both: hot17,cold18; full spilling records equal; no new records"
+      ],
+      [
+        "Focused GPU tools",
+        "6suites × memcheck/initcheck/racecheck/synccheck complete;0errors/hazards/skips"
+      ],
+      [
+        "Actual request boundary",
+        "normal/memcheck/initcheck/synccheck/host-ASan PASS; packed-control refusal,cancel,retry,failed-set ownership,getter/free"
+      ],
+      [
+        "Admission-only API harness",
+        "4tools PASS; no model kernels; not full-model race proof"
+      ],
+      [
+        "Linux host ASan/UBSan/LSan subset",
+        "Base 8/8; candidate 8/8; selected8tests/revision; no suppressions"
+      ],
+      [
+        "Linux TSan subset / stress",
+        "Base 8/8; candidate 8/8; selected8tests/revision;4stress targets ×5 ×2revisions=40PASS"
+      ],
+      [
+        "SM70 host ASan/UBSan/LSan",
+        "8default tests + actual request PASS; leak detection on"
+      ],
+      [
+        "Fresh mutations",
+        "2/2detected at expected real API assertions; compile/link success; baseline preserved"
+      ],
+      [
+        "Full installed native media",
+        "Container/RGB24/decodedPCM all bit-exact; finite/nonblank/moving; cleanup0leak/swap/orphans"
+      ],
+      [
+        "House source audit",
+        "3Code Auditors + Unslop106/106 APPROVE; test-rigor design reviewed; merge approval separate"
+      ],
+      [
+        "Modern hardware / official goldens / full-model graph / native Windows / Nsight",
+        "NOT RUN; applicable gates remain open"
+      ],
+      [
+        "Owner full native audiovisual review / CLA / external posting",
+        "PENDING; no PR/comment/signature/public-media upload"
+      ]
+    ],
+    "ctest": {
+      "base-asan-ctest": {
+        "total": 8,
+        "failed": 0,
+        "skipped": 0
+      },
+      "base-modern-ctest": {
+        "total": 68,
+        "failed": 0,
+        "skipped": 0
+      },
+      "base-tsan-ctest": {
+        "total": 8,
+        "failed": 0,
+        "skipped": 0
+      },
+      "candidate-asan-ctest": {
+        "total": 8,
+        "failed": 0,
+        "skipped": 0
+      },
+      "candidate-modern-ctest": {
+        "total": 69,
+        "failed": 0,
+        "skipped": 0
+      },
+      "candidate-sm70-ctest": {
+        "total": 8,
+        "failed": 0,
+        "skipped": 0
+      },
+      "candidate-tsan-ctest": {
+        "total": 8,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "phase3b2_not_run": [
+      "official Sage/modern golden",
+      "dual sm86/sm89 canonical quality/performance",
+      "full-model CFG1/2 graph",
+      "official VAE fixtures",
+      "Windows/MSVC/UTF8 runtime",
+      "ref/vision/prefix/video encode/LoRA integration",
+      "new native human approval"
+    ],
+    "full_request_racecheck": "NOT COMPLETED; historical exit9; focused kernel coverage is distinct",
+    "block49": {
+      "status": "FAIL, approved deferral remains",
+      "scope": "Old custom raw/row/LSE bars; not erased by passing component VAE/TE metrics",
+      "source": "phase-3a-report.md",
+      "sparse_sample_rows": 17,
+      "sparse_relative_l2_percent_step0": 2.749,
+      "sparse_relative_l2_percent_step7": 19.534,
+      "sampling_is_not_full_row_gate": true
+    },
+    "owner_full_native_audiovisual_approval": "PENDING; prior3B.1 approval and design-C approval do not replace it",
+    "modern_spills": "Historical FAIL both revisions,hot17,cold18,no added records; not erased by narrower fork required hardware scope"
+  },
+  "acceptance": {
+    "pure_architectural_refactor": "SameV100,models,fixture,knots,noise,cache,precision,graph,residency: bit-exact generated arrays and compatible recorded media hashes; explain container/codec-version change separately.",
+    "existing_test_sources": [
+      "native/tests/volta/a16.cpp",
+      "native/tests/volta/component_oracle.h",
+      "native/tests/volta/integration_oracle.h",
+      "native/tests/volta/text.cpp",
+      "native/tests/volta/trajectory_api.cpp",
+      "native/tests/volta/pipeline.cpp"
+    ],
+    "frozen_tolerances": {
+      "a16_normal_relative_l2_max": 0.004,
+      "attention_global_relative_l2_max_or_nearzero": 0.004,
+      "attention_nearzero_absolute_max": 1e-06,
+      "text_two_layer_synthetic_relative_l2_strictly_less_than": 0.003,
+      "integration_oracle_default_relative_error": 0.0001
+    },
+    "tolerances_scope": "Retain all per-row/absolute/wide-range/strict diagnostic conditions in actual tests; these scalar summaries do not replace the complete assertions or full-component baselines.",
+    "numeric_changes": "Independent FP64/FP32 reference and per-component approval before optimization; never loosen current tests to pass.",
+    "performance": "Apples-to-apples repeated runs,stage breakdown+variance; one historical pair does not fix a universal regression percentage.",
+    "memory": "32GiB target; measure process and device peaks separately,hostRSS/swap/writes/leaks; preserve no-leak and cancel/retry invariants.",
+    "required_hardware": "TeslaV100SM70; modern optional source compatibility asAGENTS",
+    "functional_completion": "3B.3-7",
+    "architectural_completion": "3B.3-8",
+    "overall_requires_both": true
+  },
+  "unconfirmed": [
+    "No current-commit GPU run/build/new media/model full-file checksum in3B.3-1",
+    "Exact historical binary hash per individual quality component not fully assigned",
+    "Tokenizer/ffmpeg exact payload hashes and measured clock/power trace for matched pair not fully consolidated here",
+    "Native LCM8 Dense one-reference-image Ref2VA quality/performance/memory not yet established",
+    "Owner full native audiovisual approval remains pending",
+    "Block49/official oracle/full-model graph and other archived not-run gates remain recorded"
+  ],
+  "sources": {
+    "pr1-api-migration-report.md": {
+      "repository": "maestro-mu/tela-volta",
+      "commit": "e17d5b3a811f12083a70fa0b858fef33de36a622",
+      "path": "docs/volta/pr1-api-migration-report.md",
+      "git_blob": "a000437916fb0657cf7b7280344d9e48228e1542",
+      "sha256": "b116ae4b54c52bd9600da92b967ed82c4208e6b000c9b83d72e8d18bb981470d",
+      "bytes": 12802,
+      "url": "https://github.com/maestro-mu/tela-volta/blob/e17d5b3a811f12083a70fa0b858fef33de36a622/docs/volta/pr1-api-migration-report.md"
+    },
+    "pr1-evidence-en.md": {
+      "repository": "maestro-mu/tela-volta",
+      "commit": "e17d5b3a811f12083a70fa0b858fef33de36a622",
+      "path": "docs/volta/pr1-evidence-en.md",
+      "git_blob": "3c92a159913892170604323db956ab5c2b14fa4b",
+      "sha256": "fbf0a78aedb728119dab7d60692457c75a6c4be80b6b4e5bc23f6ae709315f5f",
+      "bytes": 13033,
+      "url": "https://github.com/maestro-mu/tela-volta/blob/e17d5b3a811f12083a70fa0b858fef33de36a622/docs/volta/pr1-evidence-en.md"
+    },
+    "pr1-api-migration-results/matched-pair.json": {
+      "repository": "maestro-mu/tela-volta",
+      "commit": "e17d5b3a811f12083a70fa0b858fef33de36a622",
+      "path": "docs/volta/pr1-api-migration-results/matched-pair.json",
+      "git_blob": "36848d6e923cf16602d1134f1ecb22cb8449cc16",
+      "sha256": "95a05a9c6feb3a491b7928d7234f5a7c33543ed5d3e954b5540b4b46092d10cd",
+      "bytes": 29431,
+      "url": "https://github.com/maestro-mu/tela-volta/blob/e17d5b3a811f12083a70fa0b858fef33de36a622/docs/volta/pr1-api-migration-results/matched-pair.json"
+    },
+    "pr1-api-migration-results/media-comparison.json": {
+      "repository": "maestro-mu/tela-volta",
+      "commit": "e17d5b3a811f12083a70fa0b858fef33de36a622",
+      "path": "docs/volta/pr1-api-migration-results/media-comparison.json",
+      "git_blob": "837feb614f5d7e992788688d0e90fc087615a96d",
+      "sha256": "05bfcfa199a9aeaee64cfb9909f3713abb8bd55c497025a69c129974522b778d",
+      "bytes": 25539,
+      "url": "https://github.com/maestro-mu/tela-volta/blob/e17d5b3a811f12083a70fa0b858fef33de36a622/docs/volta/pr1-api-migration-results/media-comparison.json"
+    },
+    "pr1-api-migration-results/model-identity.json": {
+      "repository": "maestro-mu/tela-volta",
+      "commit": "e17d5b3a811f12083a70fa0b858fef33de36a622",
+      "path": "docs/volta/pr1-api-migration-results/model-identity.json",
+      "git_blob": "a38fa2c0579b705338ddda93a1acf7a95a1f8353",
+      "sha256": "eeaf284f9176339c57b67ae885602747faf4d437af883300ccbc7196b387c799",
+      "bytes": 698,
+      "url": "https://github.com/maestro-mu/tela-volta/blob/e17d5b3a811f12083a70fa0b858fef33de36a622/docs/volta/pr1-api-migration-results/model-identity.json"
+    },
+    "pr1-api-migration-results/final-source-identity.json": {
+      "repository": "maestro-mu/tela-volta",
+      "commit": "e17d5b3a811f12083a70fa0b858fef33de36a622",
+      "path": "docs/volta/pr1-api-migration-results/final-source-identity.json",
+      "git_blob": "5d19353d5a20920ad3102df1abd37691c85df532",
+      "sha256": "9840623b677679bf7f79e9ddb500967cb64113c3362043d813a1d1f1b948fc90",
+      "bytes": 42296,
+      "url": "https://github.com/maestro-mu/tela-volta/blob/e17d5b3a811f12083a70fa0b858fef33de36a622/docs/volta/pr1-api-migration-results/final-source-identity.json"
+    },
+    "pr1-api-migration-results/dependency-identity.json": {
+      "repository": "maestro-mu/tela-volta",
+      "commit": "e17d5b3a811f12083a70fa0b858fef33de36a622",
+      "path": "docs/volta/pr1-api-migration-results/dependency-identity.json",
+      "git_blob": "70dbeb446eb291285cb5ddf66cfc118a8c4c2b5b",
+      "sha256": "41c0f60f1fc039177cc72a1bf697c7f244145ca0274b20104c1580d5700aeb22",
+      "bytes": 202,
+      "url": "https://github.com/maestro-mu/tela-volta/blob/e17d5b3a811f12083a70fa0b858fef33de36a622/docs/volta/pr1-api-migration-results/dependency-identity.json"
+    },
+    "pr1-api-migration-results/commands.json": {
+      "repository": "maestro-mu/tela-volta",
+      "commit": "e17d5b3a811f12083a70fa0b858fef33de36a622",
+      "path": "docs/volta/pr1-api-migration-results/commands.json",
+      "git_blob": "f036e6ae8077b77625ea354ae948c3dd6667e5f5",
+      "sha256": "e78cfe29642a2bb804f93aeb31ea0ddb0887717804d2ec41f9fb8dc268df91d0",
+      "bytes": 73781,
+      "url": "https://github.com/maestro-mu/tela-volta/blob/e17d5b3a811f12083a70fa0b858fef33de36a622/docs/volta/pr1-api-migration-results/commands.json"
+    },
+    "pr1-api-migration-results/carryforward.json": {
+      "repository": "maestro-mu/tela-volta",
+      "commit": "e17d5b3a811f12083a70fa0b858fef33de36a622",
+      "path": "docs/volta/pr1-api-migration-results/carryforward.json",
+      "git_blob": "7accf39cfb134150e3350bfd832902c769655a01",
+      "sha256": "da1c0aeac42d8397cdb8145ea385e1528f5f2a8eb475100dc6a206bf28df94a9",
+      "bytes": 34311,
+      "url": "https://github.com/maestro-mu/tela-volta/blob/e17d5b3a811f12083a70fa0b858fef33de36a622/docs/volta/pr1-api-migration-results/carryforward.json"
+    },
+    "pr1-api-migration-results/verification.json": {
+      "repository": "maestro-mu/tela-volta",
+      "commit": "e17d5b3a811f12083a70fa0b858fef33de36a622",
+      "path": "docs/volta/pr1-api-migration-results/verification.json",
+      "git_blob": "0a9b6ced20eaf74aa570105221affc8ac162ce2f",
+      "sha256": "22572f72b298a0b575d6d7b0a5e361afdb3ec07aae1d67a8b06b387e9d7ff0d1",
+      "bytes": 4458,
+      "url": "https://github.com/maestro-mu/tela-volta/blob/e17d5b3a811f12083a70fa0b858fef33de36a622/docs/volta/pr1-api-migration-results/verification.json"
+    },
+    "pr1-final-sync-results/carryforward.json": {
+      "repository": "maestro-mu/tela-volta",
+      "commit": "e17d5b3a811f12083a70fa0b858fef33de36a622",
+      "path": "docs/volta/pr1-final-sync-results/carryforward.json",
+      "git_blob": "f07e2dfcc70639a95e571cd49ac7fa300edf1681",
+      "sha256": "6df83e79d706121383ba0251e9a056aaec933fa012a4b122794be4b07b51d594",
+      "bytes": 12324,
+      "url": "https://github.com/maestro-mu/tela-volta/blob/e17d5b3a811f12083a70fa0b858fef33de36a622/docs/volta/pr1-final-sync-results/carryforward.json"
+    },
+    "pr1-final-sync-results/verification.json": {
+      "repository": "maestro-mu/tela-volta",
+      "commit": "e17d5b3a811f12083a70fa0b858fef33de36a622",
+      "path": "docs/volta/pr1-final-sync-results/verification.json",
+      "git_blob": "a5e71f07eed52c7f4097fabbc177486fa9efc3bd",
+      "sha256": "b9317e1958b783ffa7e301e866770388f1fe0616377d6ed9392be3d5255198f2",
+      "bytes": 42057,
+      "url": "https://github.com/maestro-mu/tela-volta/blob/e17d5b3a811f12083a70fa0b858fef33de36a622/docs/volta/pr1-final-sync-results/verification.json"
+    },
+    "pr1-results/verification.json": {
+      "repository": "maestro-mu/tela-volta",
+      "commit": "e17d5b3a811f12083a70fa0b858fef33de36a622",
+      "path": "docs/volta/pr1-results/verification.json",
+      "git_blob": "ebe2555f69db799551a3c66480b195ee778c6847",
+      "sha256": "06a884226a336e687f68a601b6895c8f299a4fd23a9286ac2b6619c604646c82",
+      "bytes": 43355,
+      "url": "https://github.com/maestro-mu/tela-volta/blob/e17d5b3a811f12083a70fa0b858fef33de36a622/docs/volta/pr1-results/verification.json"
+    },
+    "phase-3b.2-report.md": {
+      "repository": "maestro-mu/tela-volta",
+      "commit": "e17d5b3a811f12083a70fa0b858fef33de36a622",
+      "path": "docs/volta/phase-3b.2-report.md",
+      "git_blob": "8d9adfde1b49e12d5bde1be52ab7f2375ba4d454",
+      "sha256": "b6562ffc1f1f76243e8519b638e3abb0c3bfe7f693c1b8bb53b730bc46e96226",
+      "bytes": 16545,
+      "url": "https://github.com/maestro-mu/tela-volta/blob/e17d5b3a811f12083a70fa0b858fef33de36a622/docs/volta/phase-3b.2-report.md"
+    },
+    "benchmarks/phase-3b.2-identity.json": {
+      "repository": "maestro-mu/tela-volta",
+      "commit": "e17d5b3a811f12083a70fa0b858fef33de36a622",
+      "path": "docs/volta/benchmarks/phase-3b.2-identity.json",
+      "git_blob": "d88a057b1e643fbe68fc45ef68efcabc4b3dd6d3",
+      "sha256": "551abd8cbe72d02c57b8c4e2d8baeace56e764295033fa1fb93f68e9010b6cdf",
+      "bytes": 25080,
+      "url": "https://github.com/maestro-mu/tela-volta/blob/e17d5b3a811f12083a70fa0b858fef33de36a622/docs/volta/benchmarks/phase-3b.2-identity.json"
+    },
+    "benchmarks/phase-3b.2-performance.json": {
+      "repository": "maestro-mu/tela-volta",
+      "commit": "e17d5b3a811f12083a70fa0b858fef33de36a622",
+      "path": "docs/volta/benchmarks/phase-3b.2-performance.json",
+      "git_blob": "3b0701a8db1d386b5ff9423220232c5582d446f1",
+      "sha256": "fcda8853a4395dda0ff221a85e73a1557f4437b27318957e3725c3e6b1571b3a",
+      "bytes": 18701,
+      "url": "https://github.com/maestro-mu/tela-volta/blob/e17d5b3a811f12083a70fa0b858fef33de36a622/docs/volta/benchmarks/phase-3b.2-performance.json"
+    },
+    "benchmarks/phase-3b.2-quality.json": {
+      "repository": "maestro-mu/tela-volta",
+      "commit": "e17d5b3a811f12083a70fa0b858fef33de36a622",
+      "path": "docs/volta/benchmarks/phase-3b.2-quality.json",
+      "git_blob": "74edb062aa36f9142f014bbcce0b71b8406fe9d6",
+      "sha256": "cef97e350346e3720e61c8226fc5994a57f46942a98f88c93820bd728835f2e2",
+      "bytes": 75046,
+      "url": "https://github.com/maestro-mu/tela-volta/blob/e17d5b3a811f12083a70fa0b858fef33de36a622/docs/volta/benchmarks/phase-3b.2-quality.json"
+    },
+    "benchmarks/phase-3b.2-media.json": {
+      "repository": "maestro-mu/tela-volta",
+      "commit": "e17d5b3a811f12083a70fa0b858fef33de36a622",
+      "path": "docs/volta/benchmarks/phase-3b.2-media.json",
+      "git_blob": "bad2d9e21893549d2068a694f6bd54e4a1ae94a2",
+      "sha256": "0d71243d841a9f67668a97a774ceffc5be7a14b57937c57a527b116826c49529",
+      "bytes": 9710,
+      "url": "https://github.com/maestro-mu/tela-volta/blob/e17d5b3a811f12083a70fa0b858fef33de36a622/docs/volta/benchmarks/phase-3b.2-media.json"
+    },
+    "benchmarks/phase-3b.2-verification.json": {
+      "repository": "maestro-mu/tela-volta",
+      "commit": "e17d5b3a811f12083a70fa0b858fef33de36a622",
+      "path": "docs/volta/benchmarks/phase-3b.2-verification.json",
+      "git_blob": "6b8f87224114ea2255e24d9ad8b58bdeb9880bd5",
+      "sha256": "c5178a4a3334d1bb0f1dcfe6accb59fae2cd799e9cfe0dec493d3c30f9f645c3",
+      "bytes": 45557,
+      "url": "https://github.com/maestro-mu/tela-volta/blob/e17d5b3a811f12083a70fa0b858fef33de36a622/docs/volta/benchmarks/phase-3b.2-verification.json"
+    },
+    "phase3b2_archive_identity": {
+      "repository": "maestro-mu/tela-volta",
+      "commit": "38a2566ca4577f383fe3019eaaa85592d1e5df2f",
+      "path": "docs/volta/benchmarks/phase-3b.2-identity.json",
+      "git_blob": "d88a057b1e643fbe68fc45ef68efcabc4b3dd6d3",
+      "sha256": "551abd8cbe72d02c57b8c4e2d8baeace56e764295033fa1fb93f68e9010b6cdf",
+      "bytes": 25080,
+      "url": "https://github.com/maestro-mu/tela-volta/blob/38a2566ca4577f383fe3019eaaa85592d1e5df2f/docs/volta/benchmarks/phase-3b.2-identity.json"
+    },
+    "phase-3a-report.md": {
+      "repository": "maestro-mu/tela-volta",
+      "commit": "e17d5b3a811f12083a70fa0b858fef33de36a622",
+      "path": "docs/volta/phase-3a-report.md",
+      "git_blob": "7ef3cdff270c2bcc26554666134e2bd2945a86f3",
+      "sha256": "f5a60a5c7a0983453add292aab214b2f88471c349231818fa0c4cfc84b7396c7",
+      "bytes": 22134,
+      "url": "https://github.com/maestro-mu/tela-volta/blob/e17d5b3a811f12083a70fa0b858fef33de36a622/docs/volta/phase-3a-report.md"
+    }
+  }
+}
