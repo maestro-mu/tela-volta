@@ -125,7 +125,7 @@ void run(bool coded) {
   text_encoder::Fp32Encoder encoder(path,0);
   const auto actual=encoder.encode(tokens,stream);
   double error=0,square=0,maximum=0;
-  for (std::size_t i=0;i<state.size();++i) { const double diff=actual[i]-state[i]; error+=diff*diff;square+=state[i]*state[i];maximum=std::max(maximum,std::abs(diff)); }
+  for (std::size_t i=0;i<state.size();++i) { const double diff=actual.fp32()[i]-state[i]; error+=diff*diff;square+=state[i]*state[i];maximum=std::max(maximum,std::abs(diff)); }
   check::require(std::isfinite(error) && std::sqrt(error/square)<0.003,"all-output two-layer FP64 TE oracle (A16/half attention boundaries)");
   encoder.release_gpu();
   check::require(encoder.encode(tokens,stream)==actual,"TE release and reload exact");

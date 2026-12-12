@@ -35,7 +35,7 @@ inline constexpr bool window_scope_includes(std::uint64_t mask, int wi) noexcept
 }
 
 struct Prompt {
-  std::vector<__nv_bfloat16> states;
+  TextStates states;
   std::vector<std::uint8_t> tags;
   std::vector<std::uint8_t> keep;
 
@@ -355,5 +355,6 @@ void splice_audio_window(std::vector<float>& decoded_stereo, int decoded_rate, c
                          int src_cut_samples, AudioWindow window);
 
 model::Request pack(const Encoded& encoded, const tela_inputs& inputs, const PackSettings& settings);
+model::Request pack(Encoded&& encoded, const tela_inputs& inputs, const PackSettings& settings);
 
 }

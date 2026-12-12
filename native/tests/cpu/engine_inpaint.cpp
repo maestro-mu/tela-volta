@@ -44,7 +44,7 @@ void test_latent_canvas() {
   cm.frames = {255};
   Encoded enc;
   enc.prompt.tags = {1};
-  enc.prompt.states.resize(model::text_dim);
+  enc.prompt.states = TextStates(std::vector<__nv_bfloat16>(model::text_dim), 1, model::text_dim);
   struct Case { Dtype dtype; int t, frames, requested; bool explicit_size; };
   for (const Case c : {Case{Dtype::f32, 7, 22, 0, false}, Case{Dtype::f16, 7, 22, 6, true},
                        Case{Dtype::bf16, 2, 5, 0, false}, Case{Dtype::f32, 1, 1, 0, false},
@@ -374,7 +374,7 @@ void test_facefix_crop_and_compositing() {
 void test_pack_and_modulation_invariants() {
   Encoded enc;
   enc.prompt.tags = {1, 1, 1, 1};
-  enc.prompt.states.assign(4 * model::text_dim, __nv_bfloat16{});
+  enc.prompt.states = TextStates(std::vector<__nv_bfloat16>(4 * model::text_dim, __nv_bfloat16{}), 4, model::text_dim);
   const int t = 7, lh = 8, lw = 8;
   const std::size_t vf = std::size_t(model::latent_channels) * t * lh * lw;
   enc.canvas.t = t, enc.canvas.h = lh, enc.canvas.w = lw;
@@ -429,7 +429,7 @@ void test_pack_and_modulation_invariants() {
   check::require(dd_mod.timesteps.size() <= 4, "diff diffusion bounds timesteps to binary active/pin");
 
   const auto window_layout=[&](int frames,int audio_t) {
-    const int text=int(req.text.size()/model::text_dim), audio_rows=audio_t*model::audio_streams;
+    const int text=req.text.rows(), audio_rows=audio_t*model::audio_streams;
     std::vector<layout::Segment> segs{{0,text,layout::Kind::text}};
     if (audio_rows) segs.push_back({text,text+audio_rows,layout::Kind::audio});
     const int video_begin=text+audio_rows, video_rows=frames*(lh/2)*(lw/2);
@@ -518,7 +518,7 @@ void test_pack_and_modulation_invariants() {
       w.layout = layout::regroup(segs, std::vector<double>(std::size_t(row) * 3, 0.0),
                                  std::vector<std::uint8_t>(std::size_t(text_n), 1));
       w.video_len = 7;
-      if (!use_base) w.text.assign(std::size_t(text_n) * model::text_dim, __nv_bfloat16{});
+      if (!use_base) w.text = TextStates(std::vector<__nv_bfloat16>(std::size_t(text_n) * model::text_dim, __nv_bfloat16{}), text_n, model::text_dim);
       w.cond_video.assign(std::size_t(cond_n) * model::video_in, 0.f);
       return w;
     };

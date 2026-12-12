@@ -343,7 +343,7 @@ void test_resolve_options_and_pack(const fs::path& dir) {
 
   engine::Encoded e_sheet;
   e_sheet.prompt.tags.assign(16, 1);
-  e_sheet.prompt.states.resize(16ull * model::text_dim);
+  e_sheet.prompt.states = TextStates(std::vector<__nv_bfloat16>(16ull * model::text_dim), 16, model::text_dim);
   e_sheet.sheets = {{img.latent, 16, 16, {}}};
 
   engine::Encoded e_rm;

@@ -65,7 +65,7 @@ struct PackCase {
 
   PackCase() {
     e.prompt.tags.assign(10, 1);
-    e.prompt.states.resize(10 * model::text_dim);
+    e.prompt.states = TextStates(std::vector<__nv_bfloat16>(10 * model::text_dim), 10, model::text_dim);
     in.guide_frames = 22;
     in.guide_width = 64;
     in.guide_height = 64;
@@ -189,12 +189,14 @@ void test_sparse_pack_and_spark() {
 Prompt drop_rows(const Prompt& full, std::span<const std::uint8_t> keep) {
   Prompt out;
   out.keep.assign(keep.begin(), keep.end());
+  std::vector<__nv_bfloat16> states;
   for (std::size_t i = 0; i < keep.size(); ++i) {
     if (!keep[i]) continue;
     out.tags.push_back(full.tags[i]);
-    out.states.insert(out.states.end(), full.states.begin() + i * model::text_dim,
-                      full.states.begin() + (i + 1) * model::text_dim);
+    states.insert(states.end(), full.states.bf16().begin() + i * model::text_dim,
+                      full.states.bf16().begin() + (i + 1) * model::text_dim);
   }
+  out.states = TextStates(std::move(states), int(out.tags.size()), model::text_dim);
   return out;
 }
 
@@ -284,7 +286,7 @@ void test_vlm_drop_positions() {
 
   Prompt neg_full;
   neg_full.tags.assign(6, 1);
-  neg_full.states.resize(6 * model::text_dim);
+  neg_full.states = TextStates(std::vector<__nv_bfloat16>(6 * model::text_dim), 6, model::text_dim);
   const std::vector<std::uint8_t> neg_keep = {1, 0, 1, 1, 0, 1};
   tela_inputs cfg_in = c.in;
   cfg_in.cfg_scale = 2.f;
@@ -424,7 +426,7 @@ void test_pcrg_three_tier() {
 
   Encoded enc;
   enc.prompt.tags.assign(16, 1);
-  enc.prompt.states.resize(16 * model::text_dim);
+  enc.prompt.states = TextStates(std::vector<__nv_bfloat16>(16 * model::text_dim), 16, model::text_dim);
   enc.sheet.h = lh; enc.sheet.w = lw; enc.sheet.latent.assign(std::size_t(24) * lh * lw, 0.1f);
   Guide g0;
   g0.t = lt; g0.h = lh; g0.w = lw; g0.latent = lat;

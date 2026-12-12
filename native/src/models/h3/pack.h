@@ -37,7 +37,7 @@ struct PackedWindow {
   layout::Layout layout;
   std::vector<float> cond_video;
   std::vector<float> cond_audio;
-  std::vector<__nv_bfloat16> text;
+  TextStates text;
 };
 
 struct WindowPackContext {

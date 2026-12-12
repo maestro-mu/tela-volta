@@ -55,8 +55,9 @@ model::Request make_small_control_request() {
   std::mt19937 rng(42);
   std::normal_distribution<float> dist(0.f, 0.5f);
 
-  req.text.resize(std::size_t(text_rows) * model::text_dim);
-  for (__nv_bfloat16& v : req.text) v = __float2bfloat16(dist(rng));
+  auto states = std::vector<__nv_bfloat16>(std::size_t(text_rows) * model::text_dim);
+  for (__nv_bfloat16& v : states) v = __float2bfloat16(dist(rng));
+  req.text = TextStates(std::move(states), text_rows, model::text_dim);
 
   const std::size_t vf = std::size_t(model::latent_channels) * vt * vh * vw;
   const std::size_t af = std::size_t(model::audio_in) * model::audio_streams * audio_t;

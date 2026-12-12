@@ -46,7 +46,7 @@ struct ContextWindow {
   int audio_begin = 0, audio_len = 0;
   std::vector<float> video_weights;
   std::vector<float> audio_weights;
-  std::vector<__nv_bfloat16> text;
+  TextStates text;
   PinSpan pin_video;
   PinSpan pin_audio;
 };

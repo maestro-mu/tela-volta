@@ -53,7 +53,7 @@ struct RowStats {
   double median = 0, p99 = 0, ex_all = 0, ex_vision = 0;
 };
 
-RowStats row_stats(const std::vector<__nv_bfloat16>& got, const std::vector<float>& want,
+RowStats row_stats(std::span<const __nv_bfloat16> got, const std::vector<float>& want,
                    const std::vector<std::uint8_t>& is_vision, int width, const std::string& case_name) {
   std::vector<double> per_row;
   per_row.reserve(is_vision.size());
@@ -103,9 +103,9 @@ void run_case(const char* name, Encoder& encoder, cudaStream_t stream) {
   const auto is_vision = check::read<std::uint8_t>(dump, "lm.visual_pos_mask");
   const Safetensors oracle(check::data(std::string("R3-TE/oracle/") + name + ".safetensors"));
   const auto want = check::read<float>(oracle, "final.oracle");
-  const auto ours = te_test::rel_l2(got.states, want, is_vision, hidden);
-  const auto stats = row_stats(got.states, want, is_vision, hidden, name);
-  const auto vs_ref = te_test::rel_l2(got.states, check::read<__nv_bfloat16>(dump, "Prompt.states"), is_vision, hidden);
+  const auto ours = te_test::rel_l2(got.states.bf16(), want, is_vision, hidden);
+  const auto stats = row_stats(got.states.bf16(), want, is_vision, hidden, name);
+  const auto vs_ref = te_test::rel_l2(got.states.bf16(), check::read<__nv_bfloat16>(dump, "Prompt.states"), is_vision, hidden);
   const double ref_all = te_test::bar(name, "final", "all");
   const double ref_text = te_test::bar(name, "final", "text");
   std::printf("%s final: ours to oracle %.4e (vision %.4e, text %.4e) | row_median %.4e row_p99 %.4e | ref %.4e (text %.4e) | ours to ref %.4e\n",
@@ -123,11 +123,11 @@ void run_case(const char* name, Encoder& encoder, cudaStream_t stream) {
   const Clip pair[] = {a, b};
   const Batch batch = model::prompt_format::encode(encoder, sheet, pair, std::nullopt, stream);
   check::require(batch.prompts[0].states.size() == got.states.size() &&
-                     std::memcmp(batch.prompts[0].states.data(), got.states.data(), got.states.size() * 2) == 0,
+                     batch.prompts[0].states == got.states,
                  std::string(name) + ": clip A differs between alone and in a batch");
   const Batch cached = model::prompt_format::encode(encoder, sheet, std::span(&b, 1), batch.prefix, stream);
   check::require(cached.prompts[0].states.size() == batch.prompts[1].states.size() &&
-                     std::memcmp(cached.prompts[0].states.data(), batch.prompts[1].states.data(), cached.prompts[0].states.size() * 2) == 0,
+                     cached.prompts[0].states == batch.prompts[1].states,
                  std::string(name) + ": clip B differs between a fresh and a cached prefix");
   std::printf("%s batch: clip A bit-identical alone and first of 2; clip B bit-identical with a cached prefix\n", name);
 

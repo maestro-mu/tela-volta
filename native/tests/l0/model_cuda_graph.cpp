@@ -318,8 +318,9 @@ Request make_request(int text_rows, int video_t, int video_h, int video_w, int a
   Request req;
   req.layout = make_layout(text_rows, video_t, video_h, video_w, audio_t, ref_rows);
   std::uint32_t s = 77777u;
-  req.text.resize(std::size_t(text_rows) * text_dim);
-  for (auto& v : req.text) v = __float2bfloat16_rn(det_val(s, 0.2f));
+  auto states = std::vector<__nv_bfloat16>(std::size_t(text_rows) * text_dim);
+  for (auto& v : states) v = __float2bfloat16_rn(det_val(s, 0.2f));
+  req.text = TextStates(std::move(states), text_rows, text_dim);
   req.video_t = video_t;
   req.video_h = video_h;
   req.video_w = video_w;
@@ -353,8 +354,9 @@ Request make_request(int text_rows, int video_t, int video_h, int video_w, int a
     const int ut = uncond_text_rows > 0 ? uncond_text_rows : text_rows;
     req.cfg_scale = cfg_scale;
     req.layout_uncond = make_layout(ut, video_t, video_h, video_w, audio_t, ref_rows);
-    req.text_uncond.resize(std::size_t(ut) * text_dim);
-    for (auto& v : req.text_uncond) v = __float2bfloat16_rn(det_val(s, 0.2f));
+    auto uncond = std::vector<__nv_bfloat16>(std::size_t(ut) * text_dim);
+    for (auto& v : uncond) v = __float2bfloat16_rn(det_val(s, 0.2f));
+    req.text_uncond = TextStates(std::move(uncond), ut, text_dim);
   }
   return req;
 }

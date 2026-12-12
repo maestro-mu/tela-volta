@@ -105,7 +105,7 @@ int main() {
 
       engine::Encoded fl_base;
       fl_base.prompt.tags.assign(k_text, 1);
-      fl_base.prompt.states.resize(std::size_t(k_text) * model::text_dim);
+      fl_base.prompt.states = TextStates(std::vector<__nv_bfloat16>(std::size_t(k_text) * model::text_dim), k_text, model::text_dim);
 
       constexpr std::array<double, 3> p_c0_first = {40.0, -2.475208614068027, 2.1435935394489807};
       constexpr std::array<double, 3> p_c0_second = {40.0, -2.475208614068027, 3.298294077828232};
@@ -166,7 +166,7 @@ int main() {
 
       engine::Prompt neg_p;
       neg_p.tags.assign(25, 1);
-      neg_p.states.resize(std::size_t(25) * model::text_dim);
+      neg_p.states = TextStates(std::vector<__nv_bfloat16>(std::size_t(25) * model::text_dim), 25, model::text_dim);
       const layout::Layout uncond = engine::build_uncond_layout(r_both.layout, neg_p);
       check::require(uncond.rows == 18716 - 40 + 25 && uncond.segments.size() == 5 &&
                          uncond.segments[1].kind == Kind::cond && uncond.segments[2].kind == Kind::cond,
@@ -223,7 +223,7 @@ int main() {
 
         engine::Encoded rm_e;
         rm_e.prompt.tags.assign(30, 1);
-        rm_e.prompt.states.assign(std::size_t(30) * model::text_dim, __nv_bfloat16(0.f));
+        rm_e.prompt.states = TextStates(std::vector<__nv_bfloat16>(std::size_t(30) * model::text_dim, __nv_bfloat16(0.f)), 30, model::text_dim);
         rm_e.guides = {{std::vector<float>(std::size_t(24) * rg.video_t * 30 * 52, 0.1f), rg.video_t, 30, 52, {}, {}}};
         rm_e.sheets = {
             {std::vector<float>(std::size_t(24) * 30 * 46, 0.2f), 30, 46, {}},
@@ -258,7 +258,7 @@ int main() {
             {45, std::vector<float>(std::size_t(24) * 30 * 52, 0.5f), 1, 30, 52},
         };
         rm_e.prompt_neg.tags.assign(10, 1);
-        rm_e.prompt_neg.states.assign(std::size_t(10) * model::text_dim, __nv_bfloat16(0.f));
+        rm_e.prompt_neg.states = TextStates(std::vector<__nv_bfloat16>(std::size_t(10) * model::text_dim, __nv_bfloat16(0.f)), 10, model::text_dim);
         tela_inputs rm_cfg = rm_in;
         rm_cfg.cfg_scale = 2.0f;
         const model::Request r_pin = engine::pack(rm_e, rm_cfg, rm_s);
@@ -437,7 +437,7 @@ int main() {
       const int g0_h = g_sg.guides[0].height / 16, g0_w = g_sg.guides[0].width / 16;
       const std::size_t sh0_f = cond_f(1, sh0_h, sh0_w), g0_f = cond_f(22, g0_h, g0_w);
       engine::Encoded enc;
-      enc.prompt.tags.assign(24, 1), enc.prompt.states.assign(std::size_t(24) * model::text_dim, __nv_bfloat16{});
+      enc.prompt.tags.assign(24, 1), enc.prompt.states = TextStates(std::vector<__nv_bfloat16>(std::size_t(24) * model::text_dim, __nv_bfloat16{}), 24, model::text_dim);
       enc.sheets = {{make_lat(1, sh0_h, sh0_w, 0.1f), sh0_h, sh0_w}};
       enc.guides = {{make_lat(22, g0_h, g0_w, 0.2f), 22, g0_h, g0_w}};
       enc.sound.guide_refs = {make_aud(g_sg.guides[0].audio.reference_t, 0.15f)};
@@ -465,7 +465,7 @@ int main() {
       enc_mv.sound.guide_refs.push_back(make_aud(g_mv.guides[1].audio.reference_t, 0.35f));
 
       engine::Prompt p_long;
-      p_long.tags.assign(36, 1), p_long.states.assign(std::size_t(36) * model::text_dim, __nv_bfloat16{});
+      p_long.tags.assign(36, 1), p_long.states = TextStates(std::vector<__nv_bfloat16>(std::size_t(36) * model::text_dim, __nv_bfloat16{}), 36, model::text_dim);
       const std::array<engine::Prompt, 2> wps = {enc_mv.prompt, p_long};
       const auto wc_mvs = engine::pack_windows(enc_mv, in_mv, ws, wp2, false, wps);
       check::require(wc_mvs.windows[0].cond_video.size() == sh0_f + g0_f &&
@@ -529,7 +529,7 @@ int main() {
 
       const engine::Geometry g1 = engine::geometry(in_a, ma_s);
       engine::Encoded enc;
-      enc.prompt.tags.assign(16, 1), enc.prompt.states.assign(16 * model::text_dim, __nv_bfloat16(0.f));
+      enc.prompt.tags.assign(16, 1), enc.prompt.states = TextStates(std::vector<__nv_bfloat16>(16 * model::text_dim, __nv_bfloat16(0.f)), 16, model::text_dim);
       enc.sheets = {{std::vector<float>(24 * 8 * 8, 0.1f), 8, 8}};
       enc.sound.standalone_refs = {{std::vector<float>(64 * g1.standalone_audios[0].reference_t, 0.11f), g1.standalone_audios[0].reference_t}};
       const model::Request r1 = engine::pack(enc, in_a, ma_s);
@@ -623,7 +623,7 @@ int main() {
     const engine::Geometry base_g = engine::geometry(inputs, settings);
     engine::Encoded encoded;
     encoded.prompt.tags.assign(40, 1);
-    encoded.prompt.states.resize(std::size_t(40) * model::text_dim, __nv_bfloat16(0.125f));
+    encoded.prompt.states = TextStates(std::vector<__nv_bfloat16>(std::size_t(40) * model::text_dim, __nv_bfloat16(0.125f)), 40, model::text_dim);
     const int base_sh = base_g.sheet_height / 16, base_sw = base_g.sheet_width / 16;
     encoded.sheet = {std::vector<float>(std::size_t(24) * base_sh * base_sw, 0.25f), base_sh, base_sw};
     const int base_gt = engine::latent_frames(base_g.guides[0].frames);
@@ -654,7 +654,7 @@ int main() {
     tela_inputs other = inputs;
     other.seed = 1002;
     const model::Request r2 = engine::pack(encoded, other, settings);
-    check::require(same(r2.layout.positions, r.layout.positions) && same(r2.text, r.text) && same(r2.cond_audio, r.cond_audio), "a new seed changed more than the noise");
+    check::require(same(r2.layout.positions, r.layout.positions) && r2.text == r.text && same(r2.cond_audio, r.cond_audio), "a new seed changed more than the noise");
     check::require(std::abs(check::rel_l2(r2.noise_video, r.noise_video) - std::sqrt(2.0)) < 0.01, "a new seed did not give a new noise");
     const auto written = check::scratch("pack-roundtrip.safetensors");
     engine::request::write(r, written);
@@ -1346,7 +1346,7 @@ int main() {
       check::require(same(rc.layout.positions, ref.layout.positions), "layout: positions differ from the capture's, bit for bit");
       check::require(same(rc.layout.tags, ref.layout.tags) && same(rc.layout.engine_row, ref.layout.engine_row),
                      "layout: tags or engine_row differ");
-      check::require(same(rc.text, ref.text), "text differs");
+      check::require(rc.text == ref.text, "text differs");
       check::require(same(rc.cond_audio, ref.cond_audio), "cond_audio differs from the capture's reference rows");
       const std::vector<float> clean = check::read<float>(captured, "clean_audio");
       const int steps = cap_enc.sound.guide_refs[0].steps, total = ref.audio_t;

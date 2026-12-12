@@ -155,7 +155,19 @@ Request make_window_request(const Request& base, std::span<const ContextWindow> 
     if (any_pin_a && tmpl.pin_audio.empty() && tmpl.audio_len > 1) tmpl.pin_audio = {0, 1};
   }
   Request out = build_window_request(base, tmpl, seq_steps > 0, true);
-  if (out.text.size() < max_text) out.text.resize(max_text, __nv_bfloat16{});
+  if (out.text.size() < max_text) {
+    if (out.text.dtype() == Dtype::bf16) {
+      const auto states = out.text.bf16();
+      std::vector<__nv_bfloat16> padded(states.begin(), states.end());
+      padded.resize(max_text);
+      out.text = TextStates(std::move(padded), int(max_text / text_dim), text_dim);
+    } else {
+      const auto states = out.text.fp32();
+      std::vector<float> padded(states.begin(), states.end());
+      padded.resize(max_text);
+      out.text = TextStates(std::move(padded), int(max_text / text_dim), text_dim);
+    }
+  }
   for (std::size_t i = 0; i < windows.size(); ++i) {
     if (i == best || same_layout_plan(windows[i].layout, out.layout)) continue;
     if (std::none_of(out.extra_layouts.begin(), out.extra_layouts.end(),

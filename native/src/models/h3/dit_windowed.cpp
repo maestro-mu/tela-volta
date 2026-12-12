@@ -259,6 +259,10 @@ void validate_windows(const Model& model, const Request& base, std::span<const C
   int prev_owned_v = 0, prev_owned_a = 0;
   for (std::size_t wi = 0; wi < windows.size(); ++wi) {
     const ContextWindow& w = windows[wi];
+    layout::validate(w.layout);
+    const auto& text = w.text.empty() ? base.text : w.text;
+    if (text.dtype() != Dtype::bf16 || text.features() != text_dim || text.rows() != w.layout.segments.front().end)
+      throw std::runtime_error("sampler: modern window text precision/shape mismatch");
     if (w.video_len != ctx.win_t || w.audio_len != ctx.win_audio_t)
       throw std::runtime_error("sampler: all context windows must have identical video/audio dimensions");
     if (int(w.video_weights.size()) != ctx.win_t || int(w.audio_weights.size()) != ctx.win_audio_t)
@@ -368,13 +372,13 @@ void refine_window_prompts(Model& model, const Request& base, std::span<const Co
   const Buffers& b = model.buffers;
   const auto t0 = std::chrono::steady_clock::now();
   if (!ctx.has_per_win_text) {
-    upload(b.text_states, base.text, stream);
+    upload(b.text_states, base.text.bf16(), stream);
     run_refiner(model, b.text_states, detail::text_rows(base), b.text, stream);
   } else {
     ctx.win_refined_text.resize(windows.size());
     for (std::size_t wi = 0; wi < windows.size(); ++wi) {
       const int t_rows = detail::text_rows(ctx.win_reqs[wi]);
-      upload(b.text_states, ctx.win_reqs[wi].text, stream);
+      upload(b.text_states, ctx.win_reqs[wi].text.bf16(), stream);
       detail::init_text_tables(model, t_rows, stream);
       run_refiner(model, b.text_states, t_rows, b.text, stream);
       ctx.win_refined_text[wi].resize(std::size_t(t_rows) * hidden);

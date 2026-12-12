@@ -377,14 +377,11 @@ void test_h3_prompt_key_and_pack(const fs::path& root) {
 
   engine::Prompt orig;
   const std::size_t rows = 3;
-  orig.tags = {1, 2, 0};
+  orig.tags = {1, 1, 0};
   orig.keep = {1, 0, 1, 1};
-  orig.states.resize(rows * std::size_t(model::text_dim));
-  for (std::size_t i = 0; i < orig.states.size(); ++i) {
-    __nv_bfloat16_raw raw{};
-    raw.x = static_cast<std::uint16_t>((i * 37u + 0x3f80u) & 0xffffu);
-    orig.states[i] = __nv_bfloat16(raw);
-  }
+  std::vector<__nv_bfloat16> states(rows * std::size_t(model::text_dim));
+  for (std::size_t i = 0; i < states.size(); ++i) states[i] = __nv_bfloat16(float(int(i % 257) - 128) / 19.f);
+  orig.states = TextStates(std::move(states), int(rows), model::text_dim);
 
   const BlobStore store(root / "prompts", engine::k_prompt_blob_version);
   const std::vector<std::byte> packed = engine::pack_prompt(orig);
@@ -395,7 +392,7 @@ void test_h3_prompt_key_and_pack(const fs::path& root) {
   require(engine::unpack_prompt(loaded_blob, restored), "stored prompt blob must unpack");
   require(restored.tags == orig.tags && restored.keep == orig.keep, "tags and keep must round-trip bit-exact");
   require(restored.states.size() == orig.states.size() &&
-              std::memcmp(restored.states.data(), orig.states.data(), orig.states.size() * sizeof(__nv_bfloat16)) == 0,
+              restored.states == orig.states,
           "states must round-trip bit-exact");
 
   engine::Prompt bad_out;
@@ -404,13 +401,13 @@ void test_h3_prompt_key_and_pack(const fs::path& root) {
   {
     std::vector<std::byte> bad = packed;
     const std::uint64_t bad_states = orig.states.size() - 1;
-    std::memcpy(bad.data(), &bad_states, 8);
+    std::memcpy(bad.data() + 16, &bad_states, 8);
     require(!engine::unpack_prompt(bad, bad_out), "state_count != tag_bytes * text_dim must be rejected");
   }
   {
     std::vector<std::byte> bad = packed;
     const std::uint64_t overflow_tags = std::numeric_limits<std::uint64_t>::max();
-    std::memcpy(bad.data() + 8, &overflow_tags, 8);
+    std::memcpy(bad.data() + 32, &overflow_tags, 8);
     require(!engine::unpack_prompt(bad, bad_out), "overflow tag_bytes must be rejected");
   }
   {

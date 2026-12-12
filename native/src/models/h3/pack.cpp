@@ -206,7 +206,6 @@ std::span<const Sheet> encoded_sheets(const Encoded& e) {
 
 void set_cfg_fields(model::Request& r, const Encoded& e, float cfg_scale) {
   if (cfg_scale > 1.0f && !e.prompt_neg.states.empty()) {
-    r.text_uncond = e.prompt_neg.states;
     r.layout_uncond = build_uncond_layout(r.layout, e.prompt_neg);
     if (r.layout_no_kf.rows > 0) r.layout_uncond_no_kf = build_uncond_layout(r.layout_no_kf, e.prompt_neg);
     r.cfg_scale = cfg_scale;
@@ -245,7 +244,7 @@ PcrgGuideMasks split_pcrg_guide(const Guide& guide, const Frame& frame) {
 void check_pieces(const Encoded& e, const Geometry& g, AudioMode audio_mode) {
   const auto refuse = [](const std::string& what) { fail("pack: " + what); };
   const std::size_t text_rows = e.prompt.tags.size();
-  if (!text_rows || e.prompt.states.size() != text_rows * model::text_dim)
+  if (!text_rows || std::size_t(e.prompt.states.rows()) != text_rows || e.prompt.states.features() != model::text_dim)
     refuse("the prompt needs one 5120-wide state and one tag per text row");
   const auto grid = [&](const std::string& name, int got_t, int got_h, int got_w, std::size_t floats, int want_t, int want_h, int want_w) {
     if (got_t != want_t || got_h != want_h || got_w != want_w || floats != std::size_t(latent_channels) * got_t * got_h * got_w)
@@ -554,7 +553,6 @@ tela_inputs inputs_with_keyframe_canvas(const tela_inputs& inputs, const Encoded
 void init_request_noise(model::Request& r, const Encoded& e, const Geometry& g, AudioMode eff_audio,
                         const tela_inputs& inputs, const PackSettings& settings, bool allow_cfg) {
   const std::uint64_t seed = inputs.seed;
-  r.text = e.prompt.states;
   r.visual_aug = settings.visual_aug, r.audio_aug = settings.audio_aug;
   r.video_t = g.video_t, r.video_h = g.height / k_latent_pixels, r.video_w = g.width / k_latent_pixels, r.audio_t = g.audio_t;
   const std::size_t video_floats = std::size_t(latent_channels) * r.video_t * r.video_h * r.video_w;
@@ -729,7 +727,7 @@ std::vector<PackedAudio> standalone_audio_views(const PreparedInputs& p) {
 
 }
 
-model::Request pack(const Encoded& e, const tela_inputs& inputs, const PackSettings& settings) {
+static model::Request assemble(const Encoded& e, const tela_inputs& inputs, const PackSettings& settings) {
   const PreparedInputs p = prepare_inputs(e, inputs, settings, "pack");
   const std::vector<PackedRefMod> packed_rms = pack_refmod_views(e.refmods, p.rm_rows);
   const std::vector<PackedSheet> packed_sheets = sheet_views(p);
@@ -773,6 +771,20 @@ model::Request pack(const Encoded& e, const tela_inputs& inputs, const PackSetti
     r.cond_video_no_kf_rows = r.layout.rows - r.layout_no_kf.rows;
   }
   init_request_noise(r, e, p.g, p.eff_audio, inputs, settings, true);
+  return r;
+}
+
+model::Request pack(const Encoded& e, const tela_inputs& inputs, const PackSettings& settings) {
+  auto r = assemble(e, inputs, settings);
+  r.text = e.prompt.states;
+  if (r.cfg_scale > 1.f) r.text_uncond = e.prompt_neg.states;
+  return r;
+}
+
+model::Request pack(Encoded&& e, const tela_inputs& inputs, const PackSettings& settings) {
+  auto r = assemble(e, inputs, settings);
+  r.text = std::move(e.prompt.states);
+  if (r.cfg_scale > 1.f) r.text_uncond = std::move(e.prompt_neg.states);
   return r;
 }
 
@@ -925,7 +937,7 @@ PackedWindow pack_single_window(const PreparedInputs& p, const Encoded& e, std::
       .refmods = refmods, .rope_shift = is_window_rope_global ? win.time_origin : 0.0, .is_remake = p.g.is_remake,
   });
   return {std::move(packed.layout), std::move(packed.cond_video), std::move(packed.cond_audio),
-          window_prompts.empty() ? std::vector<__nv_bfloat16>{} : win_prompt.states};
+          window_prompts.empty() ? TextStates{} : win_prompt.states};
 }
 
 }
@@ -1165,6 +1177,8 @@ WindowPackContext pack_windows(const Encoded& e, const tela_inputs& inputs, cons
     ctx.windows.push_back(pack_single_window(p, e, packed_rms, plan, wi, window_prompts, is_window_rope_global, first_sparse_kept));
 
   init_request_noise(ctx.base_request, e, p.g, p.eff_audio, inputs, settings, !plan.is_windowed());
+  ctx.base_request.text = e.prompt.states;
+  if (ctx.base_request.cfg_scale > 1.f) ctx.base_request.text_uncond = e.prompt_neg.states;
   return ctx;
 }
 
@@ -1172,7 +1186,7 @@ layout::Layout build_uncond_layout(const layout::Layout& cond_layout, const Prom
   if (cond_layout.segments.empty() || cond_layout.segments.front().kind != Kind::text)
     fail("build_uncond_layout: conditional layout must begin with a text segment");
   const int neg_rows = int(prompt_neg.tags.size());
-  if (neg_rows <= 0 || prompt_neg.states.size() != std::size_t(neg_rows) * model::text_dim)
+  if (neg_rows <= 0 || prompt_neg.states.rows() != neg_rows || prompt_neg.states.features() != model::text_dim)
     fail("build_uncond_layout: negative prompt needs positive rows and 5120-wide states");
   const Segment& cond_text = cond_layout.segments.front();
   const int cond_text_rows = cond_text.end - cond_text.begin;

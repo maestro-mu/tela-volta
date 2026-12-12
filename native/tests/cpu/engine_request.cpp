@@ -32,7 +32,7 @@ bool same(const model::Request& a, const model::Request& b) {
     for (std::size_t i = 0; is_equal && i < p.size(); ++i) is_equal = same(p[i], q[i]);
     return is_equal;
   };
-  return is_same && same(x.positions, y.positions) && same(x.tags, y.tags) && same(x.engine_row, y.engine_row) && same(a.text, b.text) &&
+  return is_same && same(x.positions, y.positions) && same(x.tags, y.tags) && same(x.engine_row, y.engine_row) && a.text == b.text &&
          same(a.cond_video, b.cond_video) && same(a.cond_audio, b.cond_audio) && a.visual_aug == b.visual_aug && a.audio_aug == b.audio_aug &&
          same(a.video, b.video) && a.video_t == b.video_t && a.video_h == b.video_h && a.video_w == b.video_w && same(a.audio, b.audio) &&
          a.audio_t == b.audio_t && a.audio_scale == b.audio_scale && same(a.noise_video, b.noise_video) && same(a.noise_audio, b.noise_audio) &&
@@ -90,7 +90,7 @@ int main() {
       fl_in.width = k_w, fl_in.height = k_h, fl_in.frames = k_f, fl_in.seed = 7, fl_in.prompt = "fl2va req";
       engine::Encoded enc;
       enc.prompt.tags.assign(k_text, 1);
-      enc.prompt.states.resize(std::size_t(k_text) * model::text_dim);
+      enc.prompt.states = TextStates(std::vector<__nv_bfloat16>(std::size_t(k_text) * model::text_dim), k_text, model::text_dim);
       std::vector<float> z0(std::size_t(24) * k_lh * k_lw, 0.25f), z1(std::size_t(24) * k_lh * k_lw, -0.5f);
       for (const std::vector<engine::Keyframe>& kfs :
            {std::vector<engine::Keyframe>{{0, z0, 1, k_lh, k_lw}},
@@ -105,7 +105,7 @@ int main() {
       fl_s.keyframe_until = 0.9f;
       enc.keyframes = {{0, z0, 1, k_lh, k_lw}};
       enc.prompt_neg.tags.assign(6, 1);
-      enc.prompt_neg.states.resize(std::size_t(6) * model::text_dim);
+      enc.prompt_neg.states = TextStates(std::vector<__nv_bfloat16>(std::size_t(6) * model::text_dim), 6, model::text_dim);
       tela_inputs fl_cfg = fl_in;
       fl_cfg.cfg_scale = 2.0f;
       const model::Request kf_req = engine::pack(enc, fl_cfg, fl_s);
@@ -141,7 +141,7 @@ int main() {
       const engine::Geometry syn_g = engine::geometry(syn_in, syn_s);
       engine::Encoded syn_enc;
       syn_enc.prompt.tags.assign(8, 1);
-      syn_enc.prompt.states.resize(std::size_t(8) * model::text_dim, __nv_bfloat16(0.f));
+      syn_enc.prompt.states = TextStates(std::vector<__nv_bfloat16>(std::size_t(8) * model::text_dim, __nv_bfloat16(0.f)), 8, model::text_dim);
       const int sh = syn_g.sheet_height / 16, sw = syn_g.sheet_width / 16;
       const int gt = engine::latent_frames(syn_g.guides[0].frames);
       const int gh = syn_g.guides[0].height / 16, gw = syn_g.guides[0].width / 16;

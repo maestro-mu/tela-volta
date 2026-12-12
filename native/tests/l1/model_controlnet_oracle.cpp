@@ -108,7 +108,7 @@ model::Request make_request(const Safetensors& golden) {
     if (s.kind == layout::Kind::audio) r.audio_t = (s.end - s.begin) / 2;
     if (s.kind == layout::Kind::video) r.video_t = s.t, r.video_h = 2 * s.h, r.video_w = 2 * s.w;
   }
-  r.text.assign(std::size_t(segments.front().end) * model::text_dim, __float2bfloat16(0.f));
+  r.text = TextStates(std::vector<__nv_bfloat16>(std::size_t(segments.front().end) * model::text_dim, __float2bfloat16(0.f)), int((std::size_t(segments.front().end) * model::text_dim) / model::text_dim), model::text_dim);
   r.cond_video.assign(std::size_t(ref_rows) * model::video_in, 0.f);
   r.video.assign(std::size_t(model::latent_channels) * r.video_t * r.video_h * r.video_w, 0.f);
   r.audio.assign(std::size_t(model::audio_in) * model::audio_streams * r.audio_t, 0.f);

@@ -77,7 +77,7 @@ install(DIRECTORY "${CMAKE_BINARY_DIR}/notices/" DESTINATION share/tela/licenses
 
 if(TELA_TESTS)
   target_link_libraries(test_volta_contract PRIVATE tela_volta_pipeline)
-  foreach(_test text_states layout_regroup model_modulation engine_pack engine_request engine_cache model_blob_store engine_geometry)
+  foreach(_test text_precision text_states layout_regroup model_modulation engine_pack engine_request engine_cache model_blob_store engine_geometry)
     add_executable(test_${_test} tests/cpu/${_test}.cpp)
     target_include_directories(test_${_test} PRIVATE tests)
     target_include_directories(test_${_test} SYSTEM PRIVATE third_party)

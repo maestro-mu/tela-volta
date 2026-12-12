@@ -13,7 +13,7 @@ class Fp32Encoder {
   Fp32Encoder(const Fp32Encoder&) = delete;
   Fp32Encoder& operator=(const Fp32Encoder&) = delete;
   const Config& config() const noexcept;
-  std::vector<float> encode(const Tokens& tokens, cudaStream_t stream, const std::atomic<bool>* cancel = nullptr);
+  TextStates encode(const Tokens& tokens, cudaStream_t stream, const std::atomic<bool>* cancel = nullptr);
   void release_gpu();
 
  private:

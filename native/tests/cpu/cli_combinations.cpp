@@ -33,7 +33,7 @@ namespace {
 
 engine::Encoded make_encoded(const engine::Geometry& g) {
   engine::Encoded e;
-  e.prompt.states.resize(std::size_t(4) * model::text_dim);
+  e.prompt.states = TextStates(std::vector<__nv_bfloat16>(std::size_t(4) * model::text_dim), 4, model::text_dim);
   e.prompt.tags.assign(4, 0);
   e.sheets.reserve(g.sheets.size());
   for (const engine::SheetGeometry& sh : g.sheets) {

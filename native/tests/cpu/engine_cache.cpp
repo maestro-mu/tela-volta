@@ -110,7 +110,9 @@ engine::Encoders stand_ins(Counts& counts) {
       h = hash_of(vids[i].rgb, std::size_t(g.guides[i].frames) * picture_bytes(vids[i].width, vids[i].height), h);
     engine::Prompt p;
     const std::vector<float> v = values(std::size_t(40) * model::text_dim, h);
-    for (float x : v) p.states.push_back(__nv_bfloat16(x));
+    std::vector<__nv_bfloat16> states;
+    for (float x : v) states.push_back(__nv_bfloat16(x));
+    p.states = TextStates(std::move(states), 40, model::text_dim);
     p.tags.assign(40, 1);
     return p;
   };
@@ -192,7 +194,7 @@ int main() {
         ++prompt_calls;
         engine::Prompt p;
         p.tags.assign(4, 1);
-        p.states.resize(std::size_t(4) * model::text_dim);
+        p.states = TextStates(std::vector<__nv_bfloat16>(std::size_t(4) * model::text_dim), 4, model::text_dim);
         return p;
       };
       enc.keyframes = [&](const engine::KeyframeInputs&, const engine::Geometry& g) {
@@ -230,7 +232,7 @@ int main() {
       engine::Encoders rm_enc{};
       rm_enc.prompt = [&](const tela_inputs&, const engine::Geometry&) {
         ++rm_p;
-        return engine::Prompt{std::vector<__nv_bfloat16>(std::size_t(4) * model::text_dim), std::vector<std::uint8_t>(4, 1)};
+        return engine::Prompt{TextStates(std::vector<__nv_bfloat16>(std::size_t(4) * model::text_dim),4,model::text_dim), std::vector<std::uint8_t>(4, 1)};
       };
       rm_enc.sheets = [&](const tela_inputs&, const engine::Geometry&) {
         ++rm_sh_c;
@@ -275,7 +277,7 @@ int main() {
       int two_kf = 0;
       engine::Encoders two_enc{};
       two_enc.prompt = [&](const tela_inputs&, const engine::Geometry&) {
-        return engine::Prompt{std::vector<__nv_bfloat16>(std::size_t(4) * model::text_dim), std::vector<std::uint8_t>(4, 1)};
+        return engine::Prompt{TextStates(std::vector<__nv_bfloat16>(std::size_t(4) * model::text_dim),4,model::text_dim), std::vector<std::uint8_t>(4, 1)};
       };
       two_enc.sheets = [&](const tela_inputs&, const engine::Geometry&) {
         return std::vector<engine::Sheet>{{std::vector<float>(24 * 16, 1.f), 4, 4},
@@ -352,7 +354,7 @@ int main() {
         engine::Prompt p = base_prompt(in, gm);
         p.guide_blocks = cur.prompt_frames;
         if (cur.capture_saliency) p.attn_l24 = {1.0f};
-        if (cur.use_gazes) p.tags.push_back(0);
+        if (cur.use_gazes) p.tags.back() = 0;
         return p;
       };
       engine::Cache aw_cache("encoders-v1", std::move(aw_enc));

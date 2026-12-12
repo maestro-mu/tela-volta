@@ -1812,7 +1812,7 @@ Batch encode(Encoder& e, const Tokens& head, std::span<const Picture> sheets,
     }
     for (std::size_t c = first, k = 0; c < std::min(first + step, clips.size()); ++c, ++k) {
       Prompt p;
-      p.states = out.prefix.states;
+      auto states = out.prefix.states;
       p.tags = out.prefix.tags;
       const std::size_t kept_n = clip_kept[c].tags.size();
       const std::span<const __nv_bfloat16> clip_raw(
@@ -1821,9 +1821,9 @@ Batch encode(Encoder& e, const Tokens& head, std::span<const Picture> sheets,
       if (e.plato_key) {
         const std::vector<__nv_bfloat16> clip_proj =
             e.plato_key->project(clip_raw, clip_kept[c].tags, stream, out.prefix.rows == 0);
-        p.states.insert(p.states.end(), clip_proj.begin(), clip_proj.end());
+        states.insert(states.end(), clip_proj.begin(), clip_proj.end());
       } else {
-        p.states.insert(p.states.end(), clip_raw.begin(), clip_raw.end());
+        states.insert(states.end(), clip_raw.begin(), clip_raw.end());
       }
       p.tags.insert(p.tags.end(), clip_kept[c].tags.begin(), clip_kept[c].tags.end());
       p.keep = join_keep(prefix_kept, clip_kept[c]);
@@ -1834,6 +1834,7 @@ Batch encode(Encoder& e, const Tokens& head, std::span<const Picture> sheets,
         p.sheet_vision_count = int(prefix_vrows.size());
         p.vision_rows.insert(p.vision_rows.end(), clip_vrows.begin(), clip_vrows.end());
       }
+      p.states = TextStates(std::move(states), int(p.tags.size()), cfg.hidden);
       out.prompts.push_back(std::move(p));
     }
   }

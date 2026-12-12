@@ -35,7 +35,7 @@ namespace tela::model {
 
 namespace detail {
 
-int text_rows(const Request& request) { return int(request.text.size() / text_dim); }
+int text_rows(const Request& request) { return request.text.rows(); }
 
 void init_text_tables(Model& model, int n_text, cudaStream_t stream) {
   Buffers& b = model.buffers;
@@ -399,7 +399,7 @@ void upload_request_inputs(Model& model, const Request& request, cudaStream_t st
               request.mask_video.empty() ? std::vector<float>(video_floats, 1.f) : request.mask_video,
               request.mask_audio.empty() ? std::vector<float>(floats - video_floats, 1.f) : request.mask_audio);
   }
-  upload(b.text_states, request.text, stream);
+  upload(b.text_states, request.text.bf16(), stream);
   upload(b.cond_video, request.cond_video, stream);
   upload(b.cond_audio, request.cond_audio, stream);
   if (b.control_latent != nullptr) upload(b.control_latent, request.control_latent, stream);
@@ -1181,6 +1181,9 @@ FitEstimate estimate_fit(const Model& model, int rows, int text, int ref_rows, i
 
 void prepare(Model& model, const Request& request, const plan::Settings& attention, std::size_t stage_bytes,
              cudaStream_t stream) {
+  if (request.text.empty() || request.text.dtype() != Dtype::bf16 || request.text.features() != text_dim ||
+      (!request.text_uncond.empty() && (request.text_uncond.dtype() != Dtype::bf16 || request.text_uncond.features() != text_dim)))
+    throw std::runtime_error("prepare: modern DiT requires BF16 text states with the model feature dimension");
   const plan::Settings eff_attn = effective_step_attention(request, attention, false);
   controlnet::prepare(model, request, eff_attn, stream);
   prepare_dit_plan(model, request, eff_attn, stage_bytes, stream);
@@ -1211,7 +1214,7 @@ Result render(Model& model, const Request& request, const plan::Settings& attent
     run_refiner(model, b.text_states, text, b.text, stream);
     if (has_cfg) {
       if (text_u != text) detail::init_text_tables(model, text_u, stream);
-      CUDA_CHECK(cudaMemcpyAsync(b.text_states, request.text_uncond.data(),
+      CUDA_CHECK(cudaMemcpyAsync(b.text_states, request.text_uncond.bf16().data(),
                                  request.text_uncond.size() * sizeof(__nv_bfloat16), cudaMemcpyHostToDevice, stream));
       run_refiner(model, b.text_states, text_u, cfg.text, stream);
     }

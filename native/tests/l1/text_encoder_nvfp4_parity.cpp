@@ -28,7 +28,7 @@ struct CosineStats {
   double rms_ratio = 1.0;
 };
 
-CosineStats compare_states(const std::vector<__nv_bfloat16>& a, const std::vector<__nv_bfloat16>& b) {
+CosineStats compare_states(std::span<const __nv_bfloat16> a, std::span<const __nv_bfloat16> b) {
   constexpr int k_hidden = te::Config::qwen3vl_32b().hidden;
   check::require(a.size() == b.size() && (a.size() % k_hidden) == 0, "hidden state shape mismatch");
   const std::size_t rows = a.size() / k_hidden;
@@ -127,7 +127,7 @@ int main() {
         for (std::size_t i = 0; i < clips.size(); ++i) {
           auto batch = model::prompt_format::encode(*enc_fp4, std::span<const te::Picture>{}, std::span(&clips[i], 1),
                                                     std::nullopt, stream, false);
-          const CosineStats st = compare_states(batch.prompts[0].states, oracle_prompts[i].states);
+          const CosineStats st = compare_states(batch.prompts[0].states.bf16(), oracle_prompts[i].states.bf16());
           std::printf("  mode=%-14s prompt=%zu rows=%zu global_cos=%.6f rel_l2=%.4f rms_ratio=%.4f load_s=%.2f\n",
                       pname, i, batch.prompts[0].tags.size(), st.global_cos, st.rel_l2, st.rms_ratio, load_s);
           const double cos_bar = prec == te::WeightPrecision::nvfp4a8 ? 0.998 : 0.990;
@@ -165,7 +165,7 @@ int main() {
         auto batch = model::prompt_format::encode(*enc_fp4, std::span<const te::Picture>{}, std::span(&clips[i], 1),
                                                   std::nullopt, stream, false);
         const double enc_s = std::chrono::duration<double>(std::chrono::steady_clock::now() - te0).count();
-        const CosineStats st = compare_states(batch.prompts[0].states, oracle_prompts[i].states);
+        const CosineStats st = compare_states(batch.prompts[0].states.bf16(), oracle_prompts[i].states.bf16());
         mode_min_cos = std::min(mode_min_cos, st.global_cos);
         mode_mean_cos += st.global_cos / double(clips.size());
         mode_max_rel = std::max(mode_max_rel, st.rel_l2);

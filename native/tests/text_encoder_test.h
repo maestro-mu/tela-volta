@@ -36,7 +36,7 @@ struct Distance {
 };
 
 template <class A, class B>
-Distance rel_l2(const std::vector<A>& got, const std::vector<B>& want, const std::vector<std::uint8_t>& is_vision, int width) {
+Distance rel_l2(const A& got, const B& want, const std::vector<std::uint8_t>& is_vision, int width) {
   double d[3] = {}, n[3] = {};
   for (std::size_t r = 0; r < is_vision.size(); ++r)
     for (int c = 0; c < width; ++c) {

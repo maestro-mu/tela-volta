@@ -52,7 +52,7 @@ const char* kind_name(layout::Kind kind) {
 
 engine::Encoded pieces_for(const engine::Geometry& g, int text_rows) {
   engine::Encoded e;
-  e.prompt.states.assign(std::size_t(text_rows) * model::text_dim, __nv_bfloat16(0.f));
+  e.prompt.states = TextStates(std::vector<__nv_bfloat16>(std::size_t(text_rows) * model::text_dim, __nv_bfloat16(0.f)), text_rows, model::text_dim);
   e.prompt.tags.assign(text_rows, 1);
   e.sheet = {std::vector<float>(std::size_t(24) * (g.sheet_height / 16) * (g.sheet_width / 16)), g.sheet_height / 16, g.sheet_width / 16};
   e.guides.reserve(g.guides.size());

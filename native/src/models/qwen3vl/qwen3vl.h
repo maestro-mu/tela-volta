@@ -1,5 +1,7 @@
 #pragma once
 
+#include "models/common/text_states.h"
+
 #include "core/ring.h"
 #include "core/spill_file.h"
 #include "core/safetensors.h"
@@ -299,7 +301,7 @@ struct Prefix {
 };
 
 struct Prompt {
-  std::vector<__nv_bfloat16> states;
+  TextStates states;
   std::vector<std::uint8_t> tags;
   std::vector<std::uint8_t> keep;
 

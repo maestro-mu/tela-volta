@@ -5,6 +5,8 @@
 
 #include <algorithm>
 #include <cstring>
+#include <cmath>
+#include <limits>
 #include <numeric>
 #include <span>
 #include <stdexcept>
@@ -28,7 +30,13 @@ Shape video_shape(const Request& r) { return {latent_channels, r.video_t, r.vide
 Shape audio_shape(const Request& r) { return {audio_in, audio_streams, r.audio_t}; }
 
 std::size_t floats_of(const Shape& shape) {
-  return std::accumulate(shape.begin(), shape.end(), std::size_t(1), [](std::size_t n, std::int64_t d) { return n * std::size_t(d); });
+  std::size_t n = 1;
+  for (auto d : shape) {
+    if (d < 0 || (d && n > std::numeric_limits<std::size_t>::max() / sizeof(float) / std::size_t(d)))
+      throw std::runtime_error("request: latent shape overflow");
+    n *= std::size_t(d);
+  }
+  return n;
 }
 
 std::string show(const Shape& shape) {
@@ -47,19 +55,27 @@ int rows_of(const layout::Layout& lay, Kind a, Kind b) {
 void validate(const Request& r) {
   const auto fail = [](const std::string& what) { throw std::runtime_error("request: " + what); };
   const auto check_layout = [&](const layout::Layout& lay, const char* label) {
-    if (lay.engine_row.size() != std::size_t(lay.rows) || lay.positions.size() != std::size_t(lay.rows) * 3)
-      fail(std::string(label) + ": engine_row and positions must have one entry per row (" + std::to_string(lay.rows) + ")");
+    layout::validate(lay);
     for (const auto& s : lay.segments) {
-      if (s.kind == Kind::video && (s.t != r.video_t || s.h * 2 != r.video_h || s.w * 2 != r.video_w))
+      if (s.kind == Kind::video && (s.t != r.video_t || std::int64_t(s.h) * 2 != r.video_h || std::int64_t(s.w) * 2 != r.video_w))
         fail(std::string(label) + ": video is " + std::to_string(r.video_t) + "x" + std::to_string(r.video_h) + "x" +
              std::to_string(r.video_w) + " but its segment grid is " + std::to_string(s.t) + "x" + std::to_string(s.h) +
              "x" + std::to_string(s.w) + " patches");
-      if (s.kind == Kind::audio && s.end - s.begin != audio_streams * r.audio_t)
+      if (s.kind == Kind::audio && s.end - s.begin != std::int64_t(audio_streams) * r.audio_t)
         fail(std::string(label) + ": audio_t " + std::to_string(r.audio_t) + " does not match its segment's " +
              std::to_string(s.end - s.begin) + " rows");
     }
   };
   check_layout(r.layout, "layout");
+  if (r.layout.segments.empty() || r.text.rows() != r.layout.segments.front().end || r.text.features() != model::text_dim)
+    fail("text shape does not match layout");
+  if (r.text_uncond.empty() && (r.layout_uncond.rows != 0 || r.layout_uncond_no_kf.rows != 0 || r.cfg_scale > 1.f))
+    fail("unconditional layout/cfg requires text_uncond");
+  if (!r.text_uncond.empty()) {
+    check_layout(r.layout_uncond, "layout_uncond");
+    if (r.layout_uncond.segments.empty() || r.text_uncond.rows() != r.layout_uncond.segments.front().end ||
+        r.text_uncond.features() != model::text_dim || !std::isfinite(r.cfg_scale)) fail("text_uncond shape/cfg mismatch");
+  }
   if (r.cond_video_no_kf_rows < 0) fail("cond_video_no_kf_rows must be non-negative");
   if (r.layout_no_kf.rows > 0) {
     check_layout(r.layout_no_kf, "layout_no_kf");
@@ -112,6 +128,13 @@ class Reader {
 
   template <class T>
   T scalar(const char* name, Dtype dtype) const { return take<T>(name, dtype, {})[0]; }
+
+  TextStates text(const char* name, int rows) const {
+    const auto dtype = tensors_.at(name).dtype;
+    if (dtype == Dtype::bf16) return TextStates(take<__nv_bfloat16>(name, dtype, {rows, model::text_dim}), rows, model::text_dim);
+    if (dtype == Dtype::f32) return TextStates(take<float>(name, dtype, {rows, model::text_dim}), rows, model::text_dim);
+    fail(name, "has unsupported text dtype (expected BF16 or F32)");
+  }
 
   bool has(std::string_view name) const { return tensors_.has(name); }
 
@@ -178,7 +201,15 @@ model::Request read(const std::filesystem::path& file) {
   const auto tags = in.take<std::uint8_t>("tags", Dtype::u8, {k_any});
   r.layout = layout::regroup(segments, positions, tags);
 
-  r.text = in.take<__nv_bfloat16>("text", Dtype::bf16, {segments.front().end, model::text_dim});
+  const bool enhanced = in.has("text_v2");
+  if (in.has("request_version") && (!enhanced || in.scalar<std::int32_t>("request_version", Dtype::i32) != 2))
+    in.fail("request_version", "has unsupported or incomplete format");
+  if (enhanced && (!in.has("request_version") || in.has("text"))) in.fail("text_v2", "has ambiguous or missing version");
+  for (const auto name : {"text_uncond", "segments_uncond", "positions_uncond", "tags_uncond", "cfg_scale"}) {
+    if (enhanced && !in.has(name)) in.fail(name, "is required by request version 2");
+    if (!enhanced && in.has(name)) in.fail(name, "requires request version 2");
+  }
+  r.text = in.text(enhanced ? "text_v2" : "text", segments.front().end);
   r.cond_video = in.take<float>("cond_video", Dtype::f32, {rows_of(r.layout, Kind::cond, Kind::ref_img), model::video_in});
   r.cond_audio = in.take<float>("cond_audio", Dtype::f32, {rows_of(r.layout, Kind::cond_audio, Kind::ref_audio), model::audio_in});
   r.visual_aug = in.scalar<float>("visual_aug", Dtype::f32);
@@ -223,6 +254,13 @@ model::Request read(const std::filesystem::path& file) {
                                             in.take<double>("positions_uncond_no_kf", Dtype::f64, {k_any, 3}),
                                             in.take<std::uint8_t>("tags_uncond_no_kf", Dtype::u8, {k_any}));
   }
+  if (in.has("text_uncond")) {
+    r.layout_uncond = layout::regroup(read_segments(in, "segments_uncond"),
+                                     in.take<double>("positions_uncond", Dtype::f64, {k_any, 3}),
+                                     in.take<std::uint8_t>("tags_uncond", Dtype::u8, {k_any}));
+    r.text_uncond = in.text("text_uncond", r.layout_uncond.segments.front().end);
+    r.cfg_scale = in.scalar<float>("cfg_scale", Dtype::f32);
+  }
   validate(r);
   return r;
 }
@@ -233,7 +271,7 @@ void write(const model::Request& r, const std::filesystem::path& file) {
   struct PackedLayout {
     std::vector<std::int32_t> segs;
     std::vector<double> pos;
-  } main_lay, no_kf_lay, uncond_no_kf_lay;
+  } main_lay, no_kf_lay, uncond_no_kf_lay, uncond_lay;
   const auto step_video = stack(r.step_noise_video), step_audio = stack(r.step_noise_audio);
   const Shape video = video_shape(r), audio = audio_shape(r);
   const std::int64_t count = std::int64_t(r.step_noise_video.size());
@@ -253,7 +291,7 @@ void write(const model::Request& r, const std::filesystem::path& file) {
   };
   emit_layout(r.layout, "", true, main_lay);
   tensors.insert(tensors.end(), {
-      {"text", view<__nv_bfloat16>(Dtype::bf16, {std::int64_t(r.layout.segments.front().end), model::text_dim}, r.text)},
+      {r.text_uncond.empty() ? "text" : "text_v2", {r.text.dtype(), {r.text.rows(), r.text.features()}, r.text.bytes().data(), r.text.bytes().size()}},
       {"cond_video", view<float>(Dtype::f32, {rows_of(r.layout, Kind::cond, Kind::ref_img), model::video_in}, r.cond_video)},
       {"cond_audio", view<float>(Dtype::f32, {rows_of(r.layout, Kind::cond_audio, Kind::ref_audio), model::audio_in}, r.cond_audio)},
       {"visual_aug", scalar_view(Dtype::f32, r.visual_aug)},
@@ -284,6 +322,14 @@ void write(const model::Request& r, const std::filesystem::path& file) {
     emit_layout(r.layout_no_kf, "_no_kf", false, no_kf_lay);
   }
   if (r.layout_uncond_no_kf.rows > 0) emit_layout(r.layout_uncond_no_kf, "_uncond_no_kf", true, uncond_no_kf_lay);
+  const std::int32_t request_version = 2;
+  if (!r.text_uncond.empty()) {
+    tensors.emplace_back("request_version", scalar_view(Dtype::i32, request_version));
+    emit_layout(r.layout_uncond, "_uncond", true, uncond_lay);
+    tensors.emplace_back("text_uncond", TensorView{r.text_uncond.dtype(), {r.text_uncond.rows(), r.text_uncond.features()},
+                                                  r.text_uncond.bytes().data(), r.text_uncond.bytes().size()});
+    tensors.emplace_back("cfg_scale", scalar_view(Dtype::f32, r.cfg_scale));
+  }
   const float schedule[3] = {r.control.strength, r.control.start, r.control.end};
   if (!r.control_latent.empty()) {
     tensors.emplace_back("control_latent", view<float>(Dtype::f32, video, r.control_latent));

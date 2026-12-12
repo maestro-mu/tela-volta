@@ -1,5 +1,7 @@
 #pragma once
 
+#include "models/common/text_states.h"
+
 #include "core/arena.h"
 #include "core/heap.h"
 #include "core/ring.h"
@@ -41,7 +43,7 @@ namespace hessian { class Capture; struct LayerSpec; }
 
 struct Request {
   layout::Layout layout;
-  std::vector<__nv_bfloat16> text;
+  TextStates text;
   std::vector<float> cond_video;
   std::vector<float> cond_audio;
   float visual_aug = 0, audio_aug = 0;
@@ -57,7 +59,7 @@ struct Request {
   std::vector<float> sigmas;
   Sampler sampler = Sampler::lcm;
   float shift_video = 0, shift_audio = 0;
-  std::vector<__nv_bfloat16> text_uncond;
+  TextStates text_uncond;
   layout::Layout layout_uncond;
   float cfg_scale = 0.f;
   std::filesystem::path dwd_adapter;

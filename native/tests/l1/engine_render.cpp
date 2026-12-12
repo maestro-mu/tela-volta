@@ -129,7 +129,7 @@ int main() {
     check::require(enc.prompt.tags.size() == 2880 &&
                        enc.prompt.states.size() == 2880ull * text_encoder::Config::qwen3vl_32b().hidden,
                    "unexpected crush-092mp prompt shape: tags=" + std::to_string(enc.prompt.tags.size()));
-    for (const __nv_bfloat16 v : enc.prompt.states) check::require(std::isfinite(float(v)), "non-finite prompt state");
+    for (const __nv_bfloat16 v : enc.prompt.states.bf16()) check::require(std::isfinite(float(v)), "non-finite prompt state");
     const fs::path data_root = check::data("r3cap/crush-092mp").parent_path().parent_path();
     const fs::path text_cap = data_root / "r3cap/crush-092mp/text.safetensors";
     const fs::path text_oracle = data_root / "R3-TE/oracle/crush-092mp.safetensors";
@@ -137,7 +137,7 @@ int main() {
       const Safetensors td(text_cap), to(text_oracle);
       check::require(enc.prompt.tags == check::read<std::uint8_t>(td, "Prompt.tags"), "prompt tags mismatch vs R3-CAP");
       const auto want_states = check::read<float>(to, "final.oracle");
-      const double te_err = check::rel_l2(enc.prompt.states, want_states);
+      const double te_err = check::rel_l2(enc.prompt.states.bf16().data(), want_states.data(), want_states.size());
       std::printf("prompt rel_l2=%.4e (bar 0.1456)\n", te_err);
       check::require(te_err <= 0.1456, "prompt states rel_l2 exceeded FP32 oracle bar");
     }
@@ -151,7 +151,7 @@ int main() {
     const engine::Prompt aqm_cached = codecs.encode_prompt(in_aqm, g_aqm, arena, stream, true);   // prefix=hit
     const engine::Prompt aqm_fresh = codecs.encode_prompt(in_aqm, g_aqm, arena, stream, false);   // prefix=miss
     check::require(aqm_cached.tags == aqm_fresh.tags && aqm_cached.states.size() == aqm_fresh.states.size() &&
-                       std::memcmp(aqm_cached.states.data(), aqm_fresh.states.data(), aqm_cached.states.size() * 2) == 0,
+                       aqm_cached.states == aqm_fresh.states,
                    "TE cached prefix produced different bits than fresh prefix");
     std::printf("prefix cache bit-identity: ok (%zu rows)\n", aqm_cached.tags.size());
 

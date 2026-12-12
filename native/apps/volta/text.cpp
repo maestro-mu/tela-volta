@@ -20,7 +20,7 @@ int main(int argc,char** argv) {
     const std::string prompt{std::istreambuf_iterator<char>(file),{}};
     const auto tokens = model::prompt_format::format_clip(tokenizer,{.prompt=prompt},config,0,0);
     const auto start = std::chrono::steady_clock::now();
-    std::vector<float> states;
+    TextStates states;
     if (argc==5) {
       gpu::DeviceGuard device(0);
       gpu::Stream stream = gpu::Stream::create(true,true);
@@ -31,7 +31,7 @@ int main(int argc,char** argv) {
     std::vector<std::pair<std::string,TensorView>> tensors{
         {"token_ids",{Dtype::i32,{std::int64_t(tokens.ids.size())},reinterpret_cast<const std::byte*>(tokens.ids.data()),tokens.ids.size()*sizeof(std::int32_t)}},
         {"positions",{Dtype::f32,{3,std::int64_t(tokens.ids.size())},reinterpret_cast<const std::byte*>(tokens.positions.data()),tokens.positions.size()*sizeof(float)}}};
-    if (!states.empty()) tensors.push_back({"states",{Dtype::f32,{std::int64_t(tokens.ids.size()),config.hidden},reinterpret_cast<const std::byte*>(states.data()),states.size()*sizeof(float)}});
+    if (!states.empty()) tensors.push_back({"states",{Dtype::f32,{std::int64_t(tokens.ids.size()),config.hidden},states.bytes().data(),states.size()*sizeof(float)}});
     write_safetensors(argv[4],tensors);
     std::printf("text_rows=%zu encode_ms=%.6f\n",tokens.ids.size(),ms);
     return 0;

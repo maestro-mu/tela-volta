@@ -45,7 +45,7 @@ void hash_bulk(Sha256& out, const void* data, std::size_t bytes) {
 std::size_t picture_bytes(int width, int height) { return std::size_t(width) * height * 3; }
 
 void hash_file_stamp(Sha256& out, const std::filesystem::path& path) {
-  out.update_len_str(path.filename().string());
+  out.update_len_str(path.empty() ? std::string{} : std::filesystem::absolute(path).lexically_normal().string());
   std::error_code ec;
   const bool exists = !path.empty() && std::filesystem::is_regular_file(path, ec) && !ec;
   out.update_val(std::uint8_t(exists ? 1 : 0));
@@ -56,6 +56,14 @@ void hash_file_stamp(Sha256& out, const std::filesystem::path& path) {
   const auto mtime = std::filesystem::last_write_time(path, ec);
   const std::int64_t ticks = ec ? std::int64_t(0) : static_cast<std::int64_t>(mtime.time_since_epoch().count());
   out.update_val(ticks);
+}
+
+void validate_prompt(const Prompt& p) {
+  if (std::size_t(p.states.rows()) != p.tags.size() || p.states.features() <= 0 ||
+      (!p.keep.empty() && (p.keep.size() < p.tags.size() || std::count(p.keep.begin(), p.keep.end(), 1) != p.states.rows())) ||
+      std::any_of(p.tags.begin(), p.tags.end(), [](auto tag) { return tag > 1; }) ||
+      std::any_of(p.keep.begin(), p.keep.end(), [](auto keep) { return keep > 1; }))
+    throw std::runtime_error("prompt cache: invalid shape or row tags");
 }
 
 void hash_picture(Sha256& out, const text_encoder::Picture& pic) {
@@ -128,6 +136,8 @@ std::array<Cache::Digest, Cache::piece_count> Cache::compute_piece_digests(
   wanted[keyframes] = kh.digest();
 
   Sha256 pr;
+  pr.update_val(k_prompt_blob_version).update_val(pk.encoding.dtype).update_val(pk.encoding.features)
+    .update_len_str(pk.encoding.backend).update_val(pk.encoding.weight_generation).update_val(pk.encoding.rows);
   pr.update_len_str(identity_).update_val(is_remake).update_len_str(in.prompt)
     .update_val(g.width).update_val(g.height).update_val(g.frames).update_val(g.guides.size());
   for (std::size_t i = 0; i < g.guides.size(); ++i) {
@@ -150,19 +160,27 @@ std::array<Cache::Digest, Cache::piece_count> Cache::compute_piece_digests(
 std::array<double, Cache::piece_count> Cache::load_or_encode_pieces(
     const tela_inputs& in, const Geometry& g, const KeyframeInputs* kf, const std::array<bool, piece_count>& need_piece,
     const std::array<bool, piece_count>& cached, const std::array<Digest, piece_count>& wanted,
-    bool is_bypass, bool run_overlap, const Encoders& enc) {
+    bool is_bypass, bool run_overlap, const Encoders& enc, PromptEncoding encoding) {
   auto commit_piece = [&](int piece) {
     if (is_bypass) keys_[piece].reset();
     else keys_[piece] = wanted[piece];
   };
 
   std::array<double, piece_count> piece_ms{};
+  auto encode_prompt = [&] {
+    if (!enc.prompt) throw std::runtime_error("cache: prompt encoder is not bound");
+    Prompt p = enc.prompt(in, g);
+    validate_prompt(p);
+    if (p.states.dtype() != encoding.dtype || p.states.features() != encoding.features ||
+        (encoding.rows > 0 && p.states.rows() != encoding.rows))
+      throw std::runtime_error("cache: encoder output precision/shape mismatch");
+    return p;
+  };
   auto encode_piece = [&](int piece) {
     const auto t0 = Clock::now();
     switch (piece) {
       case prompt:
-        if (!enc.prompt) throw std::runtime_error("cache: prompt encoder is not bound");
-        encoded_.prompt = enc.prompt(in, g);
+        encoded_.prompt = encode_prompt();
         break;
       case sheet:
         if (!need_piece[sheet]) { encoded_.sheets.clear(); encoded_.sheet = {}; }
@@ -222,7 +240,7 @@ std::array<double, Cache::piece_count> Cache::load_or_encode_pieces(
   auto prompt_fut = std::async(std::launch::async, [&] {
     if (has_dev) cudaSetDevice(dev);
     const auto t0 = Clock::now();
-    Prompt res = enc.prompt(in, g);
+    Prompt res = encode_prompt();
     prompt_dur_ms = std::chrono::duration<double, std::milli>(Clock::now() - t0).count();
     return res;
   });
@@ -291,7 +309,7 @@ Cache::Result Cache::refresh(const tela_inputs& in, const Geometry& g, bool is_b
 
   const bool run_overlap = enc.prepare && enc.should_overlap && miss_prompt &&
                            (miss_sheet || miss_guide || miss_sound || miss_keyframes) && enc.should_overlap();
-  const auto piece_ms = load_or_encode_pieces(in, g, kf, need_piece, cached, wanted, is_bypass, run_overlap, enc);
+  const auto piece_ms = load_or_encode_pieces(in, g, kf, need_piece, cached, wanted, is_bypass, run_overlap, enc, pk.encoding);
 
   const std::array<const char*, piece_count> names = {"prompt", "sheet", "guide", "sound", "keyframes"};
   std::string line;
@@ -308,7 +326,8 @@ Cache::Result Cache::refresh(const tela_inputs& in, const Geometry& g, bool is_b
 
 std::string prompt_blob_key(const PromptKeyInputs& in) {
   Sha256 h;
-  h.update_len_str(in.version);
+  h.update_val(k_prompt_blob_version).update_len_str(in.version).update_val(in.encoding.dtype)
+   .update_val(in.encoding.features).update_len_str(in.encoding.backend).update_val(in.encoding.weight_generation).update_val(in.encoding.rows);
   hash_file_stamp(h, in.text_encoder);
   hash_file_stamp(h, in.tokenizer_dir.empty() ? std::filesystem::path{} : in.tokenizer_dir / "vocab.json");
   hash_file_stamp(h, in.tokenizer_dir.empty() ? std::filesystem::path{} : in.tokenizer_dir / "merges.txt");
@@ -334,55 +353,56 @@ std::string prompt_blob_key(const PromptKeyInputs& in) {
 }
 
 std::vector<std::byte> pack_prompt(const Prompt& prompt) {
-  const std::uint64_t state_count = prompt.states.size();
-  const std::uint64_t tag_bytes = prompt.tags.size();
-  const std::uint64_t keep_bytes = prompt.keep.size();
-  const std::size_t state_bytes = prompt.states.size() * sizeof(__nv_bfloat16);
-  std::vector<std::byte> out(24 + state_bytes + prompt.tags.size() + prompt.keep.size());
-  std::memcpy(out.data(), &state_count, 8);
-  std::memcpy(out.data() + 8, &tag_bytes, 8);
-  std::memcpy(out.data() + 16, &keep_bytes, 8);
-  std::size_t off = 24;
-  if (state_bytes > 0) {
-    std::memcpy(out.data() + off, prompt.states.data(), state_bytes);
-    off += state_bytes;
-  }
-  if (!prompt.tags.empty()) {
-    std::memcpy(out.data() + off, prompt.tags.data(), prompt.tags.size());
-    off += prompt.tags.size();
-  }
+  validate_prompt(prompt);
+  const std::uint64_t header[] = {k_prompt_blob_version, std::uint64_t(prompt.states.dtype()),
+                                 std::uint64_t(prompt.states.rows()), std::uint64_t(prompt.states.features()),
+                                 prompt.tags.size(), prompt.keep.size()};
+  const auto states = prompt.states.bytes();
+  std::vector<std::byte> out(sizeof(header) + states.size() + prompt.tags.size() + prompt.keep.size() + Digest{}.size());
+  std::memcpy(out.data(), header, sizeof(header));
+  std::size_t off = sizeof(header);
+  if (!states.empty()) std::memcpy(out.data() + off, states.data(), states.size());
+  off += states.size();
+  if (!prompt.tags.empty()) std::memcpy(out.data() + off, prompt.tags.data(), prompt.tags.size());
+  off += prompt.tags.size();
   if (!prompt.keep.empty()) std::memcpy(out.data() + off, prompt.keep.data(), prompt.keep.size());
+  const auto digest = Sha256::bytes(out.data(), out.size() - Digest{}.size());
+  std::memcpy(out.data() + out.size() - digest.size(), digest.data(), digest.size());
   return out;
 }
 
 bool unpack_prompt(std::span<const std::byte> blob, Prompt& out) {
-  if (blob.size() < 24) return false;
-  std::uint64_t state_count = 0, tag_bytes = 0, keep_bytes = 0;
-  std::memcpy(&state_count, blob.data(), 8);
-  std::memcpy(&tag_bytes, blob.data() + 8, 8);
-  std::memcpy(&keep_bytes, blob.data() + 16, 8);
-  constexpr std::uint64_t k_dim = static_cast<std::uint64_t>(model::text_dim);
-  if (tag_bytes > std::numeric_limits<std::uint64_t>::max() / k_dim || state_count != tag_bytes * k_dim) return false;
-  if (keep_bytes != 0 && keep_bytes < tag_bytes) return false;
-  if (state_count > std::numeric_limits<std::uint64_t>::max() / sizeof(__nv_bfloat16)) return false;
-  const std::uint64_t state_bytes = state_count * sizeof(__nv_bfloat16);
-  if (blob.size() - 24 < state_bytes || blob.size() - 24 - state_bytes < tag_bytes ||
-      blob.size() - 24 - state_bytes - tag_bytes != keep_bytes)
-    return false;
+  std::uint64_t h[6]{};
+  if (blob.size() < sizeof(h) + Digest{}.size()) return false;
+  const auto digest = Sha256::bytes(blob.data(), blob.size() - Digest{}.size());
+  if (std::memcmp(digest.data(), blob.data() + blob.size() - digest.size(), digest.size()) != 0) return false;
+  std::memcpy(h, blob.data(), sizeof(h));
+  const auto [version, dtype, rows, features, tags, keep] = std::array{h[0], h[1], h[2], h[3], h[4], h[5]};
+  if (version != k_prompt_blob_version || (dtype != std::uint64_t(Dtype::bf16) && dtype != std::uint64_t(Dtype::f32)) ||
+      rows > std::uint64_t(std::numeric_limits<int>::max()) || features == 0 ||
+      features > std::uint64_t(std::numeric_limits<int>::max()) || tags != rows || (keep && keep < tags)) return false;
+  const std::size_t width = dtype == std::uint64_t(Dtype::f32) ? sizeof(float) : sizeof(__nv_bfloat16);
+  const std::size_t remaining = blob.size() - sizeof(h) - digest.size();
+  if (rows > remaining / width / features) return false;
+  const std::size_t elems = std::size_t(rows) * features, state_bytes = elems * width;
+  if (tags > remaining - state_bytes || remaining - state_bytes - tags != keep) return false;
   Prompt parsed;
-  parsed.states.resize(static_cast<std::size_t>(state_count));
-  parsed.tags.resize(static_cast<std::size_t>(tag_bytes));
-  parsed.keep.resize(static_cast<std::size_t>(keep_bytes));
-  std::size_t off = 24;
-  if (state_bytes > 0) {
-    std::memcpy(parsed.states.data(), blob.data() + off, static_cast<std::size_t>(state_bytes));
-    off += static_cast<std::size_t>(state_bytes);
-  }
-  if (tag_bytes > 0) {
-    std::memcpy(parsed.tags.data(), blob.data() + off, static_cast<std::size_t>(tag_bytes));
-    off += static_cast<std::size_t>(tag_bytes);
-  }
-  if (keep_bytes > 0) std::memcpy(parsed.keep.data(), blob.data() + off, static_cast<std::size_t>(keep_bytes));
+  try {
+    if (dtype == std::uint64_t(Dtype::f32)) {
+      std::vector<float> values(elems);
+      if (state_bytes) std::memcpy(values.data(), blob.data() + sizeof(h), state_bytes);
+      parsed.states = TextStates(std::move(values), int(rows), int(features));
+    } else {
+      std::vector<__nv_bfloat16> values(elems);
+      if (state_bytes) std::memcpy(values.data(), blob.data() + sizeof(h), state_bytes);
+      parsed.states = TextStates(std::move(values), int(rows), int(features));
+    }
+  } catch (const std::runtime_error&) { return false; }
+  parsed.tags.resize(std::size_t(tags));
+  parsed.keep.resize(std::size_t(keep));
+  if (tags) std::memcpy(parsed.tags.data(), blob.data() + sizeof(h) + state_bytes, std::size_t(tags));
+  if (keep) std::memcpy(parsed.keep.data(), blob.data() + sizeof(h) + state_bytes + tags, std::size_t(keep));
+  try { validate_prompt(parsed); } catch (const std::runtime_error&) { return false; }
   out = std::move(parsed);
   return true;
 }

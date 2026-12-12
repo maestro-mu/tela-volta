@@ -153,7 +153,7 @@ void check_bf16_prepare_slots() {
   req.video.assign(std::size_t(latent_channels) * 4, 0.f);
   req.noise_video = req.video;
   req.clean_video = req.video;
-  req.text.assign(std::size_t(4) * text_dim, __nv_bfloat16(0.f));
+  req.text = TextStates(std::vector<__nv_bfloat16>(std::size_t(4) * text_dim, __nv_bfloat16(0.f)), 4, text_dim);
   const layout::Segment segs[2] = {
       {0, 4, layout::Kind::text, 0, 0, 0, false},
       {4, 5, layout::Kind::video, 1, 1, 1, false},

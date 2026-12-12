@@ -69,7 +69,7 @@ void check_pinned_and_pageable(const std::filesystem::path& ckpt, bool allow_pin
 
   require(b_3.prefix.kv.empty(), "3 GB encode must force save_prefix=false (empty prefix.kv)");
   require(delta_bytes <= (1536 * MiB), "3 GB Qwen3-VL retained scratch must stay <= 1.5 GiB");
-  const double err = test_gpu::rel_l2(b_3.prompts[0].states, b_24.prompts[0].states);
+  const double err = test_gpu::rel_l2(b_3.prompts[0].states.bf16().data(), b_24.prompts[0].states.bf16().data(), b_24.prompts[0].states.size());
   std::printf("  [PASS] Qwen3-VL allow_pin=%d 24gb->3gb hotswap rel_l2=%.9f delta=%.1f MiB\n",
               int(allow_pin), err, double(delta_bytes) / double(MiB));
   require(err == 0.0, "3 GB Qwen3-VL hotswap must be bit-exact vs 24 GB");
@@ -109,13 +109,13 @@ void check_codecs_hotswap(const std::filesystem::path& ckpt, cudaStream_t stream
   codecs.configure(3 * GiB, false);
   const engine::Prompt p_3 = codecs.encode_prompt(in, geom, arena, stream, true);
   CUDA_CHECK(cudaStreamSynchronize(stream));
-  const double err = test_gpu::rel_l2(p_3.states, p_24.states);
+  const double err = test_gpu::rel_l2(p_3.states.bf16().data(), p_24.states.bf16().data(), p_24.states.size());
   std::printf("  [PASS] Codecs 24gb->3gb hotswap rel_l2=%.9f\n", err);
   require(err == 0.0, "Codecs 24gb->3gb hotswap must be bit-exact");
 
   const engine::Prompt p_3_second = codecs.encode_prompt(in, geom, arena, stream, true);
   CUDA_CHECK(cudaStreamSynchronize(stream));
-  require(test_gpu::rel_l2(p_3_second.states, p_24.states) == 0.0, "subsequent 3 GB encode must stay bit-exact");
+  require(test_gpu::rel_l2(p_3_second.states.bf16().data(), p_24.states.bf16().data(), p_24.states.size()) == 0.0, "subsequent 3 GB encode must stay bit-exact");
   codecs.finish_encode();
   arena.release();
 }

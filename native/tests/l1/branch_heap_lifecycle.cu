@@ -56,7 +56,7 @@ Request make_request() {
   Request req;
   req.layout = layout::regroup(segs, pos, std::vector<std::uint8_t>(text_rows, 1));
   test_gpu::Rng rng(777);
-  req.text = test_gpu::rand_bf16(rng, std::size_t(text_rows) * text_dim, 0.2);
+  req.text = TextStates(test_gpu::rand_bf16(rng, std::size_t(text_rows) * text_dim, 0.2), text_rows, text_dim);
   req.video_t = vt;
   req.video_h = vh;
   req.video_w = vw;

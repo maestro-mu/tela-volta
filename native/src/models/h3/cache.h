@@ -28,10 +28,19 @@ struct Encoders {
   std::function<std::vector<Keyframe>(const KeyframeInputs&, const Geometry&)> keyframes;
 };
 
+struct PromptEncoding {
+  Dtype dtype = Dtype::bf16;
+  int features = model::text_dim;
+  std::string_view backend = "modern";
+  std::uint64_t weight_generation = 0;
+  int rows = 0;
+};
+
 struct PromptCacheKey {
   int prompt_frames = 0;
   bool use_gazes = false;
   bool capture_saliency = false;
+  PromptEncoding encoding;
 };
 
 class Cache {
@@ -64,14 +73,14 @@ class Cache {
                                                         const std::array<bool, piece_count>& cached,
                                                         const std::array<Digest, piece_count>& wanted,
                                                         bool is_bypass, bool run_overlap,
-                                                        const Encoders& enc);
+                                                        const Encoders& enc, PromptEncoding encoding);
   std::string identity_;
   Encoders encoders_;
   Encoded encoded_;
   std::array<std::optional<Digest>, piece_count> keys_;
 };
 
-inline constexpr std::uint32_t k_prompt_blob_version = 1;
+inline constexpr std::uint32_t k_prompt_blob_version = 2;
 
 struct PromptKeyInputs {
   std::string_view version = TELA_VERSION;
@@ -82,6 +91,7 @@ struct PromptKeyInputs {
   std::string_view picture_label;
   std::span<const text_encoder::Picture> sheets;
   const text_encoder::Clip* clip = nullptr;
+  PromptEncoding encoding;
 };
 
 std::string prompt_blob_key(const PromptKeyInputs& inputs);

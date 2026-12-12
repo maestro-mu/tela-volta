@@ -18,7 +18,7 @@ namespace {
 
 engine::Prompt make_prompt(int rows) {
   engine::Prompt p;
-  p.states.assign(std::size_t(rows) * model::text_dim, __nv_bfloat16(0.f));
+  p.states = TextStates(std::vector<__nv_bfloat16>(std::size_t(rows) * model::text_dim, __nv_bfloat16(0.f)), rows, model::text_dim);
   p.tags.assign(rows, 1);
   return p;
 }

@@ -193,7 +193,7 @@ class DensePipeline final : public engine::Pipeline {
     std::vector<float> states;
     if (captured) {
       states.reserve(request.text.size());
-      for (const auto value:request.text) states.push_back(text_encoder::detail::bf16_to_f32(value));
+      for (const auto value:request.text.bf16()) states.push_back(text_encoder::detail::bf16_to_f32(value));
       out.encode_ms=elapsed(start);
       start=Clock::now();
     } else {
@@ -201,7 +201,8 @@ class DensePipeline final : public engine::Pipeline {
       if (options_.is_cache && prompt==cache_.prompt && !cache_.states.empty()) {
         states=cache_.states; out.is_cache_hit=1;
       } else {
-        states=encoder_->encode(tokens,stream,cancel_);
+        const auto fresh=encoder_->encode(tokens,stream,cancel_);
+        states.assign(fresh.fp32().begin(),fresh.fp32().end());
         if (options_.is_cache) { PromptCache staged{prompt,states}; cache_=std::move(staged); }
       }
       capture_peak();
@@ -211,7 +212,9 @@ class DensePipeline final : public engine::Pipeline {
       start=Clock::now();
       engine::Encoded encoded;
       encoded.prompt.tags=tokens.tags;
-      for (const auto value:states) encoded.prompt.states.push_back(text_encoder::detail::f32_to_bf16(value));
+      std::vector<__nv_bfloat16> packed_states;
+      for (const auto value:states) packed_states.push_back(text_encoder::detail::f32_to_bf16(value));
+      encoded.prompt.states=TextStates(std::move(packed_states),int(tokens.tags.size()),model::text_dim);
       encoded.prompt.keep.assign(tokens.ids.size(),1);
       request=engine::pack(encoded,in,options_.pack);
     }

@@ -167,7 +167,7 @@ void Fp32Encoder::release_gpu() {
   impl_->uploader.release_gpu();
 }
 
-std::vector<float> Fp32Encoder::encode(const Tokens& tokens,cudaStream_t stream,const std::atomic<bool>* cancel) {
+TextStates Fp32Encoder::encode(const Tokens& tokens,cudaStream_t stream,const std::atomic<bool>* cancel) {
   auto& e = *impl_;
   gpu::DeviceGuard guard(e.device);
   int owner = e.device;
@@ -235,7 +235,7 @@ std::vector<float> Fp32Encoder::encode(const Tokens& tokens,cudaStream_t stream,
   for (float value:states) if (!std::isfinite(value)) throw std::runtime_error("Qwen FP32: nonfinite conditioning");
   if (status[0]) throw std::runtime_error("Qwen FP32: numeric admission failure "+std::to_string(status[0]));
   sync.dismiss();
-  return states;
+  return TextStates(std::move(states), rows, cfg.hidden);
 }
 
 }

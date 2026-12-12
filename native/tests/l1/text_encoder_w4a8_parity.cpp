@@ -32,7 +32,7 @@ struct CosineStats {
   std::size_t non_finite = 0;
 };
 
-CosineStats compare_states(const std::vector<__nv_bfloat16>& a, const std::vector<__nv_bfloat16>& b) {
+CosineStats compare_states(std::span<const __nv_bfloat16> a, std::span<const __nv_bfloat16> b) {
   constexpr int k_hidden = te::Config::qwen3vl_32b().hidden;
   check::require(a.size() == b.size() && (a.size() % k_hidden) == 0, "hidden state shape mismatch");
   const std::size_t rows = a.size() / k_hidden;
@@ -346,7 +346,7 @@ EvalResult evaluate_checkpoint(const fs::path& ckpt_path, const fs::path& tok_di
     auto batch = model::prompt_format::encode(*enc, std::span<const te::Picture>{}, std::span(&clips[i], 1),
                                               std::nullopt, stream, false);
     const double enc_s = std::chrono::duration<double>(std::chrono::steady_clock::now() - te0).count();
-    const CosineStats st = compare_states(batch.prompts[0].states, oracle_text[i].states);
+    const CosineStats st = compare_states(batch.prompts[0].states.bf16(), oracle_text[i].states.bf16());
     r.mean_global_cos += st.global_cos / double(clips.size());
     r.min_global_cos = std::min(r.min_global_cos, st.global_cos);
     r.mean_med_row_cos += st.median_row_cos / double(clips.size());
@@ -359,7 +359,7 @@ EvalResult evaluate_checkpoint(const fs::path& ckpt_path, const fs::path& tok_di
   }
   {
     auto batch = model::prompt_format::encode(*enc, eval_sheet, std::span(&eval_mm_clip, 1), std::nullopt, stream, false);
-    const CosineStats st = compare_states(batch.prompts[0].states, oracle_mm.states);
+    const CosineStats st = compare_states(batch.prompts[0].states.bf16(), oracle_mm.states.bf16());
     r.vision_global_cos = st.global_cos;
     r.vision_med_row_cos = st.median_row_cos;
     r.vision_rel_l2 = st.rel_l2;

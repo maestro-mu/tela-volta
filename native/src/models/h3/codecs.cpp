@@ -179,7 +179,7 @@ struct Codecs::Impl {
   explicit Impl(const CodecPaths& p)
       : paths(p),
         tokenizer_dir(find_tokenizer(p)),
-        prompt_store(p.prompt_dir, k_prompt_blob_version),
+        prompt_store(p.prompt_dir.empty() ? p.prompt_dir : p.prompt_dir / "v2", k_prompt_blob_version),
         device(p.device),
         vram_budget(p.vram_budget.value_or(parse::default_vram_budget_bytes())),
         peer_host_need(p.peer_host_need_bytes),
@@ -426,7 +426,8 @@ struct Codecs::Impl {
       });
       std::vector<std::byte> blob;
       Prompt hit;
-      if (prompt_store.load(key, blob) && unpack_prompt(blob, hit)) {
+      if (prompt_store.load(key, blob) && unpack_prompt(blob, hit) &&
+          hit.states.dtype() == Dtype::bf16 && hit.states.features() == model::text_dim) {
         log("text_encoder", "prompt_cache=hit");
         return hit;
       }
