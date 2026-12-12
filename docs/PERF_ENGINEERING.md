@@ -1,5 +1,7 @@
 # Performance Engineering & Observability
 
+> **Tela Volta運用:** 実行権限、V100検証、sweetのGPU lock、保存先・承認はroot [AGENTS.md](../AGENTS.md)を優先する。以下のtoolの説明はGPU実行や環境変更の許可ではない。
+
 `tela` ships three lightweight tools so silent fusion fallbacks, GPU pipeline stalls, and host-RAM evictions never go unnoticed:
 
 1. **Runtime `[tela:perf]` telemetry + NVTX3 ranges** — printed automatically on every render.
@@ -81,7 +83,7 @@ Every real cold-path sync or allocation must either be refactored to RAII `Arena
 CUDA_CHECK(cudaStreamSynchronize(stream));  // perf-lint-ok: final host download before return
 ```
 
-GitHub Actions runs `python3 scripts/perf_lint.py --strict` automatically on every PR touching `native/src/` or `native/apps/` via `.github/workflows/perf-lint.yml`.
+The fork CI runs `python3 scripts/perf_lint.py --strict` in `.github/workflows/ci.yml` (source-changing pushes/PRs and explicit manual CI runs). The V100 hardware workflow is separately opt-in and manual; lint success is not GPU proof.
 
 ---
 
@@ -89,18 +91,7 @@ GitHub Actions runs `python3 scripts/perf_lint.py --strict` automatically on eve
 
 Wraps any `tela` command with `nsys profile` (`cuda,nvtx,osrt` + CUDA memory tracking) and prints summary tables for GPU kernels, H2D/D2H memory copy stalls, and NVTX stages:
 
-```bash
-# Install Nsight Systems CLI on Debian/Ubuntu if not present
-sudo apt install nsight-systems-cli
-
-# Profile a quick 1-step still
-scripts/profile_nsys.sh -o /tmp/tela_still -- \
-  ./build/tela render --prompt "a red apple on a wooden table" --frames 1 --steps 1 -o /tmp/out.png
-
-# Profile a video render
-scripts/profile_nsys.sh -o /tmp/tela_video -- \
-  tela render --prompt "ocean waves at sunset" --frames 22 --steps 4 -o /tmp/out.mp4
-```
+Use an already installed profiler only when profiling is authorized. Follow the sweet GPU lock in `AGENTS.md`, use a disk-backed output directory, and pass the exact fixed CLI from [baseline-manifest.md](volta/ref2va/baseline-manifest.md) to `scripts/profile_nsys.sh` after `--`. Record any deliberate change of workload separately. Do not install tools, replace the fixture, or write large captures into RAM-backed `/tmp` merely to run this example.
 
 ### Reading the Output
 

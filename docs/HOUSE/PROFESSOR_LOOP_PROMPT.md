@@ -1,5 +1,7 @@
 # Professor Autonomous Engineering Loop Prompt (`tela`)
 
+> **Tela Volta運用:** 技術的な監査基準は継承するが、運用上はroot [AGENTS.md](../../AGENTS.md)を優先する。本文に残る本家のhost/path、modern全GPU必須、全4本必須、Francesco承認、`/gh-check`公開、cron・自動GitHub操作は本家の参考例であり、このforkでの実行指示ではない。GPU・外部操作・Phase移行は依頼者の許可範囲に従う。
+
 Copy and paste the prompt block below to start a fresh autonomous **Professor / Organizer** session on `sfumato-ai/tela` (GitHub triage, PR review, bug reproduction, clean builds, canonical renders, and live `/gh-check` review page).
 
 ---

@@ -2,6 +2,8 @@
 
 調査日: 2026-12-13（Asia/Tokyo）。対象は独立forkのRef2VA設計であり、本家へのmergeを目的としない。
 
+追補（Phase3B.3-1）: 本文の未確認・禁止事項はPhase3B.3-0当時の調査範囲。保存branchの過去実測とcheckpoint headerを後続調査で確認し、[baseline-manifest.md](baseline-manifest.md)と[model-requirements.md](model-requirements.md)に固定した。新しい運用規約はroot AGENTS.mdを優先する。
+
 現状はV100 32 GiBで、文章から映像・ステレオ音声を生成できる。参照画像を使う経路はまだ接続されていない。既存の入力整理を再利用し、参照を含む行配置とFP32演算を接続すれば、上位処理の二重実装を減らせる。ただし本家のPipeline、DiT、Codecsには具体的な型への結び付きがあり、GPU kernelの置換だけでは成立しない。以下はソースからの判断で、速度・品質・追加メモリの実測結果ではない。
 
 ## 1. Revisionと証拠の読み方

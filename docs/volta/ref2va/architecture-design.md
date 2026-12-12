@@ -1,6 +1,6 @@
 # Phase 3B.3-0 アーキテクチャ設計
 
-現行Volta版は、FP32の文章・DiT状態、FP16を使う行列演算、Native映像・音声DecoderでT2VAを実行できる。参照入力を加えるだけで独立Pipelineを伸ばすと、本家の入力処理や新機能を継続して二重実装することになる。推奨は、検証済み演算を残したままRequestとモデル制御を共有し、必要な型拡張を順に入れる案Cである。長期的には案Bへ近づけるが、全面書換えやFP32状態の低精度化を前提にしない。Ref2VAの速度・品質・32 GiB適合は今後の実測ゲートであり、今回の設計で保証した値ではない。
+現行Volta版は、FP32の文章・DiT状態、FP16を使う行列演算、Native映像・音声DecoderでT2VAを実行できる。参照入力を加えるだけで独立Pipelineを伸ばすと、本家の入力処理や新機能を継続して二重実装することになる。採用案は、検証済み演算を残したままRequestとモデル制御を共有し、必要な型拡張を順に入れる案Cである（Phase3B.3-0、d240ed5について依頼者承認済み）。長期的には案Bへ近づけるが、全面書換えやFP32状態の低精度化を前提にしない。Ref2VAの速度・品質・32 GiB適合は今後の実測ゲートであり、今回の設計で保証した値ではない。
 
 対象revisionと関数根拠は[codebase-survey.md](codebase-survey.md)。以下の新しい型名・signature・commit境界は提案で、実装済みAPIではない。
 
@@ -8,7 +8,7 @@
 
 S/M/L/XLは相対的な開発規模。小変更、複数部品、数値経路＋全モデル検証、多数の型境界を同時変更、の順である。独立した担当者の稼働時間やカレンダー期間を表さない。
 
-| 評価軸 | A: 独立Voltaエンジン拡張 | B: 共有エンジンへ一括統合 | C: 段階的共有化（推奨） |
+| 評価軸 | A: 独立Voltaエンジン拡張 | B: 共有エンジンへ一括統合 | C: 段階的共有化（採用） |
 | --- | --- | --- | --- |
 | 最初のRef2VAまで | L。固定offset・時刻・Vision・Convの新対応は避けられない | XL。NN/Model/Codecs/buildを同時に改修 | L〜XL。型と共有制御の先行投資あり |
 | 再利用 | pack/layout/geometry、低水準部品中心 | Pipeline/Codecs/model/NN最大 | 同じ共有資産を段階接続 |
@@ -112,7 +112,7 @@ flowchart TD
 
 `trajectory::Upload/BlockData`は共有`Weights/Block/Heap`へ寄せる。shared loaderを呼べることと、同じ数値配置・常駐量で動くことは別に検証する。重みの形式検査、adaln bias補正、source/version/generationの同一性を維持し、丸める変換を暗黙追加しない。
 
-LoRAのparser・key policy・重み所有は共有する。量子化誤差を補正するlow-rank metadataと、ユーザーが追加するLoRAは別物である。現在のf32 Linearはどちらも未対応なので、無検査で通過させない。初期checkpointは既存SM70手順と同じEros-Max INT8を基準にし、追加LoRAが本当に必要なcheckpointと判明した場合は、必要なfold/bias/branch計算とtestを初期必須へ昇格する。
+LoRAのparser・key policy・重み所有は共有する。量子化誤差を補正するlow-rank metadataと、ユーザーが追加するLoRAは別物である。現在のf32 Linearはどちらも未対応なので、無検査で通過させない。初期checkpointは既存SM70手順と同じEros-Max INT8 orthfixに固定する。[モデル要件調査](model-requirements.md)でheader metadata・配布元・追跡済み設定を照合し、追加LoRAは初期必須とせず`--lora none`を明示する。別モデルで必須adapterが生じた場合は必要なfold/bias/branch計算とtestを計画へ追加する。
 
 stageごとに必要な重みだけを生かす。画像Vision→LM→Video Encoder→DiT→Decoderを基本順序とし、最初はencode overlapを無効にしてピークを予測可能にする。Qwenには既にVision/LM重みを切り替える構造があり、その所有規則を再利用する。全体を同時常駐させない。最初のDiTは現行と同じ50 block常駐とし、Ref2VAで収まらなければ「32 GiB対応」とは報告せず、共有residency計画への接続を追加必須作業にする。
 
@@ -173,7 +173,17 @@ runtimeでは`gpu::Facts`＋ビルド済みbackend＋要求機能から一度計
 | trajectoryの固定offset/時刻処理 | Request/Layout/modulationを使うT2VAがbit-exact、参照付きOracleと固定参照不変性が合格 |
 | trajectoryのloader/sampler制御 | 共有load/prepare/renderが同じ重み・noise・schedule・丸めで動作、cancel/retry/常駐量も一致 |
 | `pipeline_dense.cpp` | 共有Pipelineから同じFP32演算/Decoderへ接続し、CLI/C API/full-model回帰を通過 |
-| `registry_dense.cpp`、重複build定義 | 共有registryが実装済み機能だけを公開し、SM70 closureとmodern buildが成立 |
+| `registry_dense.cpp`、重複build定義 | 共有registryが実装済み機能だけを公開しSM70 closureが成立。modern側は可能な範囲でsource/build互換を確認し、未実施を記録 |
 | `nn/f32`の個別部品 | 同じ数値契約の共有overloadに実利用があり、既存Oracleと性能を維持 |
 
 検証済みbackendを削除する日付を先に決めない。一方、段階の受入条件に削除対象を明記し、互換経路が恒久的な第二Pipelineになることを防ぐ。
+
+## 11. 承認と二つの完了条件
+
+[baseline-manifest.md](baseline-manifest.md) / [JSON](baseline-manifest.json)で、検証済みT2VAのsource/binary/入力・歴史的精度を固定する。運用はroot AGENTS.mdを優先し、必須実機はV100 SM70、canonical4本・modern全arch実機・本家公開は一律の前提にしない。精度基準、spill、sanitizer、memory、回帰は保持する。
+
+**機能的完了（3B.3-7）:** 通常CLI/C APIからNative Ref2VAをV10032GiBで実行し、数値品質・生成品質・性能・memoryを検証し、T2VA回帰を通過する。
+
+**アーキテクチャ的完了（3B.3-8）:** T2VAとRef2VAを共有Pipelineから実行し、不要なpipeline_dense/registry_denseを廃止する。trajectoryの重複モデル制御/sampler/weight管理を共有機構へ移し、Volta CMakeの早期分岐・重複targetを解消する。FP32/A16/Attention固有演算は明示backendへ配置し、将来のrebaseで衝突しにくい所有境界とcommit構造を確認する。
+
+検証済みVolta固有kernelの廃止は要求しない。**3B.3-7だけをもってRef2VA全体の完了とはしない。** 3B.3-1の文書・規約・基準を依頼者がレビュー・承認した後に3B.3-2実装へ進む。

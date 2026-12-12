@@ -2,7 +2,7 @@
 
 現状はV100 32 GiBでT2VAが動作し、CLI/C APIとNative映像・音声出力を使える。画像参照はまだ使えず、対応には参照を含む行配置、可変の処理時刻、Vision、Video Encoderが必要になる。本計画は、既存FP32演算を先に固定し、共有Requestと制御へ順に接続する。工数は相対規模と不確実性で示す。Ref2VAの所要秒数、画質、ピークVRAMは測っていないため確定値を置かない。
 
-本書は調査後の提案である。今回実施したのは文書作成・read-only調査・一時的なGit検証のみで、以下の実装、build、GPU実行、外部公開は開始していない。
+Phase 3B.3-0（`d240ed5`）の案Cは依頼者承認済み。Phase 3B.3-1で規約・保存証拠・モデル要件を固定した。今回の成果物のレビュー・承認前にPhase 3B.3-2を開始しない。今回は推論コード変更、rebase、build、GPU実行を行っていない。文書commit/pushは今回の指示範囲で行う。
 
 ## 1. 最初の対応範囲
 
@@ -11,31 +11,34 @@
 | 入力 | 参照画像1枚＋文章。通常のRef2VA。prompt-only referenceやfirst-frame固定生成とは区別 |
 | checkpoint | `10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors`を既存T2VAと同じものとして固定 |
 | 文章Encoder | Qwen3-VL INT8 convrot、FP32状態/出力、W8A16の既存精度契約を維持 |
-| DiT | Dense、CFG1、LCM、INT8重み＋FP32状態、既存shift/scheduleを明示 |
+| DiT | Dense、CFG1、LCM 8 steps、INT8重み＋FP32状態、既存shift/scheduleを明示 |
 | 出力 | Native映像＋新規生成ステレオ音声、既存FP16映像Decoder/FP32音声Decoder |
 | hardware/build | V100 32 GiB、Linux、CUDA 12.9/GCC 14、SM70-only |
 | 最初のmemory方針 | encodeをstage順に実行。VisionとLMの全重み同時常駐は要求しない。DiTは既存50 block常駐から開始 |
-| LoRA | 既存SM70手順は`--lora none`。Ref2VAに必要な追加LoRAがないことをcheckpoint metadata/presetで確認してから確定 |
+| LoRA | header metadata・配布元・追跡済み設定の照合から対象Erosに追加LoRAは初期必須としない。`--lora none`を明示。詳細はmodel-requirements.md |
 | 初期対象外 | 動画/音声参照、複数画像、CFG2、別sampler、prefix/KV reuse、Spark、W4A16、inpaint、window、DWD、ControlNet、dials、画像専用モデル |
 
-checkpointのファイル名と既存T2VA成功だけでRef2VAのLoRA不要を証明しない。必要なLoRAが判明した場合は共有policy/loaderと該当演算経路を初期必須へ昇格し、計画と工数を改訂する。32 GiBに収まらない場合は参照を黙って縮小/間引きせず、共有residencyへの接続を追加するか、初期目標未達と記録する。
+[モデル要件調査](model-requirements.md)はcheckpointのheaderと独立資料に基づく。対象checkpoint/presetを変更し必須LoRAが生じた場合は、共有policy/loaderと該当演算経路を初期必須へ昇格し計画を改訂する。32 GiBに収まらない場合は参照を黙って縮小/間引きせず、共有residencyへの接続を追加するか、初期目標未達と記録する。
 
 ## 2. 保存する回帰基準と出典
 
-| 基準 | 値・出典 | 証拠の限界 |
-| --- | --- | --- |
-| Phase 3B.2 | 450.66秒。追跡済みREADME.md:30、旧commit `38a2566`、640×1152、141フレーム、8 step、warm OS cache | 今回再測定していない |
-| 同stage内訳 | DiT 413.82秒、文章2.70秒、decode31.97秒。READMEに記載 | 合計とprocess wallには計測範囲の差がある |
-| 最新検証済みT2VA | 451.267秒、commit `6b3d9166bce353e1746ba210826c9a701accc5b6`（依頼書） | 追跡済み文書・ログ内に独立した実測記録は見つからず、依頼書由来として保持 |
-| peak VRAM | 27,454 MiB（依頼書） | 同上。Ref2VAの予算/測定値ではない |
-| 生成fixture | `native/tests/fixtures/volta_t2va.txt`、`docs/SM70.md:87–105`の全CLI設定 | 公開toy-boat smoke。canonical showcaseの代替ではない |
-| A16精度 | `tests/volta/a16.cpp:227`のFP64比較、正常系relative≤0.004、diagnostic一致、strict範囲検査 | 小演算testの定義。全モデルRef2VA品質の証明ではない |
-| attention精度 | `component_oracle.h:174–192`の行別・全体・near-zero基準 | 前処理あり/なしで絶対誤差式が異なる。既存式をそのまま使う |
-| block精度 | `integration_oracle.h:93`の既定誤差0.0001、およびintegration.cpp | 既存入力クラスの証明を参照追加へ自動外挿しない |
-| 文章精度 | `tests/volta/text.cpp:129`、2層synthetic FP64比較relative L2<0.003 | full Qwen Vision/LMの検証とは別 |
-| 映像/音声VAE | 既存video_ops/plan、pipeline fixture、FP16映像/FP32音声契約 | 今回全モデル精度ログを再検証していない。新Video Encoderを既存Decoder実績で認定しない |
+原資料・source/binary/model/hash・exact CLIは [baseline-manifest.md](baseline-manifest.md) と [JSON](baseline-manifest.json) を正本とする。前回未確認だった保存branchのmanifest/carryforwardを今回確認した。過去実測の復元であり、現在の文書commitでの再測定ではない。
 
-既存Oracleの許容誤差を緩和しない。純粋な制御・配置refactorは同じhardware/重み/入力でbit-exactを目標とし、差が出たら原因を説明してから別の数値変更として審査する。
+| 基準 | 固定値・範囲 | 証拠の限界 |
+| --- | --- | --- |
+| Phase 3B.2 | 表示450.66秒、原値450.6637秒 | 保存38a2566。測定時未commit実装のsource file hashが正本 |
+| 最新T2VA | 表示451.267秒、原値451.2675秒、測定commit6b3d916 | 同条件old→newの事前固定1組。3桁丸め値とは区別 |
+| 最新stage内訳 | 文章2.682610513、DiT414.307326043、decode31.984818316秒 | 全process/CLI interval/各stageの計測範囲は別 |
+| peak memory | process VRAM27,454 MiB、device total28,385.8 MiB、host RSS19,988.08 MiB | Ref2VAの測定値ではない。背景・仮想address・物理RAMを区別 |
+| TE精度 | relative L2=0.0001254834359408357、cosine=0.9999999925699741 | Phase3B2の同一positive入力コンポーネント比較 |
+| Video VAE精度 | global PSNR74.13001647395365 dB、平均SSIM0.9999875117563148 | 同一latentのDecoder比較で、DiT全体の一致ではない |
+| Audio VAE精度 | relative L2=1.1310014948082037e-6 | node gain/時刻補正なしraw PCM、decoded AACとは別 |
+| API移行のmedia | MP4/RGB24全141枚/decoded PCMのbit-exact、全hashをJSON保存 | 実メディアは今回閲覧せず、保存資料で再確認 |
+| 生成fixture | native/tests/fixtures/volta_t2va.txt、seed702026、640×1152、141frames、LCM8/CFG1 | 公開toy-boat T2VA。canonical全体やRef2VA品質の代替ではない |
+| 既存Oracle | A16正常relative≤0.004、attentionの行別/全体/絶対/near-zero条件、block既定0.0001、文章2層relative<0.003 | 実testの全assertionを保持。これらの要約をfull-model許容誤差に転用しない |
+| 保留 | Block49独自bar Fail・承認済み保留、公式golden/full graph等未実施、Native全編本人視聴Pending | 過去のFAIL/未実施/承認状態を維持。設計承認は視聴承認ではない |
+
+既存Oracleの許容誤差を緩和しない。純粋な制御・配置refactorは同じhardware/重み/入力でbit-exactを基本とし、差が出たら別の数値変更として審査する。品質値の測定時commit/binaryへの結び付きが不完全な部分はmanifestの未確認欄に残す。
 
 ## 3. Phase分割と依存
 
@@ -43,15 +46,15 @@ checkpointのファイル名と既存T2VA成功だけでRef2VAのLoRA不要を�
 
 | Phase | 実装対象・主な関数 | 依存 / 規模・不確実性 | 受入条件 / rollback |
 | --- | --- | --- | --- |
-| 3B.3-0（今回） | 調査・設計・Git差分・rebase予測 | なし、完了文書のレビュー待ち | 4文書と根拠を保存。実行コード変更なし |
-| 3B.3-1: 基準固定 | T2VA manifest、checkpoint/preset要件、fixture/hash、stage別時間/メモリ記録 | レビュー後。S〜M。既存実測logのprovenanceが未解決 | 現行binaryの再現条件を保存。数値コードは変更せず、資料commitを単独revert可能にする |
-| 3B.3-2: 共有意味処理 | `assign_modulation`、segment traversal、Request文章型、pack/cache/request保存 | -1。M〜L。保存形式・cacheが主リスク | CPU mapping/serializationとT2VA bit-exact。新cache namespaceを隔離し旧版へ戻せる |
+| 3B.3-0 | 調査・設計・Git差分・rebase予測 | d240ed5、案C承認済み | 4文書と根拠を保存。実行コード変更なし |
+| 3B.3-1（今回）: 規約・基準固定 | fork運用規約、保存branch証拠、baseline manifest、モデル要件、完了条件 | 旧証拠を復元。S〜M。原binary/個別metric対応等の不足は明記 | 文書・JSON・source hash検査と監査。成果物を依頼者レビューへ提出しpush。GPU再生成なし |
+| 3B.3-2: 共有意味処理 | `assign_modulation`、segment traversal、Request文章型、pack/cache/request保存 | -1成果物の依頼者承認後。M〜L。保存形式・cacheが主リスク | CPU mapping/serializationとT2VA bit-exact。新cache namespaceを隔離し旧版へ戻せる |
 | 3B.3-3: 固定Request DiT | `prepare/evaluate/render`のFP32接続、可変時刻・row/head mapping、共有sampler、loader接続 | -2。L。全モデル＋参照行が難所 | Encoderと独立した参照付きpacked requestで固定参照不変、Oracle/T2VA合格。旧数値backendを残す |
 | 3B.3-4: 本家API整合 | Uの必要変更を取り込み用branchで統合、特にConv統計API、build source集合 | -2と依存を確認して実施。M〜L。自動merge後の意味整合が不確定 | T2VA再現。Conv leaf着手前に基準APIを固定。実開発履歴を書換えない |
 | 3B.3-5: Video Encoder | 共有`video_vae_encode`＋SM70 `conv::convolve` leaf、stats/prepare | -4。L。production Conv shape・数値・scratchが難所 | 画像1枚の全層FP32/FP64参照、latent差分、メモリ上限、sanitizer。新leaf単独revert可 |
 | 3B.3-6: Vision/LM | patch投影、D72 attention、merger、deepstack、multimodal位置、共有sequencing、FP32出力 | -2/-4。L〜XL。未知の全モデル精度とVision/LM切替 | 同じ入力からのEncoder各境界比較、stage常駐切替、FP32出力/文章のみ無回帰 |
-| 3B.3-7: 共有PipelineでRef2VA | Codecs typed owner、conditioning/cache、共有Pipeline→FP32 DiT→Native decode | -3/-5/-6。M〜L。全体memory・所有権が不確定 | 画像1枚のE2E、T2VA、cancel/retry、同条件性能/メモリ、canonical視聴gate |
-| 3B.3-8: 重複廃止 | pipeline_dense/registry_dense、trajectoryのloader/control、CMake早期return | -7。M。modern buildとABI回帰に注意 | 共有target/registryで全対象合格、旧経路への暗黙依存なし。数値kernelは保持可 |
+| 3B.3-7: 機能的完了 | Codecs typed owner、conditioning/cache、共有Pipeline→FP32 DiT→Native decode | -3/-5/-6。M〜L。全体memory・所有権が不確定 | 通常CLI/C APIで画像1枚のNative E2E、V10032GiB、数値/生成品質/速度/memory/T2VA検証。全体完了とはしない |
+| 3B.3-8: アーキテクチャ的完了 | pipeline_dense/registry_dense、trajectoryのloader/control、CMake早期return | -7。M。modern buildとABI回帰に注意 | T2VA/Ref2VA共有Pipeline、独立制御/weight/sampler/build重複解消、明示backend、rebase容易性。数値kernelは保持可 |
 | 後続 | 複数参照/音声/動画、LoRA拡張、residency、W4A16、Spark | 個別の能力・予算・Oracleを追加 | 新Pipeline/新DiTを作らず共有境界へ追加 |
 
 最短の技術検証経路は-2→-3で参照意味処理を先に試すこと。画像全体を使う生成には-5と-6も必須である。画像圧縮と画像の意味抽出は別経路なので、一方だけでRef2VA完成としない。全体規模はL〜XLで、既存独立エンジンを単純に延長してもVision/Conv/行配置の難所は消えない。
@@ -78,14 +81,14 @@ checkpointのファイル名と既存T2VA成功だけでRef2VAのLoRA不要を�
 
 ## 5. Encoderと独立した固定packed request試験
 
-1. 実装時に公開canonical入力と既存共有encoderで作った固定Requestを用意し、参照asset、prompt、seed、resolution、checkpoint、dtype、packing revisionとcontent hashを記録する。今回、そのfixtureの生成・取得・GPU実行は行っていない。
+1. 実装時に対象に適する公開・利用許可済み固定入力（canonical推奨）と既存共有encoderで作った固定Requestを用意し、参照asset、prompt、seed、resolution、checkpoint、dtype、packing revisionとcontent hashを記録する。今回、そのfixtureの生成・取得・GPU実行は行っていない。
 2. 既存BF16 requestも明示BF16として読む。別にFP32文章表現を持つfixtureを用意し、保存往復で値を保持することを確認する。
 3. CPUで共有pack/layout/modulationを呼び、計算行へのmapping、参照の時刻、生成head行を照合する。
 4. GPUでFP32 block/evaluateを実行し、独立FP64 Oracleと比較する。1step前後で`cond_video/cond_audio`の元配列がbit-exactに不変で、生成video/audioだけが更新されることを確認する。
 5. 参照の隠れ状態はblock内で更新されることも確認する。参照を完全に凍結する誤実装を検出する。
 6. Encoderは別途同じ入力からのlatent/画像特徴/文章状態を比較し、その後にE2Eを実行する。固定Request成功だけでEncoderや画質の成立とはしない。
 
-小さい数学的入力によるOracle試験とrenderを区別する。render用のprompt/seed/ref/サイズは発明せず、canonical登録値を使う。
+小さい数学的入力によるOracle試験とrenderを区別する。render用のprompt/seed/ref/サイズは事前固定したmanifest値を使う。canonicalの使用時は登録値を維持する。
 
 ## 6. 回帰・受入test
 
@@ -106,9 +109,9 @@ checkpointのファイル名と既存T2VA成功だけでRef2VAのLoRA不要を�
 
 現行SM70 CMakeの早期returnは標準CPU testsの多くを登録しない。CPU配置/保存/意味処理の試験を「標準ソースにあるからSM70でも走った」と扱わず、必要なshared host testをSM70 closureにも登録する。`test_volta_pipeline`とtrajectory API/repeatはasset依存で既定CTestに自動登録されていない。指定asset付きの明示実行を別gateとして記録する。
 
-ソース変更時はrepo-local `style_scan.py --strict`、`perf_lint.py --strict`、該当CPU suitesを実施する。CUDA変更の受入にはSM70 spill/sanitizerに加え、AGENTS指定のmodern全arch compile/spillとsm_86/sm_89 hardware回帰を別buildで行う。mixed fatbinにはしない。今回GPU禁止のため、これらは一切実施していない。
+ソース変更時はrepo-local style/perf lintと該当CPU suitesを実施する。CUDA変更の必須実機はV100 SM70で、strict-hot spill/sanitizer/数値/回帰を通す。modern全arch/3090/4090は一律必須ではなく、共有ソース互換性を可能な限り維持する。今回は文書のみでGPU/buildは行っていない。
 
-ローカルbuildと重いrunは指定`sfumato-guard`を使い、NVMe上の作業領域、最大j4、ccache launchersを指定する。tool/対象GPUが利用できなければ未実施gateとして明記する。500超の無関係targetはbuildせず、CLIは実target名`--target tela-cli`（出力名`tela`）と変更対象の1〜2 testを中心に反復する。`--target tela`は共有library targetなのでCLI実行物のbuildと混同しない。
+ローカルbuildはdisk上の作業領域、RAMに応じた最大j4、利用可能なccache launchersを使う。GPU作業はsweetの既存`/tmp/tela-volta-phase2a.lock`を保持し、独立した既存サービスとの競合も別に確認する。本家固有tool/pathには依存しない。500超の無関係targetはbuildせず、CLIは実target名`--target tela-cli`（出力名`tela`）と変更対象の1〜2 testを中心に反復する。`--target tela`は共有library targetなのでCLI実行物のbuildと混同しない。
 
 ## 7. 性能と視覚・音声の受入
 
@@ -116,9 +119,9 @@ T2VAは同hardware、checkpoint/quant、fixture、resolution/frame数、schedule
 
 初期Ref2VAはV100で参照画像1枚、既定のFP32状態、Native映像・音声出力、32 GiB適合が受入条件。品質は同じ公開入力を使う固定精度referenceと中間数値・最終映像/音声で評価する。本家modern GPUとの時間比較はhardware差を明示し、同GPUのspeedupとは呼ばない。
 
-AGENTSの動画feature gateでは、canonical sceneの25 frame smoke→5-frame strip/統計→合格後4本の全尺・native crop・視聴確認が必要。ただし初期画像1枚対応では、canonical4本の動画guide/I2V等をすべて実行できるとは限らない。sceneや入力modeを勝手に変えて「4本合格」としない。対応可能な公式sceneで初期受入を分け、未対応sceneは未通過として残す。全feature gateの完了を宣言するには、その対応範囲の拡張または明示的なgate方針のレビューが必要である。
+fork規約ではcanonicalを推奨し、全4本の生成は一律必須にしない。承認された固定入力で短いfail-fast→必要な全尺・複数場面・strip/native crop・映像音声確認を行い、実施範囲をPhase計画へ固定する。既存cached baselineは再生成しない。生成品質の本人承認は数値gateと分けて記録する。
 
-既存cached INT8 baselineがあるなら再生成しない。公開/配布が別途作業範囲に入った段階で、確認済みplayable yuv420p/faststart MP4を個別に、実測wall/stage/quant/config付きで扱う。今回の依頼はpush/GPU実行を禁止し調査資料を求めているため、動画生成・`/gh-check`への公開は行わない。
+本家 /gh-check への投稿要求は廃止する。有料GPU、新規モデル取得、外部公開は別途承認が必要で、今回許可された文書commit/pushとは区別する。
 
 ## 8. 変更管理とrollback
 
@@ -140,4 +143,12 @@ AGENTSの動画feature gateでは、canonical sceneの25 frame smoke→5-frame s
 | T2VAを守る移行順序は何か | 基準固定→共有host/型→固定Request DiT→Encoder→共有Pipeline→重複廃止。段階ごとに同条件回帰とrollbackを持つ |
 | W4A16/Sparkの負担を減らせるか | 共通Weight/Planを消費する境界を保てる。どちらも後続の型・SM70演算実装が必要で、無料で追加できるとはしない |
 
-残る主要不確実性は、SM70 Conv/Visionの全モデル精度と速度、画像追加時の32 GiB適合、checkpoint/presetのLoRA要件、rebase後の意味整合である。これらを測定する順序と受入条件を先に固定することが、本設計の次の作業である。
+残る主要不確実性は、SM70 Conv/Visionの全モデル精度と速度、画像追加時の32 GiB適合、将来モデル変更時の要件、統合後の意味整合である。これらを測定する順序と受入条件を先に固定することが、本設計の次の作業である。
+
+## 10. プロジェクト全体の完了条件
+
+Phase 3B.3-7の機能的完了は、通常CLI/C APIからNative Ref2VAをV10032GiBで実行でき、数値・生成品質・性能・memoryとT2VA回帰が検証済みであること。
+
+Phase 3B.3-8のアーキテクチャ的完了は、T2VA/Ref2VAが共有Pipelineを使い、不要なpipeline_dense/registry_dense、trajectoryの重複モデル制御/sampler/weight管理、Volta CMake早期分岐・重複targetを解消し、VoltaのFP32/A16/Attentionを明示backendへ配置すること。変更単位と所有境界が将来rebaseを考慮していることも確認する。
+
+**Ref2VAプロジェクト全体の完了には両方を要する。機能的完了だけでは全体完了としない。** 検証済みVolta固有kernelの廃止は要求しない。Phase3B.3-2は本Phase3B.3-1成果物の依頼者レビュー・承認後に開始する。

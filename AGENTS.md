@@ -1,87 +1,88 @@
-# `tela` Agent Instructions
+# Tela Volta 開発規約
 
-## Read First (Single Source of Truth)
+## 適用範囲と優先順位
 
-Before editing `native/src/` or `native/apps/`, read:
-1. **[docs/CODING_STYLE.md](docs/CODING_STYLE.md)** — single source of truth for all C++20/CUDA architecture, structural Code Judo (Seam Test, zero scattered `if`s, zero hidden `this` pointers, atomic plan-then-commit, canonical helper reuse), layer boundaries, zero-stutter naming, RAII, assertions, comments, and Windows invariants.
-2. **[docs/PERF_ENGINEERING.md](docs/PERF_ENGINEERING.md)** — `[tela:perf]` telemetry, `scripts/perf_lint.py`, and `scripts/profile_nsys.sh`.
+本規約は独立fork `maestro-mu/tela-volta` の開発運用上の正本である。依頼者の現在の指示を最優先し、その範囲内で本規約を適用する。`docs/HOUSE/`、本家由来の文書・prompt・skill・canonical scene資料に残るホスト、必須GPU、承認者、公開先、自動運用の指定より本規約を優先する。
 
-## Which House Agent to Use When
+- C++20/CUDAの技術的な品質基準は [docs/CODING_STYLE.md](docs/CODING_STYLE.md) を正本とする。技術規約を運用差のためだけに複製・全面改変しない。
+- 観測・性能検査は [docs/PERF_ENGINEERING.md](docs/PERF_ENGINEERING.md) を参照する。`native/src/` / `native/apps/` の変更前は両文書と実際のcallerを読む。
+- Phaseの承認者は依頼者。本家メンテナーへの承認要求や `/gh-check` 投稿は行わない。依頼されていないGitHub巡回・daemon・issue返信・PR操作を開始しない。
+- 有料GPU、新規モデル取得、外部公開・媒体uploadは別途承認が必要。既に指示された成果物のcommit/pushはその範囲で実施し、同じ承認を再要求しない。
+- 私的な生成物、ComfyUIの履歴・個人workflow・入出力、chat、認証情報にはアクセスしない。モデル調査は許可されたcheckpoint metadata、公開資料、追跡済み再利用設定・台帳に限る。
+- main、保存branch/tagは依頼なく変更しない。実開発branchのrebase/reset/force pushも別途指示なしに行わない。無関係な利用者の変更を保持する。
 
-Every House persona reads `docs/CODING_STYLE.md` first (never external `~/.agents/skills/...`) and runs repo-local scripts.
+## 共有化と実装の方針
 
-| Agent | Use When | Notes / Skip Rule |
-| :--- | :--- | :--- |
-| **[FUCKING_BIG_DICK_BUILDER](docs/HOUSE/FUCKING_BIG_DICK_BUILDER.md)** | Writing or refactoring C++20/CUDA features, kernels, or structural splits. | Default implementation standard for all code tasks. |
-| **[BIG_CHIEF_UNSLOP](docs/HOUSE/BIG_CHIEF_UNSLOP.md)** | Pre-merge structural & hygiene audit on big (`>= 250` L), architectural, multi-file, or external PRs. | Skip separate auditor subagent on small `< 250`-line internal PRs covered by CI. |
-| **[GENERAL_OF_PRS](docs/HOUSE/GENERAL_OF_PRS.md)** | Reviewing, scoring (`0–10`), or redesigning external contributor PRs. | Any PR scoring `< 9.0` gets a clean redesign before merge. |
-| **[THE_ISSUE_SURGEON](docs/HOUSE/THE_ISSUE_SURGEON.md)** | Triaging, reproducing, classifying, and fixing GitHub issues. | 6-step protocol + 4-way Anti-Band-Aid gate; run the 3 auditors when unsure. |
-| **[AUDITOR_CODE_SIMPLICITY](docs/HOUSE/AUDITOR_CODE_SIMPLICITY.md)** | Locking a new spec, major refactor, or multi-module architecture. | Run in parallel with Maintainability + Extensibility ("the 3 auditors"). |
-| **[AUDITOR_CODE_MAINTAINABILITY](docs/HOUSE/AUDITOR_CODE_MAINTAINABILITY.md)** | Checking single source of truth, RAII, atomic commits, CUDA/thread safety. | Part of the 3-auditor spec/PR panel. |
-| **[AUDITOR_CODE_EXTENSIBILITY](docs/HOUSE/AUDITOR_CODE_EXTENSIBILITY.md)** | Checking multi-model boundaries, Rule of Two, C ABI, Windows portability. | Part of the 3-auditor spec/PR panel. |
-| **[ROOFLINE_WARLORD](docs/HOUSE/ROOFLINE_WARLORD.md)** | CUDA/PTX kernel optimization, register-spill audits, or silicon SOL ceilings. | Always verify `0` hot spills and apples-to-apples timings. |
-| **[THE_SEGFAULT_BUTCHER](docs/HOUSE/THE_SEGFAULT_BUTCHER.md)** | Adversarial bug hunts, live `nsys`/`perf`/`compute-sanitizer` profiling, OOM/race/security audits. | Isolated worktree off `origin/main`; Iron Proof Law (zero speculation). |
+Phase 3B.3-0（`d240ed5`）の案C、段階的な共有化を採用する。本家のCLI/C API、Pipeline、Request/Layout/Geometry、packing、conditioning、sampler/noise/schedule、loader、LoRA管理、residency、Arena/Scratchを積極的に再利用する。モデルの層構造や制御をVolta用ファイルへコピーしない。
 
-## Autonomous GitHub Loop & `/gh-check`
+Volta固有処理はcapability、precision policy、dispatch、Linear/GEMM、Attention、Convolution、Normと必要最小限の型境界へ局所化する。leaf置換だけで成立すると決め付けず、実際の型と所有関係を調べる。将来のupstream rebaseで頻繁に変わる上位処理との競合を減らす。不要な移動・整形・namespace変更を混ぜない。
 
-- **Zero-token delta polling:** Run `python3 docs/HOUSE/gh_poll.py check --exit-code` (ETag-cached; state in `~/.cache/tela/gh_loop_state.json`, never in the repo). Exit `0` (`NOOP`) burns zero tokens; exit `10` returns only new/changed PRs, issues, or external comments.
-- **Routing:** External PRs -> **`GENERAL_OF_PRS`**; GitHub issues -> **`THE_ISSUE_SURGEON`**. Record completed work with `mark-pr`, `mark-issue`, or `ignore-pr` so parked or already-triaged items never re-trigger.
-- **`/gh-check` escalations:** Only escalate to Francesco / `/gh-check` when human judgment or a visual A/B pick is needed — always written in plain **first-year CS English** (what broke, why, what was tested, and the exact decision needed).
+FP32の文章・DiT状態、FP16 Tensor Core operand、FP32 accumulation、W8A16/W16A16、dynamic-range scaling、NaN/Inf検出を保護する。既存Video VAEのhalf状態やAudio VAEのfloat状態はコンポーネント別契約として維持する。共有化の都合だけでFP32をBF16/FP16へ狭めない。
 
-## Clear Technical Explanations
+構造的な単純化、canonical helperの再利用、明示的な型、RAII、計画後commit、正しいcache key、hot loopの無同期・無確保、C ABI境界の例外処理、Windows向けソースの可搬性は継続して守る。未対応機能は集中した能力検査で拒否し、暗黙fallbackや入力の無視をしない。新しいパターンが必要なら本家と関連する先行実装を先に確認する。
 
-Every update, PR summary, bug report, or architecture note for Francesco must be understandable cold on the first read by a general software engineer (knows RAM, GPU memory, latency, caching, trees, pixels, and compression — **zero** ML, transformer, diffusion, or CUDA background).
+## 必須検証対象と開発環境
 
-- **Proactive by default (never wait to be asked):** Whenever you introduce a new feature, PR, bug, fix, or progress update, include the plain-English explanation automatically so someone dropping into the chat cold immediately understands what is happening and why — without having to ask follow-up questions.
-- **Always cover four beats, in order:**
-  1. **What works today** — state the shipped baseline so new work is never confused with existing features.
-  2. **The problem** — what is slow, blurry, broken, or missing, and why it matters.
-  3. **What this changes** — plain-English system behavior only; skip math/kernel internals.
-  4. **What it buys & tradeoffs** — concrete numbers (runtime, GPU/host memory, quality, reliability) and caveats.
-- **Translate by purpose, never leak jargon or mystery numbers:**
-  - Never assume ML/CUDA terms are common knowledge (`attention`, `Q/K/V`, `tokens`, `latent`, `denoising`, `sigma`, `covariance`, `whitening`, `dense sink`, `PSNR/dB`, `3D-conv`, `register spills`). Explain what the step *accomplishes* in plain engineering terms — don't just parenthesize jargon or do awkward word-for-word swaps.
-  - Only keep a proper name (`Spark`, `GQA`, `Refiner`) or CLI flag when the reader needs it to distinguish features or run a command — define it in one plain phrase on first use.
-  - Never leave uninterpretable shorthand or bare metric numbers (`2+1`, `split=0.72`, `18.59 -> 18.87`, `std=0.94`). Either decode them inline (`2+1` = 2 low-res passes then 1 high-res pass; `~40%` wider spread) or state the direction/impact in plain English (e.g., "small fidelity gain vs. exact reference").
-  - Drop raw math/tensor notation (`Σ_Q`, `Q == KV`, `lat_t=0`, `z_prev`), internal filenames, kernel names, scene IDs, and low-level tuning constants (tree arity, landmark counts, on-chip memory bytes) unless explicitly asked for code-level detail.
-- **Dead-clean, adult, scannable prose:** Target ~150–250 words for a single-topic update (short bullets or tight 1–2 sentence paragraphs). Direct engineering tone — zero walls of text, zero filler, zero childish analogies ("imagine a...", "think of it like...").
+- 必須実機は **sweetのTesla V100 PCIe 32 GB、SM70**。CUDA 12.9/GCC 14の既存環境と、SM70-only buildを基準にする。CUDA 13でのSM70やmixed fatbinを要求しない。
+- SM86/89/120/120f全arch、RTX 3090/4090実機、Windows実機は一律の必須gateではない。modern GPU/Windowsとのソース互換性は可能な限り維持し、実際に変更した共通境界は適切に検査する。未実施を合格としない。
+- OS、driver、CUDA、venv、既存モデル、サービス、GPU clock/power設定を依頼なく変更しない。GPUを空けるために既存ジョブをkillしたり、ComfyUI `/free` を送ったりしない。
+- 本家開発者のホスト名・絶対パス・`sfumato-guard`に依存しない。既存toolを使い、依存の導入は作業範囲に従う。
+- 1Cat/CUTLASSは [docs/SM70.md](docs/SM70.md) の固定revisionとclean-tree検査を維持する。BUSL-1.1、原著作権、第三者license/noticeとinstallを保持する。
 
-## Fast Local Build & Host Resource Discipline
+## sweetの排他制御と資源管理
 
-- **Shared cross-worktree C++/CUDA `ccache` (`/mnt/stash4t/ccache`, `50 GB`):** `/home/lurenss/.local/bin/ccache` (`4.10.2`) caches both `g++` and `nvcc` `.cu.o` objects across all worktrees (`CCACHE_DIR=/mnt/stash4t/ccache`, `CCACHE_NOHASHDIR=1`, `CCACHE_BASEDIR=/mnt/stash4t/tmp-tela`). `sfumato-guard build` exports these automatically; always pass `-DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DCMAKE_CUDA_COMPILER_LAUNCHER=ccache` at `cmake` configure so new worktrees reuse unchanged objects in seconds instead of cold-recompiling. Delete finished worktrees and build dirs immediately after merge.
-- **Render-first narrow targets + mandatory all-owned-GPU CUDA check:** For fast local iteration/renders, build **only** `--target tela` plus the 1–2 test targets you touched (`--target test_...`) rather than bare `cmake --build` across 500+ unrelated targets. Before merging **any `.cu`/`.cuh` change**, you MUST compile and spill-audit across all supported arches (`86;89;120;120f`, `check_spills.py --strict-hot`) and verify on **every GPU we own** (`sm_86` RTX 3090 via `ssh 3090` + `sm_89` RTX 4090 locally); let GitHub CI run the full CPU/sanitizer/Windows matrix.
-- **Physical host guard (`sfumato-guard`) & zero `/tmp` RAM waste:** Wrap every local build (`sfumato-guard build`) and heavy GPU/RAM run (`sfumato-guard gpu`) in `/home/lurenss/.local/bin/sfumato-guard` (one shared exclusive lock, hard `14 GiB`/`38 GiB` memory cap, `0` swap, `-j4` max, NVMe `TMPDIR`). Never place worktrees, build directories, `TELA_CACHE`, or `--spill-dir` in `/tmp` (`tmpfs` = RAM).
-- **Targeted `compute-sanitizer` only:** Run `--tool racecheck` only on focused L0 kernel tests (`test_kernels_*`) — never on full multi-block lifecycle tests (`~100×` slowdown, starves GPU renders). Use `memcheck` for lifecycle tests.
-- **Clean per-video `/gh-check` publishing:** Never batch 4 renders silently and never put ugly debug/diagnostic crops on `/gh-check`. Publish each verified playable `yuv420p +faststart` `.mp4` individually as soon as it finishes, with exact measured wall-clock seconds, stage breakdown / speedup ratio (`1.XX×`), and config (`Spark ON · INT8`) in the title and badges.
+既存GPU lock **`/tmp/tela-volta-phase2a.lock`** を再利用する。保存branchのnative-pipeline/commandsに利用実績があり、Phase 3B.3-1でsweet上のファイル存在を読み取り確認した。別名lockで排他を分断しない。
 
-## Pre-Merge Verification Gates
+- Native GPU test、CTestのGPU対象、sanitizer、render、profileは、許可されたGPU作業に限り同じlockを開始前から終了・cleanupまで保持する。例: `flock /tmp/tela-volta-phase2a.lock <command>`。GPU実行禁止のPhaseに実行権限を追加する規則ではない。
+- lockは協調的な排他。ファイルの存在はlock取得の証明ではなく、独立したComfyUI/llamaジョブや他repositoryのActionsまで排除しない。許可された非私的な稼働情報で競合を確認し、排他を確立できなければGPU作業を開始しない。
+- GitHub Actionsの`concurrency: sweet-v100`はhost lockの代わりにならない。CIの自動GPU起動を追加しない。既存手動dispatch条件も実行前に確認する。
+- 重いbuildとGPU計測を並行実行しない。buildはまず`--parallel 4`以下とし、実hostの空きRAM/commit上限に合わせてさらに制限する。swap/OOMを避け、必要なtargetだけbuildする。
+- CLIは`--target tela-cli`（出力名`tela`）、`--target tela`は共有library。変更した1〜2 testを加えて反復し、無関係な全targetを毎回buildしない。
+- 利用可能なccacheはCXX/CUDA launcherへ指定する。worktree/build/cache/spill/大きい出力はRAM-backed `/tmp`に置かず、容量を確認したdisk上に置く。上記の小さいlockfileは例外。
+- VRAM/RAMはstage別の生存期間を計画し、解放前に未完了upload/computeを完了する。cancel/error/retryの解放、pinned memory、stream/device所有、cache/graph無効化を検証する。
+
+## 数値・品質・回帰のgate
+
+既存 [T2VA baseline](docs/volta/ref2va/baseline-manifest.md) と [機械可読manifest](docs/volta/ref2va/baseline-manifest.json) を比較基準にする。過去の実測は元commit/binary/入力/条件に紐付け、現在の文書commitで再測定した結果と混同しない。
+
+| 変更の種類 | 必要な確認 |
+| --- | --- |
+| 文書・規約のみ | 相互参照、JSON、差分、実証と未検証の区別。GPU再生成を要求しない |
+| host型・配置・保存・cache | 該当CPU実装test、旧形式互換、corrupt/並列writer、RAII、失敗/reload/retry、同入力回帰 |
+| 演算・precision・kernel | 独立FP64/FP32 Oracle、production shape、wide range/near-zero/部分warp、NaN/Inf、strict数値status、SM70実機 |
+| CUDA kernel | `check_spills.py --strict-hot`でSM70 hot spill 0。読取不能を成功扱いしない。focused L0のracecheck/synccheckでhazard 0、memcheck/initcheckも該当範囲へ適用 |
+| lifecycle・memory | lifecycleはmemcheck中心。full pipelineへの高負荷racecheckを既定にしない。`profile_mem.py --repeat 2`でRAM/VRAM、swap、warm write、leak、孤児processを記録 |
+| GEMM/attention/reduction/graph | 対応済み構成でeager/graphの同一性と再計画を検証。非対応構成は明示拒否。full-model gateを小synthetic成功で置き換えない |
+| 最終映像・音声 | 同入力/モデル/量子化/解像度/フレーム/seed/schedule/cache/hardwareで数値比較、5-frame strip、native crop、再生・視聴確認。本人承認の有無を別記 |
+
+既存Oracleの閾値を通すために緩和しない。新Conv/Visionの許容誤差は独立referenceから最適化前に定める。bug修正には失敗クラスを覆う一般回帰testを付け、実production codeが変更前に失敗・変更後に成功することを確認する。pure refactorはbit-exactを基本とし、差が出たら数値変更として分離する。
+
+通常のソース変更ではrepo-localの次の検査を必要範囲で実施する。
 
 ```bash
-python3 scripts/style_scan.py . --include-tests --strict   # coding style & duplicate scan
-python3 scripts/perf_lint.py --strict                      # hot-path sync/alloc/fallback lint
-python3 scripts/check_spills.py build --strict-hot         # 0 hot register spills on .cu/.cuh edits
-bash scripts/racecheck.sh build                            # 0 synccheck/racecheck hazards on GPU edits
-python3 scripts/profile_mem.py --repeat 2 -- <cmd>         # host RAM, page faults, warm SSD writes, VRAM leak
-ctest --test-dir build --output-on-failure -L cpu          # 0-skip CPU suites (-L l0 for GPU)
+python3 scripts/style_scan.py . --include-tests --strict
+python3 scripts/perf_lint.py --strict
+python3 scripts/check_spills.py <build-dir> --strict-hot
+ctest --test-dir <build-dir> --output-on-failure -L cpu --no-tests=error
 ```
 
-## Code, Test & Benchmark Discipline
+GPU対象は必ず既存lock下で行う。CPU testが未登録/skipなら合格にしない。build不能、未実施、保留、既存failは記録する。style走査の増分省略や「追加spillなし」を全面合格と取り違えない。
 
-- **When in doubt, check prior art:** Before inventing a custom pattern for model architecture, tokenization, quantization, LoRA, memory/KV layout, or serving, check how **Hugging Face `transformers`**, **`llama.cpp`**, **`vLLM`**, or **ComfyUI** solve the same problem.
-- **Every issue gets a general regression test + hardware proof gate (`docs/CODING_STYLE.md` §6):** No bug fix merges without a general test covering the full failure class, and no optimization/kernel/memory PR merges without passing its matching gate (`test_model_cuda_graph`, `racecheck.sh`, `check_spills.py --strict-hot`, `profile_mem.py`, and dual-GPU `sm_86`+`sm_89` canonical A/B renders).
-- **Cold pre-code audit:** Read actual current code paths, defaults, and callers before editing — never trust stale summaries.
-- **Production shapes & unhappy paths:** Register-audit and benchmark at full production shapes (`0` hot spills); test wide-dynamic-range / partial-warp inputs, corrupt caches, concurrent writers, live reloads, and unsupported-hardware errors from a clean build.
-- **Apples-to-apples benchmarks only:** Identical task, inputs, resolution, frame count, attention/quant mode, cache state, and measured hardware — zero mixed workloads or unmeasured bars.
+## 固定fixtureと報告
 
-## Canonical Renders & MiniMax-H3 Prompt Gate
+本家 [canonical scenes](docs/calibration/canonical_scenes.md) の再利用を推奨するが、**4本すべてを一律必須にしない**。対象機能に適する公開・利用許可済み固定fixtureを用い、prompt/ref/hash/seed/サイズ/設定をmanifestへ固定する。検証途中の入力差替えや都合のよい結果だけの採用はしない。
 
-- **Zero-invention rule:** Never invent a prompt, seed, ref, or resolution for any health check, regression check, A/B benchmark, or showcase render. Always use an exact verbatim scene (ref + prompt + resolution + seed) from **[docs/calibration/canonical_scenes.md](docs/calibration/canonical_scenes.md)** (mirrored at [`sfumato-ai/tela-showcase/canonical`](https://huggingface.co/datasets/sfumato-ai/tela-showcase/tree/main/canonical)).
-- **Default showcase quant:** Pass both `--quant dit=int8 --quant text=int8` unless explicitly testing 4-bit quantization (omitting `text=int8` auto-picks INT4 when present on disk).
-- **Mandatory speech & photorealism gate:** Wrap all spoken or sung lines verbatim inside `<d>[Language] ... </d>` with `(S1)` (e.g., `<d>[Italian] ...</d>`, `<d>[English] ...</d>`), use the 6-section H3 structure (`subject_definitions`, `summary`, `retention_analysis`, `detailed_description`, `overall_soundscape`, `non_diegetic_music`), and keep photorealistic UGC flat/overcast daylight with deep front-camera focus (no golden-hour glow, shallow bokeh, or fake freckles).
+短いfail-fast試験から始め、必要な全尺と複数場面の範囲をPhase計画で決める。既存の同条件baselineがあれば資料作成だけのために再生成しない。音声/歌唱のH3入力は6-section構成と`(S1)`、`<d>[Language] ... </d>`を保持する。品質・数値・性能と、未実施・本人視聴待ちを分けて報告する。
 
-- **Live Overview & Immediate Page-Push Rule:**
-  - Whenever reporting status across multiple workstreams, start with one short **Live Overview Table** listing *only* currently open/active work (Item, Exact Config/Quant/Resolution, Current State, Next Step).
-  - **Flush `/gh-check` continuously:** remove merged, closed, or superseded items immediately so the page only ever shows live open work.
-  - **Golden Video Feature Verification Gate (1 s Fail-Fast → All 4 Canonical Videos):** When finishing any video feature or optimization:
-    1. **1-second fail-fast smoke check first:** Render 1 second (`--frames 25`) on a canonical scene, inspect its 5-frame strip + stats against the existing cached INT8 baseline (reuse cached baselines on disk — do not re-render baselines that already exist), and **stop immediately** if anything explodes, drifts, washes out, or regresses.
-    2. **Full 4-scene canonical showcase:** Only after the 1-second check passes cleanly, render **all 4 canonical video scenes** from `docs/calibration/canonical_scenes.md` (`Scene 1: 2 · crush`, `Scene 2: 3 · Night Car`, `Scene 3: La Dama Milan Café`, `Scene 4: Cara Bed Whisper`), inspect every 5-frame strip + 1:1 native detail crop, and publish playable `.mp4`s directly onto `/gh-check`.
-  - **Immediate Render Publish:** the moment any render finishes and passes its 5-frame strip + 1:1 crop visual check, publish it straight onto `/gh-check` (playable `.mp4` for videos, never static `.gif`) *before* replying.
+報告は現状、問題、変更する挙動、利益と制約の順で、一般のsoftware engineerが読める言葉で書く。内部用語や数値だけを並べず、計測範囲・単位・出典を示す。技術資料には再現に必要な関数名・型・CLIを記載する。
+
+## 監査、commit、Phase承認
+
+HOUSEの技術personaは引き続き利用できる。実装はBuilder、外部PRはGeneral、issueはSurgeon、kernel性能はRooflineを参照する。新しい仕様・複数moduleの境界を固定するときはSimplicity/Maintainability/Extensibilityの3監査役を並列に使う。大規模な実装のpre-merge hygieneにはUnslopを使う。HOUSEの公開・cron・本家承認・本家host指定は有効な運用指示ではない。
+
+commitは小さく論理的に独立させ、型/意味処理/数値kernel/build/fork運用を分ける。無関係なfileはstageしない。依頼済pushでは対象repository/branch、通常push成功、remote SHAを確認する。
+
+- **Phase 3B.3-7: 機能的完了** — 通常CLI/C API、V100 32 GiB、Native Ref2VA、数値・生成品質・性能・memory検証、T2VA回帰合格。
+- **Phase 3B.3-8: アーキテクチャ的完了** — T2VA/Ref2VAが共有Pipelineを使い、不要なpipeline_dense/registry_dense、trajectoryの重複制御/sampler/weight管理、Volta CMake早期分岐/重複targetを解消し、検証済みFP32/A16/Attentionを明示backendに配置する。kernel自体の廃止は要求しない。
+- Ref2VAプロジェクト全体の完了には両方を要する。Phase 3B.3-7だけで全体完了としない。
+- Phase 3B.3-1は規約・baseline・モデル要件の固定まで。**Phase 3B.3-2の実装は、今回の成果物に対する依頼者のレビュー・承認後に開始する。**

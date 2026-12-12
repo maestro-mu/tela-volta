@@ -1,5 +1,7 @@
 # Tela C++20 / CUDA Coding Style
 
+> **Tela Volta:** 本書は技術品質の正本。必須hardware、実行権限、fixture、公開・承認などの開発運用はroot [AGENTS.md](../AGENTS.md)を優先する。modern/Windowsの実機対応を未検証のまま合格と表示しない。
+
 **Single source of truth** for all code, architecture, and review standards across `tela` (`core/`, `kernels/`, `gpu/`, `plan/`, `lora/`, `nn/`, `models/`, `engine/`, `apps/tela/`). Every human contributor and House agent audits against this document first.
 
 Distilled from **TigerBeetle `TIGER_STYLE`** (explicit bounds, assertions, units), **Go / Rust / Abseil** (zero-stutter naming), and **FlashInfer / llama.cpp / vLLM** (RAII GPU resources, zero hot-loop stalls).
@@ -153,7 +155,7 @@ Keep lifecycle and execution entry points uniform across every model family (`h3
 - **Semantic cold-path helpers over inline pragmas.** `scripts/perf_lint.py --strict` scans `native/src/` and `native/apps/` with zero file-level exemptions. Never sprinkle `// perf-lint-ok:` in hot model/kernel/plan/LoRA files for routine cold paths — route through `core/check.h` (`gpu::sync_download`, `gpu::sync_setup`, `gpu::sync_diagnostic`, `gpu::drain_teardown`), `Arena`+`Bump`, and `tela::try_pin(bytes)`. Reserve `// perf-lint-ok: <reason>` strictly for genuinely irreducible raw barriers (`cudaDeviceSynchronize()` in VMM unmap teardown `core/heap.cpp` or benchmark timing fences in `native/apps/bench/`).
 - **Zero silent fallbacks — emit `[tela:perf]` once.** Every degraded path (VRAM staging skip, precision fallback, cuBLASLt fallback) must emit one structured `[tela:perf]` line latched per render (`bool`) or process (`std::call_once`).
 - **Pack scratch with `Arena` + `Bump`, not raw `cudaMalloc` lists.**
-- **Device kernel hygiene & zero hot spills:** Mark non-aliasing pointers `__restrict__`, pass tile/head dims as `template <int ...>`, vectorize loads (`float4`, `uint4`), never use STL containers/allocators on device (`<cstdint>`, `<cmath>`, `<cassert>`, `memcpy` are fine), and verify `python3 scripts/check_spills.py <build_dir> --strict-hot` reports `0` hot register spills across all target arches (`sm_86`/`sm_89`/`sm_120`/`sm_120a`). Do not merge distinct hot `__global__` kernels with different tile shapes, `launch_bounds`, or L2 schedules into unreadable `if constexpr` mega-templates.
+- **Device kernel hygiene & zero hot spills:** Mark non-aliasing pointers `__restrict__`, pass tile/head dims as `template <int ...>`, vectorize loads (`float4`, `uint4`), never use STL containers/allocators on device (`<cstdint>`, `<cmath>`, `<cassert>`, `memcpy` are fine), and verify `python3 scripts/check_spills.py <build_dir> --strict-hot` reports `0` hot register spills on the required hardware scope in `AGENTS.md` (Tela Volta: `sm_70`; additional arches when explicitly in scope). Do not merge distinct hot `__global__` kernels with different tile shapes, `launch_bounds`, or L2 schedules into unreadable `if constexpr` mega-templates.
 
 ---
 
@@ -173,7 +175,7 @@ Keep lifecycle and execution entry points uniform across every model family (`h3
   - **Determinism & CUDA Graph:** Any GEMM, SwiGLU, attention, or reduction change must pass `test_model_cuda_graph` bit-exact (`max_abs_diff == 0.0`, CFG=1 and CFG=2 — no cross-CTA FP `atomicAdd` non-determinism).
   - **Multi-warp sanitizers & spills:** Every new or modified multi-warp CUDA kernel must be covered by `scripts/racecheck.sh` (`0` `synccheck`/`racecheck` hazards) and pass `scripts/check_spills.py <build_dir> --strict-hot` (`0` hot spills across target arches).
   - **Host RAM, SSD writes & VRAM leaks:** Any loader, cache, mmap, NVMe spill, or VRAM/RAM planner change must pass `scripts/profile_mem.py` (including `--repeat 2 --warm-max-write-mb` and `--ram-cap`) with `0` VRAM leak and zero unexpected warm SSD writes; low-VRAM/low-RAM paths must never regress normal 16–24 GB VRAM / 32–64 GB RAM machines (test `50/50` resident `:branch` LoRA and warm repeat renders).
-  - **Dual-GPU visual & PSNR A/B renders:** Any precision, attention, quantization, LoRA, or sampler change must pass same-seed canonical renders (`docs/calibration/canonical_scenes.md`) on both `sm_86` and `sm_89` with measured PSNR/SSIM and visual verification before merge.
+  - **Same-hardware numerical and audiovisual A/B:** Any precision, attention, quantization, LoRA, or sampler change must pass matched-input renders on the required GPU in `AGENTS.md` (Tela Volta: V100 `sm_70`), with measured quality metrics and visual/audio verification. Reuse canonical scenes where suitable; approved fixed fixtures are also valid. Other GPU runs are additional evidence when in scope, not a universal prerequisite.
 
 ---
 
