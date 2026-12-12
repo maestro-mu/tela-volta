@@ -1138,7 +1138,10 @@ int main() {
         w.audio_begin = a_beg;
         w.audio_len = a_len;
         w.pin_audio = pin_a;
-        w.layout = aw_req.layout;
+        const int text=4, audio_end=text+model::audio_streams*a_len;
+        const std::vector<layout::Segment> segments{{0,text,Kind::text},{text,audio_end,Kind::audio},
+            {audio_end,audio_end+48,Kind::video,12,2,2}};
+        w.layout=layout::regroup(segments,std::vector<double>(std::size_t(audio_end+48)*3),std::vector<std::uint8_t>(text,1));
         return w;
       };
       auto check_win_slice = [&](const model::ContextWindow& w, const char* label) {

@@ -163,6 +163,7 @@ void check_bf16_prepare_slots() {
   req.layout = layout::regroup(segs, pos, tags);
 
   req.sampler = Sampler::euler;
+  req.shift_video = shift_video; req.shift_audio = shift_audio;
   req.sigmas = {1.0f, 0.0f};
   prepare(model, req, plan::Settings{}, 0, nullptr);
   const Buffers& b = model.buffers;

@@ -428,8 +428,16 @@ void test_pack_and_modulation_invariants() {
   const model::Modulation dd_mod = model::assign_modulation(dd_req, dd_req.sigmas[0], tau0);
   check::require(dd_mod.timesteps.size() <= 4, "diff diffusion bounds timesteps to binary active/pin");
 
+  const auto window_layout=[&](int frames,int audio_t) {
+    const int text=int(req.text.size()/model::text_dim), audio_rows=audio_t*model::audio_streams;
+    std::vector<layout::Segment> segs{{0,text,layout::Kind::text}};
+    if (audio_rows) segs.push_back({text,text+audio_rows,layout::Kind::audio});
+    const int video_begin=text+audio_rows, video_rows=frames*(lh/2)*(lw/2);
+    segs.push_back({video_begin,video_begin+video_rows,layout::Kind::video,frames,lh/2,lw/2});
+    return layout::regroup(segs,std::vector<double>(std::size_t(video_begin+video_rows)*3),req.layout.tags);
+  };
   model::ContextWindow win;
-  win.layout = req.layout;
+  win.layout = window_layout(5,0);
   win.video_begin = 2;
   win.video_len = 5;
   const model::Request wreq = model::make_window_request(req, win);
@@ -456,8 +464,8 @@ void test_pack_and_modulation_invariants() {
     }
   }
   model::ContextWindow w0{}, w1{};
-  w0.layout = req.layout; w0.video_begin = 0; w0.video_len = 3;
-  w1.layout = req.layout; w1.video_begin = 4; w1.video_len = 3;
+  w0.layout = window_layout(3,0); w0.video_begin = 0; w0.video_len = 3;
+  w1.layout = window_layout(3,0); w1.video_begin = 4; w1.video_len = 3;
   const std::vector<model::ContextWindow> pair = {w0, w1};
   const model::Modulation m0 = model::assign_modulation(model::make_window_request(split, w0), split.sigmas[0]);
   const model::Modulation m1 = model::assign_modulation(model::make_window_request(split, w1), split.sigmas[0]);
@@ -477,9 +485,9 @@ void test_pack_and_modulation_invariants() {
   unmasked.clean_audio.assign(unmasked.audio.size(), 0.f);
   unmasked.noise_audio.assign(unmasked.audio.size(), 0.f);
   model::ContextWindow p0{}, p1{};
-  p0.layout = req.layout;
+  p0.layout = window_layout(7,20);
   p0.video_begin = 0; p0.video_len = 7; p0.audio_begin = 0; p0.audio_len = 20;
-  p1.layout = req.layout;
+  p1.layout = window_layout(7,20);
   p1.video_begin = 0; p1.video_len = 7; p1.audio_begin = 0; p1.audio_len = 20;
   p1.pin_video = {2, 4};
   p1.pin_audio = {3, 8};

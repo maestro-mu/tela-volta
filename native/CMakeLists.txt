@@ -270,6 +270,7 @@ add_library(tela_common STATIC
   src/models/common/horizon_basis.cu
   src/models/common/plato_key.cpp
   src/models/common/sampler.cu
+  src/models/common/quantize_cache.cpp
   src/models/common/quantize.cpp
   src/models/common/hessian.cu
   src/models/common/tokenizer.cpp
@@ -300,12 +301,14 @@ add_library(tela_h3_dit STATIC
   src/models/h3/lora_policy.cpp
   src/models/h3/ref_lora.cpp
   src/models/h3/step_head.cpp
+  src/models/h3/timestep.cpp
   src/models/h3/dit.cpp
   src/models/h3/dit_branch.cpp
   src/models/h3/dit_graph.cpp
   src/models/h3/dit_quantize.cpp
   src/models/h3/dit_weights.cpp
   src/models/h3/dit_sampler.cpp
+  src/models/h3/dit_window_request.cpp
   src/models/h3/dit_windowed.cpp
   src/models/h3/dwd_head.cpp
   src/models/h3/refmod.cpp
@@ -417,6 +420,7 @@ add_library(tela_h3_pipeline STATIC
   src/models/h3/pack.cpp
   src/models/h3/request.cpp
   src/models/h3/cache.cpp
+  src/models/h3/audio_splice.cpp
   src/models/h3/codecs.cpp
   src/models/h3/tokenizer_path.cpp
   src/models/h3/codecopsd.cpp
@@ -623,6 +627,7 @@ if(TELA_TESTS)
   set_tests_properties(os_cgroup_mem_info PROPERTIES SKIP_RETURN_CODE 77)
   tela_add_test(cpu core_safetensors tests/cpu/core_safetensors.cpp tela_core)
   tela_add_test(cpu engine_banner tests/cpu/engine_banner.cpp tela_engine_util)
+  tela_add_test(cpu text_states tests/cpu/text_states.cpp tela_common)
   tela_add_test(cpu engine_cache tests/cpu/engine_cache.cpp tela_engine)
   tela_add_test(cpu engine_codecopsd tests/cpu/engine_codecopsd.cpp tela_engine)
   tela_add_test(cpu engine_failfast_guards tests/cpu/engine_failfast_guards.cpp tela_engine)

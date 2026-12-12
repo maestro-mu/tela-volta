@@ -2,6 +2,8 @@
 
 #include <algorithm>
 #include <array>
+#include <cmath>
+#include <limits>
 #include <numeric>
 #include <stdexcept>
 #include <string>
@@ -50,11 +52,13 @@ void validate(std::span<const Segment> segments, std::span<const double> positio
   std::array<int, 5> per_phase{};
   for (std::size_t i = 0; i < segments.size(); ++i) {
     const Segment& s = segments[i];
-    const int n = s.end - s.begin;
-    if (s.begin != row || n <= 0)
+    if (s.begin != row || s.end <= s.begin)
       fail(i, "[" + std::to_string(s.begin) + ", " + std::to_string(s.end) + ") is empty or does not continue the rows before it (row " + std::to_string(row) + ")");
+    const int n = s.end - s.begin;
     bool bad_grid = false;
     if (has_grid(s.kind)) {
+      if (std::min({s.t, s.h, s.w}) <= 0 || std::int64_t(s.t) * s.h > std::numeric_limits<int>::max() / s.w)
+        fail(i, "grid dimensions overflow row count");
       const std::int64_t grid_cells = std::int64_t(s.t) * s.h * s.w;
       const bool allow_sparse = s.is_sparse && (s.kind == Kind::ref_img || s.kind == Kind::cond);
       bad_grid = std::min({s.t, s.h, s.w}) <= 0 || (allow_sparse ? n > grid_cells : grid_cells != n);
@@ -71,12 +75,52 @@ void validate(std::span<const Segment> segments, std::span<const double> positio
   }
   if (per_phase[0] != 1 || per_phase[3] > 1 || per_phase[4] != 1)
     throw std::runtime_error("layout: needs exactly one text, at most one audio and one video segment");
+  for (double value : positions)
+    if (!std::isfinite(value)) throw std::runtime_error("layout: nonfinite position");
   if (positions.size() != std::size_t(row) * 3) throw std::runtime_error("layout: positions must be [rows, 3]");
   if (tags.size() != std::size_t(segments.front().end)) throw std::runtime_error("layout: one tag per text row");
   if (std::any_of(tags.begin(), tags.end(), [](std::uint8_t tag) { return tag > 1; }))
     throw std::runtime_error("layout: a text tag is 1 (text) or 0 (vision pad)");
 }
 
+}
+
+void validate(const Layout& layout) {
+  validate(layout.segments, layout.positions, layout.tags);
+  if (layout.rows != layout.segments.back().end || layout.engine_row.size() != std::size_t(layout.rows))
+    throw std::runtime_error("layout: row mapping shape mismatch");
+  for (std::size_t i = 0; i < layout.segments.size(); ++i) {
+    const auto& s = layout.segments[i];
+    const int first = layout.engine_row[s.begin], count = s.end - s.begin;
+    if (first < 0 || first > layout.rows - count) throw std::runtime_error("layout: row mapping out of bounds");
+    for (int row = 0; row < count; ++row)
+      if (layout.engine_row[s.begin + row] != first + row)
+        throw std::runtime_error("layout: segment row mapping must be contiguous");
+    for (std::size_t j = 0; j < i; ++j) {
+      const auto& other = layout.segments[j];
+      const int begin = layout.engine_row[other.begin], end = begin + (other.end - other.begin);
+      if (first < end && begin < first + count) throw std::runtime_error("layout: overlapping row mapping");
+    }
+  }
+}
+
+Segment output_segment(const Layout& layout, Kind kind) {
+  if (kind != Kind::video && kind != Kind::audio) throw std::runtime_error("layout: output head requires a generated segment");
+  const auto found = std::find_if(layout.segments.begin(), layout.segments.end(),
+                                 [kind](const Segment& s) { return s.kind == kind; });
+  if (found == layout.segments.end()) {
+    if (kind == Kind::audio) return {0, 0, kind};
+    throw std::runtime_error("layout: missing video output segment");
+  }
+  if (found->begin < 0 || found->end <= found->begin || std::size_t(found->end) > layout.engine_row.size())
+    throw std::runtime_error("layout: output row mapping shape mismatch");
+  Segment out = *found;
+  const int count = found->end - found->begin;
+  out.begin = layout.engine_row[found->begin];
+  if (out.begin < 0 || count > layout.rows || out.begin > layout.rows - count)
+    throw std::runtime_error("layout: output rows out of bounds");
+  out.end = out.begin + count;
+  return out;
 }
 
 Layout regroup(std::span<const Segment> segments, std::span<const double> positions, std::span<const std::uint8_t> tags) {

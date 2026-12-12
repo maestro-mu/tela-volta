@@ -6,12 +6,17 @@ add_library(tela_volta_pipeline STATIC
   src/engine/inpaint.cpp
   src/plan/options.cpp
   src/models/common/fit.cpp
+  src/models/common/resample.cpp
   src/models/h3/options.cpp
   src/models/h3/tokenizer_path.cpp
   src/models/h3/geometry.cpp
   src/models/h3/pack.cpp
-  src/models/h3/layout.cpp
+  src/models/h3/dit_window_request.cpp
+  src/models/h3/audio_splice.cpp
   src/models/h3/request.cpp
+  src/models/h3/cache.cpp
+  src/models/common/blob_store.cpp
+  src/models/common/quantize_cache.cpp
   src/models/h3/refmod.cpp
   src/models/h3/codecopsd.cpp
   src/models/h3/pipeline_dense.cpp
@@ -71,6 +76,16 @@ install(FILES "${PROJECT_SOURCE_DIR}/../LICENSE" "${PROJECT_SOURCE_DIR}/../THIRD
 install(DIRECTORY "${CMAKE_BINARY_DIR}/notices/" DESTINATION share/tela/licenses)
 
 if(TELA_TESTS)
+  target_link_libraries(test_volta_contract PRIVATE tela_volta_pipeline)
+  foreach(_test text_states layout_regroup model_modulation engine_pack engine_request engine_cache model_blob_store engine_geometry)
+    add_executable(test_${_test} tests/cpu/${_test}.cpp)
+    target_include_directories(test_${_test} PRIVATE tests)
+    target_include_directories(test_${_test} SYSTEM PRIVATE third_party)
+    target_link_libraries(test_${_test} PRIVATE tela_volta_pipeline)
+    tela_apply_warnings(test_${_test})
+    add_test(NAME ${_test} COMMAND test_${_test})
+    set_tests_properties(${_test} PROPERTIES LABELS cpu)
+  endforeach()
   add_executable(test_volta_pipeline tests/volta/pipeline.cpp)
   target_include_directories(test_volta_pipeline PRIVATE tests)
   target_link_libraries(test_volta_pipeline PRIVATE tela tela_volta_pipeline)

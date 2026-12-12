@@ -28,6 +28,9 @@ struct Layout {
   plan::Layout plan;
 };
 
+void validate(const Layout& layout);
+Segment output_segment(const Layout& layout, Kind kind);
+
 Layout regroup(std::span<const Segment> segments, std::span<const double> positions, std::span<const std::uint8_t> tags);
 
 }

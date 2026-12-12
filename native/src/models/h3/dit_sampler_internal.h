@@ -12,6 +12,11 @@
 
 namespace tela::model::detail {
 
+void copy_video(const float* src, int src_t, int src_off, float* dst, int dst_t, int dst_off, int count, int hw);
+void copy_audio(const float* src, int src_t, int src_off, float* dst, int dst_t, int dst_off, int count);
+bool same_layout_plan(const layout::Layout& a, const layout::Layout& b);
+Request build_window_request(const Request& base, const ContextWindow& win, bool with_pins, bool full_buffers);
+
 struct RefinerStageLayout {
   std::size_t n1_bytes = 0;
   std::size_t qk_bytes = 0;
@@ -60,7 +65,9 @@ DitScratchBytes measure_dit_scratch(const Model& model, int rows, int text, int 
                                     const H3Mode& mode = {});
 
 int text_rows(const Request& request);
-bool is_all(const std::vector<float>& values, float value);
+inline bool is_all(const std::vector<float>& values, float value) {
+  return std::all_of(values.begin(), values.end(), [&](float v) { return v == value; });
+}
 
 inline bool is_audio_forced(const Request& request) noexcept {
   return !request.mask_audio.empty() && is_all(request.mask_audio, 0.f);
@@ -71,9 +78,14 @@ inline bool has_partial_audio_mask(const Request& request, std::size_t expected_
 }
 
 template <class T>
-void upload(T* to, const std::vector<T>& from, cudaStream_t stream) {
+void upload(T* to, std::span<const T> from, cudaStream_t stream) {
   if (from.empty()) return;
   CUDA_CHECK(cudaMemcpyAsync(to, from.data(), from.size() * sizeof(T), cudaMemcpyHostToDevice, stream));
+}
+
+template <class T>
+void upload(T* to, const std::vector<T>& from, cudaStream_t stream) {
+  upload(to, std::span<const T>(from), stream);
 }
 
 struct StepHistory {

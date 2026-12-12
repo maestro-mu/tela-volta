@@ -37,10 +37,6 @@ namespace detail {
 
 int text_rows(const Request& request) { return int(request.text.size() / text_dim); }
 
-bool is_all(const std::vector<float>& values, float value) {
-  return std::all_of(values.begin(), values.end(), [&](float v) { return v == value; });
-}
-
 void init_text_tables(Model& model, int n_text, cudaStream_t stream) {
   Buffers& b = model.buffers;
   CUDA_CHECK(cudaMemsetAsync(b.positions, 0, std::size_t(n_text) * 3 * sizeof(double), stream));
