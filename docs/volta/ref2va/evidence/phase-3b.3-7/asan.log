@@ -1,0 +1,96 @@
+cache prompt=miss sheet=miss guide=miss sound=miss
+cache prompt=hit sheet=hit guide=hit sound=hit
+cache prompt=miss sheet=hit guide=hit sound=hit
+cache prompt=hit sheet=hit guide=hit sound=hit
+cache prompt=miss sheet=miss guide=miss sound=miss
+text_precision ok
+cache prompt=miss sheet=miss guide=miss sound=miss
+cache prompt=hit sheet=hit guide=hit sound=hit
+cache prompt=miss sheet=hit guide=hit sound=hit
+cache prompt=hit sheet=hit guide=hit sound=hit
+cache prompt=miss sheet=hit guide=hit sound=hit
+cache prompt=hit sheet=hit guide=hit sound=hit
+cache prompt=miss sheet=hit guide=hit sound=hit
+cache prompt=hit sheet=hit guide=hit sound=hit
+cache prompt=miss sheet=hit guide=hit sound=hit
+cache prompt=hit sheet=hit guide=hit sound=hit
+cache prompt=miss sheet=hit guide=hit sound=hit
+cache prompt=hit sheet=hit guide=hit sound=hit
+cache prompt=miss sheet=hit guide=hit sound=hit
+cache prompt=hit sheet=hit guide=hit sound=hit
+cache prompt=miss sheet=hit guide=hit sound=hit
+cache prompt=hit sheet=hit guide=hit sound=hit
+cache prompt=hit sheet=hit guide=hit sound=hit
+cache prompt=miss sheet=miss guide=miss sound=miss
+cache prompt=miss sheet=hit guide=hit sound=hit
+cache prompt=hit sheet=hit guide=miss sound=miss
+  log: cache prompt=miss sheet=miss guide=miss sound=miss keyframes=miss
+  log: cache prompt=hit sheet=hit guide=hit sound=hit keyframes=hit
+  log: cache prompt=miss sheet=hit guide=hit sound=hit keyframes=miss
+  log: cache prompt=miss sheet=miss guide=miss sound=miss keyframes=miss
+  log: cache prompt=hit sheet=miss guide=hit sound=hit keyframes=miss
+  log: cache prompt=miss sheet=miss guide=miss sound=miss keyframes=miss
+  log: cache prompt=hit sheet=hit guide=hit sound=hit keyframes=hit
+  log: cache prompt=hit sheet=hit guide=hit sound=hit keyframes=miss
+2-audio cold                       encodes: prompt 1  sheet 1  guide 0  sound 1
+  log: cache prompt=miss sheet=miss guide=miss sound=miss
+2-audio warm                       encodes: prompt 1  sheet 1  guide 0  sound 1
+  log: cache prompt=hit sheet=hit guide=hit sound=hit
+2-audio swapped                    encodes: prompt 1  sheet 1  guide 0  sound 2
+  log: cache prompt=hit sheet=hit guide=hit sound=miss
+2-audio ref2 edited                encodes: prompt 1  sheet 1  guide 0  sound 3
+  log: cache prompt=hit sheet=hit guide=hit sound=miss
+2-audio -> 3-audio                 encodes: prompt 2  sheet 1  guide 0  sound 4
+  log: cache prompt=miss sheet=hit guide=hit sound=miss
+clip A, cold                       encodes: prompt 1  sheet 1  guide 1  sound 1
+  log: cache prompt=miss sheet=miss guide=miss sound=miss
+clip B, same sheet and sound       encodes: prompt 2  sheet 1  guide 2  sound 1
+  log: cache prompt=miss sheet=hit guide=miss sound=hit
+clip B again (all cached)          encodes: prompt 2  sheet 1  guide 2  sound 1
+clip B alone, fresh engine         encodes: prompt 1  sheet 1  guide 1  sound 1
+clip B: the batch's request equals the one from a fresh engine (6376851 bytes)
+  log: cache prompt=hit sheet=hit guide=hit sound=hit
+another prompt text                encodes: prompt 3  sheet 1  guide 2  sound 1
+  log: cache prompt=miss sheet=hit guide=hit sound=hit
+back to the first prompt           encodes: prompt 4  sheet 1  guide 2  sound 1
+clip A after B (one slot per piece) encodes: prompt 5  sheet 1  guide 3  sound 1
+  log: cache prompt=miss sheet=hit guide=miss sound=hit
+one sheet byte changed             encodes: prompt 6  sheet 2  guide 3  sound 1
+  log: cache prompt=miss sheet=miss guide=hit sound=hit
+  log: cache prompt=miss sheet=miss guide=miss sound=miss
+after a failed guide encode        encodes: prompt 1  sheet 1  guide 2  sound 1
+2-sheet cold                       encodes: prompt 1  sheet 1  guide 1  sound 1
+  log: cache prompt=miss sheet=miss guide=miss sound=miss
+2-sheet warm                       encodes: prompt 1  sheet 1  guide 1  sound 1
+  log: cache prompt=hit sheet=hit guide=hit sound=hit
+2-sheet, sheet 2 byte changed      encodes: prompt 2  sheet 2  guide 1  sound 1
+  log: cache prompt=miss sheet=miss guide=hit sound=hit
+2-sheet bypass (--encode-cache off) encodes: prompt 3  sheet 3  guide 2  sound 2
+  log: cache prompt=miss sheet=miss guide=miss sound=miss
+2-video cold                       encodes: prompt 1  sheet 1  guide 1  sound 1
+  log: cache prompt=miss sheet=miss guide=miss sound=miss
+2-video warm                       encodes: prompt 1  sheet 1  guide 1  sound 1
+  log: cache prompt=hit sheet=hit guide=hit sound=hit
+2-video, Video 2 pixel changed     encodes: prompt 2  sheet 1  guide 2  sound 1
+  log: cache prompt=miss sheet=hit guide=miss sound=hit
+2-video, Video 2 audio changed     encodes: prompt 2  sheet 1  guide 2  sound 2
+  log: cache prompt=hit sheet=hit guide=hit sound=miss
+engine_cache ok
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock tmp/asan-ref2va_api /home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors /home/mune/ComfyUI/models /home/mune/tela-phase3b3-3/fixture/reference.png /home/mune/tela-phase3b3-3/fixture/prompt.txt 1,0.9882352948188782,0.9729729890823364,0.9523809552192688,0.9230769276618958,0.8780487775802612,0.800000011920929,0.6315789222717285,0 short run/asan.mp4
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+cache prompt=miss sheet=miss guide=miss sound=miss
+[tela:perf] prompt_ms=2992.699 sheet_ms=256.255
+[tela:perf] pack_ms=20.855 dit_load_ms=2155.345 dit_upload_ms=1697.001 denoise_ms=5321.385 video_decode_ms=1208.227 audio_decode_ms=663.457
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+render frames=22 size=320x192 fps=24 samples=29600 rate=32000 hit=0 blocks=400 previews=8 stages=6 peak_bytes=26046496768 rgb=0ea83845286434bef4e42080cacdd9bb82f760c600d1da25638a721aa2b21aa5 pcm=c8d7df7f559b91c45e6809a36d7003e147282cb5744355ddb690cd4b22ef1196 video=7cd9531e05299482d1fec4b0ab57598091ec642d8d22d8d010cd104f0402d1fa
+volta_ref2va_api ok
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

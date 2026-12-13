@@ -1,0 +1,61 @@
+-- Configuring done (0.3s)
+-- Generating done (0.2s)
+-- Build files have been written to: /home/mune/tela-phase3b3-7/modern-final
+CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/qwen3vl_config.cpp.o
+CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/qwen3vl.cpp.o
+CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/vision_weights.cpp.o
+CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/kernels/vision.cu.o
+CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/qwen3vl_weights.cpp.o
+CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/qwen3vl_tokens.cpp.o
+CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/kernels/qwen3vl_kernels.cu.o
+CMakeFiles/tela_h3_pipeline.dir/src/models/h3/options.cpp.o
+CMakeFiles/tela_h3_pipeline.dir/src/models/h3/geometry.cpp.o
+CMakeFiles/tela_h3_pipeline.dir/src/models/h3/pack.cpp.o
+CMakeFiles/tela_h3_pipeline.dir/src/models/h3/cache.cpp.o
+CMakeFiles/tela_h3_pipeline.dir/src/models/h3/sheets.cpp.o
+CMakeFiles/tela_h3_pipeline.dir/src/models/h3/codecs.cpp.o
+CMakeFiles/tela_h3_pipeline.dir/src/models/h3/prompt_encode.cpp.o
+CMakeFiles/tela_h3_pipeline.dir/src/models/h3/pipeline.cpp.o
+CMakeFiles/tela_h3_pipeline.dir/src/models/h3/pipeline/encode.cpp.o
+CMakeFiles/tela-cli.dir/apps/tela/render.cpp.o
+CMakeFiles/test_engine_options.dir/tests/cpu/engine_options.cpp.o
+compiled CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/vision_weights.cpp.o
+compiled CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/qwen3vl_config.cpp.o
+compiled CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/qwen3vl.cpp.o
+compiled CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/qwen3vl_tokens.cpp.o
+ptxas warning : Local memory used for function '_ZN4tela12text_encoder41_GLOBAL__N__c8296533_9_vision_cu_0af68a0617build_rope_kernelEPKiPK4int2iiiP6float2', size of stack frame: 40 bytes
+ptxas warning : Local memory used for function '_ZN4tela12text_encoder41_GLOBAL__N__c8296533_9_vision_cu_0af68a0617build_rope_kernelEPKiPK4int2iiiP6float2', size of stack frame: 40 bytes
+compiled CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/kernels/vision.cu.o
+compiled CMakeFiles/tela_h3_pipeline.dir/src/models/h3/options.cpp.o
+compiled CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/qwen3vl_weights.cpp.o
+ptxas warning : Value of threads per SM for entry _ZN4tela12text_encoder51_GLOBAL__N__716c43a3_18_qwen3vl_kernels_cu_36a478cb27rms_norm_f32_to_bf16_kernelILi5120EEEvPKfPK13__nv_bfloat16fPS5_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4tela12text_encoder51_GLOBAL__N__716c43a3_18_qwen3vl_kernels_cu_36a478cb29rms_norm_quantize_int8_kernelILi5120EEEvPKfPK13__nv_bfloat16fPaPf is out of range. .minnctapersm will be ignored
+compiled CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/kernels/qwen3vl_kernels.cu.o
+compiled CMakeFiles/tela_h3_pipeline.dir/src/models/h3/geometry.cpp.o
+compiled CMakeFiles/tela_h3_pipeline.dir/src/models/h3/sheets.cpp.o
+compiled CMakeFiles/tela_h3_pipeline.dir/src/models/h3/pack.cpp.o
+compiled CMakeFiles/tela_h3_pipeline.dir/src/models/h3/cache.cpp.o
+compiled CMakeFiles/tela_h3_pipeline.dir/src/models/h3/prompt_encode.cpp.o
+compiled CMakeFiles/tela_h3_pipeline.dir/src/models/h3/codecs.cpp.o
+compiled CMakeFiles/tela_h3_pipeline.dir/src/models/h3/pipeline.cpp.o
+compiled CMakeFiles/tela_h3_pipeline.dir/src/models/h3/pipeline/encode.cpp.o
+compiled CMakeFiles/tela-cli.dir/apps/tela/render.cpp.o
+compiled CMakeFiles/test_engine_options.dir/tests/cpu/engine_options.cpp.o
+71f3a26cca3e1b3f15d8b7ec2564feb3b726b02be05711ed616d66446b675744  modern-final/CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/qwen3vl_config.cpp.o
+de23833f000598d2348972e9e9ce9fb690bd67fe233c81f9b2880bf289e26fcf  modern-final/CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/qwen3vl.cpp.o
+d7edd7a45cbbf716539c8b93767c532d462dc80254c3603f9504bac0bf384ddc  modern-final/CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/vision_weights.cpp.o
+8604933208482341854199b6795b4d843ff88718c3bb9bcc1125429bc7951eba  modern-final/CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/kernels/vision.cu.o
+4cdd820e6ab6a7bd5c5799f8b86b3ce7500f34807e2dd32a50cda119a535c34e  modern-final/CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/qwen3vl_weights.cpp.o
+a80559954770a8d1592c28b6f8bf94fd32e6912550c5a24590e0de5b5570160f  modern-final/CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/qwen3vl_tokens.cpp.o
+0034fd0c4f50d57802f14c148fbf7e8ac84a94902f4c3a2671d56283bf14cf15  modern-final/CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/kernels/qwen3vl_kernels.cu.o
+6a66fb5100f9c081eeb66f2f674d87f5b0ebb26081509ae958ee5cf71705c0a3  modern-final/CMakeFiles/tela_h3_pipeline.dir/src/models/h3/options.cpp.o
+660b90917e9496b5fa545f7e28bb127b37e4734f16c8cb17d262e1b474e5aa50  modern-final/CMakeFiles/tela_h3_pipeline.dir/src/models/h3/geometry.cpp.o
+5060720fc2f8e8a6e8ec7e64c43667fb9622fba3b2ced6340df1929fe75ce53c  modern-final/CMakeFiles/tela_h3_pipeline.dir/src/models/h3/pack.cpp.o
+f49d88b22e24ec7a0cd8826516eaacf751efc1f8a276c1d684aa3b6be3d0d383  modern-final/CMakeFiles/tela_h3_pipeline.dir/src/models/h3/cache.cpp.o
+823c5ed71b4cced206bfe53749b38b7c90be2b8f57f83c729084a039e1881cde  modern-final/CMakeFiles/tela_h3_pipeline.dir/src/models/h3/sheets.cpp.o
+3047c6573a054c8fea3be96b4f77e7e2ecdf6b9564eb8ae9c80957ab51cc5c6e  modern-final/CMakeFiles/tela_h3_pipeline.dir/src/models/h3/codecs.cpp.o
+ffd54c34fb37b7f5fcd2f4b5b2660f2b375b4b4f119f9f9fa85301e18b8438cb  modern-final/CMakeFiles/tela_h3_pipeline.dir/src/models/h3/prompt_encode.cpp.o
+3ee30a44edd377167938f649a0a05e977b15652e9af40fe4c990e3634d8043e1  modern-final/CMakeFiles/tela_h3_pipeline.dir/src/models/h3/pipeline.cpp.o
+549742907f6fe96f6f25642ea7891897ddefa5b0f07db057ae17a16ae3f6a302  modern-final/CMakeFiles/tela_h3_pipeline.dir/src/models/h3/pipeline/encode.cpp.o
+453cd5d4a2db50910e4b8b455be2d8bf7969c5904e12b85dc6fb6aed8ef3b515  modern-final/CMakeFiles/tela-cli.dir/apps/tela/render.cpp.o
+087e1b095c958b2e41025208cefb6572e27c0a159a8ceb1e86634de91106245c  modern-final/CMakeFiles/test_engine_options.dir/tests/cpu/engine_options.cpp.o

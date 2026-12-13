@@ -1,0 +1,57 @@
+d02a050666497ba88c9c048f656f46ae544fc170
+clean /home/mune/tela-phase2c-1cat
+da5e086dab31d63815acafdac9a9c5893b1c69e2
+clean /home/mune/tela-phase2c-cutlass
+g++-14 (Ubuntu 14.3.0-14ubuntu1.1) 14.3.0
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Tue_May_27_02:21:03_PDT_2025
+Cuda compilation tools, release 12.9, V12.9.86
+Build cuda_12.9.r12.9/compiler.36037853_0
+cmake version 4.2.3
+ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
+2.5.4 1.18.1 13.0.0 0.8.0
+CMAKE_BUILD_TYPE:STRING=Release
+CMAKE_CUDA_ARCHITECTURES:UNINITIALIZED=70
+CMAKE_CUDA_COMPILER_LAUNCHER:UNINITIALIZED=ccache
+CMAKE_CUDA_HOST_COMPILER:UNINITIALIZED=/usr/bin/g++-14
+CMAKE_CXX_COMPILER_LAUNCHER:UNINITIALIZED=ccache
+TELA_TESTS:BOOL=ON
+TELA_VOLTA_CUTLASS_ROOT:PATH=/home/mune/tela-phase2c-cutlass
+TELA_VOLTA_FMHA_ROOT:PATH=/home/mune/tela-phase2c-1cat
+TELA_WARNINGS_AS_ERRORS:BOOL=OFF
+native/CMakeLists.txt: OK
+native/apps/tela/render.cpp: OK
+native/cmake/VoltaPipeline.cmake: OK
+native/src/models/h3/codecs.cpp: OK
+native/src/models/h3/options.cpp: OK
+native/src/models/h3/options.h: OK
+native/src/models/h3/pipeline.cpp: OK
+native/src/models/h3/pipeline_dense.cpp: OK
+native/src/models/h3/sheets.cpp: OK
+native/src/models/h3/sheets.h: OK
+native/src/models/qwen3vl/f32.cpp: OK
+native/src/models/qwen3vl/f32.h: OK
+native/tests/cpu/engine_options.cpp: OK
+native/tests/volta/ref2va_api.cpp: OK
+3fb533b0b843896dea8a1eb4b4426adcb62c786802ccde24d84efff7a3aa8c83  locked.py
+c74062c346df1595b6ece9d853dbf13b235f6da9b54662b99df5f6f825172b23  native-request
+dbd68349145d46a3729a080d71419b3d51329fec5995b78694658b1c8f0634d6  build-sm70/tela
+fe6c85886e0c75c7c54faa523340315845c8ea6dc8786bb4e11f96c8fd96aea3  build-sm70/libtela.so
+3572f90f5ea9a07ea064bb1e5859cce1025cc3f639a95d4028761a755861c4ff  build-sm70/test_volta_ref2va_api
+9f7c6de82d95847dfa4bdef8d453655043e5647750abd1cc007fbb718f2b73e0  build-sm70/test_volta_ref2va_request
+26a48036bd39348054119324154162b24964359f3776c01355acd9753e7f7dc8  build-sm70/libtela_volta.a
+01dcfe886c520a334d586e1b2aa6a12bef287a82626bfb89eb3cedab29ab2304  build-sm70/libtela_volta_codecs.a
+414ed492cfed1d9faeaf5cbb7ed9ff5980202affaf5fbf25ab9ab42738b97979  build-sm70/libtela_volta_dit.a
+0b1b9ddcd9529bdc34ca46d73242fd7e7d1b187c4f5fd04049d95fa97e3c4e7d  build-sm70/libtela_volta_nn.a
+3e557db46e28b31e45c52b6c0bc1bc22a9e9969792f942e1dcb5c0e4a0d78b90  build-sm70/libtela_volta_pipeline.a
+dc406ee169fb1545b7b599fa610e760fc3dfa0b8e1c7233c7bdd8cd121e32060  build-sm70/libtela_volta_text.a
+9152626cd06042ae8d6f04df3a1fc79e0d1f1f007a6d318e1dc542c1f5501da0  observed/tela
+cfbe1406a76fe47dcb3e9dd1316f2b65661d3ec893325a1773f76ce3d021ead6  observed-api/libtela.so
+6b3de8e2e1f0927a1e8037c1de2fa332e6428546420f5bc44d3a273e76c87d90  cancel/libtela.so
+e6034b4616184556fc9eb6635ae7bec93e0c08550e17ad7f6c09494a9587c6ea  /home/mune/tela-phase3b3-3/fixture/short-request.safetensors
+28700f816a1085b63d0ec9c6a382adf3d4d2f9882061468117e0306d6eed7ff2  /home/mune/tela-phase3b3-3/fixture/full-request.safetensors
+57cb688c9c77371f57a1c96ce491f9027e3c6c9344f6cfc7c5205b3886311c2a  ../tela-phase3b3-3/reference-native-1/result/video.safetensors
+f7d5676c397de29aecbed297778c6a8745ddf104de5af700bb765f67f1f2e439  ../tela-phase3b3-3/reference-native-1/result/audio.safetensors
+e60092db71d5b92160b7b56f49738c7cbf7fc859480284dc9fd4f0467f50504f  ../tela-phase3b3-6/run/D.mp4
+f30b3c4ef24a683b369fb0552381eb8a77ed29487850b880b121e88f8563e58e  ../tela-phase3b3-6/run/D.safetensors

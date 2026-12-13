@@ -1,0 +1,187 @@
+[ 12%] Built target tela_core
+[ 24%] Built target tela_volta
+[ 29%] Built target tela_volta_nn
+[ 38%] Built target tela_volta_text
+[ 50%] Built target tela_volta_dit
+[ 64%] Built target tela_volta_codecs
+[ 85%] Built target tela_volta_pipeline
+[ 90%] Built target tela_engine
+[100%] Built target tela-cli
+[ 14%] Built target tela_core
+[ 27%] Built target tela_volta
+[ 32%] Built target tela_volta_nn
+[ 43%] Built target tela_volta_text
+[ 56%] Built target tela_volta_dit
+[ 72%] Built target tela_volta_codecs
+[ 96%] Built target tela_volta_pipeline
+[ 98%] Linking CXX shared library libtela.so
+[100%] Built target tela
+[ 14%] Built target tela_core
+[ 26%] Built target tela_volta
+[ 32%] Built target tela_volta_nn
+[ 42%] Built target tela_volta_text
+[ 55%] Built target tela_volta_dit
+[ 71%] Built target tela_volta_codecs
+[ 94%] Built target tela_volta_pipeline
+[ 98%] Built target tela
+[100%] Linking CXX executable test_volta_ref2va_api
+[100%] Built target test_volta_ref2va_api
+[ 14%] Built target tela_core
+[ 26%] Built target tela_volta
+[ 32%] Built target tela_volta_nn
+[ 48%] Built target tela_volta_codecs
+[ 60%] Built target tela_volta_dit
+[ 71%] Built target tela_volta_text
+[ 94%] Built target tela_volta_pipeline
+[ 98%] Built target tela
+[ 98%] Linking CXX executable test_volta_pipeline
+[100%] Built target test_volta_pipeline
+[ 14%] Built target tela_core
+[ 27%] Built target tela_volta
+[ 33%] Built target tela_volta_nn
+[ 50%] Built target tela_volta_codecs
+[ 61%] Built target tela_volta_text
+[ 74%] Built target tela_volta_dit
+[ 98%] Built target tela_volta_pipeline
+[100%] Built target test_volta_ref2va_request
+[ 28%] Built target tela_core
+[ 53%] Built target tela_volta
+[ 64%] Built target tela_volta_nn
+[ 96%] Built target tela_volta_codecs
+[100%] Built target test_volta_video_plan
+[ 27%] Built target tela_core
+[ 51%] Built target tela_volta
+[ 62%] Built target tela_volta_nn
+[ 93%] Built target tela_volta_codecs
+[100%] Built target test_kernels_conv_prepare
+[ 14%] Built target tela_core
+[ 27%] Built target tela_volta
+[ 33%] Built target tela_volta_nn
+[ 44%] Built target tela_volta_text
+[ 57%] Built target tela_volta_dit
+[ 74%] Built target tela_volta_codecs
+[ 98%] Built target tela_volta_pipeline
+[100%] Built target test_volta_contract
+[ 14%] Built target tela_core
+[ 27%] Built target tela_volta
+[ 33%] Built target tela_volta_nn
+[ 46%] Built target tela_volta_dit
+[ 57%] Built target tela_volta_text
+[ 74%] Built target tela_volta_codecs
+[ 98%] Built target tela_volta_pipeline
+[100%] Built target test_text_precision
+[ 14%] Built target tela_core
+[ 27%] Built target tela_volta
+[ 33%] Built target tela_volta_nn
+[ 46%] Built target tela_volta_dit
+[ 57%] Built target tela_volta_text
+[ 74%] Built target tela_volta_codecs
+[ 98%] Built target tela_volta_pipeline
+[100%] Built target test_text_states
+[ 14%] Built target tela_core
+[ 27%] Built target tela_volta
+[ 33%] Built target tela_volta_nn
+[ 50%] Built target tela_volta_codecs
+[ 61%] Built target tela_volta_text
+[ 74%] Built target tela_volta_dit
+[ 98%] Built target tela_volta_pipeline
+[100%] Built target test_layout_regroup
+[ 14%] Built target tela_core
+[ 27%] Built target tela_volta
+[ 33%] Built target tela_volta_nn
+[ 46%] Built target tela_volta_dit
+[ 57%] Built target tela_volta_text
+[ 74%] Built target tela_volta_codecs
+[ 98%] Built target tela_volta_pipeline
+[100%] Built target test_model_modulation
+[ 14%] Built target tela_core
+[ 27%] Built target tela_volta
+[ 33%] Built target tela_volta_nn
+[ 46%] Built target tela_volta_dit
+[ 57%] Built target tela_volta_text
+[ 74%] Built target tela_volta_codecs
+[ 98%] Built target tela_volta_pipeline
+[100%] Built target test_engine_pack
+[ 14%] Built target tela_core
+[ 27%] Built target tela_volta
+[ 33%] Built target tela_volta_nn
+[ 44%] Built target tela_volta_text
+[ 57%] Built target tela_volta_dit
+[ 74%] Built target tela_volta_codecs
+[ 98%] Built target tela_volta_pipeline
+[100%] Built target test_engine_request
+[ 14%] Built target tela_core
+[ 27%] Built target tela_volta
+[ 33%] Built target tela_volta_nn
+[ 46%] Built target tela_volta_dit
+[ 62%] Built target tela_volta_codecs
+[ 74%] Built target tela_volta_text
+[ 98%] Built target tela_volta_pipeline
+[100%] Built target test_engine_cache
+[ 14%] Built target tela_core
+[ 27%] Built target tela_volta
+[ 33%] Built target tela_volta_nn
+[ 44%] Built target tela_volta_text
+[ 57%] Built target tela_volta_dit
+[ 74%] Built target tela_volta_codecs
+[ 98%] Built target tela_volta_pipeline
+[100%] Built target test_model_blob_store
+[ 14%] Built target tela_core
+[ 27%] Built target tela_volta
+[ 33%] Built target tela_volta_nn
+[ 44%] Built target tela_volta_text
+[ 57%] Built target tela_volta_dit
+[ 74%] Built target tela_volta_codecs
+[ 98%] Built target tela_volta_pipeline
+[100%] Built target test_engine_geometry
+[ 47%] Built target tela_core
+[ 88%] Built target tela_volta
+[100%] Built target test_volta_a16
+[ 32%] Built target tela_core
+[ 60%] Built target tela_volta
+[ 72%] Built target tela_volta_nn
+[ 96%] Built target tela_volta_text
+[100%] Built target test_volta_text
+[ 28%] Built target tela_core
+[ 53%] Built target tela_volta
+[ 64%] Built target tela_volta_nn
+[ 96%] Built target tela_volta_codecs
+[100%] Built target test_volta_video_ops
+[ 50%] Built target tela_core
+[ 93%] Built target tela_volta
+[100%] Built target test_volta_component
+[ 29%] Built target tela_core
+[ 55%] Built target tela_volta
+[ 66%] Built target tela_volta_nn
+[ 92%] Built target tela_volta_dit
+[100%] Built target test_volta_ref2va
+[ 30%] Built target tela_core
+[ 57%] Built target tela_volta
+[ 69%] Built target tela_volta_nn
+[ 96%] Built target tela_volta_dit
+[100%] Built target test_volta_trajectory
+[ 30%] Built target tela_core
+[ 57%] Built target tela_volta
+[ 69%] Built target tela_volta_nn
+[ 96%] Built target tela_volta_dit
+[100%] Built target test_volta_integration
+[ 28%] Built target tela_core
+[ 53%] Built target tela_volta
+[ 64%] Built target tela_volta_nn
+[ 96%] Built target tela_volta_codecs
+[100%] Built target test_volta_encoder_conv
+[ 28%] Built target tela_core
+[ 53%] Built target tela_volta
+[ 64%] Built target tela_volta_nn
+[ 96%] Built target tela_volta_codecs
+[100%] Built target test_volta_video_encoder
+[ 32%] Built target tela_core
+[ 60%] Built target tela_volta
+[ 72%] Built target tela_volta_nn
+[ 96%] Built target tela_volta_text
+[100%] Built target test_volta_vision
+[ 30%] Built target tela_core
+[ 57%] Built target tela_volta
+[ 69%] Built target tela_volta_nn
+[ 92%] Built target tela_volta_text
+[100%] Built target test_volta_vision_tokens

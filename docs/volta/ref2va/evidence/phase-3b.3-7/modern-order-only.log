@@ -1,0 +1,5 @@
+FAILED: [code=255] CMakeFiles/tela_kernels.dir/src/kernels/attn/gqa_prefill.cu.o
+ptxas /home/mune/tela-phase3b3-7/tmp/tmpxft_0002ac0e_00000000-7_gqa_prefill.compute_75.ptx, line 99; error   : Feature 'cp.async' requires .target sm_80 or higher
+FAILED: [code=255] CMakeFiles/tela_kernels.dir/src/kernels/attn/dense.cu.o
+ptxas /home/mune/tela-phase3b3-7/tmp/tmpxft_0002abef_00000000-7_dense.compute_75.ptx, line 1081; error   : Feature '.m16n8k32' requires .target sm_80 or higher
+ptxas /home/mune/tela-phase3b3-7/tmp/tmpxft_0002abef_00000000-7_dense.compute_75.ptx, line 968; error   : Feature 'cp.async.commit_group' requires .target sm_80 or higher

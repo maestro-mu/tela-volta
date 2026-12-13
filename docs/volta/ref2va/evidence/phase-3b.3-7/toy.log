@@ -1,0 +1,32 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock python3 source/scripts/profile_mem.py --repeat 1 --ram-cap 50G --max-swap-mb 0 --max-vram-leak-mb 0 --warm-max-write-mb 10 --forbid-nonzero --forbid-oom --forbid-orphans --timeout-s 1200 --json logs/toy-memory.json -- /home/mune/tela-phase3b3-7/build-sm70/tela render --checkpoint /home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors --models /home/mune/ComfyUI/models --sampler lcm --knots 1,0.9882352948188782,0.9729729890823364,0.9523809552192688,0.9230769276618958,0.8780487775802612,0.800000011920929,0.6315789222717285,0 --cfg 1 --shift 12/3 --spark off --reuse off --audio generate --lora none --quant dit=int8 --quant text=int8 --quant vae-video-dec=fp16 --cuda-graph off --prompt @/home/mune/tela-phase3b3-7/source/native/tests/fixtures/volta_t2va.txt --seed 702026 --size 640x1152 --frames 141 -o /home/mune/tela-phase3b3-7/run/toy.mp4
+Referenced but unset environment variable evaluates to an empty string: rel
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+cache prompt=miss sheet=miss guide=miss sound=miss
+[tela:perf] prompt_ms=2651.010 sheet_ms=0.000
+[tela:perf] pack_ms=322.225 dit_load_ms=2086.322 dit_upload_ms=1699.782 denoise_ms=410318.861 video_decode_ms=31448.513 audio_decode_ms=727.633
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+clip i=1/1 guide=none out=/home/mune/tela-phase3b3-7/run/toy.mp4 hit=0 encode_ms=2651.087542 sample_ms=412960.022801 decode_ms=32176.146097 s=449.228542
+
+=== profile_mem scorecard [ram-cap=50G] ===
+Command: /home/mune/tela-phase3b3-7/build-sm70/tela render --checkpoint /home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors --models /home/mune/ComfyUI/models --sampler lcm --knots 1,0.9882352948188782,0.9729729890823364,0.9523809552192688,0.9230769276618958,0.8780487775802612,0.800000011920929,0.6315789222717285,0 --cfg 1 --shift 12/3 --spark off --reuse off --audio generate --lora none --quant dit=int8 --quant text=int8 --quant vae-video-dec=fp16 --cuda-graph off --prompt @/home/mune/tela-phase3b3-7/source/native/tests/fixtures/volta_t2va.txt --seed 702026 --size 640x1152 --frames 141 -o /home/mune/tela-phase3b3-7/run/toy.mp4
+
+--- Run 1 (single) : PASS [OK, exit=0] ---
+  Wall / CPU (user + sys)                          : 449.829 s  (user 204.262 s, sys 262.264 s)
+  Host RAM (Peak RSS / PSS / PrivDirty)            : 19914.38 MB  /  19866.55 MB  /  1260.55 MB
+  Swap / Virtual / Cgroup Peak                     : 0.00 MB  /  79030.39 MB  /  1268.28 MB
+  Page Faults (Major [disk] / Minor)               : 0  /  475294
+  Disk I/O (Read / Write / Cancelled)              : 0.00 MB  /  4.72 MB  /  1.44 MB
+  Syscall I/O (rchar / wchar / syscr / syscw)      : 28442.65 MB / 305.38 MB / 16471 / 76
+  Process Hygiene (FDs / VMAs / Threads / Orphans) : 53 / 1576 / 105 / 0
+  GPU[0] VRAM (Base / Peak PID / Delta / Leak)     : 931.80 MiB / 27454.00 MiB / 27454.00 MiB / 0.00 MiB
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+616809fb4f50028897688a4bbef116862402276e7c1415b4e20119fff2e7db92  run/toy.mp4

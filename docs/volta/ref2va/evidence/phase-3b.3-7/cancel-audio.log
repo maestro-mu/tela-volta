@@ -1,0 +1,86 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock env LD_LIBRARY_PATH=/home/mune/tela-phase3b3-7/cancel CANCEL_AT=audio build-sm70/test_volta_ref2va_api /home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors /home/mune/ComfyUI/models /home/mune/tela-phase3b3-3/fixture/reference.png /home/mune/tela-phase3b3-3/fixture/prompt.txt 1,0.9882352948188782,0.9729729890823364,0.9523809552192688,0.9230769276618958,0.8780487775802612,0.800000011920929,0.6315789222717285,0 cancel -
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+boundary render ms=392.699006 device_bytes=1012793344 pinned_bytes=0
+input bytes=525 rgb=98075bd4b8fe4c5786a883e829a54aa65fdd9ae329c9cc52efa1e4ad26433f75
+boundary vision ms=397.932862 device_bytes=2073952256 pinned_bytes=0
+boundary vision_done ms=547.338654 device_bytes=2076049408 pinned_bytes=67125248
+boundary switch ms=548.387023 device_bytes=1021181952 pinned_bytes=67125248
+boundary upload ms=598.413727 device_bytes=25417351168 pinned_bytes=67125248
+boundary lm ms=2849.048554 device_bytes=26046496768 pinned_bytes=67125248
+boundary readback ms=3235.541549 device_bytes=26046496768 pinned_bytes=67125248
+boundary text_return ms=3257.638140 device_bytes=1014890496 pinned_bytes=0
+boundary vae ms=3345.199154 device_bytes=1014890496 pinned_bytes=360677376
+boundary vae_return ms=3465.245887 device_bytes=1226702848 pinned_bytes=427843584
+cache prompt=miss sheet=miss guide=miss sound=miss
+boundary conditioned ms=3480.483729 device_bytes=1014890496 pinned_bytes=0
+prompt rows=180 features=5120 fp32=1 vision=60 tags=62 kept=180 sha256=f91d2d42351ab19a9cd4af1f71b79766cf45e33d3612bc942cf47f050a2fac7c
+sheet h=12 w=20 sha256=035f33611d7c39e6c240ea5f464d5575335212deedf431ca0d41f9e786cf61ea
+[tela:perf] prompt_ms=2862.670 sheet_ms=222.783
+boundary dit ms=3503.111509 device_bytes=1014890496 pinned_bytes=0
+boundary dit_return ms=11188.356371 device_bytes=1016987648 pinned_bytes=0
+trajectory ref_unchanged=1 pinned_bytes=0 vram_bytes=21757820928 rows=734 video=7cd9531e05299482d1fec4b0ab57598091ec642d8d22d8d010cd104f0402d1fa audio=5e1605504670b1326f1c2ccb3d063ce0558ddf274405e65016ed3ae257171e92
+boundary video ms=11189.444472 device_bytes=1016987648 pinned_bytes=0
+boundary video_return ms=12395.153831 device_bytes=6192758784 pinned_bytes=67125248
+boundary audio ms=12939.750067 device_bytes=1325268992 pinned_bytes=0
+cancel_at=audio launches=5
+boundary audio_return ms=13012.851451 device_bytes=1325268992 pinned_bytes=67125248
+boundary return ms=13019.823985 device_bytes=1016987648 pinned_bytes=0
+refused render cancelled
+boundary render ms=13019.890979 device_bytes=1016987648 pinned_bytes=0
+input bytes=525 rgb=98075bd4b8fe4c5786a883e829a54aa65fdd9ae329c9cc52efa1e4ad26433f75
+boundary vision ms=13023.551065 device_bytes=2078146560 pinned_bytes=0
+boundary vision_done ms=13143.992680 device_bytes=2078146560 pinned_bytes=67125248
+boundary switch ms=13144.937394 device_bytes=1023279104 pinned_bytes=67125248
+boundary upload ms=13205.753835 device_bytes=25419448320 pinned_bytes=67125248
+boundary lm ms=15429.747364 device_bytes=26048593920 pinned_bytes=67125248
+boundary readback ms=15818.803424 device_bytes=26048593920 pinned_bytes=67125248
+boundary text_return ms=15840.969833 device_bytes=1016987648 pinned_bytes=0
+boundary vae ms=15930.526732 device_bytes=1016987648 pinned_bytes=360677376
+boundary vae_return ms=16048.376215 device_bytes=1228800000 pinned_bytes=427843584
+cache prompt=miss sheet=miss guide=miss sound=miss
+boundary conditioned ms=16063.598893 device_bytes=1016987648 pinned_bytes=0
+prompt rows=180 features=5120 fp32=1 vision=60 tags=62 kept=180 sha256=f91d2d42351ab19a9cd4af1f71b79766cf45e33d3612bc942cf47f050a2fac7c
+sheet h=12 w=20 sha256=035f33611d7c39e6c240ea5f464d5575335212deedf431ca0d41f9e786cf61ea
+[tela:perf] prompt_ms=2819.435 sheet_ms=222.566
+boundary dit ms=16083.705796 device_bytes=1016987648 pinned_bytes=0
+boundary dit_return ms=23785.706072 device_bytes=1016987648 pinned_bytes=0
+trajectory ref_unchanged=1 pinned_bytes=0 vram_bytes=21757820928 rows=734 video=7cd9531e05299482d1fec4b0ab57598091ec642d8d22d8d010cd104f0402d1fa audio=5e1605504670b1326f1c2ccb3d063ce0558ddf274405e65016ed3ae257171e92
+boundary video ms=23786.789353 device_bytes=1016987648 pinned_bytes=0
+boundary video_return ms=24952.762363 device_bytes=6192758784 pinned_bytes=67125248
+boundary audio ms=25492.582633 device_bytes=1325268992 pinned_bytes=0
+boundary audio_return ms=25556.727798 device_bytes=1325268992 pinned_bytes=67125248
+[tela:perf] pack_ms=4.233 dit_load_ms=2200.052 dit_upload_ms=1694.074 denoise_ms=5336.372 video_decode_ms=1172.677 audio_decode_ms=603.718
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+step_ms 663.206168 666.434445 667.299287 668.384216 666.495865 666.231274 667.393527 667.143938
+boundary return ms=25563.075994 device_bytes=1016987648 pinned_bytes=0
+render frames=22 size=320x192 fps=24 samples=29600 rate=32000 hit=0 blocks=400 previews=8 stages=6 peak_bytes=26048593920 rgb=0ea83845286434bef4e42080cacdd9bb82f760c600d1da25638a721aa2b21aa5 pcm=c8d7df7f559b91c45e6809a36d7003e147282cb5744355ddb690cd4b22ef1196 video=7cd9531e05299482d1fec4b0ab57598091ec642d8d22d8d010cd104f0402d1fa
+boundary render ms=25582.106574 device_bytes=1016987648 pinned_bytes=0
+input bytes=525 rgb=98075bd4b8fe4c5786a883e829a54aa65fdd9ae329c9cc52efa1e4ad26433f75
+cache prompt=hit sheet=hit guide=hit sound=hit
+boundary conditioned ms=25584.117217 device_bytes=1016987648 pinned_bytes=0
+prompt rows=180 features=5120 fp32=1 vision=60 tags=62 kept=180 sha256=f91d2d42351ab19a9cd4af1f71b79766cf45e33d3612bc942cf47f050a2fac7c
+sheet h=12 w=20 sha256=035f33611d7c39e6c240ea5f464d5575335212deedf431ca0d41f9e786cf61ea
+[tela:perf] prompt_ms=0.000 sheet_ms=0.000
+boundary dit ms=25606.064810 device_bytes=1016987648 pinned_bytes=0
+boundary dit_return ms=33076.871738 device_bytes=1016987648 pinned_bytes=0
+trajectory ref_unchanged=1 pinned_bytes=0 vram_bytes=21757820928 rows=734 video=7cd9531e05299482d1fec4b0ab57598091ec642d8d22d8d010cd104f0402d1fa audio=5e1605504670b1326f1c2ccb3d063ce0558ddf274405e65016ed3ae257171e92
+boundary video ms=33077.973660 device_bytes=1016987648 pinned_bytes=0
+boundary video_return ms=34264.065292 device_bytes=6192758784 pinned_bytes=67125248
+boundary audio ms=34811.441358 device_bytes=1325268992 pinned_bytes=0
+boundary audio_return ms=34875.499618 device_bytes=1325268992 pinned_bytes=67125248
+[tela:perf] pack_ms=6.091 dit_load_ms=1962.985 dit_upload_ms=1685.729 denoise_ms=5338.946 video_decode_ms=1198.625 audio_decode_ms=606.352
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+step_ms 659.802244 666.586834 665.795155 668.273347 666.856247 667.805704 668.771142 670.899081
+boundary return ms=34882.872741 device_bytes=1016987648 pinned_bytes=0
+render frames=22 size=320x192 fps=24 samples=29600 rate=32000 hit=1 blocks=400 previews=8 stages=6 peak_bytes=21757820928 rgb=0ea83845286434bef4e42080cacdd9bb82f760c600d1da25638a721aa2b21aa5 pcm=c8d7df7f559b91c45e6809a36d7003e147282cb5744355ddb690cd4b22ef1196 video=7cd9531e05299482d1fec4b0ab57598091ec642d8d22d8d010cd104f0402d1fa
+volta_ref2va_api ok
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

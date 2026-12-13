@@ -1,0 +1,48 @@
+9f7c6de82d95847dfa4bdef8d453655043e5647750abd1cc007fbb718f2b73e0  base/test_volta_ref2va_request
+16f3743802b1feaeef424078da6f67521201e513eb73ee6b2816924145dedd47  tmp/fixed-text
+9f7c6de82d95847dfa4bdef8d453655043e5647750abd1cc007fbb718f2b73e0  build-sm70/test_volta_ref2va_request
+16f3743802b1feaeef424078da6f67521201e513eb73ee6b2816924145dedd47  tmp/fixed-text
+76fdf12a0fda41d4f41bd06e7dfe0412d9f83faaec316539ab86a7fb8a2bfa8a  ../tela-phase3b3-6/build-sm70/test_volta_ref2va_request
+16f3743802b1feaeef424078da6f67521201e513eb73ee6b2816924145dedd47  tmp/fixed-text
+f605a7c46ccd3a90220589f4f1ad02ef9d94d20a87b67e976e936e425ccf1470  ../tela-phase3b3-3/build-sm70/test_volta_ref2va_request
+16f3743802b1feaeef424078da6f67521201e513eb73ee6b2816924145dedd47  tmp/fixed-text
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock build-sm70/test_volta_ref2va_request /home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors /home/mune/tela-phase3b3-3/fixture/full-request.safetensors run/fixed eight
+rows=30950 text=180 reference=60 video=30240 audio=470 max_times=3 scratch_bytes=7564058112 arena_bytes=746567692 weight_bytes=20207000320 weight_transfer_bytes=20206999648 refiner_ms=41.9345 refiner_linear=0 refiner_attention=0 refiner_epilogue=0 refiner_warnings=0
+step=0 embed_ms=4.01357 blocks_ms=51509.7 attention_ms=31718.6 qkv_out_ms=7378.87 mlp_ms=12143.5 head_ms=9.57958 sampler_ms=1.17344 wall_ms=51524.3 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=1 embed_ms=4.30278 blocks_ms=51617.9 attention_ms=31774.3 qkv_out_ms=7405.09 mlp_ms=12169.9 head_ms=9.25318 sampler_ms=1.07693 wall_ms=51632.3 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=2 embed_ms=4.06429 blocks_ms=51772.8 attention_ms=31915.5 qkv_out_ms=7405.46 mlp_ms=12183.1 head_ms=9.2641 sampler_ms=1.08032 wall_ms=51787 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=3 embed_ms=4.2993 blocks_ms=51680.6 attention_ms=31842.8 qkv_out_ms=7395.76 mlp_ms=12173.2 head_ms=9.3007 sampler_ms=1.08262 wall_ms=51695.1 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=4 embed_ms=4.29994 blocks_ms=51664.7 attention_ms=31817.8 qkv_out_ms=7406.25 mlp_ms=12171.7 head_ms=9.33494 sampler_ms=1.07709 wall_ms=51679.2 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=5 embed_ms=4.30189 blocks_ms=51677 attention_ms=31831.1 qkv_out_ms=7406.65 mlp_ms=12170.5 head_ms=9.30106 sampler_ms=1.08333 wall_ms=51691.6 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=6 embed_ms=4.30755 blocks_ms=51554.2 attention_ms=31737.9 qkv_out_ms=7387.21 mlp_ms=12160.4 head_ms=9.44397 sampler_ms=1.07968 wall_ms=51568.9 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=7 embed_ms=4.03085 blocks_ms=51546.9 attention_ms=31757.9 qkv_out_ms=7374.6 mlp_ms=12145.9 head_ms=9.21347 sampler_ms=0.063968 wall_ms=51560 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+reference_sha256=7cd4fcb5b3d2adeaf041d0d48dd06c00f344acb2f0d6af294e99ae3ab7598ba7
+volta_ref2va_request ok
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+8f74ff78f866dcd7da548dceaa1f87ecba39c6cc40d390ad9487317817e9bf82  run/fixed/result/attention-scales.safetensors
+f7d5676c397de29aecbed297778c6a8745ddf104de5af700bb765f67f1f2e439  run/fixed/result/audio.safetensors
+5bb171c3a4eb521699e82d1cc4268c056b9171608179ede8a74ce29811a1b7fb  run/fixed/result/block-samples.safetensors
+1f957bd9cbc34910357333532b08cb16519a8959f634481ca8a447571ff1cdb6  run/fixed/result/embed-values.safetensors
+4734823b80446fc7a03c9b65a8d4f77776cda59e4ae213a219846eb9d8bff305  run/fixed/result/head-inputs.safetensors
+704a5ea9d41ac9234778956fbb75c9e80cb91f75ab6667bfb81377608234575a  run/fixed/result/head-values.safetensors
+3c7faf078d09c0da12d6f60754c5817c5178b2958127a122e35673b570c493f6  run/fixed/result/latent-0.safetensors
+176179ab2152e07aa1fb627a38769e567404af474403c132a67cd8e4cf85c8ad  run/fixed/result/latent-1.safetensors
+f84a1eceb853a89f26b8cdaf1df5d497a66d029d0ecbf1b89078f364fb9dcab8  run/fixed/result/latent-2.safetensors
+3a5e50690fac265de6f0bdfc049654c90f35ff2526305dc35c69d354ce8b23f8  run/fixed/result/latent-3.safetensors
+30464e5903f8e7cd31d65820fbad6172f3c635900f3232b3fe902ffc86c58ffd  run/fixed/result/latent-4.safetensors
+d3b992024096d88b6c6a436f259f114ae3bfae5c20f782fe66e440693794525e  run/fixed/result/latent-5.safetensors
+ff36c321ee35a319ea3f45be0435ffdbe48c4b1975a195bc8d21b1148b40fd9f  run/fixed/result/latent-6.safetensors
+cab10e5473a27b08153f92b0d922918b587f3378aec201e676634fc30211a61c  run/fixed/result/latent-7.safetensors
+1952cd32c30a88d8e2e9ed87159b8ac8c299aaf74eb21f9e8ab3579f0df3fd0f  run/fixed/result/prediction-0.safetensors
+3d8279ff20d5055f2cd03dbb8697a4da6c91e5bd5ea88d22f857122e487e26a3  run/fixed/result/prediction-1.safetensors
+5b8af61970ad4ec64bd804793cc611501b2bbbb71fc99141243ed96d2b5bf667  run/fixed/result/prediction-2.safetensors
+28a86ca3590da9589fce75a163feabe9ba5b31b35d37625428269d052c84722e  run/fixed/result/prediction-3.safetensors
+befbdbb2d31a801471d129abebb9862e3d9a5ef32adb4a499f2aabf43ab5bee3  run/fixed/result/prediction-4.safetensors
+70b09f3ba1dd5ac9cf5088c32e2f6e87a97b8814a93c9ede75bdf8ccbd908671  run/fixed/result/prediction-5.safetensors
+b469596eafe2abb00e82eea8bf8b0d8449eaaba915a5c88b983a3f7822f20faf  run/fixed/result/prediction-6.safetensors
+cab10e5473a27b08153f92b0d922918b587f3378aec201e676634fc30211a61c  run/fixed/result/prediction-7.safetensors
+7ca2c8e8c815286e84b3545be25186d87b378fb3b15fd1af98d517cdfa75d938  run/fixed/result/reference.safetensors
+bc20b6d1715a9883201ef9c1d0ca129b4655cc591a5d89d4114fc5fa3f71d3c2  run/fixed/result/refined.safetensors
+57cb688c9c77371f57a1c96ce491f9027e3c6c9344f6cfc7c5205b3886311c2a  run/fixed/result/video.safetensors

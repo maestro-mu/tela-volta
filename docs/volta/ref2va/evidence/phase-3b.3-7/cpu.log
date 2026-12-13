@@ -1,0 +1,32 @@
+Test project /home/mune/tela-phase3b3-7/build-sm70
+      Start  1: volta_contract
+ 1/12 Test  #1: volta_contract ...................   Passed    0.10 sec
+      Start  3: volta_vision_tokens
+ 2/12 Test  #3: volta_vision_tokens ..............   Passed    0.13 sec
+      Start 10: volta_video_plan
+ 3/12 Test #10: volta_video_plan .................   Passed    0.11 sec
+      Start 15: text_precision
+ 4/12 Test #15: text_precision ...................   Passed    0.07 sec
+      Start 16: text_states
+ 5/12 Test #16: text_states ......................   Passed    0.00 sec
+      Start 17: layout_regroup
+ 6/12 Test #17: layout_regroup ...................   Passed    0.00 sec
+      Start 18: model_modulation
+ 7/12 Test #18: model_modulation .................   Passed    0.02 sec
+      Start 19: engine_pack
+ 8/12 Test #19: engine_pack ......................   Passed    5.07 sec
+      Start 20: engine_request
+ 9/12 Test #20: engine_request ...................   Passed    0.12 sec
+      Start 21: engine_cache
+10/12 Test #21: engine_cache .....................   Passed    0.42 sec
+      Start 22: model_blob_store
+11/12 Test #22: model_blob_store .................   Passed    0.10 sec
+      Start 23: engine_geometry
+12/12 Test #23: engine_geometry ..................   Passed    0.19 sec
+
+100% tests passed, 0 tests failed out of 12
+
+Label Time Summary:
+cpu    =   6.33 sec*proc (12 tests)
+
+Total Test time (real) =   6.34 sec

@@ -1,0 +1,30 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock bash source/docs/volta/ref2va/evidence/phase-3b.3-7/cli.sh
+missing
+tela: no such reference image tmp/missing.png
+corrupt
+tela: media: tmp/broken.png has no video or picture stream
+dims
+tela: --ref '/home/mune/tela-phase3b3-3/fixture/reference.png:0x192': size must be positive
+multiple
+tela: Volta native: expected at most one sheet with matching pointer and count
+scoped
+tela: Volta native: expected one unscoped RGB24 image with each dimension in [1,32768]
+guide
+tela: Volta native: reference video and audio are unsupported
+sound
+tela: Volta native: reference video and audio are unsupported
+graph
+tela: Volta Ref2VA requires INT8 DiT and text, LCM 8 steps and --cuda-graph off
+first
+tela: Volta native: use Dense CFG1 LCM with generated audio, no Spark/reuse/LoRA/windows/pins/inpaint/DWD
+cfg
+tela: Volta native: video with CFG disabled and no negative prompt is required
+request-png
+tela: --request cannot be combined with raw references
+request-mp4
+tela: --request cannot be combined with raw references
+request-wav
+tela: --request cannot be combined with raw references
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
