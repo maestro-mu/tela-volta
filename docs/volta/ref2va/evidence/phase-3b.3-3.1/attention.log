@@ -1,0 +1,4 @@
+A b0 raw {'head': 0, 'absolute': 0, 'row': 0, 'lse': 0} prepared {'head': 0, 'absolute': 0, 'row': 0, 'lse': 0} row max 0.0008812328100716572 0.0003014226581036197 QK 5096 P 12
+A b1 raw {'head': 0, 'absolute': 0, 'row': 0, 'lse': 0} prepared {'head': 0, 'absolute': 0, 'row': 0, 'lse': 0} row max 0.0008188464582496941 0.00018635951389160872 QK 5096 P 0
+B b0 raw {'head': 0, 'absolute': 0, 'row': 0, 'lse': 0} prepared {'head': 0, 'absolute': 0, 'row': 0, 'lse': 0} row max 0.0009749159158615358 0.00025933686565783387 QK 10080 P 69
+B b1 raw {'head': 0, 'absolute': 0, 'row': 0, 'lse': 0} prepared {'head': 0, 'absolute': 0, 'row': 0, 'lse': 0} row max 0.000828960867488832 0.00020688113662439253 QK 10080 P 0

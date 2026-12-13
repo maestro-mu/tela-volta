@@ -1,0 +1,71 @@
+d02a050666497ba88c9c048f656f46ae544fc170
+da5e086dab31d63815acafdac9a9c5893b1c69e2
+-- The CXX compiler identification is GNU 14.3.0
+-- The CUDA compiler identification is NVIDIA 12.9.86 with host compiler GNU 14.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++-14 - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Detecting CUDA compiler ABI info
+-- Detecting CUDA compiler ABI info - done
+-- Check for working CUDA compiler: /usr/local/cuda-12.9/bin/nvcc - skipped
+-- Detecting CUDA compile features
+-- Detecting CUDA compile features - done
+-- Found CUDAToolkit: /usr/local/cuda-12.9/targets/x86_64-linux/include (found version "12.9.86")
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Volta: native Dense pipeline with FP32 text/DiT and native video/audio codecs
+-- Configuring done (3.0s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/mune/tela-phase3b3-3.1/build
+[1/45] Building CXX object CMakeFiles/tela_core.dir/src/core/log.cpp.o
+[2/45] Building CXX object CMakeFiles/tela_core.dir/src/core/arena.cpp.o
+[3/45] Building CXX object CMakeFiles/tela_core.dir/src/core/heap.cpp.o
+[4/45] Building CXX object CMakeFiles/tela_core.dir/src/core/os/mem.cpp.o
+[5/45] Building CXX object CMakeFiles/tela_core.dir/src/core/os/term.cpp.o
+[6/45] Building CXX object CMakeFiles/tela_core.dir/src/core/os/proc.cpp.o
+[7/45] Building CXX object CMakeFiles/tela_core.dir/src/core/check.cpp.o
+[8/45] Building CXX object CMakeFiles/tela_core.dir/src/core/os/fs.cpp.o
+[9/45] Building CXX object CMakeFiles/tela_core.dir/src/core/pinned_uploader.cpp.o
+[10/45] Building CXX object CMakeFiles/tela_core.dir/src/core/perf.cpp.o
+[11/45] Building CXX object CMakeFiles/tela_core.dir/src/core/ring.cpp.o
+[12/45] Building CXX object CMakeFiles/tela_volta.dir/src/gpu/capability.cpp.o
+[13/45] Building CXX object CMakeFiles/tela_volta.dir/src/gpu/profile.cpp.o
+[14/45] Building CXX object CMakeFiles/tela_core.dir/src/core/spill_file.cpp.o
+[15/45] Building CXX object CMakeFiles/tela_volta.dir/src/kernels/linear/blas.cpp.o
+[16/45] Building CXX object CMakeFiles/tela_core.dir/src/core/safetensors.cpp.o
+[17/45] Linking CXX static library libtela_core.a
+[18/45] Building CUDA object CMakeFiles/tela_volta.dir/src/kernels/norm/f32.cu.o
+[19/45] Building CXX object CMakeFiles/tela_volta.dir/src/models/common/vram.cpp.o
+[20/45] Building CUDA object CMakeFiles/tela_volta.dir/src/kernels/common/l2.cu.o
+[21/45] Building CUDA object CMakeFiles/tela_volta.dir/src/kernels/linear/compat/a16.cu.o
+[22/45] Building CXX object CMakeFiles/tela_volta.dir/src/models/common/checkpoint.cpp.o
+[23/45] Building CXX object CMakeFiles/tela_volta.dir/src/kernels/attn/compat/component.cpp.o
+[24/45] Building CXX object CMakeFiles/tela_volta_nn.dir/src/nn/bounds.cpp.o
+[25/45] Building CXX object CMakeFiles/tela_volta_nn.dir/src/nn/norm_layer.cpp.o
+[26/45] Building CXX object CMakeFiles/tela_volta_nn.dir/src/nn/f32/linear.cpp.o
+[27/45] Building CUDA object CMakeFiles/tela_volta.dir/src/kernels/attn/compat/prepare.cu.o
+[28/45] Building CXX object CMakeFiles/tela_volta_nn.dir/src/nn/f32/norm.cpp.o
+[29/45] Building CXX object CMakeFiles/tela_volta_nn.dir/src/nn/f32/mlp.cpp.o
+[30/45] Building CXX object CMakeFiles/tela_volta_dit.dir/src/models/common/graph.cpp.o
+[31/45] Building CUDA object CMakeFiles/tela_volta.dir/src/kernels/norm/norm.cu.o
+[32/45] Building CXX object CMakeFiles/tela_volta_dit.dir/src/models/h3/dense.cpp.o
+[33/45] Building CXX object CMakeFiles/tela_volta_dit.dir/src/models/h3/dit_linears.cpp.o
+[34/45] Building CXX object CMakeFiles/tela_volta_dit.dir/src/models/h3/dit_io.cpp.o
+[35/45] Building CXX object CMakeFiles/tela_volta_dit.dir/src/models/h3/dit_step.cpp.o
+[36/45] Building CXX object CMakeFiles/tela_volta_dit.dir/src/models/h3/trajectory.cpp.o
+[37/45] Building CXX object CMakeFiles/tela_volta_dit.dir/src/models/h3/layout.cpp.o
+[38/45] Building CXX object CMakeFiles/tela_volta_dit.dir/src/models/h3/checkpoint.cpp.o
+[39/45] Building CXX object CMakeFiles/tela_volta_dit.dir/src/models/h3/timestep.cpp.o
+[40/45] Building CUDA object CMakeFiles/tela_volta_dit.dir/src/models/common/sampler.cu.o
+[41/45] Building CUDA object CMakeFiles/tela_volta.dir/src/kernels/attn/compat/leaf.cu.o
+[42/45] Linking CXX static library libtela_volta.a
+[43/45] Building CUDA object CMakeFiles/tela_volta_dit.dir/src/models/h3/kernels/dit_embed.cu.o
+[44/45] Linking CXX static library libtela_volta_nn.a
+[45/45] Linking CXX static library libtela_volta_dit.a
+79e73cd56a3f5f875443cfcb69e5921ef8a8fcc9b70bcf13c430721b397b7668  build/libtela_core.a
+44342baeabd38111d23666986d9f011e7b5c0c30b5f56d2f407b83fd2a7859cc  build/libtela_volta.a
+0b1b9ddcd9529bdc34ca46d73242fd7e7d1b187c4f5fd04049d95fa97e3c4e7d  build/libtela_volta_nn.a
+ec1375af549ab321d952a5de37b43b084267e37b34a9032b41f6a89bb0b46b17  build/libtela_volta_dit.a

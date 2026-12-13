@@ -1,0 +1,39 @@
+activity http://127.0.0.1:8188/prompt {"exec_info": {"queue_remaining": 0}}
+activity http://127.0.0.1:8080/health {"status": "ok"}
+Tesla V100-PCIE-32GB, 658 MiB, 0 %
+7611, /home/mune/llama.cpp/build-cuda/bin/llama-server, 346 MiB
+7610, /home/mune/venvs/comfy-v100/bin/python, 308 MiB
+idle queue=0 health=ok utilization=0 background_MiB= [346, 308]
+A/memcheck ['/usr/local/cuda-12.9/bin/compute-sanitizer', '--tool', 'memcheck', '--error-exitcode', '91', '--kernel-name', 'regex:.*semantic.*']
+Filter ill-formed: invalid filter key "regex:.*semantic.*"
+A/initcheck ['/usr/local/cuda-12.9/bin/compute-sanitizer', '--tool', 'initcheck', '--error-exitcode', '91', '--kernel-name', 'kns=semantic']
+========= COMPUTE-SANITIZER
+========= Host API memory access error at host access to 0x7b3e91495100 of size 931840 bytes
+=========     Uninitialized access at 0x7b3e91495100 on access by cudaMemcpy source
+=========     Saved host backtrace up to driver entry point at error
+=========         Host Frame: cuMemcpyDtoHAsync_v2 [0x37b5cf] in libcuda.so.1
+=========         Host Frame:  [0x4a0b0] in libcudart.so.12
+=========         Host Frame:  [0x17687] in libcudart.so.12
+=========         Host Frame: cudaMemcpyAsync [0x799fc] in libcudart.so.12
+=========         Host Frame: std::vector<__half, std::allocator<__half> > probe::read<__half>(__half const*, unsigned long, CUstream_st*) [0x4b1f1] in semantic
+=========         Host Frame: void probe::save<__half>(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, __half const*, unsigned long, CUstream_st*) [0x4b2e5] in semantic
+=========         Host Frame: probe::linear(float const*, float*, tela::linear::compat::a16::Prepared const&, void*, unsigned long, int, unsigned int*, CUstream_st*) [0x4bbd1] in semantic
+=========         Host Frame: void tela::nn::f32::(anonymous namespace)::run<float>(tela::nn::f32::Linear const&, tela::nn::Ctx&, tela::nn::Tensor<float const>, tela::nn::Tensor<float>, tela::nn::f32::Execution) [0x4953a] in semantic
+=========         Host Frame: tela::model::dense::run_trajectory(std::filesystem::__cxx11::path const&, tela::model::dense::TrajectoryInput const&, int, CUstream_st*, tela::model::dense::TrajectoryOptions, std::filesystem::__cxx11::path const&, tela::model::Request const*) [0x429c9] in semantic
+=========         Host Frame: tela::model::dense::denoise(std::filesystem::__cxx11::path const&, tela::model::dense::TrajectoryInput const&, int, CUstream_st*, tela::model::dense::TrajectoryOptions, std::filesystem::__cxx11::path const&) [0x442c7] in semantic
+=========         Host Frame: main [0x2ede3] in semantic
+=========         Host Frame: main [0x2ede3] in semantic
+=========
+========= Error: process didn't terminate successfully
+========= Target application returned an error
+========= ERROR SUMMARY: 165444 errors
+========= ERROR SUMMARY: 165344 errors were not printed. Use --print-limit option to adjust the number of printed errors
+Traceback (most recent call last):
+  File "/home/mune/tela-phase3b3-3.1/check_semantic.py", line 20, in <module>
+    subprocess.run([*launch, Path("semantic").resolve(), checkpoint, path, "diagnostic"], cwd=folder, check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/usr/local/cuda-12.9/bin/compute-sanitizer', '--tool', 'initcheck', '--error-exitcode', '91', '--kernel-name', 'kns=semantic', PosixPath('/home/mune/tela-phase3b3-3.1/semantic'), PosixPath('/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors'), PosixPath('/home/mune/tela-phase3b3-3/fixture/t2va-refiner-text.safetensors'), 'diagnostic']' returned non-zero exit status 91.
+Tesla V100-PCIE-32GB, 658 MiB, 27 %

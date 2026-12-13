@@ -1,0 +1,5 @@
+## Law 4 Zero-Spill Audit (`cuobjdump`) — 2 target(s), 116 kernel-arch entries (sm_70)
+
+All inspected kernels compiled with `STACK:0 LOCAL:0 0 STL/LDL`.
+
+Summary: **0** hot spill(s), **0** allowlisted cold spill(s), **116** total kernel-arch entries checked.

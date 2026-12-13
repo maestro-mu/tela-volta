@@ -1,0 +1,59 @@
+activity http://127.0.0.1:8188/prompt {"exec_info": {"queue_remaining": 0}}
+activity http://127.0.0.1:8080/health {"status": "ok"}
+Tesla V100-PCIE-32GB, 658 MiB, 0 %
+7611, /home/mune/llama.cpp/build-cuda/bin/llama-server, 346 MiB
+7610, /home/mune/venvs/comfy-v100/bin/python, 308 MiB
+idle queue=0 health=ok utilization=0 background_MiB= [346, 308]
+A/observe []
+state l0 0 0 0 2 0 2
+state b0.norm1 0 0 0 2 0 2
+state l1 0 0 0 2 0 0
+state b0.attention 0 0 0 82 0 80
+state l2 0 0 0 82 0 0
+state b0.residual 0 0 0 82 0 0
+state b0.norm2 0 0 0 82 0 0
+state l3 0 0 0 82 0 0
+state b0.swiglu 0 0 0 82 0 0
+state l4 0 0 0 82 0 0
+state b0.end 0 0 0 82 0 0
+state b1.norm1 0 0 0 82 0 0
+state l5 0 0 0 82 0 0
+state b1.attention 0 0 0 82 0 80
+state l6 0 0 0 82 0 0
+state b1.residual 0 0 0 82 0 0
+state b1.norm2 0 0 0 82 0 0
+state l7 0 0 0 82 0 0
+state b1.swiglu 0 0 0 82 0 0
+state l8 0 0 0 82 0 2
+state b1.end 0 0 0 82 0 2
+state final 0 0 0 82 0 2
+refiner linear=0 attention=0 epilogue=0 warnings=82
+verified A/observe be4a2beeb825cd8cfef2e7dcefe3a7a4919e9721ccb3fe478e8f38ec8c9f9204
+idle queue=0 health=ok utilization=0 background_MiB= [346, 308]
+B/observe []
+state l0 0 0 0 0 0 0
+state b0.norm1 0 0 0 0 0 0
+state l1 0 0 0 0 0 0
+state b0.attention 0 0 0 80 0 80
+state l2 0 0 0 80 0 0
+state b0.residual 0 0 0 80 0 0
+state b0.norm2 0 0 0 80 0 0
+state l3 0 0 0 80 0 0
+state b0.swiglu 0 0 0 80 0 0
+state l4 0 0 0 80 0 0
+state b0.end 0 0 0 80 0 0
+state b1.norm1 0 0 0 80 0 0
+state l5 0 0 0 80 0 0
+state b1.attention 0 0 0 80 0 80
+state l6 0 0 0 80 0 0
+state b1.residual 0 0 0 80 0 0
+state b1.norm2 0 0 0 80 0 0
+state l7 0 0 0 80 0 0
+state b1.swiglu 0 0 0 80 0 0
+state l8 0 0 0 82 0 2
+state b1.end 0 0 0 82 0 2
+state final 0 0 0 82 0 2
+refiner linear=0 attention=0 epilogue=0 warnings=82
+verified B/observe 2a2d74f1cd5f287c680387eafabbd040123fa84522c75e26081585e536a6ab62
+idle queue=0 health=ok utilization=0 background_MiB= [346, 308]
+Tesla V100-PCIE-32GB, 658 MiB, 0 %

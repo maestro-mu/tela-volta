@@ -1,0 +1,431 @@
+activity http://127.0.0.1:8188/prompt {"exec_info": {"queue_remaining": 0}}
+activity http://127.0.0.1:8080/health {"status": "ok"}
+Tesla V100-PCIE-32GB, 658 MiB, 0 %
+7611, /home/mune/llama.cpp/build-cuda/bin/llama-server, 346 MiB
+7610, /home/mune/venvs/comfy-v100/bin/python, 308 MiB
+idle queue=0 health=ok utilization=0 background_MiB= [346, 308]
+A/first start
+state l0 0 0 0 2 0 2
+replace l0
+oracle l0 rows [0]
+state b0.norm1 0 0 0 2 0 2
+state l1 0 0 0 2 0 0
+replace l1
+state b0.transform 0 0 0 2 0 0
+state b0.qk 0 0 0 2 0 0
+state b0.v 0 0 0 2 0 80
+state b0.budget 0 0 0 2 0 80
+fast b0 1
+state b0.attended 0 0 0 2 0 80
+state b0.finished 0 0 0 2 0 80
+state b0.attention 0 0 0 82 0 80
+replace b0
+state l2 0 0 0 82 0 0
+replace l2
+state b0.residual 0 0 0 82 0 0
+state b0.norm2 0 0 0 82 0 0
+state l3 0 0 0 82 0 0
+replace l3
+state b0.swiglu 0 0 0 82 0 0
+state l4 0 0 0 82 0 0
+replace l4
+state b0.end 0 0 0 82 0 0
+state b1.norm1 0 0 0 82 0 0
+state l5 0 0 0 82 0 0
+replace l5
+state b1.transform 0 0 0 82 0 0
+state b1.qk 0 0 0 82 0 0
+state b1.v 0 0 0 82 0 80
+state b1.budget 0 0 0 82 0 80
+fast b1 1
+state b1.attended 0 0 0 82 0 80
+state b1.finished 0 0 0 82 0 80
+state b1.attention 0 0 0 82 0 80
+replace b1
+state l6 0 0 0 82 0 0
+replace l6
+state b1.residual 0 0 0 82 0 0
+state b1.norm2 0 0 0 82 0 0
+state l7 0 0 0 82 0 0
+replace l7
+state b1.swiglu 0 0 0 82 0 0
+state l8 0 0 0 82 0 2
+replace l8
+state b1.end 0 0 0 82 0 2
+state final 0 0 0 82 0 2
+refiner linear=0 attention=0 epilogue=0 warnings=82
+A/first exit 0 final_sha256 d09c2eb5320539ba2fe3332741c49a42ed66471bc8929774a3fd392540202882
+idle queue=0 health=ok utilization=0 background_MiB= [346, 308]
+A/linear start
+state l0 0 0 0 2 0 2
+replace l0
+oracle l0 rows [0]
+state b0.norm1 0 0 0 2 0 2
+state l1 0 0 0 2 0 0
+replace l1
+state b0.transform 0 0 0 2 0 0
+state b0.qk 0 0 0 2 0 0
+state b0.v 0 0 0 2 0 80
+state b0.budget 0 0 0 2 0 80
+fast b0 1
+state b0.attended 0 0 0 2 0 80
+state b0.finished 0 0 0 2 0 80
+state b0.attention 0 0 0 82 0 80
+replace b0
+state l2 0 0 0 82 0 0
+replace l2
+state b0.residual 0 0 0 82 0 0
+state b0.norm2 0 0 0 82 0 0
+state l3 0 0 0 82 0 0
+replace l3
+state b0.swiglu 0 0 0 82 0 0
+state l4 0 0 0 82 0 0
+replace l4
+state b0.end 0 0 0 82 0 0
+state b1.norm1 0 0 0 82 0 0
+state l5 0 0 0 82 0 0
+replace l5
+state b1.transform 0 0 0 82 0 0
+state b1.qk 0 0 0 82 0 0
+state b1.v 0 0 0 82 0 80
+state b1.budget 0 0 0 82 0 80
+fast b1 1
+state b1.attended 0 0 0 82 0 80
+state b1.finished 0 0 0 82 0 80
+state b1.attention 0 0 0 82 0 80
+replace b1
+state l6 0 0 0 82 0 0
+replace l6
+state b1.residual 0 0 0 82 0 0
+state b1.norm2 0 0 0 82 0 0
+state l7 0 0 0 82 0 0
+replace l7
+state b1.swiglu 0 0 0 82 0 0
+state l8 0 0 0 82 0 2
+replace l8
+oracle l8 rows [53]
+state b1.end 0 0 0 82 0 2
+state final 0 0 0 82 0 2
+refiner linear=0 attention=0 epilogue=0 warnings=82
+A/linear exit 0 final_sha256 afc3825a26781163ff466b46275c190c3c9e2448c1bb1019739f8c223c8495c1
+idle queue=0 health=ok utilization=0 background_MiB= [346, 308]
+A/attention start
+state l0 0 0 0 2 0 2
+replace l0
+state b0.norm1 0 0 0 2 0 2
+state l1 0 0 0 2 0 0
+replace l1
+state b0.transform 0 0 0 2 0 0
+state b0.qk 0 0 0 2 0 0
+state b0.v 0 0 0 2 0 80
+state b0.budget 0 0 0 2 0 80
+fast b0 1
+state b0.attended 0 0 0 2 0 80
+state b0.finished 0 0 0 2 0 80
+state b0.attention 0 0 0 82 0 80
+replace b0
+oracle b0 all heads
+state l2 0 0 0 82 0 0
+replace l2
+state b0.residual 0 0 0 82 0 0
+state b0.norm2 0 0 0 82 0 0
+state l3 0 0 0 82 0 0
+replace l3
+state b0.swiglu 0 0 0 82 0 0
+state l4 0 0 0 82 0 0
+replace l4
+state b0.end 0 0 0 82 0 0
+state b1.norm1 0 0 0 82 0 0
+state l5 0 0 0 82 0 0
+replace l5
+state b1.transform 0 0 0 82 0 0
+state b1.qk 0 0 0 82 0 0
+state b1.v 0 0 0 82 0 80
+state b1.budget 0 0 0 82 0 80
+fast b1 1
+state b1.attended 0 0 0 82 0 80
+state b1.finished 0 0 0 82 0 80
+state b1.attention 0 0 0 82 0 80
+replace b1
+oracle b1 all heads
+state l6 0 0 0 82 0 0
+replace l6
+state b1.residual 0 0 0 82 0 0
+state b1.norm2 0 0 0 82 0 0
+state l7 0 0 0 82 0 0
+replace l7
+state b1.swiglu 0 0 0 82 0 0
+state l8 0 0 0 82 0 2
+replace l8
+state b1.end 0 0 0 82 0 2
+state final 0 0 0 82 0 2
+refiner linear=0 attention=0 epilogue=0 warnings=82
+A/attention exit 0 final_sha256 0ae94b22ecee68581edaf60fb415aaeab8f70d3b786ccb96943c811505c08cec
+idle queue=0 health=ok utilization=0 background_MiB= [346, 308]
+A/both start
+state l0 0 0 0 2 0 2
+replace l0
+oracle l0 rows [0]
+state b0.norm1 0 0 0 2 0 2
+state l1 0 0 0 2 0 0
+replace l1
+state b0.transform 0 0 0 2 0 0
+state b0.qk 0 0 0 2 0 0
+state b0.v 0 0 0 2 0 80
+state b0.budget 0 0 0 2 0 80
+fast b0 1
+state b0.attended 0 0 0 2 0 80
+state b0.finished 0 0 0 2 0 80
+state b0.attention 0 0 0 82 0 80
+replace b0
+oracle b0 all heads
+state l2 0 0 0 82 0 0
+replace l2
+state b0.residual 0 0 0 82 0 0
+state b0.norm2 0 0 0 82 0 0
+state l3 0 0 0 82 0 0
+replace l3
+state b0.swiglu 0 0 0 82 0 0
+state l4 0 0 0 82 0 0
+replace l4
+state b0.end 0 0 0 82 0 0
+state b1.norm1 0 0 0 82 0 0
+state l5 0 0 0 82 0 0
+replace l5
+state b1.transform 0 0 0 82 0 0
+state b1.qk 0 0 0 82 0 0
+state b1.v 0 0 0 82 0 80
+state b1.budget 0 0 0 82 0 80
+fast b1 1
+state b1.attended 0 0 0 82 0 80
+state b1.finished 0 0 0 82 0 80
+state b1.attention 0 0 0 82 0 80
+replace b1
+oracle b1 all heads
+state l6 0 0 0 82 0 0
+replace l6
+state b1.residual 0 0 0 82 0 0
+state b1.norm2 0 0 0 82 0 0
+state l7 0 0 0 82 0 0
+replace l7
+state b1.swiglu 0 0 0 82 0 0
+state l8 0 0 0 82 0 2
+replace l8
+oracle l8 rows [53]
+state b1.end 0 0 0 82 0 2
+state final 0 0 0 82 0 2
+refiner linear=0 attention=0 epilogue=0 warnings=82
+A/both exit 0 final_sha256 31b0df5b0d9d4b5b1b518afc951836d97708c9a73169a3e16b72eb4b891e6caa
+idle queue=0 health=ok utilization=0 background_MiB= [346, 308]
+B/first start
+state l0 0 0 0 0 0 0
+replace l0
+state b0.norm1 0 0 0 0 0 0
+state l1 0 0 0 0 0 0
+replace l1
+state b0.transform 0 0 0 0 0 0
+state b0.qk 0 0 0 0 0 0
+state b0.v 0 0 0 0 0 80
+state b0.budget 0 0 0 0 0 80
+fast b0 1
+state b0.attended 0 0 0 0 0 80
+state b0.finished 0 0 0 0 0 80
+state b0.attention 0 0 0 80 0 80
+replace b0
+oracle b0 all heads
+state l2 0 0 0 80 0 0
+replace l2
+state b0.residual 0 0 0 80 0 0
+state b0.norm2 0 0 0 80 0 0
+state l3 0 0 0 80 0 0
+replace l3
+state b0.swiglu 0 0 0 80 0 0
+state l4 0 0 0 80 0 0
+replace l4
+state b0.end 0 0 0 80 0 0
+state b1.norm1 0 0 0 80 0 0
+state l5 0 0 0 80 0 0
+replace l5
+state b1.transform 0 0 0 80 0 0
+state b1.qk 0 0 0 80 0 0
+state b1.v 0 0 0 80 0 80
+state b1.budget 0 0 0 80 0 80
+fast b1 1
+state b1.attended 0 0 0 80 0 80
+state b1.finished 0 0 0 80 0 80
+state b1.attention 0 0 0 80 0 80
+replace b1
+state l6 0 0 0 80 0 0
+replace l6
+state b1.residual 0 0 0 80 0 0
+state b1.norm2 0 0 0 80 0 0
+state l7 0 0 0 80 0 0
+replace l7
+state b1.swiglu 0 0 0 80 0 0
+state l8 0 0 0 82 0 2
+replace l8
+state b1.end 0 0 0 82 0 2
+state final 0 0 0 82 0 2
+refiner linear=0 attention=0 epilogue=0 warnings=82
+B/first exit 0 final_sha256 646264c0bf4fe19b378d69ae35961b7816dd6406426e24c36e9175b5c7a6b3cd
+idle queue=0 health=ok utilization=0 background_MiB= [346, 308]
+B/linear start
+state l0 0 0 0 0 0 0
+replace l0
+state b0.norm1 0 0 0 0 0 0
+state l1 0 0 0 0 0 0
+replace l1
+state b0.transform 0 0 0 0 0 0
+state b0.qk 0 0 0 0 0 0
+state b0.v 0 0 0 0 0 80
+state b0.budget 0 0 0 0 0 80
+fast b0 1
+state b0.attended 0 0 0 0 0 80
+state b0.finished 0 0 0 0 0 80
+state b0.attention 0 0 0 80 0 80
+replace b0
+state l2 0 0 0 80 0 0
+replace l2
+state b0.residual 0 0 0 80 0 0
+state b0.norm2 0 0 0 80 0 0
+state l3 0 0 0 80 0 0
+replace l3
+state b0.swiglu 0 0 0 80 0 0
+state l4 0 0 0 80 0 0
+replace l4
+state b0.end 0 0 0 80 0 0
+state b1.norm1 0 0 0 80 0 0
+state l5 0 0 0 80 0 0
+replace l5
+state b1.transform 0 0 0 80 0 0
+state b1.qk 0 0 0 80 0 0
+state b1.v 0 0 0 80 0 80
+state b1.budget 0 0 0 80 0 80
+fast b1 1
+state b1.attended 0 0 0 80 0 80
+state b1.finished 0 0 0 80 0 80
+state b1.attention 0 0 0 80 0 80
+replace b1
+state l6 0 0 0 80 0 0
+replace l6
+state b1.residual 0 0 0 80 0 0
+state b1.norm2 0 0 0 80 0 0
+state l7 0 0 0 80 0 0
+replace l7
+state b1.swiglu 0 0 0 80 0 0
+state l8 0 0 0 82 0 2
+replace l8
+oracle l8 rows [26, 28, 42, 58, 59, 77, 86, 89, 175]
+state b1.end 0 0 0 82 0 2
+state final 0 0 0 82 0 2
+refiner linear=0 attention=0 epilogue=0 warnings=82
+B/linear exit 0 final_sha256 1cd168ff10cde1b2a4f65245d68a6ceaf811b9231e14856628d258cc965abae4
+idle queue=0 health=ok utilization=0 background_MiB= [346, 308]
+B/attention start
+state l0 0 0 0 0 0 0
+replace l0
+state b0.norm1 0 0 0 0 0 0
+state l1 0 0 0 0 0 0
+replace l1
+state b0.transform 0 0 0 0 0 0
+state b0.qk 0 0 0 0 0 0
+state b0.v 0 0 0 0 0 80
+state b0.budget 0 0 0 0 0 80
+fast b0 1
+state b0.attended 0 0 0 0 0 80
+state b0.finished 0 0 0 0 0 80
+state b0.attention 0 0 0 80 0 80
+replace b0
+oracle b0 all heads
+state l2 0 0 0 80 0 0
+replace l2
+state b0.residual 0 0 0 80 0 0
+state b0.norm2 0 0 0 80 0 0
+state l3 0 0 0 80 0 0
+replace l3
+state b0.swiglu 0 0 0 80 0 0
+state l4 0 0 0 80 0 0
+replace l4
+state b0.end 0 0 0 80 0 0
+state b1.norm1 0 0 0 80 0 0
+state l5 0 0 0 80 0 0
+replace l5
+state b1.transform 0 0 0 80 0 0
+state b1.qk 0 0 0 80 0 0
+state b1.v 0 0 0 80 0 80
+state b1.budget 0 0 0 80 0 80
+fast b1 1
+state b1.attended 0 0 0 80 0 80
+state b1.finished 0 0 0 80 0 80
+state b1.attention 0 0 0 80 0 80
+replace b1
+oracle b1 all heads
+state l6 0 0 0 80 0 0
+replace l6
+state b1.residual 0 0 0 80 0 0
+state b1.norm2 0 0 0 80 0 0
+state l7 0 0 0 80 0 0
+replace l7
+state b1.swiglu 0 0 0 80 0 0
+state l8 0 0 0 82 0 2
+replace l8
+state b1.end 0 0 0 82 0 2
+state final 0 0 0 82 0 2
+refiner linear=0 attention=0 epilogue=0 warnings=82
+B/attention exit 0 final_sha256 deaefdf5ebfc88679ac9b6a6f92db4defd735222391671e00d0fb26bce48015e
+idle queue=0 health=ok utilization=0 background_MiB= [346, 308]
+B/both start
+state l0 0 0 0 0 0 0
+replace l0
+state b0.norm1 0 0 0 0 0 0
+state l1 0 0 0 0 0 0
+replace l1
+state b0.transform 0 0 0 0 0 0
+state b0.qk 0 0 0 0 0 0
+state b0.v 0 0 0 0 0 80
+state b0.budget 0 0 0 0 0 80
+fast b0 1
+state b0.attended 0 0 0 0 0 80
+state b0.finished 0 0 0 0 0 80
+state b0.attention 0 0 0 80 0 80
+replace b0
+oracle b0 all heads
+state l2 0 0 0 80 0 0
+replace l2
+state b0.residual 0 0 0 80 0 0
+state b0.norm2 0 0 0 80 0 0
+state l3 0 0 0 80 0 0
+replace l3
+state b0.swiglu 0 0 0 80 0 0
+state l4 0 0 0 80 0 0
+replace l4
+state b0.end 0 0 0 80 0 0
+state b1.norm1 0 0 0 80 0 0
+state l5 0 0 0 80 0 0
+replace l5
+state b1.transform 0 0 0 80 0 0
+state b1.qk 0 0 0 80 0 0
+state b1.v 0 0 0 80 0 80
+state b1.budget 0 0 0 80 0 80
+fast b1 1
+state b1.attended 0 0 0 80 0 80
+state b1.finished 0 0 0 80 0 80
+state b1.attention 0 0 0 80 0 80
+replace b1
+oracle b1 all heads
+state l6 0 0 0 80 0 0
+replace l6
+state b1.residual 0 0 0 80 0 0
+state b1.norm2 0 0 0 80 0 0
+state l7 0 0 0 80 0 0
+replace l7
+state b1.swiglu 0 0 0 80 0 0
+state l8 0 0 0 82 0 2
+replace l8
+oracle l8 rows [26, 28, 42, 58, 59, 77, 86, 89, 175]
+state b1.end 0 0 0 82 0 2
+state final 0 0 0 82 0 2
+refiner linear=0 attention=0 epilogue=0 warnings=82
+B/both exit 0 final_sha256 8d937569be377e3e9ee4fa3eaf04106c530b97bf0beaaf83f8f254c916046753
+idle queue=0 health=ok utilization=0 background_MiB= [346, 308]
+Tesla V100-PCIE-32GB, 658 MiB, 0 %

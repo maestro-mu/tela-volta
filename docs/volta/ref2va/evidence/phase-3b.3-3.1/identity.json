@@ -1,0 +1,319 @@
+{
+  "A": {
+    "file": "/home/mune/tela-phase3b3-3/fixture/t2va-refiner-text.safetensors",
+    "sha256": "98469d40b56d269aa5368a75168b19d7343db9eedb314772e8cdff273c144da3",
+    "shape": [
+      91,
+      5120
+    ],
+    "text_sha256": "8992710926bb2ad87c0ce7028633a1c129c2e02f8fe70b14816f0c9d12da7770"
+  },
+  "B": {
+    "file": "/home/mune/tela-phase3b3-3/fixture/conditioning.safetensors",
+    "sha256": "a17cbc8a7e9e4672049374b328579e7ef92a2452c586bcfdb702e97f134fd5b6",
+    "shape": [
+      180,
+      5120
+    ],
+    "text_sha256": "d1f96b324d4aecb90daef8244369ca0848174384b17af6a9686c25765e8ceece",
+    "tags_sha256": "2046ef3a88388ce66e20691a00472ff3fc172a4ff36ae12253d038e014e65991",
+    "vision_rows": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67
+    ]
+  },
+  "checkpoint": {
+    "name": "10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+    "bytes": 20197375632,
+    "sha256": "267331410282a5dab628632d62db1fbac4e96f4e3f8d488099cf33a58bb8e1d2",
+    "tensors": {
+      "token_refiner.blocks.0.attn.out_proj.weight_scale": [
+        "F32",
+        [
+          5376,
+          1
+        ]
+      ],
+      "token_refiner.blocks.0.attn.qkv_proj.weight_scale": [
+        "F32",
+        [
+          21504,
+          1
+        ]
+      ],
+      "token_refiner.blocks.0.mlp.fc1.weight_scale": [
+        "F32",
+        [
+          28672,
+          1
+        ]
+      ],
+      "token_refiner.blocks.0.mlp.fc2.weight_scale": [
+        "F32",
+        [
+          5376,
+          1
+        ]
+      ],
+      "token_refiner.blocks.1.attn.out_proj.weight_scale": [
+        "F32",
+        [
+          5376,
+          1
+        ]
+      ],
+      "token_refiner.blocks.1.attn.qkv_proj.weight_scale": [
+        "F32",
+        [
+          21504,
+          1
+        ]
+      ],
+      "token_refiner.blocks.1.mlp.fc1.weight_scale": [
+        "F32",
+        [
+          28672,
+          1
+        ]
+      ],
+      "token_refiner.blocks.1.mlp.fc2.weight_scale": [
+        "F32",
+        [
+          5376,
+          1
+        ]
+      ],
+      "condition_proj.bias": [
+        "BF16",
+        [
+          5376
+        ]
+      ],
+      "condition_proj.weight": [
+        "BF16",
+        [
+          5376,
+          5120
+        ]
+      ],
+      "token_refiner.blocks.0.attn.k_norm.weight": [
+        "BF16",
+        [
+          128
+        ]
+      ],
+      "token_refiner.blocks.0.attn.q_norm.weight": [
+        "BF16",
+        [
+          128
+        ]
+      ],
+      "token_refiner.blocks.0.norm1.weight": [
+        "BF16",
+        [
+          5376
+        ]
+      ],
+      "token_refiner.blocks.0.norm2.weight": [
+        "BF16",
+        [
+          5376
+        ]
+      ],
+      "token_refiner.blocks.1.attn.k_norm.weight": [
+        "BF16",
+        [
+          128
+        ]
+      ],
+      "token_refiner.blocks.1.attn.q_norm.weight": [
+        "BF16",
+        [
+          128
+        ]
+      ],
+      "token_refiner.blocks.1.norm1.weight": [
+        "BF16",
+        [
+          5376
+        ]
+      ],
+      "token_refiner.blocks.1.norm2.weight": [
+        "BF16",
+        [
+          5376
+        ]
+      ],
+      "token_refiner.final_norm.weight": [
+        "BF16",
+        [
+          5376
+        ]
+      ],
+      "token_refiner.blocks.0.attn.out_proj.weight": [
+        "I8",
+        [
+          5376,
+          7168
+        ]
+      ],
+      "token_refiner.blocks.0.attn.qkv_proj.weight": [
+        "I8",
+        [
+          21504,
+          5376
+        ]
+      ],
+      "token_refiner.blocks.0.mlp.fc1.weight": [
+        "I8",
+        [
+          28672,
+          5376
+        ]
+      ],
+      "token_refiner.blocks.0.mlp.fc2.weight": [
+        "I8",
+        [
+          5376,
+          14336
+        ]
+      ],
+      "token_refiner.blocks.1.attn.out_proj.weight": [
+        "I8",
+        [
+          5376,
+          7168
+        ]
+      ],
+      "token_refiner.blocks.1.attn.qkv_proj.weight": [
+        "I8",
+        [
+          21504,
+          5376
+        ]
+      ],
+      "token_refiner.blocks.1.mlp.fc1.weight": [
+        "I8",
+        [
+          28672,
+          5376
+        ]
+      ],
+      "token_refiner.blocks.1.mlp.fc2.weight": [
+        "I8",
+        [
+          5376,
+          14336
+        ]
+      ],
+      "token_refiner.blocks.0.attn.out_proj.comfy_quant": [
+        "U8",
+        [
+          72
+        ]
+      ],
+      "token_refiner.blocks.0.attn.qkv_proj.comfy_quant": [
+        "U8",
+        [
+          72
+        ]
+      ],
+      "token_refiner.blocks.0.mlp.fc1.comfy_quant": [
+        "U8",
+        [
+          72
+        ]
+      ],
+      "token_refiner.blocks.0.mlp.fc2.comfy_quant": [
+        "U8",
+        [
+          72
+        ]
+      ],
+      "token_refiner.blocks.1.attn.out_proj.comfy_quant": [
+        "U8",
+        [
+          72
+        ]
+      ],
+      "token_refiner.blocks.1.attn.qkv_proj.comfy_quant": [
+        "U8",
+        [
+          72
+        ]
+      ],
+      "token_refiner.blocks.1.mlp.fc1.comfy_quant": [
+        "U8",
+        [
+          72
+        ]
+      ],
+      "token_refiner.blocks.1.mlp.fc2.comfy_quant": [
+        "U8",
+        [
+          72
+        ]
+      ]
+    }
+  }
+}
