@@ -1,0 +1,31 @@
+{
+  "start": "6134f85141b385f44c21e86322289e0dea432c84",
+  "upstream_audit": "86971e180abe7de497b12c3e2086f2e1e2c603c0",
+  "inputs": ["phase-3b.3-3/fixture-manifest.json", "phase-3b.3-2/fresh-fixture.json", "phase-3b.3-5/request.sha256"],
+  "tokens": {
+    "ids_i32": "f16a4fe1b075b400bde435fdcfe3686c4b8aa77dce0605a5d95557e321dbcec6",
+    "positions_f32": "7857feb49d498892325939da9fd37ca95f610b1f23b62ac61889374f46c57f60",
+    "tags_u8": "9269b32a752d54e8acc5dfe8de4d3c965235cbe7d49e6eb63f74af9e837c1e3e",
+    "features": [7, 67],
+    "grid": [12, 20]
+  },
+  "oracle": {
+    "same_input": "all elements including tails, finite, no head or row exclusion",
+    "rgb_exact_size_max_abs": 2e-7,
+    "vision_rope_max_abs": 1e-7,
+    "position_add_max_abs_per_max_operand_or_one": 1e-6,
+    "fp32_layernorm_rel_l2": 0.00001,
+    "gelu_max_abs": 0.00001,
+    "vision_w16_rel_l2": 0.002,
+    "vision_w16_max_row_rel_l2": 0.004,
+    "merger_same_input_rel_l2": 0.004,
+    "vision_block_same_input_rel_l2": 0.004,
+    "scatter_initial_and_add": "bitwise FP32, unchanged elsewhere",
+    "d72": "native/tests/volta/component_oracle.h unchanged raw + prepared thresholds, strict admission",
+    "lm": "native/tests/volta/text.cpp two-layer FP64 relative L2 < 0.003, varied T/H/W positions",
+    "toy_boat_and_retry": "bitwise",
+    "external_and_cumulative": "record all relative L2, max absolute, cosine, worst rows. No calibrated mug-specific end-to-end threshold, no compatibility PASS",
+    "effect": "fixed prompt, horizontal reversal of RGB, zero merged, no DeepStack and no image each change final text rows"
+  },
+  "basis": "FP64 unrounded BF16-weight dot vs two FP16 operands (u=2^-11 each), local A16 limits with normalized dense inputs. Two-projection merger and residual block allow twice single-projection global error, checked on identical inputs. GELU erf from upstream text_encoder_vision, FP32 reductions within ~84 float eps on unit-scale inputs. RGB and sincos absolute bounds for [-1,1]."
+}
