@@ -11,16 +11,8 @@
 
 namespace tela::engine {
 
-bool codec_gazer_available() {
-  return has_codec_gazer();
-}
-
 std::optional<float> parse_refmod_retention(std::string_view text) {
   return refmod::parse_retention_preset(text);
-}
-
-RefModSummary build_refmod(const RefModBuild& req) {
-  return refmod::build_bundle(req);
 }
 
 namespace detail {
@@ -28,14 +20,37 @@ namespace detail {
 std::span<const Family> builtin_families() {
   static const Family k_families[] = {
       models::h3::family(),
+#if !defined(TELA_H3_ONLY)
       models::seedvr2::family(),
       models::relayvsr::family(),
+#endif
   };
   return k_families;
 }
 
-bool try_quantize_encoder(const Options& opts, const std::filesystem::path& out_path,
-                          cudaStream_t stream, tela_progress_fn, void*) {
+}
+
+#if defined(TELA_H3_ONLY)
+bool codec_gazer_available() { return false; }
+
+RefModSummary build_refmod(const RefModBuild&) {
+  throw std::runtime_error("Volta native: RefMod build is not supported");
+}
+
+bool detail::try_quantize_encoder(const Options&, const std::filesystem::path&, cudaStream_t, tela_progress_fn, void*) {
+  throw std::runtime_error("Volta native: quantization export is not supported");
+}
+#else
+bool codec_gazer_available() {
+  return has_codec_gazer();
+}
+
+RefModSummary build_refmod(const RefModBuild& req) {
+  return refmod::build_bundle(req);
+}
+
+bool detail::try_quantize_encoder(const Options& opts, const std::filesystem::path& out_path,
+                                  cudaStream_t stream, tela_progress_fn, void*) {
   const Safetensors probe(opts.checkpoint);
   if (!text_encoder::is_qwen3vl_checkpoint(probe)) return false;
   if (opts.quantize_format != linear::Format::int4 && opts.quantize_format != linear::Format::nvfp4)
@@ -53,6 +68,6 @@ bool try_quantize_encoder(const Options& opts, const std::filesystem::path& out_
   }
   return true;
 }
+#endif
 
-}
 }

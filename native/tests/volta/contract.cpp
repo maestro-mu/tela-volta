@@ -1,4 +1,5 @@
 #include "check.h"
+#include "engine/engine_internal.h"
 #include "gpu/capability.h"
 #include "kernels/norm/f32.h"
 #include "models/h3/dit.h"
@@ -21,7 +22,18 @@ void check_h3_specs() {
   check::require(both.supports_image && both.supports_video && both.supports_audio &&
                  both.supports_controlnet && both.default_fps == 24.f, "H3 image and video capabilities");
 
-  const auto& family = models::h3::family();
+  const auto families = engine::families();
+  check::require(families.size() == 1 && std::string_view(families.front().name) == "h3" &&
+                 !engine::codec_gazer_available(), "only H3 is registered without codec gazer");
+  const auto& family = families.front();
+  check::require(engine::parse_refmod_retention("WEAK_REFERENCE") == 0.15f &&
+                 !engine::parse_refmod_retention("invalid"), "shared retention presets");
+  const auto unavailable = [](auto call) {
+    check::require(check::error_of(call).find("Volta native") != std::string::npos, "unbuilt export was not refused");
+  };
+  unavailable([] { engine::build_refmod({}); });
+  unavailable([] { engine::detail::try_quantize_encoder({}, {}, nullptr, nullptr, nullptr); });
+  unavailable([&] { family.quantize({}, {}, nullptr, nullptr, nullptr); });
   check::ScratchDir tmp("volta-probe");
   const auto path = tmp.dir / "probe.safetensors";
   const auto probe = [&](std::initializer_list<const char*> keys) {

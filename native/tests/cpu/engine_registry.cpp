@@ -59,6 +59,10 @@ struct DirGuard {
 int main() {
   return check::run("engine_registry", [] {
     DirGuard tmp("tela_test_registry");
+    const auto families = engine::families();
+    require(families.size() == 3 && std::string_view(families[0].name) == "h3" &&
+            std::string_view(families[1].name) == "seedvr2" && std::string_view(families[2].name) == "relayvsr",
+            "all built-in families registered in probe order");
 
     const fs::path h3_vid = tmp.dir / "tela_video.safetensors";
     write_tensors(h3_vid, {"blocks.0.attn.qkv_proj.weight", "audio_patch_proj.weight"});
