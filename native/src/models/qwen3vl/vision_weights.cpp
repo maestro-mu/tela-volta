@@ -75,6 +75,14 @@ bool is_32b_vision_layout(const Config& cfg) noexcept {
 
 std::vector<VisionStage> vision_schedule(const Config& cfg, int v_pieces) {
   if (v_pieces <= 0 || !cfg.has_vision()) return {};
+  if (cfg.deepstack_count < 0 || cfg.deepstack_count > int(cfg.deepstack_blocks.size()) ||
+      cfg.deepstack_count > cfg.layers)
+    throw std::invalid_argument("vision_schedule: invalid DeepStack count");
+  for (int i = 0; i < cfg.deepstack_count; ++i) {
+    const int tap = cfg.deepstack_blocks[i];
+    if (tap < 0 || tap >= cfg.vision_blocks || (i && tap <= cfg.deepstack_blocks[i - 1]))
+      throw std::invalid_argument("vision_schedule: unordered or out-of-range DeepStack tap");
+  }
   if (v_pieces == k_vision_pieces_w4 && detail::is_32b_vision_layout(cfg)) {
     return {
         {0, 8, -1, 0, 0, false},

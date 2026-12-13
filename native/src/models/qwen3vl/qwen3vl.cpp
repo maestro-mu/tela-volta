@@ -146,6 +146,7 @@ std::size_t row_bytes_of(const Config& cfg) noexcept { return std::size_t(cfg.hi
 
 struct Tf32 {
   using Output = __nv_bfloat16;
+  void observe(std::string_view, int, nn::Tensor<float>) const noexcept {}
   nn::Tensor<float> w_fp32{}, b_fp32{};
   nn::Workspace ws{};
 

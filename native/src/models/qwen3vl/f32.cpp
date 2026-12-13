@@ -1,4 +1,8 @@
 #include "models/qwen3vl/f32.h"
+#include "models/qwen3vl/sequence.h"
+#include "models/qwen3vl/vision.h"
+#include "models/qwen3vl/vision_f32.h"
+#include "models/qwen3vl/weight_layout.h"
 #include "core/arena.h"
 #include "core/check.h"
 #include "core/cuda_raii.h"
@@ -11,7 +15,7 @@
 #include "nn/f32/linear.h"
 
 #include <cmath>
-#include <numeric>
+#include <cstring>
 
 namespace tela::text_encoder {
 namespace {
@@ -53,13 +57,15 @@ nn::f32::Linear projection(Bump& bump, const Safetensors& file, const std::strin
 }
 
 std::vector<Block> carve_weights(Bump& bump, const Safetensors& file, const Config& cfg,
-                                 PinnedUploader* uploader, cudaStream_t stream) {
+                                 PinnedUploader* uploader, cudaStream_t stream,
+                                 const std::atomic<bool>* cancel = nullptr) {
   std::vector<Block> blocks;
   const std::array<std::pair<const char*,int>,3> qkv{{{"self_attn.q_proj",cfg.q_dim()},
       {"self_attn.k_proj",cfg.kv_dim()},{"self_attn.v_proj",cfg.kv_dim()}}};
   const std::array<std::pair<const char*,int>,2> up{{{"mlp.gate_proj",cfg.ffn},{"mlp.up_proj",cfg.ffn}}};
   const std::array<std::pair<const char*,int>,1> out{{{"self_attn.o_proj",cfg.hidden}}}, down{{{"mlp.down_proj",cfg.hidden}}};
   for (int index = 0; index < cfg.layers; ++index) {
+    if (cancel && cancel->load(std::memory_order_acquire)) throw std::runtime_error("text encode cancelled");
     const auto prefix = std::string(cfg.lm_root())+"layers."+std::to_string(index)+".";
     Block b;
     for (const auto& [name,target,n] : std::array<std::tuple<const char*,bf16**,int>,4>{{
@@ -130,6 +136,109 @@ void forward(nn::Ctx& c, const Config& cfg, const Block& block, nn::Tensor<float
   }
 }
 
+struct Resident {
+  Arena weights, work;
+  std::vector<Block> blocks;
+  PinnedUploader uploader{"qwen_f32_upload", std::size_t(32) << 20};
+
+  void clear() noexcept {
+    uploader.release_gpu();
+    weights.release();
+    work.release();
+    blocks.clear();
+  }
+};
+
+struct MappedEmbeds {
+  const Config& cfg;
+  const TensorView& table;
+
+  MappedEmbeds(const Config& c, const Safetensors& file)
+      : cfg(c), table(expect_tensor(file, std::string(c.lm_root()) + "embed_tokens.weight",
+                                    Dtype::bf16, {c.vocab, c.hidden})) {}
+
+  void append_row(int id, std::vector<bf16>& dst) const {
+    if (id < 0 || id >= cfg.vocab) throw std::runtime_error("Qwen FP32: token outside vocabulary");
+    const auto at = dst.size();
+    dst.resize(at + cfg.hidden);
+    const auto bytes = std::size_t(cfg.hidden) * sizeof(bf16);
+    std::memcpy(dst.data() + at, table.data + std::size_t(id) * bytes, bytes);
+  }
+};
+
+void check_clip(const Tokens& tokens, std::size_t prefix) {
+  if (tokens.ids.empty() || tokens.ids.size() > 32768 || prefix > 32768 - tokens.ids.size() ||
+      !tokens.vision.empty() || !tokens.grids.empty() || tokens.positions.size() != 3 * tokens.ids.size())
+    throw std::invalid_argument("Qwen FP32: invalid text sequence");
+}
+
+void check_sheet(const Config& cfg, const Picture& sheet, const Tokens& head, const Tokens& clip) {
+  check_clip(clip, head.ids.size());
+  constexpr auto model = Config::qwen3vl_32b();
+  if (cfg.vision_heads != model.vision_heads || cfg.vision_head_dim != model.vision_head_dim ||
+      cfg.vision_hidden != model.vision_hidden || !detail::is_32b_vision_layout(cfg) ||
+      cfg.vision_ffn != model.vision_ffn || cfg.pos_grid != model.pos_grid ||
+      cfg.patch_size != model.patch_size || cfg.temporal_patch != model.temporal_patch ||
+      cfg.spatial_merge != model.spatial_merge || cfg.hidden != model.hidden || cfg.layers != model.layers ||
+      cfg.q_heads != model.q_heads || cfg.kv_heads != model.kv_heads || cfg.ffn != model.ffn)
+    throw std::invalid_argument("Qwen FP32: unsupported multimodal configuration");
+  if (!sheet.rgb || !sheet.vision_keep.empty() || sheet.h <= 0 || sheet.w <= 0 ||
+      sheet.h > 32768 || sheet.w > 32768 || head.grids.size() != 1 || head.vision.empty() ||
+      head.positions.size() != 3 * head.ids.size() || head.tags.size() != head.ids.size() ||
+      clip.tags.size() != clip.ids.size() || std::ranges::any_of(clip.tags, [](auto tag) { return tag != 1; }))
+    throw std::invalid_argument("Qwen FP32: expected one dense RGB sheet and one text clip");
+  const auto [h, w] = smart_resize(sheet.h, sheet.w, cfg.patch_size, cfg.spatial_merge);
+  const auto grid = head.grids.front();
+  const int first = head.vision.front();
+  if (grid.h != h / cfg.patch_size || grid.w != w / cfg.patch_size ||
+      head.vision.size() != std::size_t(grid.h / cfg.spatial_merge) * (grid.w / cfg.spatial_merge) ||
+      first <= 0 || std::size_t(first) + head.vision.size() + 1 != head.ids.size())
+    throw std::invalid_argument("Qwen FP32: grid and Vision span mismatch");
+  for (int i = 0; i < int(head.ids.size()); ++i) {
+    if (head.tags[i] != (i < first - 1) ||
+        (i >= first && i < int(head.ids.size()) - 1 && (head.vision[i - first] != i || head.ids[i] != 0)))
+      throw std::invalid_argument("Qwen FP32: invalid Vision row mapping");
+  }
+}
+
+Pieces vision_copies(const Safetensors& file, const Config& cfg) {
+  detail::Placer at(std::vector<std::byte*>(vision_pieces), &file);
+  detail::walk_vision(at, cfg, vision_pieces);
+  Pieces pieces{at.take_copies()};
+  for (int i = 0; i < vision_pieces; ++i) {
+    pieces.slot_bytes = std::max(pieces.slot_bytes, round_up(at.end(i), LayerTable::k_align_bytes));
+    for (auto& copy : pieces.copies[i]) copy.file = file.slice(copy.host, copy.bytes).file;
+  }
+  return pieces;
+}
+
+struct LmBuffers {
+  nn::Tensor<float> hidden;
+  nn::Tensor<float2> rotations;
+  nn::Tensor<unsigned> flags;
+  nn::Tensor<float> ones;
+  nn::Tensor<bf16> embeds;
+  nn::Tensor<int> text, vision;
+
+  LmBuffers(nn::Ctx& c, const Stack& s, const Config& cfg)
+      : hidden(c.alloc<float>(s.rows, cfg.hidden)), rotations(c.alloc<float2>(s.rows, cfg.head_dim / 2)),
+        flags(c.alloc<unsigned>(4, 1)), ones(c.alloc<float>(1, cfg.hidden)),
+        embeds(c.alloc<bf16>(int(s.text.size()), cfg.hidden)), text(c.alloc<int>(1, int(s.text.size()))),
+        vision(c.alloc<int>(1, int(s.vision.size()))) {}
+};
+
+nn::f32::Execution begin_stage(unsigned* flags, int device, cudaStream_t stream) {
+  CUDA_CHECK(cudaMemsetAsync(flags, 0, 4 * sizeof(unsigned), stream));
+  return {{1, 1, device, stream}, kernels::numeric::Policy::normal, flags, flags + 1, flags + 2, flags + 3};
+}
+
+void finish_stage(const nn::f32::Execution& e) {
+  unsigned fatal = 0;
+  CUDA_CHECK(cudaMemcpyAsync(&fatal, e.fatal, sizeof(unsigned), cudaMemcpyDeviceToHost, e.binding.stream));
+  gpu::sync_download(e.binding.stream);
+  if (fatal) throw std::runtime_error("Qwen FP32: numeric admission failure " + std::to_string(fatal));
+}
+
 }
 
 struct Fp32Encoder::Impl {
@@ -137,9 +246,8 @@ struct Fp32Encoder::Impl {
   Config cfg;
   int device;
   std::size_t budget_bytes = 0;
-  Arena weights,work;
-  std::vector<Block> blocks;
-  PinnedUploader uploader{"qwen_f32_upload",std::size_t(32)<<20};
+  Resident resident;
+  TextStates run(const Stack& stack, cudaStream_t stream, const std::atomic<bool>* cancel, const Fp32Trace& trace);
   Impl(const std::filesystem::path& path,int dev) : file(path),cfg(Config::load(file)),device(dev) {
     if (!cfg.has_qk_norm || cfg.has_qkv_bias || cfg.has_final_norm)
       throw std::runtime_error("Qwen FP32: requires Qwen3-VL unnormalized hidden output and QK norms");
@@ -163,79 +271,143 @@ Fp32Encoder::~Fp32Encoder() {
 const Config& Fp32Encoder::config() const noexcept { return impl_->cfg; }
 void Fp32Encoder::release_gpu() {
   gpu::DeviceGuard guard(impl_->device);
-  impl_->weights.release(); impl_->work.release(); impl_->blocks.clear();
-  impl_->uploader.release_gpu();
+  impl_->resident.clear();
 }
 
-TextStates Fp32Encoder::encode(const Tokens& tokens,cudaStream_t stream,const std::atomic<bool>* cancel) {
-  auto& e = *impl_;
-  gpu::DeviceGuard guard(e.device);
-  int owner = e.device;
-  if (stream) CUDA_CHECK(cudaStreamGetDevice(stream,&owner));
-  if (owner!=e.device || tokens.ids.empty() || tokens.ids.size()>32768 || !tokens.vision.empty())
-    throw std::runtime_error("Qwen FP32: invalid stream/token count or unsupported vision input");
-  const auto& cfg = e.cfg;
-  const int rows = int(tokens.ids.size());
-  for (const int id:tokens.ids)
-    if (id<0 || id>=cfg.vocab) throw std::runtime_error("Qwen FP32: token outside vocabulary");
-  const auto positions = text_encoder::rope(tokens,cfg);
-  auto wm = Bump::measure();
-  const auto planned = carve_weights(wm,e.file,cfg,nullptr,stream);
-  auto measure = nn::Ctx::measure();
-  auto carve = [&](nn::Ctx& c) {
-    auto hidden = c.alloc<float>(rows,cfg.hidden);
-    auto rotations = c.alloc<float2>(rows,cfg.head_dim/2);
-    auto flags = c.alloc<unsigned>(4,1);
-    auto ones = c.alloc<float>(1,cfg.hidden);
-    return std::tuple{hidden,rotations,flags,ones};
-  };
-  const auto [mh,mr,mf,mo] = carve(measure);
-  forward(measure,cfg,planned[0],mh,nullptr,nullptr,{});
-  const auto available = vram::usable_bytes(e.device,e.weights.capacity()+e.work.capacity(),e.budget_bytes);
-  if (wm.bytes()+measure.total_bytes()>available) throw std::runtime_error("Qwen FP32: full resident TE exceeds VRAM plan");
-  PinnedUploader::DrainGuard drain(e.uploader);
-  gpu::StreamSyncGuard sync(stream);
-  if (!e.weights.capacity()) {
-    Arena staged;
-    staged.resize(wm.bytes());
-    auto bump = Bump::over(staged.at(0),staged.capacity());
-    auto blocks = carve_weights(bump,e.file,cfg,&e.uploader,stream);
-    e.uploader.drain();
-    e.weights = std::move(staged);
-    e.blocks = std::move(blocks);
-  }
-  e.work.resize(measure.total_bytes());
-  auto c = nn::Ctx::over(e.work.at(0),e.work.capacity(),stream);
-  const auto [hidden,rotations,flags,ones] = carve(c);
-  const auto& embed = expect_tensor(e.file,std::string(cfg.lm_root())+"embed_tokens.weight",Dtype::bf16,{cfg.vocab,cfg.hidden});
-  std::vector<float> states(hidden.numel());
-  for (int row=0;row<rows;++row) {
-    const int id=tokens.ids[row];
-    if (id<0 || id>=cfg.vocab) throw std::runtime_error("Qwen FP32: token outside vocabulary");
-    const auto* src = reinterpret_cast<const bf16*>(embed.data)+std::size_t(id)*cfg.hidden;
-    for (int col=0;col<cfg.hidden;++col) states[std::size_t(row)*cfg.hidden+col]=detail::bf16_to_f32(src[col]);
-  }
-  const std::vector<float> host_ones(cfg.hidden,1.f);
-  CUDA_CHECK(cudaMemcpyAsync(ones.data,host_ones.data(),ones.bytes(),cudaMemcpyHostToDevice,stream));
-  CUDA_CHECK(cudaMemcpyAsync(hidden.data,states.data(),hidden.bytes(),cudaMemcpyHostToDevice,stream));
-  CUDA_CHECK(cudaMemcpyAsync(rotations.data,positions.data(),rotations.bytes(),cudaMemcpyHostToDevice,stream));
-  CUDA_CHECK(cudaMemsetAsync(flags.data,0,flags.bytes(),stream));
-  const nn::f32::Execution execution{{1,1,e.device,stream},kernels::numeric::Policy::normal,
-                                    flags.data,flags.data+1,flags.data+2,flags.data+3};
-  gpu::PaceWindow pace_window;
-  for (const auto& block:e.blocks) {
+TextStates Fp32Encoder::encode(const Tokens& tokens, cudaStream_t stream, const std::atomic<bool>* cancel) {
+  check_clip(tokens, 0);
+  Stack stack;
+  MappedEmbeds embeds(impl_->cfg, impl_->file);
+  append_token_rows(stack, tokens, impl_->cfg, embeds, {});
+  return impl_->run(stack, stream, cancel, {});
+}
+
+Prompt Fp32Encoder::encode(const Tokens& head, const Picture& sheet, const Tokens& clip, cudaStream_t stream,
+                           const std::atomic<bool>* cancel, const Fp32Trace& trace) {
+  const auto& cfg = impl_->cfg;
+  check_sheet(cfg, sheet, head, clip);
+  Stack stack;
+  MappedEmbeds embeds(cfg, impl_->file);
+  append_sheet_rows(stack, head, cfg, std::span(&sheet, 1), embeds, {});
+  append_token_rows(stack, clip, cfg, embeds, {});
+  Prompt out;
+  out.tags = head.tags;
+  out.tags.insert(out.tags.end(), clip.tags.begin(), clip.tags.end());
+  out.keep.assign(stack.rows, 1);
+  out.vision_rows = stack.vision;
+  out.sheet_vision_count = int(stack.vision.size());
+  out.states = impl_->run(stack, stream, cancel, trace);
+  return out;
+}
+
+TextStates Fp32Encoder::Impl::run(const Stack& stack, cudaStream_t stream, const std::atomic<bool>* cancel,
+                                  const Fp32Trace& trace) {
+  gpu::DeviceGuard guard(device);
+  int owner = device;
+  if (stream) CUDA_CHECK(cudaStreamGetDevice(stream, &owner));
+  cudaStreamCaptureStatus capture{};
+  if (owner != device) throw std::invalid_argument("Qwen FP32: wrong stream device");
+  CUDA_CHECK(cudaStreamIsCapturing(stream, &capture));
+  if (capture != cudaStreamCaptureStatusNone)
+    throw std::invalid_argument("Qwen FP32: expected an eager stream on the encoder device");
+  const auto check_cancel = [&] {
     if (cancel && cancel->load(std::memory_order_acquire)) throw std::runtime_error("text encode cancelled");
-    forward(c,cfg,block,hidden,rotations.data,ones.data,execution);
+  };
+  const auto observe = [&](std::string_view name, int layer = -1, nn::Tensor<float> value = {}) {
+    if (trace.observe) trace.observe(name, layer, value, stream);
+  };
+  check_cancel();
+  const bool image = !stack.spans.empty();
+  auto wm = Bump::measure();
+  const auto planned = carve_weights(wm, file, cfg, nullptr, stream);
+  auto measure = nn::Ctx::measure();
+  const LmBuffers shape(measure, stack, cfg);
+  forward(measure, cfg, planned[0], shape.hidden, nullptr, nullptr, {});
+  const auto available = vram::usable_bytes(device, resident.weights.capacity() + resident.work.capacity(), budget_bytes);
+  const std::size_t feature_bytes = stack.vision.size() * cfg.hidden * sizeof(float);
+  const auto carry_bytes = feature_bytes * (cfg.deepstack_count + 1);
+  const auto lm_bytes = wm.bytes() + measure.total_bytes();
+  if (lm_bytes + carry_bytes > available) throw std::runtime_error("Qwen FP32: full resident TE exceeds VRAM plan");
+
+  Arena carry;
+  VisionFeatures<float> features;
+  struct Release {
+    Resident* stage;
+    ~Release() { if (stage) stage->clear(); }
+  } release{image ? &resident : nullptr};
+  if (image) {
+    const auto pieces = vision_copies(file, cfg);
+    constexpr int ring_slots = 2;
+    const auto slot_bytes = pieces.slot_bytes * ring_slots;
+    const auto scratch_bytes = vision::measure<vision::Fp32>(stack.spans, 0, cfg);
+    const auto stage_bytes = slot_bytes + scratch_bytes + LayerTable::k_align_bytes;
+    if (stage_bytes + carry_bytes > available) throw std::runtime_error("Qwen FP32: Vision exceeds VRAM plan");
+    resident.clear();
+    carry.resize(carry_bytes);
+    features.merged = reinterpret_cast<float*>(carry.at(0));
+    for (int i = 0; i < cfg.deepstack_count; ++i)
+      features.deepstack[i] = reinterpret_cast<float*>(carry.at((i + 1) * feature_bytes));
+    Arena stage;
+    stage.resize(stage_bytes);
+    gpu::StreamSyncGuard sync(stream);
+    PinnedUploader::DrainGuard drain(resident.uploader);
+    const auto execution = begin_stage(reinterpret_cast<unsigned*>(stage.at(slot_bytes + scratch_bytes)), device, stream);
+    vision::Fp32 backend{execution, cancel, &trace};
+    Ring ring(pieces, ring_slots, stage.at(0), stream, &resident.uploader, trace.upload);
+    observe("vision");
+    ring.prefetch();
+    vision::run(ring, cfg, vision_pieces, stack.spans, stage.at(slot_bytes), features, 0, stream, backend);
+    finish_stage(execution);
+    sync.dismiss();
+    observe("vision_done");
+  }
+  check_cancel();
+  observe("switch");
+  Arena staged;
+  std::vector<float> states(shape.hidden.numel());
+  const std::vector<float> host_ones(cfg.hidden, 1.f);
+  gpu::StreamSyncGuard sync(stream);
+  PinnedUploader::DrainGuard drain(resident.uploader);
+  if (!resident.weights.capacity()) {
+    staged.resize(wm.bytes());
+    auto bump = Bump::over(staged.at(0), staged.capacity());
+    observe("upload");
+    auto blocks = carve_weights(bump, file, cfg, &resident.uploader, stream, cancel);
+    resident.uploader.drain();
+    resident.weights = std::move(staged);
+    resident.blocks = std::move(blocks);
+    observe("uploaded");
+  }
+  resident.work.resize(measure.total_bytes());
+  auto c = nn::Ctx::over(resident.work.at(0), resident.work.capacity(), stream);
+  const LmBuffers b(c, stack, cfg);
+  const auto execution = begin_stage(b.flags.data, device, stream);
+  const auto upload = [&](auto dst, const auto& src) {
+    if (dst.bytes()) CUDA_CHECK(cudaMemcpyAsync(dst.data, src.data(), dst.bytes(), cudaMemcpyHostToDevice, stream));
+  };
+  upload(b.ones, host_ones);
+  upload(b.rotations, stack.rope);
+  upload(b.embeds, stack.embeds);
+  upload(b.text, stack.text);
+  upload(b.vision, stack.vision);
+  embed_rows(stack, cfg, b.hidden.data, b.embeds.data, b.text.data, b.vision.data, features, stream);
+  observe("initial", -1, b.hidden);
+  gpu::PaceWindow pace_window;
+  for (int layer = 0; layer < cfg.layers; ++layer) {
+    check_cancel();
+    run_layer(layer, cfg, b.hidden.data, b.vision.data, int(stack.vision.size()), stream, [&] {
+      forward(c, cfg, resident.blocks[layer], b.hidden, b.rotations.data, b.ones.data, execution);
+      observe("lm", layer, b.hidden);
+    }, [&](int tap) { return features.deepstack[tap]; });
+    if (image && layer < cfg.deepstack_count) observe("post", layer, b.hidden);
     gpu::pace(stream);
   }
-  std::array<unsigned,4> status{};
-  CUDA_CHECK(cudaMemcpyAsync(states.data(),hidden.data,hidden.bytes(),cudaMemcpyDeviceToHost,stream));
-  CUDA_CHECK(cudaMemcpyAsync(status.data(),flags.data,flags.bytes(),cudaMemcpyDeviceToHost,stream));
-  gpu::sync_download(stream);
-  for (float value:states) if (!std::isfinite(value)) throw std::runtime_error("Qwen FP32: nonfinite conditioning");
-  if (status[0]) throw std::runtime_error("Qwen FP32: numeric admission failure "+std::to_string(status[0]));
+  CUDA_CHECK(cudaMemcpyAsync(states.data(), b.hidden.data, b.hidden.bytes(), cudaMemcpyDeviceToHost, stream));
+  finish_stage(execution);
   sync.dismiss();
-  return TextStates(std::move(states), rows, cfg.hidden);
+  observe("readback");
+  check_cancel();
+  return TextStates(std::move(states), stack.rows, cfg.hidden);
 }
 
 }

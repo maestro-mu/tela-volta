@@ -123,6 +123,7 @@ template<class Backend>
 void run_merger(nn::Ctx& c, const Config& cfg, const Merger& m, nn::Tensor<const float> x, int norm_width,
                 typename Backend::Output* out, Backend& backend) {
   auto sc = c.scope();
+  if (!c.is_measuring()) backend.observe("merge_begin", -1, {});
   const int m2 = cfg.spatial_merge * cfg.spatial_merge;
   const int mcols = cfg.merged_cols();
   const int merged_rows = x.rows / m2;
@@ -140,8 +141,10 @@ void embed_vision_patches(nn::Ctx& c, const Config& cfg, const Vision& v, nn::Te
                           nn::Tensor<float> x, const std::int32_t* segs, const int2* grids, int span_count,
                           Backend& backend) {
   auto sc = c.scope();
+  if (!c.is_measuring()) backend.observe("patch_begin", -1, {});
   auto patch_out = project(c, patches, v.patch, backend);
   if (!c.is_measuring()) {
+    backend.observe("patch", -1, patch_out);
     vision_ops::add_pos_embed(patch_out.data, v.pos, segs, grids, span_count, x.rows, cfg.vision_hidden, cfg.pos_grid,
                               cfg.spatial_merge, x.data, c.stream);
   }
@@ -219,7 +222,9 @@ void run(Ring& ring, const Config& cfg, int v_pieces, std::span<const Span> span
   auto single_patch_sc = c.scope();
   auto single_patches = single_chunk ? c.alloc<float>(vs.work_patches, cfg.patch_cols()) : nn::Tensor<float>{};
   if (single_chunk) {
+    backend.observe("preprocess", -1, {});
     patchify(spans, cfg, vs.rgb.data, single_patches.data, stream);
+    backend.observe("pixels", -1, single_patches);
     vision_ops::build_rope(vs.segs.data, vs.grids.data, int(spans.size()), vs.work_patches, cfg.vision_head_dim,
                            cfg.spatial_merge, vs.rope.data, stream);
   }
@@ -250,14 +255,18 @@ void run(Ring& ring, const Config& cfg, int v_pieces, std::span<const Span> span
           embed_vision_patches(c, cfg, v, patches_buf, x_chunk, segs_c, grids_c, int(ch.span_count), backend);
         }
       }
-      for (int i = st.pre_begin; i < st.pre_end; ++i)
+      if (piece == 0) backend.observe("positioned", -1, x_chunk);
+      const auto block = [&](int i) {
+        backend.observe("block_begin", i, {});
         run_vision_block(c, cfg, v.blocks[std::size_t(i)], x_chunk, vs.rope.data, segs_c, int(ch.span_count), backend);
+        backend.observe("block", i, x_chunk);
+      };
+      for (int i = st.pre_begin; i < st.pre_end; ++i) block(i);
       if (st.ds_tap >= 0 && st.ds_tap < cfg.deepstack_count) {
         run_merger(c, cfg, v.deepstack[std::size_t(st.ds_tap)], x_chunk, cfg.merged_cols(),
                    out.deepstack[std::size_t(st.ds_tap)] + std::size_t(ch.merged_begin) * cfg.hidden, backend);
       }
-      for (int i = st.post_begin; i < st.post_end; ++i)
-        run_vision_block(c, cfg, v.blocks[std::size_t(i)], x_chunk, vs.rope.data, segs_c, int(ch.span_count), backend);
+      for (int i = st.post_begin; i < st.post_end; ++i) block(i);
       if (st.emit_final) {
         run_merger(c, cfg, v.merger, x_chunk, cfg.vision_hidden,
                    out.merged + std::size_t(ch.merged_begin) * cfg.hidden, backend);

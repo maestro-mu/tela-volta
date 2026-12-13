@@ -48,6 +48,7 @@ if(TELA_VOLTA_FMHA_ROOT OR TELA_VOLTA_CUTLASS_ROOT)
   add_library(tela_volta_text STATIC
     src/models/qwen3vl/qwen3vl_config.cpp
     src/models/qwen3vl/vision_weights.cpp
+    src/models/qwen3vl/vision_f32.cpp
     src/models/qwen3vl/kernels/vision.cu
     src/models/qwen3vl/f32.cpp
     src/models/qwen3vl/qwen3vl_tokens.cpp
@@ -107,6 +108,15 @@ if(TELA_TESTS)
   set_tests_properties(volta_contract PROPERTIES LABELS cpu)
   set_tests_properties(volta_a16 PROPERTIES LABELS "l0;volta" RESOURCE_LOCK gpu)
   if(TELA_VOLTA_FMHA_ROOT)
+    add_executable(test_volta_vision_tokens tests/volta/vision_tokens.cpp)
+    target_include_directories(test_volta_vision_tokens PRIVATE tests)
+    target_link_libraries(test_volta_vision_tokens PRIVATE tela_volta_text)
+    tela_apply_warnings(test_volta_vision_tokens)
+    add_test(NAME volta_vision_tokens COMMAND test_volta_vision_tokens
+      "${CMAKE_CURRENT_SOURCE_DIR}/assets/qwen2-tokenizer"
+      "${CMAKE_CURRENT_SOURCE_DIR}/../docs/volta/ref2va/evidence/phase-3b.3-3/prompt.txt")
+    set_tests_properties(volta_vision_tokens PROPERTIES LABELS cpu)
+
     add_executable(test_volta_text tests/volta/text.cpp)
     target_include_directories(test_volta_text PRIVATE tests)
     target_link_libraries(test_volta_text PRIVATE tela_volta_text)
