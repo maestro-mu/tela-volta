@@ -16,7 +16,9 @@ int main(int argc, char** argv) {
     const auto run = [&](const std::string& name) {
       const auto result = dense::denoise(checkpoint, fixture, root / name, options);
       std::size_t free = 0, total = 0; CUDA_CHECK(cudaMemGetInfo(&free, &total));
-      std::cout << name << " free=" << free << " pins=" << Pinned::total_pinned_bytes() << std::endl;
+      std::cout << name << " free=" << free << " weights=" << result.weight_bytes
+                << " upload=" << result.weight_transfer_bytes << " arena=" << result.arena_bytes
+                << " scratch=" << result.scratch_bytes << " ring=" << result.ring_bytes << " pins=" << Pinned::total_pinned_bytes() << std::endl;
       return result;
     };
     const auto baseline = run("baseline");
@@ -57,6 +59,29 @@ int main(int argc, char** argv) {
     check::require(!check::error_of([&] { run("stream-cancel"); }).empty(), "streaming cancellation drains Ring consumer and feeder");
     options.on_block = {};
     run("stream-retry"); compare("stream-retry");
+    options.resident = 49;
+    options.slots = 1;
+    options.source = dense::WeightSource::pageable;
+    const auto single = run("pageable"); compare("pageable");
+    options.source = dense::WeightSource::pinned;
+    {
+      check::EnvGuard limit("H3_HOST_PIN_LIMIT_MB", "0");
+      check::require(check::error_of([&] { run("no-pin"); }).find("pin") != std::string::npos,
+                     "explicit pin failure must not silently choose pageable memory");
+    }
+    options.slots = 2;
+    const auto pinned = run("pinned"); compare("pinned");
+    check::require(pinned.ring_bytes == 2 * single.ring_bytes && single.ring_bytes > 0 &&
+                   pinned.weight_transfer_bytes == single.weight_transfer_bytes, "slot count and transfer budget");
+    options.resident = model::block_count;
+    options.stage_refiner = true;
+    const auto staged = run("refiner"); compare("refiner");
+    check::require(staged.weight_transfer_bytes == baseline.weight_transfer_bytes &&
+                   staged.weight_bytes < baseline.weight_bytes, "staged refiner format and size");
+    options.stage_refiner = false;
+    options.graph = true;
+    options.chunk_rows /= 2;
+    run("replanned"); compare("replanned");
     CUDA_CHECK(cudaMemGetInfo(&after, &total));
     std::cout << "memory before=" << before << " after=" << after << " pins_before=" << pins << " pins_after=" << Pinned::total_pinned_bytes() << '\n';
     check::require(before == after && Pinned::total_pinned_bytes() == pins, "full runner releases arenas, graph and pinned staging after failure/retry");
