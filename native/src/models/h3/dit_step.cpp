@@ -1,4 +1,6 @@
-#include "models/h3/dit.h"
+#include "core/log.h"
+#include "core/perf.h"
+#include "models/h3/dit_sampler.h"
 #include "models/h3/dit_step.h"
 
 #include <cstring>
@@ -40,6 +42,29 @@ void stage_step_noise(const Request& request, const Latents& latents, int step, 
   }
 }
 
+}
+
+plan::Settings effective_step_attention(const Request& request, const plan::Settings& attention, bool log_disable) {
+  plan::Settings out = attention;
+  if (request.layout_no_kf.rows > 0) {
+    const bool dropped = out.ref_cache != plan::RefCache::off || out.reuse_blocks > 0 || out.step_cache == plan::StepCache::reuse;
+    out.ref_cache = plan::RefCache::off;
+    out.ref_cache_mask = 0;
+    out.reuse_blocks = 0;
+    out.reuse_adaptive = false;
+    if (out.step_cache == plan::StepCache::reuse) out.step_cache = plan::StepCache::off;
+    if (log_disable && dropped)
+      log("[tela:perf]", "event=dynamic_layout_cache_disable reason=keyframe_until impact=ref_cache_and_reuse_off");
+  }
+  if (stage_count(request.sampler) > 1 &&
+      (out.step_cache == plan::StepCache::tea || out.step_cache == plan::StepCache::taylor)) {
+    out.step_cache = plan::StepCache::off;
+    if (log_disable) {
+      log("[tela:perf]", "event=multistage_step_cache_disable reason=res_2s impact=tea_taylor_step_cache_off");
+      perf::state().note("step_cache_off", "res_2s 2-stage RK disables tea/taylor step-cache");
+    }
+  }
+  return out;
 }
 
 void step_sampler(const Request& request, const Latents& latents, int step, const float* denoised,
