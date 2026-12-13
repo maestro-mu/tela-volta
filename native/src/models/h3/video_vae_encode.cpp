@@ -470,7 +470,7 @@ struct Encoder::Impl {
     if (k_still_only && measure_plan(p) > limit_bytes)
       throw std::runtime_error("vae encoder: insufficient scratch or VRAM budget");
     PinnedUploader::DrainGuard drain(uploader);
-    // A null teardown handle skips the drain. SM70 also accepts the legacy default stream.
+    // nullptr skips teardown.
     gpu::StreamSyncGuard stream_guard{k_still_only && !stream ? cudaStreamLegacy : stream};
     nn::Ctx c = nn::Ctx::over(scratch, scratch_bytes, stream);
 
