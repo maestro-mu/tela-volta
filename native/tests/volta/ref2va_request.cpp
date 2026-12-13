@@ -33,7 +33,8 @@ int main(int argc, char** argv) {
     const std::string mode=argv[4];
     check::require(mode=="one" || mode=="eight" || mode=="lifecycle" || mode=="zero-reference" || mode=="strict" || mode=="diagnostic",
                    "explicit fixed-request validation mode");
-    options.steps=mode=="eight" || mode=="strict" || mode=="diagnostic" ? 0 : 1;
+    const bool res = request.sampler == model::Sampler::res_multistep;
+    options.steps=mode=="eight" || mode=="strict" || mode=="diagnostic" || (mode=="lifecycle" && res) ? 0 : 1;
     if (mode=="strict") options.policy=kernels::numeric::Policy::strict;
     if (mode=="diagnostic") options.policy=kernels::numeric::Policy::diagnostic;
     options.trace=mode=="eight" || mode=="one";
@@ -43,6 +44,8 @@ int main(int argc, char** argv) {
       check::require(result.rows==request.layout.rows && result.reference_rows==int(original.size()/model::video_in) &&
                      result.video.size()==request.video.size() && result.audio.size()==request.audio.size(),
                      "reference rows and generated latent shapes follow the shared Request");
+      const int steps = options.steps ? options.steps : int(request.sigmas.size()) - 1;
+      check::require(result.forwards == steps && int(result.steps.size()) == steps, "one evaluation per step");
       if (options.trace)
         check::require(same_bits(read_as<float>(Safetensors(out/"reference.safetensors"),"rows"),request.cond_video),
                        "device reference conditioning is bit-exact after the executed trajectory");
@@ -73,12 +76,16 @@ int main(int argc, char** argv) {
       std::size_t before=0,after=0,total=0;
       CUDA_CHECK(cudaMemGetInfo(&before,&total));
       const auto pins=Pinned::total_pinned_bytes();
-      options.on_block=[](int step,int block) { if (step==0 && block==2) throw std::runtime_error("reference cancellation"); };
+      const int cancel_step = res && request.sigmas.size() > 2 ? 1 : 0;
+      options.on_block=[cancel_step](int step,int block) {
+        if (step==cancel_step && block==2) throw std::runtime_error("reference cancellation");
+      };
       check::require(check::error_of([&] { run(root/"cancel"); }).find("reference cancellation")!=std::string::npos,
                      "reference cancel propagates after queued work");
       options.on_block={};
       options.graph=true;
-      check::require(check::error_of([&] { run(root/"graph"); }).find("reference CUDA Graph")!=std::string::npos,
+      const auto reason = res ? "res_multistep requires --cuda-graph off" : "reference CUDA Graph";
+      check::require(check::error_of([&] { run(root/"graph"); }).find(reason)!=std::string::npos,
                      "unqualified reference graph is rejected");
       options.graph=false;
       const auto retry=run(root/"retry");
