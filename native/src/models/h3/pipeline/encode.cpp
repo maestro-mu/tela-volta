@@ -257,21 +257,12 @@ ConditioningResult run_conditioning(const model::Options& opts, model::Model& mo
                                                : model::prompt_format::k_image_picture_label,
   };
   const engine::Encoders encoders = make_encoders(opts, model, codecs, ctx);
-  const engine::Cache::Result encoded =
-      cache.refresh(s.eff, s.geometry, !opts.is_cache, ctx.keyframes,
-                    {ctx.prompt_frames, ctx.gazes != nullptr, ctx.capture_saliency}, &encoders);
-  out.encode_ms = since_ms(mark), out.is_cache_hit = encoded.is_hit;
-  if (s.relay.fn) {
-    s.relay.base.encode_ms = out.encode_ms;
-    s.relay.emit(TELA_STAGE_ENCODE_DONE, out.encode_ms);
-  }
-  s.prompt_ms = encoded.prompt_ms, s.sheet_ms = encoded.sheet_ms, s.guide_ms = encoded.guide_ms,
-  s.sound_ms = encoded.sound_ms, s.keyframe_ms = encoded.keyframe_ms;
-  cond.cached_encoded = &encoded.encoded;
+  cond.cached_encoded = &s.condition(cache, encoders, !opts.is_cache,
+                                     {ctx.prompt_frames, ctx.gazes != nullptr, ctx.capture_saliency}, mark, out);
 
   if (s.eff.cfg_scale > 1.0f) {
     const auto neg_t0 = Clock::now();
-    cond.cfg_encoded = encoded.encoded;
+    cond.cfg_encoded = *cond.cached_encoded;
     cond.cfg_encoded->prompt_neg =
         prompt_for_window(opts, model, codecs, s, ctx, s.eff.prompt_neg ? s.eff.prompt_neg : "");
     const double neg_ms = since_ms(neg_t0);
@@ -528,12 +519,7 @@ void resolve_inputs(const model::Options& opts, const model::Model& model, Rende
        .window_blend = opts.window_blend,
        .steps = steps,
        .stop_after_step = stop_step});
-  if (s.relay.fn) {
-    s.relay.base.frames = s.geometry.frames, s.relay.base.width = s.geometry.width, s.relay.base.height = s.geometry.height;
-    s.relay.base.video_t = s.geometry.video_t, s.relay.base.video_h = s.geometry.height / 16,
-    s.relay.base.video_w = s.geometry.width / 16;
-    s.relay.emit(TELA_STAGE_ENCODE_START);
-  }
+  s.begin_encode();
 }
 
 void run_conditioning_and_pack(const model::Options& opts, model::Model& model, engine::Codecs& codecs,

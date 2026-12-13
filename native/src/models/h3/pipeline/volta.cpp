@@ -2,11 +2,13 @@
 
 #include "models/common/checkpoint.h"
 #include "models/h3/audio_vae.h"
-#include "models/h3/trajectory.h"
+#include "core/log.h"
+#include "models/h3/video_vae_plan.h"
 #include "models/h3/video_vae_fp16.h"
 #include "models/qwen3vl/f32.h"
 
 #include <cmath>
+#include <format>
 
 namespace tela::models::h3::volta {
 namespace {
@@ -132,8 +134,9 @@ void check_inputs(const tela_inputs& in, const model::Options& options) {
     throw std::runtime_error("Volta Ref2VA requires INT8 DiT and text and --cuda-graph off");
 }
 
-void prepare_request(model::Request& request, const model::Options& options, float cfg_scale) {
-  check_sampler(options, request.sampler, cfg_scale);
+void prepare_request(RenderState& s, const model::Options& options) {
+  auto& request = s.request;
+  check_sampler(options, request.sampler, s.eff.cfg_scale);
   if (request.text.dtype() == Dtype::bf16) {
     std::vector<float> values;
     values.reserve(request.text.size());
@@ -141,6 +144,56 @@ void prepare_request(model::Request& request, const model::Options& options, flo
     request.text = TextStates(std::move(values), request.text.rows(), model::text_dim);
   }
   model::dense::check_request(request);
+  auto& b = s.relay.base;
+  b.steps = model::nfe_count(request.sampler, request.sigmas);
+  b.frames = vae::decode_frame_count(request.video_t);
+  b.width = request.video_w * 16, b.height = request.video_h * 16;
+  b.video_t = request.video_t, b.video_h = request.video_h, b.video_w = request.video_w;
+}
+
+void run_conditioning_and_pack(const model::Options& opts, std::uint64_t generation, engine::Codecs& codecs,
+                               engine::Cache& cache, cudaStream_t stream, RenderState& s, engine::RenderResult& out,
+                               Clock::time_point start) {
+  s.geometry = engine::geometry(s.eff, s.eff_pack);
+  const auto& g = s.geometry;
+  if (g.video_t > 8192 || g.width / 16 > 8192 || g.height / 16 > 8192)
+    throw std::runtime_error("Volta native: requested geometry exceeds bounded plan");
+  const auto rows = std::int64_t(g.video_t) * (g.width / 32) * (g.height / 32) +
+                    std::int64_t(g.audio_t) * model::audio_streams + (g.sheet_width / 32) * (g.sheet_height / 32);
+  if (rows > 1000000 - 32768) throw std::runtime_error("Volta native: requested geometry exceeds bounded plan");
+  vae::check_fp16_decode_shape(g.video_t, g.height / 16, g.width / 16);
+  s.begin_encode();
+  throw_if_cancelled(s.relay.cancel);
+  auto& staged = opts.is_cache ? s.staged_cache.emplace(cache) : s.staged_cache.emplace();
+  const auto enc = codecs.encoders({stream, s.relay.cancel, out.peak_bytes});
+  const engine::PromptEncoding encoding{Dtype::f32, model::text_dim, "volta-a16/vae-fp16/lanczos", generation};
+  const auto& encoded = s.condition(staged, enc, !opts.is_cache, {.encoding = encoding}, start, out);
+  log("[tela:perf]", std::format("prompt_ms={:.3f} sheet_ms={:.3f}", s.prompt_ms, s.sheet_ms));
+  throw_if_cancelled(s.relay.cancel);
+  const auto mark = Clock::now();
+  s.request = engine::pack(encoded, s.eff, s.eff_pack);
+  model::dense::check_request(s.request);
+  out.pack_ms = since_ms(mark);
+}
+
+model::dense::TrajectoryResult run_dit(const model::Options& opts, RenderState& s, cudaStream_t stream,
+                                       engine::RenderResult& out) {
+  auto& relay = s.relay;
+  relay.base.packed_rows = s.request.layout.rows;
+  model::dense::TrajectoryOptions run;
+  run.cap_bytes = opts.vram_budget_bytes;
+  run.graph = opts.attention.cuda_graph == plan::CudaGraph::on;
+  run.on_block = [&relay](int, int) { throw_if_cancelled(relay.cancel); };
+  run.on_block_done = [&relay](int step, int block) { relay.emit(TELA_STAGE_BLOCK, 0, step, block + 1); };
+  run.on_step_x0 = [&relay](int step, const float* values, double ms) {
+    relay.emit(TELA_STAGE_STEP_X0, ms, step, 0, values);
+  };
+  relay.emit(TELA_STAGE_SAMPLE_START);
+  throw_if_cancelled(relay.cancel);
+  const auto start = Clock::now();
+  auto result = model::dense::denoise(opts.checkpoint, s.request, opts.device, stream, std::move(run));
+  relay.base.dit_ms = out.sample_ms = since_ms(start);
+  return result;
 }
 
 }

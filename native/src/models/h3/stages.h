@@ -15,6 +15,7 @@
 #include <cuda_runtime.h>
 
 #include <algorithm>
+#include <atomic>
 #include <cstddef>
 #include <cstdint>
 #include <filesystem>
@@ -332,7 +333,7 @@ class Codecs {
   void start_prep(const tela_inputs& inputs, const Geometry& geometry, bool need_guide, bool need_sound);
   void clear_prep();
   Encoders encoders(CodecContext ctx);
-  Decoded decode(const model::dense::TrajectoryResult& scaled, const model::Request& request, CodecContext ctx) const;
+  Decoded decode(const model::dense::TrajectoryResult& audio_scale_applied, const model::Request& request, CodecContext ctx) const;
   void finish_encode();
   void finish_decode();
   Prompt encode_prompt(const tela_inputs& inputs, const Geometry& geometry, Arena& arena, cudaStream_t stream,

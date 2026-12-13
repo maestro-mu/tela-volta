@@ -4,6 +4,7 @@
 #include "engine/media.h"
 #include "tela/engine.h"
 #include "models/qwen3vl/qwen3vl.h"
+#include "models/h3/stages.h"
 
 #include <algorithm>
 #include <array>
@@ -21,6 +22,7 @@ struct Monitor {
   tela_engine* engine;
   int rows;
   int cancel_block = 0;
+  bool cancel_final = false;
   bool valid = true;
   int blocks = 0, previews = 0, events = 0;
 };
@@ -31,6 +33,10 @@ void progress(void* opaque, const tela_progress_event* event) {
                              TELA_STAGE_DECODE_START, TELA_STAGE_DECODE_DONE, TELA_STAGE_DONE};
   m.valid &= event->steps == 8 && event->cc == 70 && event->cuda_stream && event->blocks == 50 &&
              event->gpu_name && event->quant && std::string_view(event->quant) == "W8A16" && !event->is_spark;
+  m.valid &= event->resident_blocks == 50 && event->total_blocks == 50 && event->latent_channels == 24 &&
+             event->frames == (m.rows == 30950 ? 141 : 22) && event->width == event->video_w * 16 &&
+             event->height == event->video_h * 16 && event->video_t == (event->frames == 22 ? 7 : 42);
+  if (event->stage != TELA_STAGE_STEP_X0) m.valid &= !event->denoised && !event->is_device;
   if (event->stage == TELA_STAGE_BLOCK) {
     m.valid &= m.events == 3 && event->block == m.blocks % 50 + 1 && event->step == m.blocks / 50;
     ++m.blocks;
@@ -38,6 +44,7 @@ void progress(void* opaque, const tela_progress_event* event) {
   } else if (event->stage == TELA_STAGE_STEP_X0) {
     m.valid &= m.events == 3 && event->step == m.previews && event->denoised && event->is_device && event->stage_ms > 0;
     ++m.previews;
+    if (m.cancel_final && m.previews == event->steps) tela_cancel(m.engine);
   } else {
     m.valid &= m.events < int(order.size()) && order[m.events] == event->stage;
     ++m.events;
@@ -149,6 +156,10 @@ void samplers(Monitor& m, tela_inputs in, const std::string& knots, const fs::pa
     require(tela_set(m.engine, &opt, 1) != 0, std::string("unsupported option accepted: ") + opt);
     std::cout << "refused " << opt << " " << tela_error(m.engine) << '\n';
   }
+  m = {m.engine, 734, 0, true};
+  refuse(m.engine, in, "cancel");
+  require(m.valid && m.previews == 8 && m.blocks == 400 && m.events == 4, "cancel final X0 before decode and DONE");
+  require(!tela_free_vram(m.engine), "free after final X0");
   const auto first = render(m, in, false, 734, output);
   require(first != baseline, "sampler switch has no effect");
   m = {m.engine, 734, 53};
@@ -166,7 +177,8 @@ void samplers(Monitor& m, tela_inputs in, const std::string& knots, const fs::pa
   std::cout << "LCM/res_multistep/LCM, block 53 cancel/retry, text repeat ok\n";
 }
 
-void lifecycle(Monitor& m, tela_inputs in, tela::engine::Picture& picture, const fs::path& alias) {
+void lifecycle(Monitor& m, tela_inputs in, tela::engine::Picture& picture, const fs::path& alias,
+               const fs::path& models) {
   auto* engine = m.engine;
   invalid(engine, in);
   require(!m.events, "invalid input reached GPU stages");
@@ -187,6 +199,7 @@ void lifecycle(Monitor& m, tela_inputs in, tela::engine::Picture& picture, const
   const auto fresh = render(m, in, false, 734);
   const auto& pic = *in.sheets;
   auto legacy = in;
+  legacy.request = "";
   legacy.sheet = pic.rgb;
   legacy.sheet_width = pic.width;
   legacy.sheet_height = pic.height;
@@ -206,7 +219,9 @@ void lifecycle(Monitor& m, tela_inputs in, tela::engine::Picture& picture, const
   require(!tela_free_vram(engine), "free after cancel");
   require(render(m, in, true, 734) == fresh, "cancel replaced previous cache");
   picture.rgb[0] ^= 255;
-  require(render(m, in, false, 734) != fresh, "same buffer changed pixels");
+  const auto changed_pixels = render(m, in, false, 734);
+  require(changed_pixels != fresh, "same buffer changed pixels");
+  require(render(m, in, true, 734) == changed_pixels, "only a successful retry publishes changed pixels");
   picture.rgb[0] ^= 255;
   auto smaller = pic;
   smaller.megapixels = 160.0 * 96 / (1024 * 1024);
@@ -216,6 +231,12 @@ void lifecycle(Monitor& m, tela_inputs in, tela::engine::Picture& picture, const
   require(render(m, in, false, 734) == fresh, "image switch");
   configure(engine, "checkpoint=" + alias.string());
   require(render(m, in, false, 734) == fresh, "checkpoint reload");
+  const auto tokenizer = tela::engine::find_tokenizer({.models = models, .has_explicit_models = true});
+  check::ScratchDir scratch("ref2va-tokenizer");
+  const auto alternate = fs::absolute(scratch.dir / "tokenizer");
+  fs::copy(tokenizer, alternate, fs::copy_options::recursive);
+  configure(engine, "tokenizer=" + alternate.string());
+  require(render(m, in, false, 734) == fresh, "explicit tokenizer reconfiguration");
   const char* missing = "tokenizer=missing-tokenizer";
   require(tela_set(engine, &missing, 1) != 0, "bad reload accepted");
   require(render(m, in, true, 734) == fresh, "failed reconfigure changed committed cache");
@@ -265,7 +286,7 @@ int main(int argc, char** argv) {
     } else if (mode == "samplers") {
       samplers(monitor, in, argv[5], argv[7]);
     } else if (mode == "lifecycle") {
-      lifecycle(monitor, in, picture, argv[7]);
+      lifecycle(monitor, in, picture, argv[7], argv[2]);
     } else if (mode == "switch") {
       const auto baseline = render(monitor, in, false, 734);
       auto full = in;

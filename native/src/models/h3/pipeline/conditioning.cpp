@@ -45,4 +45,23 @@ void check_inputs(const tela_inputs& in) {
     throw std::runtime_error("inputs: cfg_scale must be finite and >= 0");
 }
 
+void RenderState::begin_encode() {
+  auto& b = relay.base;
+  b.frames = geometry.frames, b.width = geometry.width, b.height = geometry.height;
+  b.video_t = geometry.video_t, b.video_h = geometry.height / 16, b.video_w = geometry.width / 16;
+  relay.emit(TELA_STAGE_ENCODE_START);
+}
+
+const engine::Encoded& RenderState::condition(engine::Cache& cache, const engine::Encoders& encoders, bool bypass,
+                                               engine::PromptCacheKey key, Clock::time_point start,
+                                               engine::RenderResult& out) {
+  const auto result = cache.refresh(eff, geometry, bypass, keyframes.empty() ? nullptr : &keyframes, key, &encoders);
+  out.encode_ms = since_ms(start), out.is_cache_hit = result.is_hit;
+  prompt_ms = result.prompt_ms, sheet_ms = result.sheet_ms, guide_ms = result.guide_ms;
+  sound_ms = result.sound_ms, keyframe_ms = result.keyframe_ms;
+  relay.base.encode_ms = out.encode_ms;
+  relay.emit(TELA_STAGE_ENCODE_DONE, out.encode_ms);
+  return result.encoded;
+}
+
 }

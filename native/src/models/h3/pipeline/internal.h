@@ -31,10 +31,13 @@ struct ProgressRelay {
   void* ctx = nullptr;
   const std::atomic<bool>* cancel = nullptr;
   tela_progress_event base{};
-  void emit(tela_stage stage, double stage_ms = 0.0) {
+  void emit(tela_stage stage, double stage_ms = 0.0, int step = 0, int block = 0,
+            const float* denoised = nullptr) const {
     if (!fn) return;
     tela_progress_event ev = base;
     ev.stage = stage, ev.stage_ms = stage_ms;
+    ev.step = step, ev.block = block;
+    ev.denoised = denoised, ev.is_device = denoised ? 1 : 0;
     fn(ctx, &ev);
   }
 };
@@ -84,6 +87,13 @@ struct RenderState {
   std::string name = "render";
   double prompt_ms = 0, sheet_ms = 0, guide_ms = 0, sound_ms = 0, keyframe_ms = 0, upscale_ms = 0;
   std::size_t dit_peak_bytes = 0;
+  std::optional<engine::Cache> staged_cache;
+#if !defined(TELA_VOLTA_DENSE)
+  engine::Codecs::PrefetchGuard decode_prep;
+#endif
+  void begin_encode();
+  const engine::Encoded& condition(engine::Cache& cache, const engine::Encoders& encoders, bool bypass,
+                                   engine::PromptCacheKey key, Clock::time_point start, engine::RenderResult& out);
 };
 
 bool same_file_path(const std::filesystem::path& a, const std::filesystem::path& b);
