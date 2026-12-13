@@ -80,7 +80,7 @@ tela_apply_warnings(tela_volta_codecs)
 if(TARGET tela_volta_dit)
   target_sources(tela_volta_codecs PRIVATE
     src/kernels/conv/prepare.cu
-    src/kernels/conv/weight.cu
+    src/kernels/conv/packing.cu
     src/kernels/conv/compat/leaf.cu
     src/models/h3/video_vae_encode.cpp
     src/models/h3/kernels/video_vae_patch.cu
