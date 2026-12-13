@@ -106,6 +106,27 @@ void place_blocks(WeightStorage& model, Load& l, const H3Linears& linears,
     for (int i = 0; i < tail; ++i) copies.push_back(copies[i]);
 }
 
+std::size_t prepare_dit_plan(Slots& slots, DitModel<float>& model, const detail::DitShape& s,
+                             const TrajectoryOptions& options) {
+  auto& b = model.buffers;
+  b.timesteps = s.timesteps;
+  b.swiglu_chunk = options.chunk_rows;
+  detail::layout_state(slots, b, s);
+  detail::layout_hidden(slots, b, s, false);
+  detail::layout_head(slots, b, s);
+  slots.add(b.row_mod, std::size_t(s.rows), detail::setup, detail::head);
+  const Shape main{s.rows, hidden, heads, ffn, options.chunk_rows};
+  const Shape refiner{s.text, hidden, heads, ffn, options.chunk_rows};
+  auto measure = nn::Ctx::measure();
+  const linear::Weight dims{.rows = hidden, .cols = text_dim};
+  nn::f32::Linear{dims, model.weights.formats.condition, options.chunk_rows}.forward(measure,
+      nn::Tensor<const float>{nullptr, s.text, text_dim}, {nullptr, s.text, hidden}, {.policy = options.policy});
+  const auto work = dense::scratch_bytes(main, options.policy);
+  if (dense::scratch_bytes(refiner, options.policy) > work || measure.total_bytes() > work)
+    throw std::logic_error("model::prepare: Refiner exceeds shared FP32 workspace");
+  return 256 + work;
+}
+
 void plan_dit_residency(WeightStorage& model, const TrajectoryOptions& options, const detail::BlockLayout& blocks,
                         std::size_t arena_bytes, TrajectoryResult& result) {
   const auto prefix = std::span(blocks.aligned_bytes).first(options.resident);
@@ -128,12 +149,13 @@ void plan_dit_residency(WeightStorage& model, const TrajectoryOptions& options, 
 
 }
 
-std::unique_ptr<WeightStorage> load(const std::filesystem::path& path, const TrajectoryOptions& options,
-                                    Slots& slots, int steps, TrajectoryResult& result, cudaStream_t stream) {
+std::unique_ptr<DitModel<float>> load(const std::filesystem::path& path, const TrajectoryOptions& options,
+                                    Slots& slots, int steps, TrajectoryResult& result, cudaStream_t stream,
+                                       const detail::DitShape& shape) {
   if (options.resident < 0 || options.resident > block_count || steps < 1 || steps > k_max_steps ||
       options.slots < 1 || options.slots > 2 || (options.stage_refiner && options.graph))
     throw std::invalid_argument("model::load: invalid fixed residency");
-  auto model = std::make_unique<WeightStorage>();
+  auto model = std::make_unique<DitModel<float>>();
   auto file = std::make_shared<Safetensors>(path);
   const auto linears = linears_for();
   auto& w = model->weights;
@@ -153,14 +175,20 @@ std::unique_ptr<WeightStorage> load(const std::filesystem::path& path, const Tra
     const auto bias = file->has(detail::strip_diffusion_prefix(lin.key) + ".bias") ? lin.rows * sizeof(bf16) : 0;
     return linear::stored_bytes(w.formats.blocks, lin.rows, lin.cols) + bias;
   });
-  void* stage = nullptr;
-  if (options.stage_refiner) slots.add(stage, refiner_bytes, 0, 0);
+  if (shape.rows) result.scratch_bytes = prepare_dit_plan(slots, *model, shape, options);
+  auto& b = model->buffers;
+  if (options.stage_refiner) {
+    b.refiner_stage_bytes = refiner_bytes;
+    slots.add(b.refiner_stage, refiner_bytes, detail::setup, detail::refiner);
+  }
   plan_dit_residency(*model, options, blocks, slots.peak(), result);
   model->heap.grow(result.weight_bytes);
   slots.place_into(model->arena, 0);
+  static_assert(text_dim <= hidden);
+  b.text_states = b.text;
   l.layout = nullptr;
   load_fixed(l, w, linears);
-  if (stage) stage_refiner(*model, l, linears, stage, refiner_bytes);
+  if (b.refiner_stage) stage_refiner(*model, l, linears, b.refiner_stage, refiner_bytes);
   else load_refiner(l, w, linears);
   if (model->heap.used() != w.non_block_bytes) throw std::logic_error("H3 fixed layout mismatch");
   place_blocks(*model, l, linears, blocks, options.source, steps);

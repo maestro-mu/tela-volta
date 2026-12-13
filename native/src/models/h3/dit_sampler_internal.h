@@ -17,6 +17,58 @@ void copy_audio(const float* src, int src_t, int src_off, float* dst, int dst_t,
 bool same_layout_plan(const layout::Layout& a, const layout::Layout& b);
 Request build_window_request(const Request& base, const ContextWindow& win, bool with_pins, bool full_buffers);
 
+enum Phase : int { setup, refiner, inputs, attention_in, attend, attention_out, mlp, head };
+
+struct DitShape {
+  int rows = 0, text = 0, ref_rows = 0, max_sparse_rows = 0;
+  int steps = 1, timesteps = 4, range_count = 0, step_ranges_cap = 0, hist = 1, video_head_rows = 0;
+  std::size_t floats = 0, video_floats = 0, audio_floats = 0, cond_video = 0, cond_audio = 0;
+  bool has_mask = false, has_step_noise = false, has_dyn_layout = false, use_row_mod = false, has_cfg = false;
+};
+
+template<class State>
+void layout_state(Slots& slots, DitBuffers<State>& b, const DitShape& s) {
+  b.latents.video_floats = s.video_floats;
+  b.latents.floats = s.floats;
+
+  constexpr bool fp32 = std::is_same_v<State, float>;
+  if constexpr (!fp32) {
+    slots.add(b.latents.noise, s.floats, setup, head);
+    slots.add(b.latents.clean, s.floats, setup, head);
+    slots.add(b.latents.mask, s.has_mask ? s.floats : 0, setup, head);
+  }
+  slots.add(b.latents.step_noise, s.has_step_noise ? s.floats : 0, setup, head);
+  if constexpr (!fp32) slots.add(b.text_states, std::size_t(s.text) * text_dim, setup, inputs);
+  slots.add(b.cond_video, s.cond_video, setup, head);
+  slots.add(b.cond_audio, s.cond_audio, setup, head);
+  slots.add(b.positions, std::size_t(s.rows) * 3, setup, fp32 || s.has_dyn_layout ? head : setup);
+  slots.add(b.curve_t, std::size_t(fp32 ? 1 : s.steps) * s.timesteps, setup, fp32 ? head : setup);
+  slots.add(b.x, s.floats, setup, head);
+  if constexpr (!fp32) slots.add(b.x_in, s.floats, setup, head);
+  slots.add(b.denoised, s.floats, setup, head);
+  slots.add(b.res_prev, s.hist >= 1 ? s.floats : 0, setup, head);
+  slots.add(b.res_prev2, s.hist >= 2 ? s.floats : 0, setup, head);
+  slots.add(b.text, std::size_t(s.text) * hidden, setup, head);
+  slots.add(b.rope, std::size_t(s.rows) * 3 * rope_freqs * 4, setup, head);
+  slots.add(b.curve, std::size_t(fp32 ? 1 : s.steps) * s.timesteps * curve_dim, setup, head);
+}
+
+template<class State>
+void layout_hidden(Slots& slots, DitBuffers<State>& b, const DitShape& s, bool has_control) {
+  slots.add(b.h, std::size_t(s.rows) * hidden, std::is_same_v<State, float> ? setup : inputs, head);
+  slots.add(b.control_latent, has_control ? s.video_floats : 0, setup, head);
+  slots.add(b.control_c, has_control ? std::size_t(s.rows) * hidden : 0, inputs, head);
+  slots.add(b.video_rows, s.video_floats, inputs, inputs);
+  slots.add(b.audio_rows, s.audio_floats, inputs, inputs);
+  slots.add(b.adaln, std::size_t(s.timesteps) * modalities * 6 * hidden, attention_in, mlp);
+}
+
+template<class State>
+void layout_head(Slots& slots, DitBuffers<State>& b, const DitShape& s) {
+  slots.add(b.head_adaln, std::size_t(s.timesteps) * 2 * hidden, head, head);
+  slots.add(b.head_rows, std::max(s.video_floats, s.audio_floats), head, head);
+}
+
 struct RefinerStageLayout {
   std::size_t n1_bytes = 0;
   std::size_t qk_bytes = 0;

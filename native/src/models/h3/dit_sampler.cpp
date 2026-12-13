@@ -137,8 +137,8 @@ plan::Settings apply_skip_reuse(const plan::Settings& attention, bool skip_reuse
   return out;
 }
 
-enum Phase : int { setup, refiner, inputs, attention_in, attend, attention_out, mlp, head };
-
+using detail::DitShape;
+using enum detail::Phase;
 
 int video_segment_rows(const layout::Layout& layout) {
   const auto it = std::find_if(layout.segments.begin(), layout.segments.end(),
@@ -461,13 +461,6 @@ void run_dwd_head(Model& model, const Request& request, const DwdCapture& captur
   result.dwd_height = dwd.height;
 }
 
-struct DitShape {
-  int rows = 0, text = 0, ref_rows = 0, max_sparse_rows = 0;
-  int steps = 1, timesteps = 4, range_count = 0, step_ranges_cap = 0, hist = 1, video_head_rows = 0;
-  std::size_t floats = 0, video_floats = 0, audio_floats = 0, cond_video = 0, cond_audio = 0;
-  bool has_mask = false, has_step_noise = false, has_dyn_layout = false, use_row_mod = false, has_cfg = false;
-};
-
 struct ModeMetrics {
   std::size_t slot_bytes = 0, ring_bytes = 0, max_hdr_bytes = 0, max_qkv_bytes = 0;
 };
@@ -631,26 +624,7 @@ void layout_dit_slots(const Model& model, const DitShape& s, const Request* requ
   b.out_scratch_bytes = has_control ? std::max(sc.out_scratch, controlnet::scratch_bytes(model, s.rows)) : sc.out_scratch;
   b.mlp_scratch_bytes = sc.mlp_scratch;
   b.attn_ws_bytes = sc.attn_ws;
-  b.latents.video_floats = s.video_floats;
-  b.latents.floats = s.floats;
-
-  slots.add(b.latents.noise, s.floats, setup, head);
-  slots.add(b.latents.clean, s.floats, setup, head);
-  slots.add(b.latents.mask, s.has_mask ? s.floats : 0, setup, head);
-  slots.add(b.latents.step_noise, s.has_step_noise ? s.floats : 0, setup, head);
-  slots.add(b.text_states, std::size_t(s.text) * text_dim, setup, inputs);
-  slots.add(b.cond_video, s.cond_video, setup, head);
-  slots.add(b.cond_audio, s.cond_audio, setup, head);
-  slots.add(b.positions, std::size_t(s.rows) * 3, setup, s.has_dyn_layout ? head : setup);
-  slots.add(b.curve_t, std::size_t(s.steps) * s.timesteps, setup, setup);
-  slots.add(b.x, s.floats, setup, head);
-  slots.add(b.x_in, s.floats, setup, head);
-  slots.add(b.denoised, s.floats, setup, head);
-  slots.add(b.res_prev, s.hist >= 1 ? s.floats : 0, setup, head);
-  slots.add(b.res_prev2, s.hist >= 2 ? s.floats : 0, setup, head);
-  slots.add(b.text, std::size_t(s.text) * hidden, setup, head);
-  slots.add(b.rope, std::size_t(s.rows) * 3 * rope_freqs * 4, setup, head);
-  slots.add(b.curve, std::size_t(s.steps) * s.timesteps * curve_dim, setup, head);
+  detail::layout_state(slots, b, s);
   slots.add(b.ranges, std::size_t(s.steps) * s.range_count, setup, head);
   slots.add(b.step_curve, std::size_t(s.timesteps) * curve_dim, setup, head);
   slots.add(b.step_ranges, std::size_t(s.step_ranges_cap), setup, head);
@@ -691,12 +665,7 @@ void layout_dit_slots(const Model& model, const DitShape& s, const Request* requ
     slots.add(b.refiner_stage, b.refiner_stage_bytes, refiner, refiner);
   }
 
-  slots.add(b.h, std::size_t(s.rows) * hidden, inputs, head);
-  slots.add(b.control_latent, has_control ? s.video_floats : 0, setup, head);
-  slots.add(b.control_c, has_control ? std::size_t(s.rows) * hidden : 0, inputs, head);
-  slots.add(b.video_rows, s.video_floats, inputs, inputs);
-  slots.add(b.audio_rows, s.audio_floats, inputs, inputs);
-  slots.add(b.adaln, std::size_t(s.timesteps) * modalities * 6 * hidden, attention_in, mlp);
+  detail::layout_hidden(slots, b, s, has_control);
   if (request) {
     slots.add(b.plan_scratch,
               max_over_layouts(*request, s.has_cfg, [&](const layout::Layout& l) { return plan::scratch_bytes(mode_attn, l.plan, heads); }),
@@ -712,8 +681,7 @@ void layout_dit_slots(const Model& model, const DitShape& s, const Request* requ
     if (const std::size_t hdr = compute_mode_metrics(model.weights, mode).max_hdr_bytes; hdr > 0)
       slots.add(b.block_hdr_stage, hdr, attention_in, mlp);
   }
-  slots.add(b.head_adaln, std::size_t(s.timesteps) * 2 * hidden, head, head);
-  slots.add(b.head_rows, std::max(s.video_floats, s.audio_floats), head, head);
+  detail::layout_head(slots, b, s);
   if (model.weights.head.is_dynamic()) {
     slots.add(b.head_scratch.dyn_w, model.weights.head.dyn_weight_elems(), head, head);
     slots.add(b.head_scratch.dyn_b, model.weights.head.dyn_bias_elems(), head, head);

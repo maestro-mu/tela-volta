@@ -30,6 +30,7 @@
 #include <span>
 #include <string>
 #include <string_view>
+#include <type_traits>
 #include <utility>
 #include <vector>
 
@@ -164,15 +165,17 @@ struct Latents {
   std::size_t video_floats = 0, floats = 0;
 };
 
-struct Buffers {
+template<class State>
+struct DitBuffers {
+  static_assert(std::is_same_v<State, float> || std::is_same_v<State, __nv_bfloat16>);
   Latents latents;
-  __nv_bfloat16* text_states = nullptr;
+  State* text_states = nullptr;
   float *cond_video = nullptr, *cond_audio = nullptr;
   double* positions = nullptr;
   float* curve_t = nullptr;
 
   float *x = nullptr, *x_in = nullptr, *denoised = nullptr, *res_prev = nullptr, *res_prev2 = nullptr;
-  __nv_bfloat16* text = nullptr;
+  State* text = nullptr;
   __nv_bfloat16* rope = nullptr;
   float* curve = nullptr;
   norm::Range* ranges = nullptr;
@@ -184,7 +187,7 @@ struct Buffers {
   norm::Range* text_range = nullptr;
   float *zeros = nullptr, *ones = nullptr;
 
-  __nv_bfloat16* h = nullptr;
+  State* h = nullptr;
   float *video_rows = nullptr, *audio_rows = nullptr;
   __nv_bfloat16 *attn = nullptr, *y = nullptr;
   float *adaln = nullptr, *head_adaln = nullptr, *head_rows = nullptr;
@@ -221,6 +224,8 @@ struct Buffers {
   __nv_bfloat16* control_c = nullptr;
 };
 
+using Buffers = DitBuffers<__nv_bfloat16>;
+
 struct Progress {
   void* ctx = nullptr;
   void (*on_block)(void* ctx, int step, int steps, int block, int blocks, cudaStream_t stream) = nullptr;
@@ -238,10 +243,14 @@ struct WeightStorage {
   std::unique_ptr<Pinned> refiner_pinned;
 };
 
-struct Model : WeightStorage {
+template<class State>
+struct DitModel : WeightStorage {
+  DitBuffers<State> buffers;
+};
+
+struct Model : DitModel<__nv_bfloat16> {
   gpu::Profile profile;
   Heap branch_heap;
-  Buffers buffers;
   plan::Resources plan;
   int branch_resident_blocks = block_count;
   std::vector<lora::Factors> branch_rebase_buf;
