@@ -20,7 +20,8 @@ namespace fs = std::filesystem;
 struct Monitor {
   tela_engine* engine;
   int rows;
-  bool cancel = false, valid = true;
+  int cancel_block = 0;
+  bool valid = true;
   int blocks = 0, previews = 0, events = 0;
 };
 
@@ -33,7 +34,7 @@ void progress(void* opaque, const tela_progress_event* event) {
   if (event->stage == TELA_STAGE_BLOCK) {
     m.valid &= m.events == 3 && event->block == m.blocks % 50 + 1 && event->step == m.blocks / 50;
     ++m.blocks;
-    if (m.cancel && m.blocks == 3) tela_cancel(m.engine);
+    if (m.blocks == m.cancel_block) tela_cancel(m.engine);
   } else if (event->stage == TELA_STAGE_STEP_X0) {
     m.valid &= m.events == 3 && event->step == m.previews && event->denoised && event->is_device && event->stage_ms > 0;
     ++m.previews;
@@ -134,6 +135,37 @@ std::string render(Monitor& m, const tela_inputs& in, bool hit, int rows = 0, co
   return rgb + pcm + video;
 }
 
+void samplers(Monitor& m, tela_inputs in, const std::string& knots, const fs::path& output) {
+  const std::string schedule = "knots=" + knots;
+  const auto select = [&](const char* sampler) {
+    const char* pairs[] = {sampler, schedule.c_str()};
+    const int code = tela_set(m.engine, pairs, 2);
+    require(!code, std::string(sampler) + " failed: " + tela_error(m.engine));
+  };
+  const auto baseline = render(m, in, false, 734);
+  select("sampler=res_multistep");
+  for (const char* opt : {"sampler=euler", "sampler=res_2s", "cuda-graph=on", "cuda-graph=auto", "cfg=0.5",
+                          "steps=1001", "shift=12/4", "knots=1,0.5,0.5,0", "knots=1,0.2"}) {
+    require(tela_set(m.engine, &opt, 1) != 0, std::string("unsupported option accepted: ") + opt);
+    std::cout << "refused " << opt << " " << tela_error(m.engine) << '\n';
+  }
+  const auto first = render(m, in, false, 734, output);
+  require(first != baseline, "sampler switch has no effect");
+  m = {m.engine, 734, 53};
+  refuse(m.engine, in, "cancel");
+  require(m.valid && m.blocks == 53 && m.previews == 1, "cancel after one history update");
+  require(!tela_free_vram(m.engine), "free after history cancel");
+  require(render(m, in, true, 734) == first, "res_multistep retry");
+  auto text = in;
+  text.sheets = nullptr;
+  text.sheet_count = 0;
+  const auto prompt = render(m, text, false);
+  require(render(m, text, true) == prompt, "res_multistep text repeat");
+  select("sampler=lcm");
+  require(render(m, in, false, 734) == baseline, "LCM after res_multistep");
+  std::cout << "LCM/res_multistep/LCM, block 53 cancel/retry, text repeat ok\n";
+}
+
 void lifecycle(Monitor& m, tela_inputs in, tela::engine::Picture& picture, const fs::path& alias) {
   auto* engine = m.engine;
   invalid(engine, in);
@@ -167,7 +199,7 @@ void lifecycle(Monitor& m, tela_inputs in, tela::engine::Picture& picture, const
   require(render(m, changed, false) != fresh, "prompt change ignored");
   require(render(m, in, false, 734) == fresh, "return to original prompt");
   picture.rgb[0] ^= 255;
-  m = {engine, 734, true};
+  m = {engine, 734, 3};
   refuse(engine, in, "cancel");
   require(m.blocks == 3 && m.events == 3, "DiT cancel");
   picture.rgb[0] ^= 255;
@@ -230,6 +262,8 @@ int main(int argc, char** argv) {
     in.sheet_count = 1;
     if (bypass) {
       render(monitor, in, false, 734, argv[7]);
+    } else if (mode == "samplers") {
+      samplers(monitor, in, argv[5], argv[7]);
     } else if (mode == "lifecycle") {
       lifecycle(monitor, in, picture, argv[7]);
     } else if (mode == "switch") {
