@@ -25,7 +25,18 @@
 #include <utility>
 #include <vector>
 
+namespace tela::model::dense { struct TrajectoryResult; }
+
 namespace tela::engine {
+
+struct Encoders;
+
+struct CodecContext {
+  cudaStream_t stream;
+  const std::atomic<bool>* cancel;
+  std::size_t& peak_bytes;
+  void capture_peak() const;
+};
 
 inline constexpr int k_max_guides = 16;
 inline constexpr int k_max_audio_refs = 16;
@@ -249,6 +260,7 @@ struct Decoded {
   std::vector<float> audio;
   int audio_rate = 0;
   std::string vae_label;
+  double video_ms = 0;
 };
 
 struct CodecPaths {
@@ -319,6 +331,8 @@ class Codecs {
 
   void start_prep(const tela_inputs& inputs, const Geometry& geometry, bool need_guide, bool need_sound);
   void clear_prep();
+  Encoders encoders(CodecContext ctx);
+  Decoded decode(const model::dense::TrajectoryResult& scaled, const model::Request& request, CodecContext ctx) const;
   void finish_encode();
   void finish_decode();
   Prompt encode_prompt(const tela_inputs& inputs, const Geometry& geometry, Arena& arena, cudaStream_t stream,
