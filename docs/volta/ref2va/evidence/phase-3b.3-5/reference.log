@@ -1,0 +1,11 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock /home/mune/venvs/comfy-v100/bin/python -B compare_reference.py reference --repo source
+WARNING:root:WARNING: You need pytorch with cu130 or higher to use optimized CUDA operations.
+WARNING WARNING WARNING
+If you are on nvidia 20 series and above it is required that you update your pytorch to cu130 or higher.
+
+ComfyUI 2 x 19 taps, model input and frozen latent verified
+fp32 {'nonfinite': 0, 'rel_l2': 0.0014818056059907804, 'max_abs': 0.07112133502960205, 'rms': np.float64(0.0015827633987671801), 'cosine': 0.9999989078794388}
+fp64 {'nonfinite': 0, 'rel_l2': 0.00148208077316057, 'max_abs': 0.07113812950609577, 'rms': np.float64(0.00158305731351762), 'cosine': 0.9999989074700041}
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
