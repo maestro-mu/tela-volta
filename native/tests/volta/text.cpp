@@ -6,6 +6,7 @@
 
 #include <map>
 #include <bit>
+#include <limits>
 
 using namespace tela;
 namespace {
@@ -123,12 +124,18 @@ void run(bool coded) {
   }
   gpu::Stream stream=gpu::Stream::create(false,true);
   text_encoder::Fp32Encoder encoder(path,0);
+  const auto pinned=Pinned::total_pinned_bytes();
   const auto actual=encoder.encode(tokens,stream);
   double error=0,square=0,maximum=0;
   for (std::size_t i=0;i<state.size();++i) { const double diff=actual.fp32()[i]-state[i]; error+=diff*diff;square+=state[i]*state[i];maximum=std::max(maximum,std::abs(diff)); }
   check::require(std::isfinite(error) && std::sqrt(error/square)<0.003,"all-output two-layer FP64 TE oracle (A16/half attention boundaries)");
   encoder.release_gpu();
   check::require(encoder.encode(tokens,stream)==actual,"TE release and reload exact");
+  auto bad_position=tokens;
+  bad_position.positions[0]=std::numeric_limits<float>::quiet_NaN();
+  check::require(!check::error_of([&]{encoder.encode(bad_position,stream);}).empty(),"nonfinite RoPE refused");
+  check::require(Pinned::total_pinned_bytes()==pinned,"TE failure retained pinned staging");
+  check::require(encoder.encode(tokens,stream)==actual,"TE retry after numeric failure");
   auto invalid=tokens;invalid.ids[0]=vocab;
   check::require(!check::error_of([&]{encoder.encode(invalid,stream);}).empty(),"invalid token refused");
   std::printf("text coded=%d relative_l2=%.9g max_abs=%.9g\n",coded,std::sqrt(error/square),maximum);

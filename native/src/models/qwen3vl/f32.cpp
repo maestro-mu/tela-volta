@@ -310,6 +310,10 @@ TextStates Fp32Encoder::Impl::run(const Stack& stack, cudaStream_t stream, const
   CUDA_CHECK(cudaStreamIsCapturing(stream, &capture));
   if (capture != cudaStreamCaptureStatusNone)
     throw std::invalid_argument("Qwen FP32: expected an eager stream on the encoder device");
+  struct Release {
+    Resident* stage;
+    ~Release() { if (stage) stage->clear(); }
+  } release{&resident};
   const auto check_cancel = [&] {
     if (cancel && cancel->load(std::memory_order_acquire)) throw std::runtime_error("text encode cancelled");
   };
@@ -331,10 +335,6 @@ TextStates Fp32Encoder::Impl::run(const Stack& stack, cudaStream_t stream, const
 
   Arena carry;
   VisionFeatures<float> features;
-  struct Release {
-    Resident* stage;
-    ~Release() { if (stage) stage->clear(); }
-  } release{image ? &resident : nullptr};
   if (image) {
     const auto pieces = vision_copies(file, cfg);
     constexpr int ring_slots = 2;
@@ -407,7 +407,9 @@ TextStates Fp32Encoder::Impl::run(const Stack& stack, cudaStream_t stream, const
   sync.dismiss();
   observe("readback");
   check_cancel();
-  return TextStates(std::move(states), stack.rows, cfg.hidden);
+  TextStates result(std::move(states), stack.rows, cfg.hidden);
+  if (!image) release.stage = nullptr;
+  return result;
 }
 
 }
