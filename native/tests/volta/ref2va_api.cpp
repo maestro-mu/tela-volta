@@ -1,0 +1,247 @@
+#include "check.h"
+#include "core/check.h"
+#include "core/sha256.h"
+#include "engine/media.h"
+#include "tela/engine.h"
+
+#include <algorithm>
+#include <array>
+#include <fstream>
+#include <iostream>
+#include <limits>
+#include <memory>
+
+namespace {
+
+using check::require;
+namespace fs = std::filesystem;
+
+struct Monitor {
+  tela_engine* engine;
+  int rows;
+  bool cancel = false, valid = true;
+  int blocks = 0, previews = 0, events = 0;
+};
+
+void progress(void* opaque, const tela_progress_event* event) {
+  auto& m = *static_cast<Monitor*>(opaque);
+  constexpr std::array order{TELA_STAGE_ENCODE_START, TELA_STAGE_ENCODE_DONE, TELA_STAGE_SAMPLE_START,
+                             TELA_STAGE_DECODE_START, TELA_STAGE_DECODE_DONE, TELA_STAGE_DONE};
+  m.valid &= event->steps == 8 && event->cc == 70 && event->cuda_stream && event->blocks == 50 &&
+             event->gpu_name && event->quant && std::string_view(event->quant) == "W8A16" && !event->is_spark;
+  if (event->stage == TELA_STAGE_BLOCK) {
+    m.valid &= m.events == 3 && event->block == m.blocks % 50 + 1 && event->step == m.blocks / 50;
+    ++m.blocks;
+    if (m.cancel && m.blocks == 3) tela_cancel(m.engine);
+  } else if (event->stage == TELA_STAGE_STEP_X0) {
+    m.valid &= m.events == 3 && event->step == m.previews && event->denoised && event->is_device && event->stage_ms > 0;
+    ++m.previews;
+  } else {
+    m.valid &= m.events < int(order.size()) && order[m.events] == event->stage;
+    ++m.events;
+  }
+  if (m.events >= 3 && m.rows) m.valid &= event->packed_rows == m.rows;
+}
+
+void refuse(tela_engine* engine, const tela_inputs& input, std::string_view reason) {
+  tela_outputs out{};
+  out.frame_count = 1;
+  const int code = tela_render(engine, &input, &out);
+  const std::string error = tela_error(engine);
+  require(code != 0 && error.find(reason) != std::string::npos && !out.frames && !out.latent && !out.audio && !out.frame_count,
+          "expected rejection: " + std::string(reason) + " got " + error);
+  std::cout << "refused " << error << '\n';
+}
+
+void invalid(tela_engine* engine, tela_inputs in) {
+  auto pic = *in.sheets;
+  in.sheets = &pic;
+  for (int count : {-1, 0, 2, std::numeric_limits<int>::max()}) {
+    auto bad = in;
+    bad.sheet_count = count;
+    refuse(engine, bad, "pointer and count");
+  }
+  auto bad = in;
+  bad.sheets = nullptr;
+  refuse(engine, bad, "pointer and count");
+  bad = in;
+  bad.sheet = pic.rgb;
+  refuse(engine, bad, "conflicting");
+  bad = in;
+  bad.request = "missing";
+  refuse(engine, bad, "conflicts");
+  bad = in;
+  bad.guide_count = 1;
+  refuse(engine, bad, "video and audio");
+  bad = in;
+  bad.audio_samples = 1;
+  refuse(engine, bad, "video and audio");
+  bad = in;
+  bad.prompt_neg = "negative";
+  refuse(engine, bad, "negative");
+  bad = in;
+  bad.width = 31;
+  refuse(engine, bad, "multiple of 32");
+  for (int width : {-1, 0, 32769}) {
+    auto broken = pic;
+    broken.width = width;
+    bad = in;
+    bad.sheets = &broken;
+    refuse(engine, bad, "RGB24");
+  }
+  pic.megapixels = std::numeric_limits<double>::quiet_NaN();
+  refuse(engine, in, "megapixels");
+  pic.window_mask = 1;
+  refuse(engine, in, "unscoped");
+  pic = {};
+  refuse(engine, in, "RGB24");
+}
+
+void configure(tela_engine* engine, const std::string& option) {
+  const char* value = option.c_str();
+  const int code = tela_set(engine, &value, 1);
+  require(!code, option + " failed: " + tela_error(engine));
+}
+
+std::string render(Monitor& m, const tela_inputs& in, bool hit, int rows = 0, const fs::path& mp4 = {}) {
+  m = {m.engine, rows};
+  tela_outputs out{};
+  const int code = tela_render(m.engine, &in, &out);
+  require(!code && !*tela_error(m.engine), std::string("render failed: ") + tela_error(m.engine));
+  require(m.valid && m.blocks == 400 && m.previews == 8 && m.events == 6, "progress order or dimensions");
+  require(out.is_cache_hit == int(hit) && out.steps == 8 && out.frames && out.audio && out.latent &&
+          out.frame_count == in.frames && out.width == in.width && out.height == in.height &&
+          out.audio_rate == 32000 && out.audio_samples == (in.frames == 22 ? 29600 : 188000), "output/cache contract");
+  tela_output_spec spec{};
+  require(!tela_get_output_spec(m.engine, &spec) && spec.fps == 24 && spec.latent_c == 24 &&
+          spec.latent_t == (in.frames == 22 ? 7 : 42) && spec.latent_h == in.height / 16 &&
+          spec.latent_w == in.width / 16 && out.latent_floats == std::size_t(24) * spec.latent_t * spec.latent_h * spec.latent_w,
+          "output spec");
+  const auto rgb = tela::Sha256().update(out.frames, std::size_t(in.frames) * in.width * in.height * 3).hex();
+  const auto pcm = tela::Sha256().update(out.audio, std::size_t(out.audio_samples) * 2 * sizeof(float)).hex();
+  const auto video = tela::Sha256().update(out.latent, out.latent_floats * sizeof(float)).hex();
+  std::cout << "render frames=" << in.frames << " size=" << in.width << "x" << in.height << " fps=" << spec.fps
+            << " samples=" << out.audio_samples << " rate=" << out.audio_rate << " hit=" << hit
+            << " blocks=" << m.blocks << " previews=" << m.previews << " stages=" << m.events
+            << " rgb=" << rgb << " pcm=" << pcm << " video=" << video << std::endl;
+  if (!mp4.empty()) tela::engine::write_clip(out, mp4);
+  return rgb + pcm + video;
+}
+
+void lifecycle(Monitor& m, tela_inputs in, tela::engine::Picture& picture, const fs::path& alias) {
+  auto* engine = m.engine;
+  invalid(engine, in);
+  require(!m.events, "invalid input reached GPU stages");
+  for (const char* opt : {"quant=vae-video-enc=int8", "ref-mask=missing.png", "ref-tokens=codec", "cfg=2",
+                          "first-frame=missing.png", "pins=0", "spark=on", "reuse=10", "quant=text=bf16"}) {
+    require(tela_set(engine, &opt, 1) != 0, std::string("unsupported option accepted: ") + opt);
+    std::cout << "refused " << opt << " " << tela_error(engine) << '\n';
+  }
+  configure(engine, "cuda-graph=auto");
+  refuse(engine, in, "cuda-graph off");
+  configure(engine, "cuda-graph=off");
+  configure(engine, "steps=4");
+  refuse(engine, in, "8 steps");
+  configure(engine, "steps=8");
+  configure(engine, "vram-budget=1gb");
+  refuse(engine, in, "exceeds VRAM plan");
+  configure(engine, "vram-budget=auto");
+  const auto fresh = render(m, in, false, 734);
+  const auto& pic = *in.sheets;
+  auto legacy = in;
+  legacy.sheet = pic.rgb;
+  legacy.sheet_width = pic.width;
+  legacy.sheet_height = pic.height;
+  legacy.sheets = nullptr;
+  legacy.sheet_count = 0;
+  require(render(m, legacy, true, 734) == fresh, "legacy sheet alias");
+  auto changed = in;
+  const auto prompt = std::string(in.prompt) + "Soft light.";
+  changed.prompt = prompt.c_str();
+  require(render(m, changed, false) != fresh, "prompt change ignored");
+  require(render(m, in, false, 734) == fresh, "return to original prompt");
+  picture.rgb[0] ^= 255;
+  m = {engine, 734, true};
+  refuse(engine, in, "cancel");
+  require(m.blocks == 3 && m.events == 3, "DiT cancel");
+  picture.rgb[0] ^= 255;
+  require(!tela_free_vram(engine), "free after cancel");
+  require(render(m, in, true, 734) == fresh, "cancel replaced previous cache");
+  picture.rgb[0] ^= 255;
+  require(render(m, in, false, 734) != fresh, "same buffer changed pixels");
+  picture.rgb[0] ^= 255;
+  auto smaller = pic;
+  smaller.megapixels = 160.0 * 96 / (1024 * 1024);
+  changed = in;
+  changed.sheets = &smaller;
+  require(render(m, changed, false) != fresh, "resize ignored");
+  require(render(m, in, false, 734) == fresh, "image switch");
+  configure(engine, "checkpoint=" + alias.string());
+  require(render(m, in, false, 734) == fresh, "checkpoint reload");
+  const char* missing = "tokenizer=missing-tokenizer";
+  require(tela_set(engine, &missing, 1) != 0, "bad reload accepted");
+  require(render(m, in, true, 734) == fresh, "failed reconfigure changed committed cache");
+  auto text = in;
+  text.sheets = nullptr;
+  text.sheet_count = 0;
+  const auto baseline = render(m, text, false);
+  require(render(m, in, false) == fresh && render(m, text, false) == baseline, "text/image/text");
+}
+
+}
+
+int main(int argc, char** argv) {
+  if (argc != 8) return 2;
+  return check::run("volta_ref2va_api", [&] {
+    const std::string mode = argv[6];
+    const bool bypass = mode == "short";
+    auto picture = tela::engine::read_picture(argv[3]);
+    std::ifstream file(argv[4], std::ios::binary);
+    const std::string prompt{std::istreambuf_iterator<char>(file), {}};
+    require(picture.width == 320 && picture.height == 192 && prompt.size() == 525, "mug fixture");
+    const std::vector<std::string> options{
+        std::string("checkpoint=") + argv[1], std::string("models=") + argv[2], std::string("knots=") + argv[5],
+        "sampler=lcm", "cfg=1", "shift=12/3", "audio=generate", "spark=off", "reuse=off", "cuda-graph=off",
+        "quant=dit=int8", "quant=text=int8", "quant=vae-video-enc=fp16", "quant=vae-video-dec=fp16",
+        bypass ? "encode-cache=off" : "encode-cache=on"};
+    std::vector<const char*> pairs;
+    for (const auto& option : options) pairs.push_back(option.c_str());
+    std::unique_ptr<tela_engine, decltype(&tela_close)> handle(tela_open(pairs.data(), int(pairs.size())), tela_close);
+    require(handle && tela_abi_version() == 5 && tela_inputs_bytes() == sizeof(tela_inputs) &&
+            tela_picture_bytes() == sizeof(tela_picture) && tela_outputs_bytes() == sizeof(tela_outputs),
+            std::string("open or ABI: ") + tela_error(nullptr));
+    Monitor monitor{handle.get(), 0};
+    tela_set_progress(handle.get(), progress, &monitor);
+    tela_picture pic{picture.rgb.data(), picture.width, picture.height, 0, 0};
+    tela_inputs in{};
+    in.prompt = prompt.c_str();
+    in.width = 320;
+    in.height = 192;
+    in.frames = 22;
+    in.seed = 703033;
+    in.cfg_scale = 1;
+    in.sheets = &pic;
+    in.sheet_count = 1;
+    if (bypass) {
+      render(monitor, in, false, 734, argv[7]);
+    } else if (mode == "lifecycle") {
+      lifecycle(monitor, in, picture, argv[7]);
+    } else if (mode == "switch") {
+      const auto baseline = render(monitor, in, false, 734);
+      auto full = in;
+      full.width = 640;
+      full.height = 1152;
+      full.frames = 141;
+      render(monitor, full, false, 30950, argv[7]);
+      require(render(monitor, in, false, 734) == baseline, "short/full/short");
+    } else if (mode == "cancel") {
+      refuse(handle.get(), in, "cancel");
+      require(!tela_free_vram(handle.get()), "cancel free");
+      render(monitor, in, false, 734);
+      render(monitor, in, true, 734);
+    } else {
+      throw std::runtime_error("unknown mode");
+    }
+    require(!tela_free_vram(handle.get()), "teardown");
+  });
+}
