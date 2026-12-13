@@ -121,6 +121,10 @@ std::string render(Monitor& m, const tela_inputs& in, bool hit, int rows = 0, co
   require(out.is_cache_hit == int(hit) && out.steps == 8 && out.frames && out.audio && out.latent &&
           out.frame_count == in.frames && out.width == in.width && out.height == in.height &&
           out.audio_rate == 32000 && out.audio_samples == (in.frames == 22 ? 29600 : 188000), "output/cache contract");
+  const float* latent = out.audio;
+  std::size_t count = 1;
+  require(!tela_get_audio_latent(m.engine, &latent, &count, nullptr, nullptr) && !latent && !count,
+          "decoded PCM must not expose a Volta audio latent");
   tela_output_spec spec{};
   require(!tela_get_output_spec(m.engine, &spec) && spec.fps == 24 && spec.latent_c == 24 &&
           spec.latent_t == (in.frames == 22 ? 7 : 42) && spec.latent_h == in.height / 16 &&

@@ -1,16 +1,19 @@
 #include "check.h"
-#include "engine/engine_internal.h"
 #include "gpu/capability.h"
+#if defined(TELA_VOLTA_DENSE)
+#include "engine/engine_internal.h"
 #include "kernels/norm/f32.h"
 #include "models/h3/dit.h"
 #include "models/h3/pipeline.h"
 #include "models/h3/trajectory.h"
+#endif
 
 #include <limits>
 #include <array>
 
 using namespace tela;
 
+#if defined(TELA_VOLTA_DENSE)
 namespace {
 
 void check_h3_specs() {
@@ -59,9 +62,11 @@ void check_h3_specs() {
 }
 
 }
+#endif
 
 int main() {
   return check::run("volta_contract", [] {
+#if defined(TELA_VOLTA_DENSE)
     check_h3_specs();
     {
       model::Request r;
@@ -200,6 +205,7 @@ int main() {
     rejects([&] { norm::f32::modulate(values.data(),reinterpret_cast<const float*>(&status),values.data()+16,map,0,1,4,&status,nullptr); });
     rejects([&] { norm::f32::gate(values.data(),values.data()+8,reinterpret_cast<const float*>(&status),map,0,1,4,&status,nullptr); });
     rejects([&] { norm::f32::swiglu(values.data(),values.data()+16,1,4,reinterpret_cast<unsigned*>(values.data()),nullptr); });
+#endif
     const int cubins[] = {80, 86, 89, 120};
     for (int cc : {61, 70, 75, 80, 86, 89, 120}) {
       const gpu::Facts facts{.cc = cc, .has_fp8 = cc >= 89, .has_fp4 = cc == 120};
