@@ -1,0 +1,44 @@
+{
+  "same_build_path": {
+    "tela": "42829851c463f8b97ccade2b3539a3fdbf71c49ea736fe1cd39d8ec45b44318b",
+    "libtela.so": "19b49620c5ca44a11029590e5117eb6456189b8cf104882e74041bc74ff5f3c9",
+    "test_volta_ref2va_request": "d3639146e023b88488b64a402e83105bf66f6213d90cf4c7b5d6401794d81be3"
+  },
+  "relink_with_prior_inputs": {
+    "tela": "fef1ba315374b1c3bc74630e4cd3917612c0335f0390414d1521ddfe6ad4be3a",
+    "libtela.so": "15609c7180669db1422b41083e1ef1d208e01076fa49caad61c6a721c3f51c27",
+    "test_volta_ref2va_request": "f605a7c46ccd3a90220589f4f1ad02ef9d94d20a87b67e976e936e425ccf1470"
+  },
+  "same_objects": 92,
+  "same_source_dependencies": 209,
+  "same_archives": [
+    "libtela_core.a",
+    "libtela_engine.a",
+    "libtela_volta.a",
+    "libtela_volta_codecs.a",
+    "libtela_volta_dit.a",
+    "libtela_volta_nn.a",
+    "libtela_volta_pipeline.a",
+    "libtela_volta_text.a"
+  ],
+  "link_and_compile_commands_match_after_root_mapping": [
+    "tela-cli",
+    "tela",
+    "test_volta_ref2va_request",
+    "tela_core",
+    "tela_engine",
+    "tela_volta",
+    "tela_volta_codecs",
+    "tela_volta_dit",
+    "tela_volta_nn",
+    "tela_volta_pipeline",
+    "tela_volta_text"
+  ],
+  "historical_request_before_test_only_change": "2f822f8d123520c8e503a367abeac2fe85f901557f178c73ddf174b0d5216538",
+  "forced_encoder_link_expected_missing": [
+    "tela::conv::convolve",
+    "tela::conv::prepare_weight",
+    "tela::conv::weight_at",
+    "tela::conv::weight_bytes"
+  ]
+}

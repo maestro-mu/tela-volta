@@ -1,0 +1,10 @@
+CONFLICT (content): Merge conflict in .github/workflows/ci.yml
+CONFLICT (content): Merge conflict in AGENTS.md
+CONFLICT (content): Merge conflict in README.md
+CONFLICT (content): Merge conflict in docs/HOUSE/PROFESSOR_LOOP_PROMPT.md
+CONFLICT (content): Merge conflict in docs/PERF_ENGINEERING.md
+CONFLICT (content): Merge conflict in native/src/models/h3/dit_sampler.cpp
+CONFLICT (content): Merge conflict in native/src/models/h3/dit_windowed.cpp
+CONFLICT (content): Merge conflict in native/src/plan/make.cpp
+CONFLICT (content): Merge conflict in native/tests/cpu/engine_pack.cpp
+CONFLICT (content): Merge conflict in native/tests/cpu/model_modulation.cpp

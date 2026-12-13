@@ -1,0 +1,6 @@
+locked /tmp/tela-volta-phase2a.lock ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+queue=0 health=ok utilization=0 background MiB [346, 308]
+l0-all ctest --test-dir build-sm70 --output-on-failure -L l0 --no-tests=error
+l0-all exit 0
+queue=0 health=ok utilization=0 background MiB [346, 308]
+before unlock ['658']

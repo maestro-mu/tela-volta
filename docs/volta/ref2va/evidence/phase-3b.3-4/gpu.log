@@ -1,0 +1,33 @@
+locked /tmp/tela-volta-phase2a.lock ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+queue=0 health=ok utilization=0 background MiB [346, 308]
+l0 ctest --test-dir build-sm70 --output-on-failure -L l0 --no-tests=error -E ^kernels_conv_prepare$
+l0 exit 0
+queue=0 health=ok utilization=0 background MiB [346, 308]
+conv-small build-sm70/test_kernels_conv_prepare small
+conv-small exit 0
+queue=0 health=ok utilization=0 background MiB [346, 308]
+conv-full build-sm70/test_kernels_conv_prepare
+conv-full exit 0
+queue=0 health=ok utilization=0 background MiB [346, 308]
+memcheck compute-sanitizer --error-exitcode 90 --tool memcheck build-sm70/test_kernels_conv_prepare small
+memcheck exit 0
+queue=0 health=ok utilization=0 background MiB [346, 308]
+initcheck compute-sanitizer --error-exitcode 90 --tool initcheck build-sm70/test_kernels_conv_prepare small
+initcheck exit 0
+queue=0 health=ok utilization=0 background MiB [346, 308]
+racecheck compute-sanitizer --error-exitcode 90 --tool racecheck build-sm70/test_kernels_conv_prepare small
+racecheck exit 0
+queue=0 health=ok utilization=0 background MiB [346, 308]
+synccheck compute-sanitizer --error-exitcode 90 --tool synccheck build-sm70/test_kernels_conv_prepare small
+synccheck exit 0
+queue=0 health=ok utilization=0 background MiB [346, 308]
+one build-sm70/test_volta_ref2va_request /home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors /home/mune/tela-phase3b3-3/fixture/short-request.safetensors one one
+one exit 0
+queue=0 health=ok utilization=0 background MiB [346, 308]
+eight build-sm70/test_volta_ref2va_request /home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors /home/mune/tela-phase3b3-3/fixture/short-request.safetensors eight eight
+eight exit 0
+queue=0 health=ok utilization=0 background MiB [346, 308]
+decode build-sm70/decode /home/mune/ComfyUI/models eight/result short.mp4
+decode exit 0
+queue=0 health=ok utilization=0 background MiB [346, 308]
+before unlock ['658']

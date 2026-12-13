@@ -1,0 +1,5 @@
+-- Volta: native Dense pipeline with FP32 text/DiT and native video/audio codecs
+-- Configuring done (0.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/mune/tela-phase3b3-4/no-tests
+TELA_TESTS=OFF 94 unchanged commands, no encoder/preparation/convolution objects

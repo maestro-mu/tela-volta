@@ -1,0 +1,6 @@
+[0/2] Re-checking globbed directories...
+[1/6] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/conv/prepare.cu.o
+[2/6] Building CXX object CMakeFiles/tela_h3_video_vae.dir/src/models/h3/video_vae_encode.cpp.o
+[3/6] Building CXX object CMakeFiles/test_kernels_conv_convolve.dir/tests/l0/kernels_conv_convolve.cpp.o
+[4/6] Building CXX object CMakeFiles/test_kernels_conv_prepare.dir/tests/l0/kernels_conv_prepare.cpp.o
+[5/6] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/conv/convolve.cu.o

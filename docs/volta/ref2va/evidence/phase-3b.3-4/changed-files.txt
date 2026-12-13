@@ -1,0 +1,8 @@
+ native/cmake/Volta.cmake                  |  21 +++-
+ native/src/kernels/conv/conv.h            |   7 +-
+ native/src/kernels/conv/convolve.cu       | 189 +++++++++---------------------
+ native/src/models/h3/video_vae_encode.cpp |  34 ++----
+ native/tests/l0/kernels_conv_convolve.cpp |   2 +-
+ native/tests/l0/kernels_conv_prepare.cpp  |  10 +-
+ native/tests/volta/video_plan.cpp         |  25 ++++
+ 7 files changed, 119 insertions(+), 169 deletions(-)

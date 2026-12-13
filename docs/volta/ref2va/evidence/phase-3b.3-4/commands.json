@@ -1,0 +1,60 @@
+{
+  "build-sm70": [
+    {
+      "directory": "/home/mune/tela-phase3b3-4/build-sm70",
+      "command": "/usr/local/cuda-12.9/bin/nvcc -forward-unknown-to-host-compiler -ccbin=/usr/bin/g++-14 -DTELA_VOLTA_DENSE=1 --options-file CMakeFiles/tela_volta_encoder_check.dir/includes_CUDA.rsp -O3 -DNDEBUG -std=c++20 \"--generate-code=arch=compute_70,code=[compute_70,sm_70]\" -Xcompiler=-fPIC -Wno-deprecated-gpu-targets --ptxas-options=--warn-on-local-memory-usage -x cu -c /home/mune/tela-phase3b3-4/source/native/src/kernels/conv/prepare.cu -o CMakeFiles/tela_volta_encoder_check.dir/src/kernels/conv/prepare.cu.o",
+      "file": "/home/mune/tela-phase3b3-4/source/native/src/kernels/conv/prepare.cu",
+      "output": "CMakeFiles/tela_volta_encoder_check.dir/src/kernels/conv/prepare.cu.o"
+    },
+    {
+      "directory": "/home/mune/tela-phase3b3-4/build-sm70",
+      "command": "/usr/bin/g++-14 -DTELA_VOLTA_DENSE=1 -I/home/mune/tela-phase3b3-4/source/native/src -I/home/mune/tela-phase3b3-4/source/native/include -isystem /usr/local/cuda-12.9/targets/x86_64-linux/include -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-missing-field-initializers -Wno-dangling-reference -o CMakeFiles/tela_volta_encoder_check.dir/src/models/h3/video_vae_encode.cpp.o -c /home/mune/tela-phase3b3-4/source/native/src/models/h3/video_vae_encode.cpp",
+      "file": "/home/mune/tela-phase3b3-4/source/native/src/models/h3/video_vae_encode.cpp",
+      "output": "CMakeFiles/tela_volta_encoder_check.dir/src/models/h3/video_vae_encode.cpp.o"
+    },
+    {
+      "directory": "/home/mune/tela-phase3b3-4/build-sm70",
+      "command": "/usr/bin/g++-14 -DTELA_VOLTA_DENSE=1 -I/home/mune/tela-phase3b3-4/source/native/tests -I/home/mune/tela-phase3b3-4/source/native/src -I/home/mune/tela-phase3b3-4/source/native/include -isystem /home/mune/tela-phase3b3-4/source/native/third_party -isystem /usr/local/cuda-12.9/targets/x86_64-linux/include -O3 -DNDEBUG -std=c++20 -fPIE -Wall -Wextra -Wno-missing-field-initializers -Wno-dangling-reference -fno-fast-math -ffp-contract=off -o CMakeFiles/test_kernels_conv_prepare.dir/tests/l0/kernels_conv_prepare.cpp.o -c /home/mune/tela-phase3b3-4/source/native/tests/l0/kernels_conv_prepare.cpp",
+      "file": "/home/mune/tela-phase3b3-4/source/native/tests/l0/kernels_conv_prepare.cpp",
+      "output": "CMakeFiles/test_kernels_conv_prepare.dir/tests/l0/kernels_conv_prepare.cpp.o"
+    },
+    {
+      "directory": "/home/mune/tela-phase3b3-4/build-sm70",
+      "command": "/usr/bin/g++-14 -DTELA_VOLTA_DENSE=1 -I/home/mune/tela-phase3b3-4/source/native/tests -I/home/mune/tela-phase3b3-4/source/native/src -I/home/mune/tela-phase3b3-4/source/native/include -isystem /usr/local/cuda-12.9/targets/x86_64-linux/include -O3 -DNDEBUG -std=c++20 -fPIE -Wall -Wextra -Wno-missing-field-initializers -Wno-dangling-reference -o CMakeFiles/test_volta_video_plan.dir/tests/volta/video_plan.cpp.o -c /home/mune/tela-phase3b3-4/source/native/tests/volta/video_plan.cpp",
+      "file": "/home/mune/tela-phase3b3-4/source/native/tests/volta/video_plan.cpp",
+      "output": "CMakeFiles/test_volta_video_plan.dir/tests/volta/video_plan.cpp.o"
+    }
+  ],
+  "modern": [
+    {
+      "directory": "/home/mune/tela-phase3b3-4/modern",
+      "command": "/usr/local/cuda-12.9/bin/nvcc -forward-unknown-to-host-compiler -ccbin=/usr/bin/g++-14 -I/home/mune/tela-phase3b3-4/source/native/src -I/home/mune/tela-phase3b3-4/source/native/include -isystem /home/mune/tela-phase3b3-4/source/native/third_party/cutlass/include -isystem /usr/local/cuda-12.9/targets/x86_64-linux/include -O3 -DNDEBUG -std=c++20 \"--generate-code=arch=compute_75,code=[sm_75]\" \"--generate-code=arch=compute_86,code=[sm_86]\" -Xcompiler=-fPIC --ptxas-options=--warn-on-local-memory-usage -x cu -c /home/mune/tela-phase3b3-4/source/native/src/kernels/conv/convolve.cu -o CMakeFiles/tela_kernels.dir/src/kernels/conv/convolve.cu.o",
+      "file": "/home/mune/tela-phase3b3-4/source/native/src/kernels/conv/convolve.cu",
+      "output": "/home/mune/tela-phase3b3-4/modern/CMakeFiles/tela_kernels.dir/src/kernels/conv/convolve.cu.o"
+    },
+    {
+      "directory": "/home/mune/tela-phase3b3-4/modern",
+      "command": "/usr/local/cuda-12.9/bin/nvcc -forward-unknown-to-host-compiler -ccbin=/usr/bin/g++-14 -I/home/mune/tela-phase3b3-4/source/native/src -I/home/mune/tela-phase3b3-4/source/native/include -isystem /home/mune/tela-phase3b3-4/source/native/third_party/cutlass/include -isystem /usr/local/cuda-12.9/targets/x86_64-linux/include -O3 -DNDEBUG -std=c++20 \"--generate-code=arch=compute_75,code=[sm_75]\" \"--generate-code=arch=compute_86,code=[sm_86]\" -Xcompiler=-fPIC --ptxas-options=--warn-on-local-memory-usage -x cu -c /home/mune/tela-phase3b3-4/source/native/src/kernels/conv/prepare.cu -o CMakeFiles/tela_kernels.dir/src/kernels/conv/prepare.cu.o",
+      "file": "/home/mune/tela-phase3b3-4/source/native/src/kernels/conv/prepare.cu",
+      "output": "/home/mune/tela-phase3b3-4/modern/CMakeFiles/tela_kernels.dir/src/kernels/conv/prepare.cu.o"
+    },
+    {
+      "directory": "/home/mune/tela-phase3b3-4/modern",
+      "command": "/usr/bin/g++-14 -I/home/mune/tela-phase3b3-4/source/native/src -I/home/mune/tela-phase3b3-4/source/native/include -isystem /usr/local/cuda-12.9/targets/x86_64-linux/include -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-missing-field-initializers -Wno-dangling-reference -Werror -o CMakeFiles/tela_h3_video_vae.dir/src/models/h3/video_vae_encode.cpp.o -c /home/mune/tela-phase3b3-4/source/native/src/models/h3/video_vae_encode.cpp",
+      "file": "/home/mune/tela-phase3b3-4/source/native/src/models/h3/video_vae_encode.cpp",
+      "output": "/home/mune/tela-phase3b3-4/modern/CMakeFiles/tela_h3_video_vae.dir/src/models/h3/video_vae_encode.cpp.o"
+    },
+    {
+      "directory": "/home/mune/tela-phase3b3-4/modern",
+      "command": "/usr/bin/g++-14 -I/home/mune/tela-phase3b3-4/source/native/tests -I/home/mune/tela-phase3b3-4/source/native/apps/tela -I/home/mune/tela-phase3b3-4/source/native/apps/bench -I/home/mune/tela-phase3b3-4/source/native/src -I/home/mune/tela-phase3b3-4/source/native/include -isystem /home/mune/tela-phase3b3-4/source/native/third_party -isystem /usr/local/cuda-12.9/targets/x86_64-linux/include -O3 -DNDEBUG -std=c++20 -fPIE -Wall -Wextra -Wno-missing-field-initializers -Wno-dangling-reference -Werror -o CMakeFiles/test_kernels_conv_convolve.dir/tests/l0/kernels_conv_convolve.cpp.o -c /home/mune/tela-phase3b3-4/source/native/tests/l0/kernels_conv_convolve.cpp",
+      "file": "/home/mune/tela-phase3b3-4/source/native/tests/l0/kernels_conv_convolve.cpp",
+      "output": "/home/mune/tela-phase3b3-4/modern/CMakeFiles/test_kernels_conv_convolve.dir/tests/l0/kernels_conv_convolve.cpp.o"
+    },
+    {
+      "directory": "/home/mune/tela-phase3b3-4/modern",
+      "command": "/usr/bin/g++-14 -I/home/mune/tela-phase3b3-4/source/native/tests -I/home/mune/tela-phase3b3-4/source/native/apps/tela -I/home/mune/tela-phase3b3-4/source/native/apps/bench -I/home/mune/tela-phase3b3-4/source/native/src -I/home/mune/tela-phase3b3-4/source/native/include -isystem /home/mune/tela-phase3b3-4/source/native/third_party -isystem /usr/local/cuda-12.9/targets/x86_64-linux/include -O3 -DNDEBUG -std=c++20 -fPIE -Wall -Wextra -Wno-missing-field-initializers -Wno-dangling-reference -Werror -fno-fast-math -ffp-contract=off -o CMakeFiles/test_kernels_conv_prepare.dir/tests/l0/kernels_conv_prepare.cpp.o -c /home/mune/tela-phase3b3-4/source/native/tests/l0/kernels_conv_prepare.cpp",
+      "file": "/home/mune/tela-phase3b3-4/source/native/tests/l0/kernels_conv_prepare.cpp",
+      "output": "/home/mune/tela-phase3b3-4/modern/CMakeFiles/test_kernels_conv_prepare.dir/tests/l0/kernels_conv_prepare.cpp.o"
+    }
+  ]
+}

@@ -1,0 +1,549 @@
+{
+  "estimate_only": true,
+  "headers": {
+    "qwen3vl_32b_minimax_h3_int8_convrot.safetensors": {
+      "bytes": 181104,
+      "sha256_json_header": "dfe52485de6549d36206ddb18914072580d162f2e75c2dbd76b61e7a88875718"
+    },
+    "minimax_h3_video_vae_fp16.safetensors": {
+      "bytes": 66328,
+      "sha256_json_header": "7bd6afbb1b2cfbf7c19901869eb224ec1b3e2a8cdbd8516d18f515c60f157c26"
+    }
+  },
+  "model.embed_tokens.weight": {
+    "dtype": "BF16",
+    "shape": [
+      151936,
+      5120
+    ]
+  },
+  "norm_bytes": 43520,
+  "device_weights_bytes": 121232896,
+  "raw_stage_bytes": 56625152,
+  "pinned_parameters_bytes": 360676096,
+  "gemm_workspace_with_buffers_bytes": 12845056,
+  "plans": {
+    "1": {
+      "act_bytes": 38705664,
+      "original_bytes": 177858048,
+      "proposed_bytes": 177858048
+    },
+    "2": {
+      "act_bytes": 77005568,
+      "original_bytes": 198238464,
+      "proposed_bytes": 211083520
+    }
+  },
+  "per_conv": {
+    "encoder.conv_in": {
+      "kctrs": [
+        128,
+        3,
+        3,
+        3,
+        3
+      ],
+      "m_per_tile": 49152,
+      "inner": 72,
+      "single_t_begin": 2,
+      "prepared_bytes": 18944,
+      "staging_bytes": 20992,
+      "transient_bytes": 671744
+    },
+    "encoder.conv_out": {
+      "kctrs": [
+        48,
+        1024,
+        3,
+        3,
+        3
+      ],
+      "m_per_tile": 192,
+      "inner": 9216,
+      "single_t_begin": 2,
+      "prepared_bytes": 884992,
+      "staging_bytes": 2654304,
+      "transient_bytes": 3575808
+    },
+    "encoder.down.0.block.0.conv1": {
+      "kctrs": [
+        128,
+        128,
+        3,
+        3,
+        3
+      ],
+      "m_per_tile": 49152,
+      "inner": 1152,
+      "single_t_begin": 2,
+      "prepared_bytes": 295424,
+      "staging_bytes": 884992,
+      "transient_bytes": 2883584
+    },
+    "encoder.down.0.block.0.conv2": {
+      "kctrs": [
+        128,
+        128,
+        3,
+        3,
+        3
+      ],
+      "m_per_tile": 49152,
+      "inner": 1152,
+      "single_t_begin": 2,
+      "prepared_bytes": 295424,
+      "staging_bytes": 884992,
+      "transient_bytes": 2883584
+    },
+    "encoder.down.0.block.1.conv1": {
+      "kctrs": [
+        128,
+        128,
+        3,
+        3,
+        3
+      ],
+      "m_per_tile": 49152,
+      "inner": 1152,
+      "single_t_begin": 2,
+      "prepared_bytes": 295424,
+      "staging_bytes": 884992,
+      "transient_bytes": 2883584
+    },
+    "encoder.down.0.block.1.conv2": {
+      "kctrs": [
+        128,
+        128,
+        3,
+        3,
+        3
+      ],
+      "m_per_tile": 49152,
+      "inner": 1152,
+      "single_t_begin": 2,
+      "prepared_bytes": 295424,
+      "staging_bytes": 884992,
+      "transient_bytes": 2883584
+    },
+    "encoder.down.0.downsample.conv": {
+      "kctrs": [
+        128,
+        128,
+        3,
+        3,
+        3
+      ],
+      "m_per_tile": 12288,
+      "inner": 1152,
+      "single_t_begin": 2,
+      "prepared_bytes": 295424,
+      "staging_bytes": 884992,
+      "transient_bytes": 2883584
+    },
+    "encoder.down.1.block.0.conv1": {
+      "kctrs": [
+        256,
+        128,
+        3,
+        3,
+        3
+      ],
+      "m_per_tile": 12288,
+      "inner": 1152,
+      "single_t_begin": 2,
+      "prepared_bytes": 590848,
+      "staging_bytes": 1769984,
+      "transient_bytes": 3407872
+    },
+    "encoder.down.1.block.0.conv2": {
+      "kctrs": [
+        256,
+        256,
+        3,
+        3,
+        3
+      ],
+      "m_per_tile": 12288,
+      "inner": 2304,
+      "single_t_begin": 2,
+      "prepared_bytes": 1180672,
+      "staging_bytes": 3539456,
+      "transient_bytes": 5767168
+    },
+    "encoder.down.1.block.0.nin_shortcut": {
+      "kctrs": [
+        256,
+        128,
+        1,
+        1,
+        1
+      ],
+      "m_per_tile": 12288,
+      "inner": 128,
+      "single_t_begin": 0,
+      "prepared_bytes": 66560,
+      "staging_bytes": 66048,
+      "transient_bytes": 1048576
+    },
+    "encoder.down.1.block.1.conv1": {
+      "kctrs": [
+        256,
+        256,
+        3,
+        3,
+        3
+      ],
+      "m_per_tile": 12288,
+      "inner": 2304,
+      "single_t_begin": 2,
+      "prepared_bytes": 1180672,
+      "staging_bytes": 3539456,
+      "transient_bytes": 5767168
+    },
+    "encoder.down.1.block.1.conv2": {
+      "kctrs": [
+        256,
+        256,
+        3,
+        3,
+        3
+      ],
+      "m_per_tile": 12288,
+      "inner": 2304,
+      "single_t_begin": 2,
+      "prepared_bytes": 1180672,
+      "staging_bytes": 3539456,
+      "transient_bytes": 5767168
+    },
+    "encoder.down.1.downsample.conv": {
+      "kctrs": [
+        256,
+        256,
+        3,
+        3,
+        3
+      ],
+      "m_per_tile": 3072,
+      "inner": 2304,
+      "single_t_begin": 2,
+      "prepared_bytes": 1180672,
+      "staging_bytes": 3539456,
+      "transient_bytes": 5767168
+    },
+    "encoder.down.2.block.0.conv1": {
+      "kctrs": [
+        256,
+        256,
+        3,
+        3,
+        3
+      ],
+      "m_per_tile": 3072,
+      "inner": 2304,
+      "single_t_begin": 2,
+      "prepared_bytes": 1180672,
+      "staging_bytes": 3539456,
+      "transient_bytes": 5767168
+    },
+    "encoder.down.2.block.0.conv2": {
+      "kctrs": [
+        256,
+        256,
+        3,
+        3,
+        3
+      ],
+      "m_per_tile": 3072,
+      "inner": 2304,
+      "single_t_begin": 2,
+      "prepared_bytes": 1180672,
+      "staging_bytes": 3539456,
+      "transient_bytes": 5767168
+    },
+    "encoder.down.2.block.1.conv1": {
+      "kctrs": [
+        256,
+        256,
+        3,
+        3,
+        3
+      ],
+      "m_per_tile": 3072,
+      "inner": 2304,
+      "single_t_begin": 2,
+      "prepared_bytes": 1180672,
+      "staging_bytes": 3539456,
+      "transient_bytes": 5767168
+    },
+    "encoder.down.2.block.1.conv2": {
+      "kctrs": [
+        256,
+        256,
+        3,
+        3,
+        3
+      ],
+      "m_per_tile": 3072,
+      "inner": 2304,
+      "single_t_begin": 2,
+      "prepared_bytes": 1180672,
+      "staging_bytes": 3539456,
+      "transient_bytes": 5767168
+    },
+    "encoder.down.2.downsample.conv": {
+      "kctrs": [
+        256,
+        256,
+        3,
+        3,
+        3
+      ],
+      "m_per_tile": 768,
+      "inner": 2304,
+      "single_t_begin": 2,
+      "prepared_bytes": 1180672,
+      "staging_bytes": 3539456,
+      "transient_bytes": 4325376
+    },
+    "encoder.down.3.block.0.conv1": {
+      "kctrs": [
+        512,
+        256,
+        3,
+        3,
+        3
+      ],
+      "m_per_tile": 768,
+      "inner": 2304,
+      "single_t_begin": 2,
+      "prepared_bytes": 2361344,
+      "staging_bytes": 7078912,
+      "transient_bytes": 5111808
+    },
+    "encoder.down.3.block.0.conv2": {
+      "kctrs": [
+        512,
+        512,
+        3,
+        3,
+        3
+      ],
+      "m_per_tile": 768,
+      "inner": 4608,
+      "single_t_begin": 2,
+      "prepared_bytes": 4720640,
+      "staging_bytes": 14156800,
+      "transient_bytes": 8650752
+    },
+    "encoder.down.3.block.0.nin_shortcut": {
+      "kctrs": [
+        512,
+        256,
+        1,
+        1,
+        1
+      ],
+      "m_per_tile": 768,
+      "inner": 256,
+      "single_t_begin": 0,
+      "prepared_bytes": 264192,
+      "staging_bytes": 263168,
+      "transient_bytes": 1572864
+    },
+    "encoder.down.3.block.1.conv1": {
+      "kctrs": [
+        512,
+        512,
+        3,
+        3,
+        3
+      ],
+      "m_per_tile": 768,
+      "inner": 4608,
+      "single_t_begin": 2,
+      "prepared_bytes": 4720640,
+      "staging_bytes": 14156800,
+      "transient_bytes": 8650752
+    },
+    "encoder.down.3.block.1.conv2": {
+      "kctrs": [
+        512,
+        512,
+        3,
+        3,
+        3
+      ],
+      "m_per_tile": 768,
+      "inner": 4608,
+      "single_t_begin": 2,
+      "prepared_bytes": 4720640,
+      "staging_bytes": 14156800,
+      "transient_bytes": 8650752
+    },
+    "encoder.down.3.downsample.conv": {
+      "kctrs": [
+        512,
+        512,
+        3,
+        3,
+        3
+      ],
+      "m_per_tile": 192,
+      "inner": 4608,
+      "single_t_begin": 2,
+      "prepared_bytes": 4720640,
+      "staging_bytes": 14156800,
+      "transient_bytes": 2162688
+    },
+    "encoder.down.4.block.0.conv1": {
+      "kctrs": [
+        512,
+        512,
+        3,
+        3,
+        3
+      ],
+      "m_per_tile": 192,
+      "inner": 4608,
+      "single_t_begin": 2,
+      "prepared_bytes": 4720640,
+      "staging_bytes": 14156800,
+      "transient_bytes": 2162688
+    },
+    "encoder.down.4.block.0.conv2": {
+      "kctrs": [
+        512,
+        512,
+        3,
+        3,
+        3
+      ],
+      "m_per_tile": 192,
+      "inner": 4608,
+      "single_t_begin": 2,
+      "prepared_bytes": 4720640,
+      "staging_bytes": 14156800,
+      "transient_bytes": 2162688
+    },
+    "encoder.down.4.block.1.conv1": {
+      "kctrs": [
+        512,
+        512,
+        3,
+        3,
+        3
+      ],
+      "m_per_tile": 192,
+      "inner": 4608,
+      "single_t_begin": 2,
+      "prepared_bytes": 4720640,
+      "staging_bytes": 14156800,
+      "transient_bytes": 2162688
+    },
+    "encoder.down.4.block.1.conv2": {
+      "kctrs": [
+        512,
+        512,
+        3,
+        3,
+        3
+      ],
+      "m_per_tile": 192,
+      "inner": 4608,
+      "single_t_begin": 2,
+      "prepared_bytes": 4720640,
+      "staging_bytes": 14156800,
+      "transient_bytes": 2162688
+    },
+    "encoder.down.5.block.0.conv1": {
+      "kctrs": [
+        1024,
+        512,
+        3,
+        3,
+        3
+      ],
+      "m_per_tile": 192,
+      "inner": 4608,
+      "single_t_begin": 2,
+      "prepared_bytes": 9441280,
+      "staging_bytes": 28313600,
+      "transient_bytes": 2555904
+    },
+    "encoder.down.5.block.0.conv2": {
+      "kctrs": [
+        1024,
+        1024,
+        3,
+        3,
+        3
+      ],
+      "m_per_tile": 192,
+      "inner": 9216,
+      "single_t_begin": 2,
+      "prepared_bytes": 18878464,
+      "staging_bytes": 56625152,
+      "transient_bytes": 4325376
+    },
+    "encoder.down.5.block.0.nin_shortcut": {
+      "kctrs": [
+        1024,
+        512,
+        1,
+        1,
+        1
+      ],
+      "m_per_tile": 192,
+      "inner": 512,
+      "single_t_begin": 0,
+      "prepared_bytes": 1052672,
+      "staging_bytes": 1050624,
+      "transient_bytes": 786432
+    },
+    "encoder.down.5.block.1.conv1": {
+      "kctrs": [
+        1024,
+        1024,
+        3,
+        3,
+        3
+      ],
+      "m_per_tile": 192,
+      "inner": 9216,
+      "single_t_begin": 2,
+      "prepared_bytes": 18878464,
+      "staging_bytes": 56625152,
+      "transient_bytes": 4325376
+    },
+    "encoder.down.5.block.1.conv2": {
+      "kctrs": [
+        1024,
+        1024,
+        3,
+        3,
+        3
+      ],
+      "m_per_tile": 192,
+      "inner": 9216,
+      "single_t_begin": 2,
+      "prepared_bytes": 18878464,
+      "staging_bytes": 56625152,
+      "transient_bytes": 4325376
+    },
+    "quant_conv": {
+      "kctrs": [
+        48,
+        48,
+        1,
+        1,
+        1
+      ],
+      "m_per_tile": 192,
+      "inner": 48,
+      "single_t_begin": 0,
+      "prepared_bytes": 4864,
+      "staging_bytes": 4704,
+      "transient_bytes": 36864
+    }
+  }
+}

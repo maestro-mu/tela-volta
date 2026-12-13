@@ -1,0 +1,87 @@
+11bc48e5e0cf76152ec495a41b1f67f70402bcfe
+100644 750d584ac92325a29689e8d8fe8071698d23f31f 1	.github/workflows/ci.yml
+100644 61b886e1250cfb06488f28803d26d0b76c3ab393 2	.github/workflows/ci.yml
+100644 8b70069caf3d71ab25d23fe1fd8baf9e9acc4ab0 3	.github/workflows/ci.yml
+100644 a3da30f136619e041428b6bbf0dddd4c5eeffc63 1	AGENTS.md
+100644 a58bded84cb1026844ea78f100d5722bd81008fb 2	AGENTS.md
+100644 9c6e37620231c08c75baf9f3c401226d0d92c42d 3	AGENTS.md
+100644 9e65ee16a77316fc448886b4ef1ef599e593c811 1	README.md
+100644 5521fa2e9f8f2bc980e3b1e409c17e395588489d 2	README.md
+100644 fc8f2a031131cfbf28c80ce2ee094a8f2f16892a 3	README.md
+100644 be90f22564d3336137a10fd4660740824598642d 1	docs/HOUSE/PROFESSOR_LOOP_PROMPT.md
+100644 8beb101eb3ab114d92eb98011f4b07e6f68acfdc 2	docs/HOUSE/PROFESSOR_LOOP_PROMPT.md
+100644 6560a74d8899090e45226ba9ee083c7d3b8300b7 3	docs/HOUSE/PROFESSOR_LOOP_PROMPT.md
+100644 34d7a4fc7e817011518555cf623ba3de9b9d47ca 1	docs/PERF_ENGINEERING.md
+100644 2686a0c5951bf0246e2762e87de8f4cca01e4ed5 2	docs/PERF_ENGINEERING.md
+100644 64d64f94f6e4d70ab7041dd013698cef592a8f75 3	docs/PERF_ENGINEERING.md
+100644 56294a75bd385312a0a5ea3509baa672e67ab7de 1	native/src/models/h3/dit_sampler.cpp
+100644 df9b852e2842400d366d20e6083706f64b516762 2	native/src/models/h3/dit_sampler.cpp
+100644 b62beb1106ea297ad637b34cd40a6fdca796fae6 3	native/src/models/h3/dit_sampler.cpp
+100644 156ea265a4e6bf85a4bde205fa953e93d17103ac 1	native/src/models/h3/dit_windowed.cpp
+100644 8aad211484628e517f9230aac15ff8afb2f0d969 2	native/src/models/h3/dit_windowed.cpp
+100644 eed9fcd0ed2da1af83cca06fe59010adbae925a5 3	native/src/models/h3/dit_windowed.cpp
+100644 b14ab23cf7b11d9eb7d87a0f59fc93ce54eddaed 1	native/src/plan/make.cpp
+100644 7ab44773d1beb4ff0b54eb936107754fff68905a 2	native/src/plan/make.cpp
+100644 feb481a6af1a3f2affcb41e8557aba968af8a760 3	native/src/plan/make.cpp
+100644 f2c891a39f40add71e0f08c853704607602aee88 1	native/tests/cpu/engine_pack.cpp
+100644 5dd0e6c4c43fceb19d95eda18ac36700f9a08c47 2	native/tests/cpu/engine_pack.cpp
+100644 f18eb4eaf2d5ea20e620cfccb0737f6dd6d19b76 3	native/tests/cpu/engine_pack.cpp
+100644 8bbbe58929e83b04cd6f507860cb86ab8a2bb9c2 1	native/tests/cpu/model_modulation.cpp
+100644 9b4882f7aaca8b813182bdf6459e5daec00a24c4 2	native/tests/cpu/model_modulation.cpp
+100644 15d9a5edcc38ed673e86838bc829c614873cbd17 3	native/tests/cpu/model_modulation.cpp
+
+Auto-merging .github/workflows/ci.yml
+CONFLICT (content): Merge conflict in .github/workflows/ci.yml
+Auto-merging AGENTS.md
+CONFLICT (content): Merge conflict in AGENTS.md
+Auto-merging README.md
+CONFLICT (content): Merge conflict in README.md
+Auto-merging docs/HOUSE/AUDITOR_CODE_EXTENSIBILITY.md
+Auto-merging docs/HOUSE/AUDITOR_CODE_MAINTAINABILITY.md
+Auto-merging docs/HOUSE/AUDITOR_CODE_SIMPLICITY.md
+Auto-merging docs/HOUSE/BIG_CHIEF_UNSLOP.md
+Auto-merging docs/HOUSE/FUCKING_BIG_DICK_BUILDER.md
+Auto-merging docs/HOUSE/GENERAL_OF_PRS.md
+Auto-merging docs/HOUSE/PROFESSOR_LOOP_PROMPT.md
+CONFLICT (content): Merge conflict in docs/HOUSE/PROFESSOR_LOOP_PROMPT.md
+Auto-merging docs/HOUSE/ROOFLINE_WARLORD.md
+Auto-merging docs/HOUSE/THE_ISSUE_SURGEON.md
+Auto-merging docs/HOUSE/THE_SEGFAULT_BUTCHER.md
+Auto-merging docs/PERF_ENGINEERING.md
+CONFLICT (content): Merge conflict in docs/PERF_ENGINEERING.md
+Auto-merging native/CMakeLists.txt
+Auto-merging native/apps/tela/doctor.h
+Auto-merging native/include/tela/engine.h
+Auto-merging native/src/engine/engine.cpp
+Auto-merging native/src/gpu/profile.cpp
+Auto-merging native/src/gpu/profile.h
+Auto-merging native/src/models/common/quantize.cpp
+Auto-merging native/src/models/h3/cache.cpp
+Auto-merging native/src/models/h3/codecs.cpp
+Auto-merging native/src/models/h3/dit.cpp
+Auto-merging native/src/models/h3/dit.h
+Auto-merging native/src/models/h3/dit_sampler.cpp
+CONFLICT (content): Merge conflict in native/src/models/h3/dit_sampler.cpp
+Auto-merging native/src/models/h3/dit_windowed.cpp
+CONFLICT (content): Merge conflict in native/src/models/h3/dit_windowed.cpp
+Auto-merging native/src/models/h3/options.cpp
+Auto-merging native/src/models/h3/options.h
+Auto-merging native/src/models/h3/pack.cpp
+Auto-merging native/src/models/h3/pipeline.cpp
+Auto-merging native/src/models/h3/stages.h
+Auto-merging native/src/models/h3/video_vae.cpp
+Auto-merging native/src/models/qwen3vl/qwen3vl.cpp
+Auto-merging native/src/models/qwen3vl/qwen3vl.h
+Auto-merging native/src/models/qwen3vl/qwen3vl_weights.cpp
+Auto-merging native/src/plan/make.cpp
+CONFLICT (content): Merge conflict in native/src/plan/make.cpp
+Auto-merging native/tests/cpu/engine_cache.cpp
+Auto-merging native/tests/cpu/engine_geometry.cpp
+Auto-merging native/tests/cpu/engine_options.cpp
+Auto-merging native/tests/cpu/engine_pack.cpp
+CONFLICT (content): Merge conflict in native/tests/cpu/engine_pack.cpp
+Auto-merging native/tests/cpu/engine_request.cpp
+Auto-merging native/tests/cpu/gpu_pick.cpp
+Auto-merging native/tests/cpu/model_modulation.cpp
+CONFLICT (content): Merge conflict in native/tests/cpu/model_modulation.cpp
+Auto-merging native/tests/l0/model_cuda_graph.cpp

@@ -1,0 +1,29 @@
+========= COMPUTE-SANITIZER
+reference errors: none yet (rounding floor only)
+  tile       stats: worst mean error 9.53e-07 std, worst rstd error 1.52e-06 (bar 1e-05), two launches byte-identical
+  tile fp16          rel L2 2.083e-04  rounding floor 2.083e-04  ratio 1.0000  bar 2.125e-04
+  tile int8          scale: worst error 2.48e-07 of the oracle's (bar 1e-06)
+  tile int8          codes: 0 wrong, 0 one-off on ties (of 281600), padding exact
+  frame      stats: worst mean error 2.76e-07 std, worst rstd error 1.89e-07 (bar 1e-05), two launches byte-identical
+  frame fp16         rel L2 2.180e-04  rounding floor 2.180e-04  ratio 1.0000  bar 2.224e-04
+  frame int8         scale: worst error 1.33e-07 of the oracle's (bar 1e-06)
+  frame int8         codes: 0 wrong, 0 one-off on ties (of 50176), padding exact
+  down-tail fp16     rel L2 0.000e+00  rounding floor 0.000e+00  ratio -nan  bar 0.000e+00
+  down-tail int8     scale: worst error 7.50e-10 of the oracle's (bar 1e-06)
+  down-tail int8     codes: 0 wrong, 0 one-off on ties (of 48384), padding exact
+  conv_in fp16       rel L2 0.000e+00  rounding floor 0.000e+00  ratio -nan  bar 0.000e+00
+  conv_in int8       scale: worst error 5.59e-08 of the oracle's (bar 1e-06)
+  conv_in int8       codes: 0 wrong, 0 one-off on ties (of 25920), padding exact
+  tail-1024  stats: worst mean error 5.68e-08 std, worst rstd error 1.48e-07 (bar 1e-05), two launches byte-identical
+  tail-1024 fp16     rel L2 1.967e-04  rounding floor 1.967e-04  ratio 1.0000  bar 2.006e-04
+  tail-1024 int8     scale: worst error 6.04e-08 of the oracle's (bar 1e-06)
+  tail-1024 int8     codes: 0 wrong, 0 one-off on ties (of 844800), padding exact
+  level-5    stats: worst mean error 5.17e-08 std, worst rstd error 1.32e-07 (bar 1e-05), two launches byte-identical
+  level-5 fp16       rel L2 2.159e-04  rounding floor 2.159e-04  ratio 1.0000  bar 2.202e-04
+  level-5 int8       scale: worst error 6.11e-09 of the oracle's (bar 1e-06)
+  level-5 int8       codes: 0 wrong, 0 one-off on ties (of 4644864), padding exact
+  conv_in-256 fp16   rel L2 0.000e+00  rounding floor 0.000e+00  ratio -nan  bar 0.000e+00
+  conv_in-256 int8   scale: worst error 6.18e-09 of the oracle's (bar 1e-06)
+  conv_in-256 int8   codes: 0 wrong, 0 one-off on ties (of 20235456), padding exact
+kernels_conv_prepare ok
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)

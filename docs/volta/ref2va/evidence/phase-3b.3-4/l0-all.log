@@ -1,0 +1,25 @@
+Test project /home/mune/tela-phase3b3-4/build-sm70
+    Start  2: volta_a16
+1/8 Test  #2: volta_a16 ........................   Passed    0.39 sec
+    Start  3: volta_text
+2/8 Test  #3: volta_text .......................   Passed    0.42 sec
+    Start  4: volta_video_ops
+3/8 Test  #4: volta_video_ops ..................   Passed    0.18 sec
+    Start  5: kernels_conv_prepare
+4/8 Test  #5: kernels_conv_prepare .............   Passed    8.23 sec
+    Start  7: volta_component
+5/8 Test  #7: volta_component ..................   Passed    4.14 sec
+    Start  8: volta_ref2va
+6/8 Test  #8: volta_ref2va .....................   Passed    0.30 sec
+    Start  9: volta_trajectory
+7/8 Test  #9: volta_trajectory .................   Passed    0.21 sec
+    Start 10: volta_integration
+8/8 Test #10: volta_integration ................   Passed    0.94 sec
+
+100% tests passed, 0 tests failed out of 8
+
+Label Time Summary:
+l0       =  14.81 sec*proc (8 tests)
+volta    =  14.81 sec*proc (8 tests)
+
+Total Test time (real) =  14.83 sec

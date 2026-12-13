@@ -1,8 +1,10 @@
 # Phase 3B.3以降 実装・検証計画
 
-現状はV100 32 GiBでT2VAが動作し、CLI/C APIとNative映像・音声出力を使える。画像参照はまだ使えず、対応には参照を含む行配置、可変の処理時刻、Vision、Video Encoderが必要になる。本計画は、既存FP32演算を先に固定し、共有Requestと制御へ順に接続する。工数は相対規模と不確実性で示す。Ref2VAの所要秒数、画質、ピークVRAMは測っていないため確定値を置かない。
+2026-12-13 JST 更新。V100 32 GiB で通常の T2VA と、事前に作った参照付き Request からの FP32 DiT・Native 映像音声復号を検証した。画像を直接指定する通常の Ref2VA には、Native Video Encoder、Vision/LM と共有 Pipeline の接続が残る。保存済みの固定 Request の時間には Encoder の生成時間を含めない。
 
-Phase 3B.3-0（`d240ed5`）の案Cは依頼者承認済み。Phase 3B.3-1で規約・保存証拠・モデル要件を固定し、2026-12-13の依頼書で承認された。Phase 3B.3-2の実装と検証は[報告書](phase-3b.3-2-report.md)に記録する。Phase 3B.3-3はその成果物の依頼者レビュー・承認後に開始する。本書の過去の実測値は元revisionの基準であり、Phase 3B.3-2の測定値とは区別する。
+Phase 3B.3-0（`d240ed5`）の案C、-1 の規約と基準、[-2 の共有状態](phase-3b.3-2-report.md)、[-3 の固定 Request](phase-3b.3-3-report.md)、[-3.1 の数値調査](phase-3b.3-3.1-report.md)は依頼者承認済み。**Refiner strict は両入力で FAIL のまま承認済み保留**。演算、normal/diagnostic/strict の意味、閾値は維持する。独立 FP64 による局所精度の合格は測定した2入力に限る。W4A16・Spark-H3 では保存した比較手法を再利用し、新しい演算・入力分布を再検証する。
+
+[3B.3-4 の報告](phase-3b.3-4-report.md)、[本家取り込み台帳](upstream-integration.md)、[Video VAE Encoder 設計](video-vae-encoder-design.md)を今回のレビュー対象とする。**3B.3-5 は今回の成果物に対する依頼者のレビュー・承認後に開始する。** 以下の調査時点の課題一覧は履歴として残し、実装結果と残件は各 Phase 報告を優先する。
 
 ## 1. 最初の対応範囲
 
@@ -27,8 +29,8 @@ Phase 3B.3-0（`d240ed5`）の案Cは依頼者承認済み。Phase 3B.3-1で規�
 | 基準 | 固定値・範囲 | 証拠の限界 |
 | --- | --- | --- |
 | Phase 3B.2 | 表示450.66秒、原値450.6637秒 | 保存38a2566。測定時未commit実装のsource file hashが正本 |
-| 最新T2VA | 表示451.267秒、原値451.2675秒、測定commit6b3d916 | 同条件old→newの事前固定1組。3桁丸め値とは区別 |
-| 最新stage内訳 | 文章2.682610513、DiT414.307326043、decode31.984818316秒 | 全process/CLI interval/各stageの計測範囲は別 |
+| API移行時T2VA | 表示451.267秒、原値451.2675秒、測定commit6b3d916 | 同条件old→newの事前固定1組。3桁丸め値とは区別 |
+| 同stage内訳 | 文章2.682610513、DiT414.307326043、decode31.984818316秒 | 全process/CLI interval/各stageの計測範囲は別 |
 | peak memory | process VRAM27,454 MiB、device total28,385.8 MiB、host RSS19,988.08 MiB | Ref2VAの測定値ではない。背景・仮想address・物理RAMを区別 |
 | TE精度 | relative L2=0.0001254834359408357、cosine=0.9999999925699741 | Phase3B2の同一positive入力コンポーネント比較 |
 | Video VAE精度 | global PSNR74.13001647395365 dB、平均SSIM0.9999875117563148 | 同一latentのDecoder比較で、DiT全体の一致ではない |
@@ -48,9 +50,10 @@ Phase 3B.3-0（`d240ed5`）の案Cは依頼者承認済み。Phase 3B.3-1で規�
 | --- | --- | --- | --- |
 | 3B.3-0 | 調査・設計・Git差分・rebase予測 | d240ed5、案C承認済み | 4文書と根拠を保存。実行コード変更なし |
 | 3B.3-1（承認済）: 規約・基準固定 | fork運用規約、保存branch証拠、baseline manifest、モデル要件、完了条件 | 旧証拠を復元。S〜M。原binary/個別metric対応等の不足は明記 | 文書・JSON・source hash検査と監査。成果物を依頼者レビューへ提出しpush。GPU再生成なし |
-| 3B.3-2（実装済・レビュー対象）: 共有意味処理 | `assign_modulation`、segment traversal、Request文章型、pack/cache/request保存 | -1承認済。実装・検証結果はPhase 3B.3-2報告書。保存形式・cacheを型接続と併せて検査 | CPU mapping/serializationとT2VA bit-exact。新cache namespaceを隔離し旧版へ戻せる |
-| 3B.3-3: 固定Request DiT | `prepare/evaluate/render`のFP32接続、可変時刻・row/head mapping、共有sampler、loader接続 | -2。L。全モデル＋参照行が難所 | Encoderと独立した参照付きpacked requestで固定参照不変、Oracle/T2VA合格。旧数値backendを残す |
-| 3B.3-4: 本家API整合 | Uの必要変更を取り込み用branchで統合、特にConv統計API、build source集合 | -2と依存を確認して実施。M〜L。自動merge後の意味整合が不確定 | T2VA再現。Conv leaf着手前に基準APIを固定。実開発履歴を書換えない |
+| 3B.3-2（承認済）: 共有意味処理 | `assign_modulation`、segment traversal、Request文章型、pack/cache/request保存 | -1承認済。実装・検証結果はPhase 3B.3-2報告書。保存形式・cacheを型接続と併せて検査 | CPU mapping/serializationとT2VA bit-exact。新cache namespaceを隔離し旧版へ戻せる |
+| 3B.3-3（承認済） | 固定 Request の FP32 DiT、複数時刻・行配置、IO・sampler・descriptor 共有 | -2。固定画像の短尺・全尺を生成 | normal で参照不変・反復一致、T2VA bit-exact。strict は -3.1 へ |
+| 3B.3-3.1（承認済） | Refiner の最初の拒否、独立 FP64 比較 | -3。文章投影と V 変換を分離 | 局所基準内。strict FAIL を保留し数値変更なし |
+| 3B.3-4（レビュー対象） | 本家 #235 の Conv 部分と #285、共有 Encoder と前処理のビルド検査 | -3.1。固定本家 `86971e1` | SM70 製品バイナリ不変、前処理と短尺回帰を確認。Conv 計算は未接続 |
 | 3B.3-5: Video Encoder | 共有`video_vae_encode`＋SM70 `conv::convolve` leaf、stats/prepare | -4。L。production Conv shape・数値・scratchが難所 | 画像1枚の全層FP32/FP64参照、latent差分、メモリ上限、sanitizer。新leaf単独revert可 |
 | 3B.3-6: Vision/LM | patch投影、D72 attention、merger、deepstack、multimodal位置、共有sequencing、FP32出力 | -2/-4。L〜XL。未知の全モデル精度とVision/LM切替 | 同じ入力からのEncoder各境界比較、stage常駐切替、FP32出力/文章のみ無回帰 |
 | 3B.3-7: 機能的完了 | Codecs typed owner、conditioning/cache、共有Pipeline→FP32 DiT→Native decode | -3/-5/-6。M〜L。全体memory・所有権が不確定 | 通常CLI/C APIで画像1枚のNative E2E、V10032GiB、数値/生成品質/速度/memory/T2VA検証。全体完了とはしない |
@@ -59,7 +62,7 @@ Phase 3B.3-0（`d240ed5`）の案Cは依頼者承認済み。Phase 3B.3-1で規�
 
 最短の技術検証経路は-2→-3で参照意味処理を先に試すこと。画像全体を使う生成には-5と-6も必須である。画像圧縮と画像の意味抽出は別経路なので、一方だけでRef2VA完成としない。全体規模はL〜XLで、既存独立エンジンを単純に延長してもVision/Conv/行配置の難所は消えない。
 
-## 4. 関数・kernel別の変更リスト
+## 4. 関数・kernel別の変更リスト（初期計画）
 
 | 優先 | 所有箇所 | 具体的な変更 |
 | --- | --- | --- |
@@ -79,9 +82,9 @@ Phase 3B.3-0（`d240ed5`）の案Cは依頼者承認済み。Phase 3B.3-1で規�
 | 後続 | `linear::Path/quantize/multiply`、INT4 loader | W4A16経路。group/smooth/Hadamard/低ランク補正を保持 |
 | 後続 | `plan::begin_block/finish`、attn Args、Spark各leaf | FP32 typed plan接続とSM70 routed演算 |
 
-## 5. Encoderと独立した固定packed request試験
+## 5. Encoderと独立した固定packed request試験（-3で実施）
 
-1. 実装時に対象に適する公開・利用許可済み固定入力（canonical推奨）と既存共有encoderで作った固定Requestを用意し、参照asset、prompt、seed、resolution、checkpoint、dtype、packing revisionとcontent hashを記録する。今回、そのfixtureの生成・取得・GPU実行は行っていない。
+1. 実装時に対象に適する公開・利用許可済み固定入力（canonical推奨）と既存共有encoderで作った固定Requestを用意し、参照asset、prompt、seed、resolution、checkpoint、dtype、packing revisionとcontent hashを記録する。-3 の [固定 manifest](evidence/phase-3b.3-3/fixture-manifest.json)を再利用する。
 2. 既存BF16 requestも明示BF16として読む。別にFP32文章表現を持つfixtureを用意し、保存往復で値を保持することを確認する。
 3. CPUで共有pack/layout/modulationを呼び、計算行へのmapping、参照の時刻、生成head行を照合する。
 4. GPUでFP32 block/evaluateを実行し、独立FP64 Oracleと比較する。1step前後で`cond_video/cond_audio`の元配列がbit-exactに不変で、生成video/audioだけが更新されることを確認する。
@@ -109,7 +112,7 @@ Phase 3B.3-0（`d240ed5`）の案Cは依頼者承認済み。Phase 3B.3-1で規�
 
 現行SM70 CMakeの早期returnは標準CPU testsの多くを登録しない。CPU配置/保存/意味処理の試験を「標準ソースにあるからSM70でも走った」と扱わず、必要なshared host testをSM70 closureにも登録する。`test_volta_pipeline`とtrajectory API/repeatはasset依存で既定CTestに自動登録されていない。指定asset付きの明示実行を別gateとして記録する。
 
-ソース変更時はrepo-local style/perf lintと該当CPU suitesを実施する。CUDA変更の必須実機はV100 SM70で、strict-hot spill/sanitizer/数値/回帰を通す。modern全arch/3090/4090は一律必須ではなく、共有ソース互換性を可能な限り維持する。今回は文書のみでGPU/buildは行っていない。
+ソース変更時はrepo-local style/perf lintと該当CPU suitesを実施する。CUDA変更の必須実機はV100 SM70で、strict-hot spill/sanitizer/数値/回帰を通す。modern全arch/3090/4090は一律必須ではなく、共有ソース互換性を可能な限り維持する。各段階の実施範囲は個別報告を参照する。
 
 ローカルbuildはdisk上の作業領域、RAMに応じた最大j4、利用可能なccache launchersを使う。GPU作業はsweetの既存`/tmp/tela-volta-phase2a.lock`を保持し、独立した既存サービスとの競合も別に確認する。本家固有tool/pathには依存しない。500超の無関係targetはbuildせず、CLIは実target名`--target tela-cli`（出力名`tela`）と変更対象の1〜2 testを中心に反復する。`--target tela`は共有library targetなのでCLI実行物のbuildと混同しない。
 
@@ -131,7 +134,7 @@ fork規約ではcanonicalを推奨し、全4本の生成は一律必須にしな
 - 失敗した数値変更はそのcommitをrevertする。古いPipelineは検証中だけ比較用に残し、新機能を増築せず、共有Pipelineが同じgateを通った段階で削除する。
 - license/noticeは常に維持する。依存を削除・更新する場合も対応する根拠と配布noticeを同じ変更単位で扱う。
 
-## 9. 調査依頼の7問への回答
+## 9. 調査依頼の7問への回答（-0時点）
 
 | 問い | 回答 |
 | --- | --- |
@@ -151,4 +154,4 @@ Phase 3B.3-7の機能的完了は、通常CLI/C APIからNative Ref2VAをV10032G
 
 Phase 3B.3-8のアーキテクチャ的完了は、T2VA/Ref2VAが共有Pipelineを使い、不要なpipeline_dense/registry_dense、trajectoryの重複モデル制御/sampler/weight管理、Volta CMake早期分岐・重複targetを解消し、VoltaのFP32/A16/Attentionを明示backendへ配置すること。変更単位と所有境界が将来rebaseを考慮していることも確認する。
 
-**Ref2VAプロジェクト全体の完了には両方を要する。機能的完了だけでは全体完了としない。** 検証済みVolta固有kernelの廃止は要求しない。Phase3B.3-2は本Phase3B.3-1成果物の依頼者レビュー・承認後に開始する。
+**Ref2VAプロジェクト全体の完了には両方を要する。機能的完了だけでは全体完了としない。** 検証済みVolta固有kernelの廃止は要求しない。次の承認境界は Phase 3B.3-4 のレビューから 3B.3-5 への移行である。

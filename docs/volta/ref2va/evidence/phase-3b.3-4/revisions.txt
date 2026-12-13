@@ -1,0 +1,51 @@
+3873aac949cdc92410aba50a968ea559f8a3bc0a perf(tooling): add profile_ncu.sh, perf_lint pdl/event-sync rules, fix 10 PDL waits, and document nested ccache builds (#312)
+1a512fade9788ef3ef646d940c18b9ca7b89180c docs(house): apply surgical fixes across agent runbooks, perf docs, and PR checklists (#314)
+5d6580678eeb7e1cd550d87f4fefabb66b87ae37 render/serve: fail fast when ffmpeg is missing and add TELA_FFMPEG resolver (#315)
+4b83424a287e129e88425fd52f21fbe7b6cdce49 perf(h3): PvFp8 2-CTA attention, CudaGraph::auto + defer_sync, NVFP4 GEMM, and fused AudioVAE alias_free_snake (#316)
+1b58e613f4449612f31fab2577f740d5fce9ca3e chore: remove scripts/verify_seppia_sync.py and seppia.sha256 (#317)
+02520b5905378b44008e7da81fb5d86fbd3a790d chore(tests): unslop test suite, deduplicate CLI test library, fix GCC 13 warning, and remove silent CPU skips (#319)
+cb591b3dca3e4d294a46f161d5be564486e4d8e9 feat(cli): add --metadata embed|sidecar|none and --from 1:1 replay via RenderSpec (#318)
+ee0e4582847fd0866bec306dc431c503d0a70df6 docs(roofline): record 3-GPU measured silicon ceilings & auto ncu --clock-control none in containers (#321)
+8eb6633f991be94264ba94b313f4a82b7ecb9b1c perf(attn): 3-CTA sm_120a fp4_dense (+19% to 1.03 PFLOP/s), uint4 scale loads, persistent queue, and PDL (#320)
+e7b17b90e966310d09127c3ce7d6882dcb684729 fix(models,kernels,ci,lint): teardown drains, oneshot DWD release, sm>=89 FP8, MSVC C3495 + lint (#322)
+4397cdcca082a9f71c5d93a719d6865c8fdb30eb feat(ideogram4): native C++20/CUDA Ideogram 4.6 dev (2.40s DiT, 136ms VAE, 100.5% SOL) (#299)
+0eb1679ee32da96dfa5029e145c219149f864eab test,ci: add poisoned PDL/graph torture, snapped-grid quant fuzzer, and CI spill gate (#323)
+efcda802fb3886396b70862c8a6732277c0f61f6 docs(cli): keep `--spark-reblock-reuse off` on few-step windowed renders (#329)
+86971e180abe7de497b12c3e2086f2e1e2c603c0 docs(cli): document --latent-upscaler (SelfLift split / refine) and its measured cost (#330)
+ native/src/kernels/attn/chunked.cu                 | 307 ++++++-----
+ native/src/kernels/attn/common/fp4_ptx.cuh         |  17 +-
+ native/src/kernels/attn/common/ptx.cuh             |   1 +
+ native/src/kernels/attn/dense.cu                   | 472 +++++++++++------
+ native/src/kernels/attn/fp4_dense_120a.cu          | 580 ++++++++++++---------
+ native/src/kernels/attn/online_softmax.cu          | 186 +++++++
+ native/src/kernels/attn/online_softmax.h           |  18 +
+ native/src/kernels/attn/prepare.cu                 | 233 ++++++---
+ native/src/kernels/attn/rows.cuh                   |  72 +++
+ native/src/kernels/linear/blas.cpp                 |  11 +-
+ native/src/kernels/linear/int4_common.cuh          |  10 +
+ native/src/kernels/linear/int4_quant.cu            |   1 +
+ native/src/kernels/linear/int8.cu                  | 266 +++++++++-
+ native/src/kernels/linear/int8_groupwise.cu        |   1 +
+ native/src/kernels/linear/linear.h                 |  11 +
+ native/src/kernels/linear/nvfp4_gemm_120a.cu       | 357 +++++++------
+ native/src/kernels/linear/nvfp4_quant_120a.cu      |  12 +-
+ native/src/models/common/codec_retain.h            |  22 +
+ native/src/models/common/quantize.cpp              |  51 +-
+ native/src/models/common/quantize.h                |   6 +
+ native/src/models/common/tile.cpp                  | 110 ++++
+ native/src/models/h3/audio_vae.cpp                 |  15 +-
+ native/src/models/h3/codecs.cpp                    |  37 +-
+ native/src/models/h3/dit.h                         |   1 +
+ native/src/models/h3/dit_graph.cpp                 |  56 +-
+ native/src/models/h3/dit_graph.h                   |   3 +
+ native/src/models/h3/dit_sampler.cpp               |  45 +-
+ native/src/models/h3/dit_windowed.cpp              |   8 +-
+ native/src/models/h3/kernels/audio_vae_kernels.cu  | 181 ++++---
+ native/src/models/h3/kernels/audio_vae_kernels.cuh |   5 +-
+ native/src/models/h3/lora_policy.cpp               |  12 +-
+ native/src/models/h3/pipeline.cpp                  |   4 +-
+ native/src/models/h3/video_vae.cpp                 |   2 +-
+ native/src/models/qwen3vl/qwen3vl.cpp              | 284 +++++++++-
+ native/src/models/qwen3vl/qwen3vl.h                |  15 +-
+ native/src/models/qwen3vl/qwen3vl_weights.cpp      |  47 +-
+ 36 files changed, 2441 insertions(+), 1018 deletions(-)

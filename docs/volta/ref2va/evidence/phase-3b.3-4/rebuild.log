@@ -1,0 +1,8 @@
+[ 28%] Built target tela_core
+[ 53%] Built target tela_volta
+[ 65%] Built target tela_volta_nn
+[ 87%] Built target tela_volta_codecs
+[ 93%] Built target tela_volta_encoder_check
+[ 96%] Building CXX object CMakeFiles/test_volta_video_plan.dir/tests/volta/video_plan.cpp.o
+[100%] Linking CXX executable test_volta_video_plan
+[100%] Built target test_volta_video_plan

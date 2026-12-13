@@ -1,0 +1,15 @@
+## Law 4 Zero-Spill Audit (`cuobjdump`) — 12 target(s), 9 kernel-arch entries (sm_70)
+
+| Status | Arch | Kernel | File | REGS | SMEM (B) | STACK (B) | LOCAL (B) | STL | LDL |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| PASS | `sm_70` | `tela::conv::finalize_kernel` | `CMakeFiles/tela_volta_encoder_check.dir/src/kernels/conv/prepare.cu.o` | 46 | 6144 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::conv::magnitude_kernel<false, 1>` | `CMakeFiles/tela_volta_encoder_check.dir/src/kernels/conv/prepare.cu.o` | 58 | 32 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::conv::magnitude_kernel<false, 4>` | `CMakeFiles/tela_volta_encoder_check.dir/src/kernels/conv/prepare.cu.o` | 58 | 32 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::conv::magnitude_kernel<true, 1>` | `CMakeFiles/tela_volta_encoder_check.dir/src/kernels/conv/prepare.cu.o` | 63 | 32 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::conv::magnitude_kernel<true, 4>` | `CMakeFiles/tela_volta_encoder_check.dir/src/kernels/conv/prepare.cu.o` | 63 | 32 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::conv::partial_kernel` | `CMakeFiles/tela_volta_encoder_check.dir/src/kernels/conv/prepare.cu.o` | 48 | 16384 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::conv::write_kernel<false, false>` | `CMakeFiles/tela_volta_encoder_check.dir/src/kernels/conv/prepare.cu.o` | 64 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::conv::write_kernel<true, false>` | `CMakeFiles/tela_volta_encoder_check.dir/src/kernels/conv/prepare.cu.o` | 64 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::conv::write_kernel<true, true>` | `CMakeFiles/tela_volta_encoder_check.dir/src/kernels/conv/prepare.cu.o` | 64 | 0 | **0** | **0** | **0** | **0** |
+
+Summary: **0** hot spill(s), **0** allowlisted cold spill(s), **9** total kernel-arch entries checked.

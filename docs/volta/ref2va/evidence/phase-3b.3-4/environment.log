@@ -1,0 +1,16 @@
+sweet
+cmake version 4.2.3
+Cuda compilation tools, release 12.9, V12.9.86
+Build cuda_12.9.r12.9/compiler.36037853_0
+g++-14 (Ubuntu 14.3.0-14ubuntu1.1) 14.3.0
+../tela-phase2c-1cat
+d02a050666497ba88c9c048f656f46ae544fc170
+clean
+../tela-phase2c-cutlass
+da5e086dab31d63815acafdac9a9c5893b1c69e2
+clean
+CMakeFiles/tela_kernels.dir/src/kernels/conv/convolve.cu.o
+CMakeFiles/tela_kernels.dir/src/kernels/conv/prepare.cu.o
+CMakeFiles/tela_h3_video_vae.dir/src/models/h3/video_vae_encode.cpp.o
+CMakeFiles/test_kernels_conv_convolve.dir/tests/l0/kernels_conv_convolve.cpp.o
+CMakeFiles/test_kernels_conv_prepare.dir/tests/l0/kernels_conv_prepare.cpp.o

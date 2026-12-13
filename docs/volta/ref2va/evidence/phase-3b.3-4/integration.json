@@ -1,0 +1,95 @@
+{
+  "revisions": {
+    "51c7ede": "51c7ede7b7ef3ee358580bf748cc99a063b4b7bb",
+    "12c579f": "12c579ffcb021507ab6011cbe0459727612b161f",
+    "857a995": "857a995cb65c48ee4844c1ce7ee79fb9facc63ad",
+    "29465e3": "29465e3a71c4289c638d3b1a812a8c62c9c70913",
+    "86971e1": "86971e180abe7de497b12c3e2086f2e1e2c603c0",
+    "8054704": "80547041130b4d0a8996d3c33c3dfafcc9d53ff1",
+    "f8aa354": "f8aa354426492a48785a423faf310f2978a8ec86",
+    "c57767b": "c57767bf352f6d3c0db9695576ab3b54bd207ca8",
+    "2a0d09a": "2a0d09afb3d206b14c15ac03e5492d2e0fd12eed",
+    "d608126": "d60812696ce49dee1c8ecb10155ac6f2facd0e51",
+    "e9ae94e": "e9ae94e94eb4313dc6b3e5c1a34ab2fa9ac01f50"
+  },
+  "merge_base": "857a995cb65c48ee4844c1ce7ee79fb9facc63ad",
+  "patches": {
+    "235": {
+      "port": "c57767bf352f6d3c0db9695576ab3b54bd207ca8",
+      "source": "80547041130b4d0a8996d3c33c3dfafcc9d53ff1",
+      "parent": "4b0961de35ddcc9cab3e7d0e5d5af551aca4e00c",
+      "paths": [
+        "native/src/kernels/conv/convolve.cu",
+        "native/tests/l0/kernels_conv_convolve.cpp"
+      ],
+      "stable_patch_id": "dc7a2e6a6c7e5ee7d284ba3007f5cbc0c101626f",
+      "upstream_is_ancestor": false
+    },
+    "285": {
+      "port": "2a0d09afb3d206b14c15ac03e5492d2e0fd12eed",
+      "source": "f8aa354426492a48785a423faf310f2978a8ec86",
+      "parent": "d4e6a798111512fd921f68e8589aaefc1d6f9ae6",
+      "paths": [
+        "native/src/kernels/conv/conv.h",
+        "native/src/kernels/conv/convolve.cu",
+        "native/src/models/h3/video_vae_encode.cpp",
+        "native/tests/l0/kernels_conv_prepare.cpp"
+      ],
+      "stable_patch_id": "5208c4ba242b7e3c488283e60c8170c015a31d7d",
+      "upstream_is_ancestor": false
+    }
+  },
+  "blobs": {
+    "native/src/kernels/conv/convolve.cu": {
+      "51c7ede": "8ef2f70b55aebad7de37230edff7f0eae2c6e7f5",
+      "29465e3": "43d36aeb1e0a28aafa4c91156376b90136fa6f41",
+      "86971e1": "43d36aeb1e0a28aafa4c91156376b90136fa6f41",
+      "e9ae94e": "43d36aeb1e0a28aafa4c91156376b90136fa6f41"
+    },
+    "native/tests/l0/kernels_conv_convolve.cpp": {
+      "51c7ede": "08be2c7079b20756f7ff36ebc2846d3d3327dd58",
+      "29465e3": "47c0293708f33a99776f2c149e8ee006a927bb93",
+      "86971e1": "47c0293708f33a99776f2c149e8ee006a927bb93",
+      "e9ae94e": "47c0293708f33a99776f2c149e8ee006a927bb93"
+    },
+    "native/src/kernels/conv/prepare.cu": {
+      "51c7ede": "c67034bbd3a167e6c4d24535eba9d11b263da1a0",
+      "29465e3": "c67034bbd3a167e6c4d24535eba9d11b263da1a0",
+      "86971e1": "c67034bbd3a167e6c4d24535eba9d11b263da1a0",
+      "e9ae94e": "c67034bbd3a167e6c4d24535eba9d11b263da1a0"
+    },
+    "native/src/kernels/common/launch.cuh": {
+      "51c7ede": "e1baf7479b043d7ba15e48e62a22c1c2ee8b3844",
+      "29465e3": "e1baf7479b043d7ba15e48e62a22c1c2ee8b3844",
+      "86971e1": "8269375defae012ec7054655e2dfd7374592566f",
+      "e9ae94e": "e1baf7479b043d7ba15e48e62a22c1c2ee8b3844"
+    },
+    "native/src/kernels/conv/conv.h": {
+      "51c7ede": "6d1f65b89b37f27bf711ceb9c58320b378087154",
+      "29465e3": "c61ce3a2fd660131c14f73c05d1a87616459d8d9",
+      "86971e1": "c61ce3a2fd660131c14f73c05d1a87616459d8d9",
+      "e9ae94e": "c61ce3a2fd660131c14f73c05d1a87616459d8d9"
+    },
+    "native/src/models/h3/video_vae_encode.cpp": {
+      "51c7ede": "168816a1a8da87059692b54f70e7f47d80b9734e",
+      "29465e3": "b10287ddfd6fc2aa48d35b624f5cac901dcb8b68",
+      "86971e1": "b10287ddfd6fc2aa48d35b624f5cac901dcb8b68",
+      "e9ae94e": "b10287ddfd6fc2aa48d35b624f5cac901dcb8b68"
+    },
+    "native/tests/l0/kernels_conv_prepare.cpp": {
+      "51c7ede": "daa66e17b724ae8a01d6d1301b39ef7b14d31d6e",
+      "29465e3": "c09c83869180bef52783277d16837506d7b44723",
+      "86971e1": "c09c83869180bef52783277d16837506d7b44723",
+      "e9ae94e": "c09c83869180bef52783277d16837506d7b44723"
+    }
+  },
+  "native_sha256": {
+    "native/cmake/Volta.cmake": "156398df5228f3f514b8777538547cce92accefd74d8ea5b199d7a56ce28f356",
+    "native/src/kernels/conv/conv.h": "fe31d9395efbf7247a8816adb0f66fb4f87606870807d788bab099533ee043a7",
+    "native/src/kernels/conv/convolve.cu": "01d37e7afa61d0c7e0f3035aef07d1ea7614a714e8e1f111bc801daf34315351",
+    "native/src/models/h3/video_vae_encode.cpp": "8eea360ec429696cf3b3daa3fff93b9123149869b8720910894c11acebef61ca",
+    "native/tests/l0/kernels_conv_convolve.cpp": "cf302eb4e7c901b47ecf9c4b43cabb5f7e68bf4b0d72d2bd8c8c5e6183f77092",
+    "native/tests/l0/kernels_conv_prepare.cpp": "089c9c3bd4dc22fbc8a3912a27dc3837d34f890a6055c9d254a10031acd604fc",
+    "native/tests/volta/video_plan.cpp": "19a61cd3610865f09beb2c3640821f664a208be292729ea96c35bcd9c76e0ce4"
+  }
+}

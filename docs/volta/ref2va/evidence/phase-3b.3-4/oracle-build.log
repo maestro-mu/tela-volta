@@ -1,0 +1,14 @@
+f5ba90482306b1a1379d40cf70fbc90ab9d5b61619940caa7a0cc3fd72726b14  build-sm70/test_kernels_conv_prepare
+-- Volta: native Dense pipeline with FP32 text/DiT and native video/audio codecs
+-- Configuring done (0.3s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/mune/tela-phase3b3-4/build-sm70
+[ 29%] Built target tela_core
+[ 54%] Built target tela_volta
+[ 67%] Built target tela_volta_nn
+[ 90%] Built target tela_volta_codecs
+[ 96%] Built target tela_volta_encoder_check
+[100%] Building CXX object CMakeFiles/test_kernels_conv_prepare.dir/tests/l0/kernels_conv_prepare.cpp.o
+[100%] Linking CXX executable test_kernels_conv_prepare
+[100%] Built target test_kernels_conv_prepare
+f5ba90482306b1a1379d40cf70fbc90ab9d5b61619940caa7a0cc3fd72726b14  build-sm70/test_kernels_conv_prepare
