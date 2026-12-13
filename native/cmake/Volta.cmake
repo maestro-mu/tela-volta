@@ -47,6 +47,8 @@ if(TELA_VOLTA_FMHA_ROOT OR TELA_VOLTA_CUTLASS_ROOT)
   target_link_libraries(tela_volta_dit PUBLIC tela_volta_nn)
   add_library(tela_volta_text STATIC
     src/models/qwen3vl/qwen3vl_config.cpp
+    src/models/qwen3vl/vision_weights.cpp
+    src/models/qwen3vl/kernels/vision.cu
     src/models/qwen3vl/f32.cpp
     src/models/qwen3vl/qwen3vl_tokens.cpp
     src/models/common/tokenizer.cpp

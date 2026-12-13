@@ -46,6 +46,7 @@ struct Spec {
   int pairs = 0;
   bool unweighted = false, distinct_rope = false, zero_weights = false;
   bool zero_prefix_weights = false, raw_half = false;
+  float scale = .137f;
 };
 
 template<class T, class Out> struct Fixture {
@@ -180,7 +181,7 @@ template<class T, class Out> struct Fixture {
     }
     else host.input = dense::Raw<T>{views[0], views[1], views[2], qt, kt};
     host.output = layout<Out>(nullptr, s.queries, s.heads, s.value_dim, s.batches, spec.layout == 1 ? 1 : 0);
-    host.scale = .137f;
+    host.scale = spec.scale;
     host.causal = spec.causal;
     host.segments = segments;
     host.prefixes = prefixes;
@@ -880,6 +881,13 @@ int main() {
       run<float, float>({"raw-causal-gqa", {19, 37, 4, 2, 2, dim, dim}, 1, 0, 1, true, true, false, false, false, false, -2});
       run<__nv_bfloat16, __nv_bfloat16>({"bf16-segments-prefix-padding-weight", {19, 37, 4, 2, 2, dim, dim}, 2, 0, 1, true, true, true, true, true, true, 3});
     }
+    Spec vision{.name="vision", .shape={240,240,16,1,16,72,72}, .layout=2, .rope=1,
+                .pairs=36, .unweighted=true, .scale=1.f/std::sqrt(72.f)};
+    run<float,float>(vision);
+    vision.name = "vision-segments";
+    vision.shape.queries = vision.shape.keys = 37;
+    vision.segmented = true;
+    run<float,float>(vision);
     half_output_range();
     Spec half{"raw-half-video-vae", {261,261,2,4,2,64,64},3,0,1,true};
     half.pairs = 24;

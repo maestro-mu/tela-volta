@@ -372,7 +372,8 @@ struct AttnCapture {
 };
 
 enum class Scatter : std::uint8_t { copy, add };
-void scatter(Scatter op, float* h, const __nv_bfloat16* features, const std::int32_t* rows, int count, int hidden,
+template<class T>
+void scatter(Scatter op, float* h, const T* features, const std::int32_t* rows, int count, int hidden,
              cudaStream_t stream);
 linear::Coded rms_norm_quantize_int8(const float* h, const __nv_bfloat16* weight, int rows, int hidden, float eps,
                                      void* memory, cudaStream_t stream);

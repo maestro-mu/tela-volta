@@ -7,15 +7,18 @@ namespace {
 
 constexpr int k_block_threads = 256;
 
-template <Scatter Op>
-__global__ void scatter_rows(float* h, const __nv_bfloat16* features, const std::int32_t* rows, int hidden) {
+template<Scatter Op, class T>
+__global__ void scatter_rows(float* h, const T* features, const std::int32_t* rows, int hidden) {
   const int i = blockIdx.x;
   const int row = rows[i];
   if (row < 0) return;
   auto* dst = reinterpret_cast<float2*>(h + std::size_t(row) * hidden);
-  const auto* src = reinterpret_cast<const __nv_bfloat162*>(features + std::size_t(i) * hidden);
+  using Pair = std::conditional_t<std::is_same_v<T, float>, float2, __nv_bfloat162>;
+  const auto* src = reinterpret_cast<const Pair*>(features + std::size_t(i) * hidden);
   for (int c = threadIdx.x; c < hidden / 2; c += blockDim.x) {
-    const float2 b = __bfloat1622float2(src[c]);
+    float2 b;
+    if constexpr (std::is_same_v<T, float>) b = src[c];
+    else b = __bfloat1622float2(src[c]);
     if constexpr (Op == Scatter::copy) {
       dst[c] = b;
     } else {
@@ -167,15 +170,21 @@ __global__ void widen_kernel(const __nv_bfloat16* src, float* dst, std::size_t v
 
 }
 
-void scatter(Scatter op, float* h, const __nv_bfloat16* features, const std::int32_t* rows, int count, int hidden,
+template<class T>
+void scatter(Scatter op, float* h, const T* features, const std::int32_t* rows, int count, int hidden,
              cudaStream_t stream) {
   if (count == 0) return;
+  if (count < 0 || !h || !features || !rows || hidden <= 0 || hidden % 2)
+    throw std::invalid_argument("text encoder: invalid scatter");
   if (op == Scatter::copy)
     scatter_rows<Scatter::copy><<<count, k_block_threads, 0, stream>>>(h, features, rows, hidden);
   else
     scatter_rows<Scatter::add><<<count, k_block_threads, 0, stream>>>(h, features, rows, hidden);
   CUDA_CHECK(cudaGetLastError());
 }
+
+template void scatter(Scatter, float*, const float*, const std::int32_t*, int, int, cudaStream_t);
+template void scatter(Scatter, float*, const __nv_bfloat16*, const std::int32_t*, int, int, cudaStream_t);
 
 namespace vision_ops {
 
