@@ -1,3 +1,5 @@
+#include "models/qwen3vl/vision.h"
+#include "models/qwen3vl/sequence.h"
 #include "models/qwen3vl/qwen3vl.h"
 
 #include "core/arena.h"
@@ -137,179 +139,60 @@ Nvfp4Mode detect_nvfp4_mode() noexcept {
   return gpu::has_fp4_device(dev) ? Nvfp4Mode::native : Nvfp4Mode::bf16_dequant;
 }
 
-constexpr std::size_t k_align = 256;
 constexpr std::size_t k_cublas_workspace = std::size_t(4) << 20;
 constexpr std::size_t k_tight_vram_bytes = std::size_t(12) << 30;
 
 std::size_t row_bytes_of(const Config& cfg) noexcept { return std::size_t(cfg.hidden) * sizeof(__nv_bfloat16); }
 
-std::size_t rgb_bytes(const Picture& p) { return std::size_t(p.h) * p.w * 3; }
-
-bool same_picture(const Picture& a, const Picture& b) { return a.rgb == b.rgb && a.h == b.h && a.w == b.w; }
-
-std::size_t max_rgb_stage(std::span<const Span> spans) {
-  std::size_t peak = 0;
-  for (const Span& s : spans) {
-    const std::size_t bytes =
-        round_up(rgb_bytes(s.first), k_align) +
-        (same_picture(s.first, s.second) ? 0 : round_up(rgb_bytes(s.second), k_align));
-    peak = std::max(peak, bytes);
-  }
-  return peak;
-}
-
-struct SpanChunk {
-  std::size_t span_begin = 0, span_count = 0;
-  int patch_begin = 0, patches = 0;
-  int merged_begin = 0;
-  std::size_t seg_offset = 0;
-};
-
-std::vector<SpanChunk> partition_spans(std::span<const Span> spans, int max_chunk_patches, int spatial_merge) {
-  std::vector<SpanChunk> chunks;
-  std::size_t seg_off = 0;
-  int patch_off = 0;
-  std::size_t i = 0;
-  const int m2 = spatial_merge * spatial_merge;
-  while (i < spans.size()) {
-    SpanChunk c;
-    c.span_begin = i;
-    c.patch_begin = patch_off;
-    c.merged_begin = patch_off / m2;
-    c.seg_offset = seg_off;
-    while (i < spans.size()) {
-      const int p = spans[i].grid.h * spans[i].grid.w;
-      if (c.span_count > 0 && max_chunk_patches > 0 && c.patches + p > max_chunk_patches) break;
-      c.patches += p;
-      ++c.span_count;
-      ++i;
-    }
-    patch_off += c.patches;
-    seg_off += c.span_count + 1;
-    chunks.push_back(c);
-  }
-  return chunks;
-}
-
-struct VisionScratch {
-  nn::Tensor<float> x{};
-  nn::Tensor<float> w_fp32{};
-  nn::Tensor<float> b_fp32{};
+struct Tf32 {
+  using Output = __nv_bfloat16;
+  nn::Tensor<float> w_fp32{}, b_fp32{};
   nn::Workspace ws{};
-  nn::Tensor<float2> rope{};
-  nn::Tensor<std::int32_t> segs{};
-  nn::Tensor<int2> grids{};
-  nn::Workspace rgb{};
-  int work_patches = 0;
-};
 
-VisionScratch alloc_vision_scratch(nn::Ctx& c, const Config& cfg, std::span<const Span> spans,
-                                   std::span<const SpanChunk> chunks) {
-  VisionScratch vs;
-  int total_patches = 0;
-  for (const SpanChunk& ch : chunks) {
-    total_patches += ch.patches;
-    vs.work_patches = std::max(vs.work_patches, ch.patches);
+  void reserve(nn::Ctx& c, const Config& cfg) {
+    const int max_w_rows = std::max({cfg.hidden, cfg.merged_cols(), cfg.vision_ffn, 3 * cfg.vision_hidden});
+    const int max_w_cols = std::max({cfg.merged_cols(), cfg.vision_ffn, cfg.vision_hidden, cfg.patch_cols()});
+    w_fp32 = c.alloc<float>(max_w_rows, max_w_cols);
+    b_fp32 = c.alloc<float>(1, max_w_rows);
+    ws = c.alloc_ws(k_cublas_workspace);
   }
-  const int max_w_rows = std::max({cfg.hidden, cfg.merged_cols(), cfg.vision_ffn, 3 * cfg.vision_hidden});
-  const int max_w_cols = std::max({cfg.merged_cols(), cfg.vision_ffn, cfg.vision_hidden, cfg.patch_cols()});
-  vs.x = c.alloc<float>(total_patches, cfg.vision_hidden);
-  vs.w_fp32 = c.alloc<float>(max_w_rows, max_w_cols);
-  vs.b_fp32 = c.alloc<float>(1, max_w_rows);
-  vs.ws = c.alloc_ws(k_cublas_workspace);
-  vs.rope = c.alloc<float2>(vs.work_patches, cfg.vision_head_dim / 2);
-  vs.segs = c.alloc<std::int32_t>(1, int(spans.size() + chunks.size()));
-  vs.grids = c.alloc<int2>(1, int(spans.size()));
-  vs.rgb = c.alloc_ws(max_rgb_stage(spans));
-  return vs;
-}
 
-void tf32_linear_into(nn::Ctx& c, nn::Tensor<const float> x, const linear::Weight& w, nn::Tensor<float> y,
-                      const VisionScratch& vs) {
-  if (x.empty() || c.is_measuring()) return;
-  const int n = w.rows, k = w.cols;
-  vision_ops::widen_bf16(static_cast<const __nv_bfloat16*>(w.codes), vs.w_fp32.data, std::size_t(n) * k, c.stream);
-  if (w.bias) vision_ops::widen_bf16(w.bias, vs.b_fp32.data, std::size_t(n), c.stream);
-  nn::dense_gemm(c, {.w = vs.w_fp32.data,
-                     .x = x.data,
-                     .y = y.data,
-                     .bias = w.bias ? vs.b_fp32.data : nullptr,
-                     .m = x.rows,
-                     .n = n,
-                     .k = k,
-                     .ab_type = CUDA_R_32F,
-                     .cd_type = CUDA_R_32F,
-                     .compute = CUBLAS_COMPUTE_32F_FAST_TF32,
-                     .workspace = vs.ws.data,
-                     .workspace_bytes = vs.ws.bytes});
-}
+  void linear_into(nn::Ctx& c, nn::Tensor<const float> x, const linear::Weight& w, nn::Tensor<float> y) {
+    if (x.empty() || c.is_measuring()) return;
+    const int n = w.rows, k = w.cols;
+    vision_ops::widen_bf16(static_cast<const __nv_bfloat16*>(w.codes), w_fp32.data, std::size_t(n) * k, c.stream);
+    if (w.bias) vision_ops::widen_bf16(w.bias, b_fp32.data, std::size_t(n), c.stream);
+    nn::dense_gemm(c, {.w = w_fp32.data,
+                       .x = x.data,
+                       .y = y.data,
+                       .bias = w.bias ? b_fp32.data : nullptr,
+                       .m = x.rows,
+                       .n = n,
+                       .k = k,
+                       .ab_type = CUDA_R_32F,
+                       .cd_type = CUDA_R_32F,
+                       .compute = CUBLAS_COMPUTE_32F_FAST_TF32,
+                       .workspace = ws.data,
+                       .workspace_bytes = ws.bytes});
+  }
 
-nn::Tensor<float> tf32_linear(nn::Ctx& c, nn::Tensor<const float> x, const linear::Weight& w, const VisionScratch& vs) {
-  auto y = c.alloc<float>(x.rows, w.rows);
-  tf32_linear_into(c, x, w, y, vs);
-  return y;
-}
-
-void run_vision_block(nn::Ctx& c, const Config& cfg, const VisionBlock& blk, nn::Tensor<float> x, const float2* rope,
-                      const std::int32_t* segs, int span_count, const VisionScratch& vs) {
-  const int vh = cfg.vision_hidden;
-  {
+  void attention(nn::Ctx& c, const Config& cfg, nn::Tensor<float> qkv, nn::Tensor<float> attended,
+                 const float2* rope, const std::int32_t* segs, int span_count) {
     auto sc = c.scope();
-    auto qkv_bf16 = c.alloc<__nv_bfloat16>(x.rows, 3 * vh);
-    auto attn_bf16 = c.alloc<__nv_bfloat16>(x.rows, vh);
-    {
-      auto qkv_sc = c.scope();
-      auto normed = nn::LayerNorm<float, __nv_bfloat16>{blk.norm1_w, blk.norm1_b, k_vision_eps}(c, x);
-      auto qkv_f32 = tf32_linear(c, normed, blk.qkv, vs);
-      if (!c.is_measuring()) to_bf16(qkv_f32.data, qkv_bf16.data, qkv_f32.numel(), c.stream);
-    }
+    auto qkv_bf16 = c.alloc<__nv_bfloat16>(qkv.rows, qkv.cols);
+    auto attn_bf16 = c.alloc<__nv_bfloat16>(attended.rows, attended.cols);
+    if (!c.is_measuring()) to_bf16(qkv.data, qkv_bf16.data, qkv.numel(), c.stream);
     nn::attend(c, nn::packed_qkv(qkv_bf16, attn_bf16, cfg.vision_heads, cfg.vision_heads, cfg.vision_head_dim, rope,
                                  cfg.vision_head_dim / 2)
                       .full()
                       .with_segments(segs, span_count));
-    {
-      auto proj_sc = c.scope();
-      auto attn_f32 = c.alloc<float>(x.rows, vh);
-      if (!c.is_measuring()) vision_ops::widen_bf16(attn_bf16.data, attn_f32.data, attn_bf16.numel(), c.stream);
-      auto proj = tf32_linear(c, attn_f32, blk.proj, vs);
-      if (!c.is_measuring()) vision_ops::add_residual(x.data, proj.data, x.numel(), c.stream);
-    }
+    if (!c.is_measuring()) vision_ops::widen_bf16(attn_bf16.data, attended.data, attended.numel(), c.stream);
   }
-  {
-    auto sc = c.scope();
-    auto normed = nn::LayerNorm<float, __nv_bfloat16>{blk.norm2_w, blk.norm2_b, k_vision_eps}(c, x);
-    auto h = tf32_linear(c, normed, blk.fc1, vs);
-    if (!c.is_measuring()) norm::gelu_tanh(h.data, h.numel(), c.stream);
-    tf32_linear_into(c, h, blk.fc2, normed, vs);
-    if (!c.is_measuring()) vision_ops::add_residual(x.data, normed.data, x.numel(), c.stream);
-  }
-}
 
-void run_merger(nn::Ctx& c, const Config& cfg, const Merger& m, nn::Tensor<const float> x, int norm_width,
-                __nv_bfloat16* out, const VisionScratch& vs) {
-  auto sc = c.scope();
-  const int m2 = cfg.spatial_merge * cfg.spatial_merge;
-  const int mcols = cfg.merged_cols();
-  const int merged_rows = x.rows / m2;
-  const int norm_rows = (norm_width == mcols) ? merged_rows : x.rows;
-  auto normed = nn::LayerNorm<float, __nv_bfloat16>{m.norm_w, m.norm_b, k_vision_eps}(
-      c, x.view_as<const float>(norm_rows, norm_width));
-  auto h = tf32_linear(c, nn::Tensor<const float>(normed).view_as<const float>(merged_rows, mcols), m.fc1, vs);
-  if (!c.is_measuring()) norm::gelu_exact(h.data, h.numel(), c.stream);
-  auto y = tf32_linear(c, h, m.fc2, vs);
-  if (!c.is_measuring()) to_bf16(y.data, out, y.numel(), c.stream);
-}
-
-void embed_vision_patches(nn::Ctx& c, const Config& cfg, const Vision& v, nn::Tensor<const float> patches,
-                          nn::Tensor<float> x, const std::int32_t* segs, const int2* grids, int span_count,
-                          const VisionScratch& vs) {
-  auto sc = c.scope();
-  auto patch_out = tf32_linear(c, patches, v.patch, vs);
-  if (!c.is_measuring()) {
-    vision_ops::add_pos_embed(patch_out.data, v.pos, segs, grids, span_count, x.rows, cfg.vision_hidden, cfg.pos_grid,
-                              cfg.spatial_merge, x.data, c.stream);
+  void store(nn::Tensor<float> y, Output* out, cudaStream_t stream) {
+    to_bf16(y.data, out, y.numel(), stream);
   }
-}
+};
 
 void attend_lm(nn::Ctx& c, int kv_slot_index, int real_index, const Config& cfg, const __nv_bfloat16* q_norm,
                const __nv_bfloat16* k_norm, const Rows& r, nn::Tensor<__nv_bfloat16> qkv,
@@ -601,32 +484,6 @@ std::size_t measure_pass_workspace(const Config& cfg, int rows, int vision_rows,
   return std::max(phase0, phase2);
 }
 
-struct Stack {
-  int prefix_rows = 0, rows = 0;
-  std::vector<Span> spans;
-  std::vector<std::int32_t> segments;
-  std::vector<std::int32_t> text, vision;
-  std::vector<__nv_bfloat16> embeds;
-  std::vector<float2> rope;
-  bool capture_saliency = false;
-  int capture_prompt_begin = 0, capture_clip_rows = 0;
-};
-
-template <class OnVision, class OnText>
-void walk_tokens(const Tokens& t, std::span<const std::uint8_t> vision_keep, OnVision&& on_vision, OnText&& on_text) {
-  if (!vision_keep.empty() && vision_keep.size() != t.vision.size())
-    throw std::runtime_error("text encoder: vision_keep size " + std::to_string(vision_keep.size()) +
-                             " != vision tokens " + std::to_string(t.vision.size()));
-  for (std::size_t r = 0, v = 0; r < t.ids.size(); ++r) {
-    if (v < t.vision.size() && t.vision[v] == int(r)) {
-      on_vision(r, vision_keep.empty() || vision_keep[v] != 0);
-      ++v;
-    } else {
-      on_text(r);
-    }
-  }
-}
-
 class EmbedReader {
  public:
   explicit EmbedReader(const Encoder& e) : meta_(e.embed), hidden_(e.cfg.hidden) {
@@ -670,47 +527,6 @@ class EmbedReader {
   std::ifstream stream_;
   std::vector<std::int8_t> i8_buf_;
 };
-
-void append_token_rows(Stack& s, const Tokens& t, const Config& cfg, EmbedReader& embeds,
-                       std::span<const std::uint8_t> vision_keep) {
-  const int base = s.rows;
-  const auto table = rope(t, cfg);
-  const std::size_t pairs = std::size_t(cfg.head_dim / 2);
-  int kept = 0;
-  walk_tokens(
-      t, vision_keep,
-      [&](std::size_t r, bool keep) {
-        if (!keep) {
-          s.vision.push_back(-1);
-          return;
-        }
-        s.vision.push_back(base + kept++);
-        s.rope.insert(s.rope.end(), table.begin() + r * pairs, table.begin() + (r + 1) * pairs);
-      },
-      [&](std::size_t r) {
-        s.text.push_back(base + kept++);
-        embeds.append_row(t.ids[r], s.embeds);
-        s.rope.insert(s.rope.end(), table.begin() + r * pairs, table.begin() + (r + 1) * pairs);
-      });
-  s.rows += kept;
-}
-
-void append_sheet_rows(Stack& s, const Tokens& t, const Config& cfg, std::span<const Picture> sheets,
-                       EmbedReader& embeds, std::span<const std::uint8_t> vision_keep) {
-  append_token_rows(s, t, cfg, embeds, vision_keep);
-  for (std::size_t g = 0; g < t.grids.size(); ++g) s.spans.push_back({sheets[g], sheets[g], t.grids[g]});
-}
-
-void append_clip_rows(Stack& s, const Tokens& t, const Config& cfg, const Clip& clip, EmbedReader& embeds,
-                      std::span<const std::uint8_t> vision_keep) {
-  append_token_rows(s, t, cfg, embeds, vision_keep);
-  std::size_t g = 0;
-  for (const Video& video : clip.videos) {
-    const std::size_t n = video.frames.size();
-    for (std::size_t i = 0; i < n; i += 2, ++g)
-      s.spans.push_back({video.frames[i], video.frames[std::min(i + 1, n - 1)], t.grids[g]});
-  }
-}
 
 void append_vkeep_slice(std::vector<std::uint8_t>& out, std::span<const std::uint8_t> keep, std::size_t expected,
                         const char* kind) {
@@ -1126,7 +942,7 @@ void run_lm_layers(const Encoder& e, Arena& arena, const Layout& l, const Stack&
                   .clips = int(s.segments.size()) - 1,
                   .rope = upload(s.rope, at(Layout::rope), stream)};
 
-  const auto exec_layer = [&](int layer, const std::byte* slot) {
+  const auto forward = [&](int layer, const std::byte* slot) {
     nn::Ctx ctx = nn::Ctx::over(lm_base, lm_bytes, stream);
     const WeightPrecision prec = e.host.precision;
     if (prec == WeightPrecision::bf16) {
@@ -1151,16 +967,18 @@ void run_lm_layers(const Encoder& e, Arena& arena, const Layout& l, const Stack&
       forward_lm_layer_int8(ctx, layer, cfg, layer_at(slot, cfg), rows, h_ptr, kv_ptr, cap, plan.attn_chunk,
                             plan.mlp_chunk_rows, plan.is_single_kv_slot, obs);
     }
-    if (layer < cfg.deepstack_count && !s.vision.empty()) {
-      __nv_bfloat16* ds_ptr = vout.deepstack[std::size_t(layer)];
-      if (plan.offload_ds12 && layer > 0) {
-        const auto& src = (layer == 1) ? ds1_host : ds2_host;
+  };
+  const auto exec_layer = [&](int layer, const std::byte* slot) {
+    run_layer(layer, cfg, h_ptr, vision, int(s.vision.size()), stream, [&] { forward(layer, slot); }, [&](int tap) {
+      auto* ds_ptr = vout.deepstack[std::size_t(tap)];
+      if (plan.offload_ds12 && tap > 0) {
+        const auto& src = (tap == 1) ? ds1_host : ds2_host;
         CUDA_CHECK(cudaMemcpyAsync(vout.deepstack[0], src.data(), src.size() * sizeof(__nv_bfloat16),
                                    cudaMemcpyHostToDevice, stream));
         ds_ptr = vout.deepstack[0];
       }
-      scatter(Scatter::add, h_ptr, ds_ptr, vision, int(s.vision.size()), cfg.hidden, stream);
-    }
+      return ds_ptr;
+    });
   };
 
   if (pinned_ring) {
@@ -1324,11 +1142,7 @@ PassOut run_pass(const Encoder& e, Arena& arena, const Stack& s, int cached_rows
   }
 
   auto* const h_ptr = reinterpret_cast<float*>(at(Layout::h));
-  scatter(Scatter::copy, h_ptr, upload(s.embeds, at(Layout::embeds), stream), text, int(s.text.size()), cfg.hidden,
-          stream);
-  if (!s.vision.empty())
-    scatter(Scatter::copy, h_ptr, vout.merged, vision, int(s.vision.size()), cfg.hidden, stream);
-
+  embed_rows(s, cfg, h_ptr, upload(s.embeds, at(Layout::embeds), stream), text, vision, vout, stream);
   run_lm_layers(e, arena, l, s, cached_rows, plan, vout, segments, vision, s.capture_saliency ? &cap : nullptr,
                 ds1_host, ds2_host, pinned_ring, lm_piece_offset, stream);
   return readback_pass_outputs(e, arena, l, s, cached_rows, cap, prefix_kv, need_kv, apply_final_norm, stream);
@@ -1359,141 +1173,16 @@ std::size_t clips_per_pass(const Encoder& e, int prefix_rows, int clip_rows, std
 }
 
 std::size_t vision_bytes_budgeted(std::span<const Span> spans, int max_chunk_patches, const Config& cfg) {
-  if (spans.empty() || !cfg.has_vision()) return 0;
-  const std::vector<SpanChunk> chunks = partition_spans(spans, max_chunk_patches, cfg.spatial_merge);
-  nn::Ctx c = nn::Ctx::measure();
-  const VisionScratch vs = alloc_vision_scratch(c, cfg, spans, chunks);
-  const nn::Tensor<float> x_chunk = vs.x.slice(0, vs.work_patches);
-
-  Vision v{};
-  v.patch = {.rows = cfg.vision_hidden, .cols = cfg.patch_cols()};
-  v.blocks.resize(1);
-  v.blocks[0].qkv = {.rows = 3 * cfg.vision_hidden, .cols = cfg.vision_hidden};
-  v.blocks[0].proj = {.rows = cfg.vision_hidden, .cols = cfg.vision_hidden};
-  v.blocks[0].fc1 = {.rows = cfg.vision_ffn, .cols = cfg.vision_hidden};
-  v.blocks[0].fc2 = {.rows = cfg.vision_hidden, .cols = cfg.vision_ffn};
-  v.deepstack[0].fc1 = {.rows = cfg.merged_cols(), .cols = cfg.merged_cols()};
-  v.deepstack[0].fc2 = {.rows = cfg.hidden, .cols = cfg.merged_cols()};
-  v.merger.fc1 = {.rows = cfg.merged_cols(), .cols = cfg.merged_cols()};
-  v.merger.fc2 = {.rows = cfg.hidden, .cols = cfg.merged_cols()};
-
-  {
-    auto patch_sc = c.scope();
-    auto patches_buf = c.alloc<float>(vs.work_patches, cfg.patch_cols());
-    embed_vision_patches(c, cfg, v, patches_buf, x_chunk, nullptr, nullptr, 0, vs);
-  }
-  run_vision_block(c, cfg, v.blocks[0], x_chunk, nullptr, nullptr, 0, vs);
-  if (cfg.deepstack_count > 0) run_merger(c, cfg, v.deepstack[0], x_chunk, cfg.merged_cols(), nullptr, vs);
-  run_merger(c, cfg, v.merger, x_chunk, cfg.vision_hidden, nullptr, vs);
-  return c.total_bytes();
-}
-
-std::size_t vision_bytes(std::span<const Span> spans, const Config& cfg) { return vision_bytes_budgeted(spans, 0, cfg); }
-
-void patchify(std::span<const Span> spans, const Config& cfg, void* rgb_scratch, float* out, cudaStream_t stream) {
-  auto* stage = static_cast<std::uint8_t*>(rgb_scratch);
-  const int pcols = cfg.patch_cols();
-  int offset = 0;
-  for (const Span& s : spans) {
-    const std::size_t bytes0 = rgb_bytes(s.first);
-    CUDA_CHECK(cudaMemcpyAsync(stage, s.first.rgb, bytes0, cudaMemcpyHostToDevice, stream));
-    const std::uint8_t* rgb1 = stage;
-    if (!same_picture(s.first, s.second)) {
-      std::uint8_t* stage1 = stage + round_up(bytes0, k_align);
-      CUDA_CHECK(cudaMemcpyAsync(stage1, s.second.rgb, rgb_bytes(s.second), cudaMemcpyHostToDevice, stream));
-      rgb1 = stage1;
-    }
-    vision_ops::patchify_span(stage, s.first.h, s.first.w, rgb1, s.second.h, s.second.w, s.grid.h, s.grid.w,
-                              cfg.patch_size, cfg.temporal_patch, cfg.spatial_merge,
-                              out + std::size_t(offset) * pcols, stream);
-    offset += s.grid.h * s.grid.w;
-  }
+  return vision::measure<Tf32>(spans, max_chunk_patches, cfg);
 }
 
 void run_vision_pieces(Ring& ring, const Config& cfg, int v_pieces, std::span<const Span> spans, void* scratch,
                        const VisionOut& out, int max_chunk_patches, cudaStream_t stream) {
-  const std::vector<VisionStage> schedule = vision_schedule(cfg, v_pieces);
-  if (spans.empty()) {
-    for (int p = 0; p < v_pieces; ++p) {
-      auto guard = ring.lease(p);
-      guard.release();
-    }
-    return;
-  }
-
-  const std::vector<SpanChunk> chunks = partition_spans(spans, max_chunk_patches, cfg.spatial_merge);
-  nn::Ctx c = nn::Ctx::over(scratch, vision_bytes_budgeted(spans, max_chunk_patches, cfg), stream);
-  const VisionScratch vs = alloc_vision_scratch(c, cfg, spans, chunks);
-
-  std::vector<std::int32_t> all_segs;
-  all_segs.reserve(spans.size() + chunks.size());
-  std::vector<int2> all_grids(spans.size());
-  for (const SpanChunk& ch : chunks) {
-    std::int32_t off = 0;
-    all_segs.push_back(0);
-    for (std::size_t j = 0; j < ch.span_count; ++j) {
-      const Span& s = spans[ch.span_begin + j];
-      off += s.grid.h * s.grid.w;
-      all_segs.push_back(off);
-      all_grids[ch.span_begin + j] = make_int2(s.grid.h, s.grid.w);
-    }
-  }
-  CUDA_CHECK(cudaMemcpyAsync(vs.segs.data, all_segs.data(), all_segs.size() * sizeof(std::int32_t),
-                             cudaMemcpyHostToDevice, stream));
-  CUDA_CHECK(cudaMemcpyAsync(vs.grids.data, all_grids.data(), all_grids.size() * sizeof(int2),
-                             cudaMemcpyHostToDevice, stream));
-
-  const bool single_chunk = chunks.size() == 1;
-  auto single_patch_sc = c.scope();
-  auto single_patches = single_chunk ? c.alloc<float>(vs.work_patches, cfg.patch_cols()) : nn::Tensor<float>{};
-  if (single_chunk) {
-    patchify(spans, cfg, vs.rgb.data, single_patches.data, stream);
-    vision_ops::build_rope(vs.segs.data, vs.grids.data, int(spans.size()), vs.work_patches, cfg.vision_head_dim,
-                           cfg.spatial_merge, vs.rope.data, stream);
-  }
-
-  std::vector<const std::byte*> slot_ptrs(static_cast<std::size_t>(v_pieces));
-  for (int p = 0; p < v_pieces; ++p) slot_ptrs[std::size_t(p)] = ring.slot(p);
-  const Vision v = vision_at(slot_ptrs, cfg);
-
-  for (int piece = 0; piece < int(schedule.size()); ++piece) {
-    const VisionStage& st = schedule[std::size_t(piece)];
-    auto guard = ring.lease(piece);
-    for (const SpanChunk& ch : chunks) {
-      const auto x_chunk = vs.x.slice(ch.patch_begin, ch.patches);
-      const std::int32_t* segs_c = vs.segs.data + ch.seg_offset;
-      const int2* grids_c = vs.grids.data + ch.span_begin;
-      if (!single_chunk) {
-        vision_ops::build_rope(segs_c, grids_c, int(ch.span_count), ch.patches, cfg.vision_head_dim, cfg.spatial_merge,
-                               vs.rope.data, stream);
-      }
-      if (piece == 0) {
-        if (single_chunk) {
-          embed_vision_patches(c, cfg, v, single_patches, x_chunk, segs_c, grids_c, int(ch.span_count), vs);
-          single_patch_sc.rewind();
-        } else {
-          auto patch_sc = c.scope();
-          auto patches_buf = c.alloc<float>(ch.patches, cfg.patch_cols());
-          patchify(spans.subspan(ch.span_begin, ch.span_count), cfg, vs.rgb.data, patches_buf.data, stream);
-          embed_vision_patches(c, cfg, v, patches_buf, x_chunk, segs_c, grids_c, int(ch.span_count), vs);
-        }
-      }
-      for (int i = st.pre_begin; i < st.pre_end; ++i)
-        run_vision_block(c, cfg, v.blocks[std::size_t(i)], x_chunk, vs.rope.data, segs_c, int(ch.span_count), vs);
-      if (st.ds_tap >= 0 && st.ds_tap < cfg.deepstack_count) {
-        run_merger(c, cfg, v.deepstack[std::size_t(st.ds_tap)], x_chunk, cfg.merged_cols(),
-                   out.deepstack[std::size_t(st.ds_tap)] + std::size_t(ch.merged_begin) * cfg.hidden, vs);
-      }
-      for (int i = st.post_begin; i < st.post_end; ++i)
-        run_vision_block(c, cfg, v.blocks[std::size_t(i)], x_chunk, vs.rope.data, segs_c, int(ch.span_count), vs);
-      if (st.emit_final) {
-        run_merger(c, cfg, v.merger, x_chunk, cfg.vision_hidden,
-                   out.merged + std::size_t(ch.merged_begin) * cfg.hidden, vs);
-      }
-    }
-    guard.release();
-  }
+  Tf32 backend;
+  vision::run(ring, cfg, v_pieces, spans, scratch, out, max_chunk_patches, stream, backend);
 }
+
+std::size_t vision_bytes(std::span<const Span> spans, const Config& cfg) { return vision_bytes_budgeted(spans, 0, cfg); }
 
 void run_vision(Ring& ring, const Config& cfg, std::span<const Span> spans, void* scratch, const VisionOut& out,
                 cudaStream_t stream) {

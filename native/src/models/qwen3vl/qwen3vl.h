@@ -404,10 +404,13 @@ struct Span {
   Grid grid;
 };
 
-struct VisionOut {
-  __nv_bfloat16* merged = nullptr;
-  std::array<__nv_bfloat16*, 4> deepstack = {};
+template<class T>
+struct VisionFeatures {
+  T* merged = nullptr;
+  std::array<T*, 4> deepstack = {};
 };
+
+using VisionOut = VisionFeatures<__nv_bfloat16>;
 
 std::size_t vision_bytes(std::span<const Span> spans, const Config& cfg = Config::qwen3vl_32b());
 std::size_t vision_bytes_budgeted(std::span<const Span> spans, int max_chunk_patches,

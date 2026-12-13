@@ -1,3 +1,4 @@
+#include "models/qwen3vl/weight_layout.h"
 #include "models/qwen3vl/qwen3vl.h"
 
 #include "core/arena.h"
@@ -57,17 +58,16 @@ constexpr std::size_t k_cache_free_headroom_bytes = std::size_t(4) << 30;
 constexpr std::array<std::string_view, 1> k_empty_root = {""};
 
 using detail::release_checkpoint_pages;
+using detail::Job;
+using detail::Placer;
+using detail::bf16s;
+using detail::walk_vision;
+using detail::is_32b_vision_layout;
 
 
 std::string_view lm_root_of(KeyPrefix prefix) noexcept {
   return prefix == KeyPrefix::model_language_model ? "model.language_model." : "model.";
 }
-
-struct Job {
-  std::byte* to;
-  const std::byte* from;
-  std::size_t bytes;
-};
 
 struct W4Job {
   const std::int8_t* src;
@@ -184,81 +184,9 @@ bool should_pin_host(std::size_t extra_ram_bytes, std::size_t extra_pin_bytes) n
   return os::plan_host_tier(extra_ram_bytes, extra_pin_bytes, vram::probe_host_budget()) == os::HostTier::host_pinned;
 }
 
-class Placer {
- public:
-  Placer(std::vector<std::byte*> bases, const Safetensors* checkpoint = nullptr)
-      : bases_(std::move(bases)), ends_(bases_.size(), 0), checkpoint_(checkpoint), copies_(bases_.size()) {}
-
-  std::byte* operator()(int slot, const std::string& name, std::size_t bytes, Dtype dtype,
-                        std::initializer_list<std::int64_t> shape) {
-    return place_at(slot, round_up(ends_[slot], k_align), name, bytes, dtype, shape);
-  }
-
-  std::byte* append(int slot, const std::string& name, std::size_t bytes, Dtype dtype,
-                    std::initializer_list<std::int64_t> shape) {
-    return place_at(slot, ends_[slot], name, bytes, dtype, shape);
-  }
-
-  std::byte* reserve(int slot, std::size_t bytes) {
-    const std::size_t at = round_up(ends_[slot], k_align);
-    ends_[slot] = at + bytes;
-    return bases_[slot] ? bases_[slot] + at : nullptr;
-  }
-
-  std::byte* reserve_cont(int slot, std::size_t bytes) {
-    const std::size_t at = ends_[slot];
-    ends_[slot] = at + bytes;
-    return bases_[slot] ? bases_[slot] + at : nullptr;
-  }
-
-  const Safetensors* checkpoint() const { return checkpoint_; }
-  std::size_t end(int slot) const { return ends_[slot]; }
-  const std::vector<Job>& jobs() const { return jobs_; }
-  std::vector<std::vector<Copy>> take_copies() { return std::move(copies_); }
-
- private:
-  std::byte* place_at(int slot, std::size_t at, const std::string& name, std::size_t bytes, Dtype dtype,
-                      std::initializer_list<std::int64_t> shape) {
-    ends_[slot] = at + bytes;
-    std::byte* to = bases_[slot] ? bases_[slot] + at : nullptr;
-    if (checkpoint_) {
-      const TensorView& tensor = expect_tensor(*checkpoint_, name, dtype, shape);
-      if (to) {
-        jobs_.push_back({to, tensor.data, bytes});
-      } else {
-        auto& list = copies_[slot];
-        if (!list.empty() && list.back().host + list.back().bytes == tensor.data &&
-            list.back().offset + list.back().bytes == at)
-          list.back().bytes += bytes;
-        else
-          list.push_back({tensor.data, at, bytes});
-      }
-    }
-    return to;
-  }
-
-  std::vector<std::byte*> bases_;
-  std::vector<std::size_t> ends_;
-  const Safetensors* checkpoint_;
-  std::vector<Job> jobs_;
-  std::vector<std::vector<Copy>> copies_;
-};
-
-const __nv_bfloat16* bf16s(Placer& at, int slot, const std::string& name, std::size_t count) {
-  return reinterpret_cast<const __nv_bfloat16*>(
-      at(slot, name, count * sizeof(__nv_bfloat16), Dtype::bf16, {std::int64_t(count)}));
-}
-
 const __nv_bfloat16* bf16s_append(Placer& at, int slot, const std::string& name, std::size_t count) {
   return reinterpret_cast<const __nv_bfloat16*>(
       at.append(slot, name, count * sizeof(__nv_bfloat16), Dtype::bf16, {std::int64_t(count)}));
-}
-
-linear::Weight bf16_linear(Placer& at, int slot, const std::string& name, int rows, int cols) {
-  linear::Weight w{.rows = rows, .cols = cols};
-  w.codes = at(slot, name + ".weight", std::size_t(rows) * cols * sizeof(__nv_bfloat16), Dtype::bf16, {rows, cols});
-  w.bias = bf16s(at, slot, name + ".bias", std::size_t(rows));
-  return w;
 }
 
 template <class LayerT>
@@ -526,58 +454,6 @@ W4A8ShapeInfo inspect_w4a8_shapes(const Safetensors& ckpt, const Config& cfg) {
   }
   const bool has_smooth = ckpt.has(base + ".smooth_scale");
   return {grp, rank, has_smooth};
-}
-
-Merger walk_merger(Placer& at, int slot, const std::string& p, const Config& cfg, int norm_width) {
-  const int mcols = cfg.merged_cols();
-  return {bf16_linear(at, slot, p + "linear_fc1", mcols, mcols),
-          bf16_linear(at, slot, p + "linear_fc2", cfg.hidden, mcols),
-          bf16s(at, slot, p + "norm.weight", std::size_t(norm_width)),
-          bf16s(at, slot, p + "norm.bias", std::size_t(norm_width))};
-}
-
-Vision walk_vision(Placer& at, const Config& cfg, int v_pieces) {
-  Vision v;
-  if (v_pieces <= 0 || !cfg.has_vision()) return v;
-  const std::string vis(cfg.visual_root());
-  const std::vector<VisionStage> sched = vision_schedule(cfg, v_pieces);
-  const int vh = cfg.vision_hidden;
-  const int pcols = cfg.patch_cols();
-  const int mcols = cfg.merged_cols();
-
-  v.patch = {.rows = vh, .cols = pcols};
-  v.patch.codes = at(0, vis + "patch_embed.proj.weight", std::size_t(vh) * pcols * sizeof(__nv_bfloat16), Dtype::bf16,
-                     {vh, 3, cfg.temporal_patch, cfg.patch_size, cfg.patch_size});
-  v.patch.bias = bf16s(at, 0, vis + "patch_embed.proj.bias", std::size_t(vh));
-  v.pos = reinterpret_cast<const __nv_bfloat16*>(
-      at(0, vis + "pos_embed.weight", std::size_t(cfg.pos_grid) * cfg.pos_grid * vh * sizeof(__nv_bfloat16),
-         Dtype::bf16, {std::int64_t(cfg.pos_grid) * cfg.pos_grid, vh}));
-
-  v.blocks.resize(std::size_t(cfg.vision_blocks));
-  auto place_block = [&](int slot, int b) {
-    const std::string p = vis + "blocks." + std::to_string(b) + ".";
-    VisionBlock& block = v.blocks[std::size_t(b)];
-    block.qkv = bf16_linear(at, slot, p + "attn.qkv", 3 * vh, vh);
-    block.proj = bf16_linear(at, slot, p + "attn.proj", vh, vh);
-    block.fc1 = bf16_linear(at, slot, p + "mlp.linear_fc1", cfg.vision_ffn, vh);
-    block.fc2 = bf16_linear(at, slot, p + "mlp.linear_fc2", vh, cfg.vision_ffn);
-    block.norm1_w = bf16s(at, slot, p + "norm1.weight", std::size_t(vh));
-    block.norm1_b = bf16s(at, slot, p + "norm1.bias", std::size_t(vh));
-    block.norm2_w = bf16s(at, slot, p + "norm2.weight", std::size_t(vh));
-    block.norm2_b = bf16s(at, slot, p + "norm2.bias", std::size_t(vh));
-  };
-
-  for (int piece = 0; piece < int(sched.size()); ++piece) {
-    const VisionStage& st = sched[std::size_t(piece)];
-    for (int b = st.pre_begin; b < st.pre_end; ++b) place_block(piece, b);
-    if (st.ds_tap >= 0 && st.ds_tap < cfg.deepstack_count) {
-      v.deepstack[std::size_t(st.ds_tap)] =
-          walk_merger(at, piece, vis + "deepstack_merger_list." + std::to_string(st.ds_tap) + ".", cfg, mcols);
-    }
-    for (int b = st.post_begin; b < st.post_end; ++b) place_block(piece, b);
-    if (st.emit_final) v.merger = walk_merger(at, piece, vis + "merger.", cfg, vh);
-  }
-  return v;
 }
 
 void pack_w4_rows(const W4Job& job, int row_begin, int row_end) {
@@ -851,11 +727,6 @@ void load_final_norm(const Safetensors& ckpt, const Config& cfg, Host& host) {
   if (!ckpt.has(key)) return;
   host.final_norm.resize(std::size_t(cfg.hidden));
   read_into(ckpt, key, host.final_norm.data(), std::size_t(cfg.hidden));
-}
-
-bool is_32b_vision_layout(const Config& cfg) noexcept {
-  return cfg.vision_blocks == 27 && cfg.deepstack_count == 3 && cfg.deepstack_blocks[0] == 8 &&
-         cfg.deepstack_blocks[1] == 16 && cfg.deepstack_blocks[2] == 24;
 }
 
 int pick_vision_pieces(const Config& cfg, bool load_vision, bool prefer_w4) noexcept {
@@ -1359,37 +1230,6 @@ Host load_comfy_nvfp4(const Safetensors& checkpoint, const Config& cfg, WeightPr
 }
 
 
-std::vector<VisionStage> vision_schedule(const Config& cfg, int v_pieces) {
-  if (v_pieces <= 0 || !cfg.has_vision()) return {};
-  if (v_pieces == k_vision_pieces_w4 && is_32b_vision_layout(cfg)) {
-    return {
-        {0, 8, -1, 0, 0, false},
-        {8, 9, 0, 9, 13, false},
-        {13, 17, 1, 17, 18, false},
-        {18, 25, -1, 0, 0, false},
-        {25, 25, 2, 25, 27, true},
-    };
-  }
-  if (v_pieces == vision_pieces && cfg.deepstack_count == 3) {
-    return {
-        {0, cfg.deepstack_blocks[0] + 1, 0, 0, 0, false},
-        {cfg.deepstack_blocks[0] + 1, cfg.deepstack_blocks[1] + 1, 1, 0, 0, false},
-        {cfg.deepstack_blocks[1] + 1, cfg.deepstack_blocks[2] + 1, 2, cfg.deepstack_blocks[2] + 1, cfg.vision_blocks,
-         true},
-    };
-  }
-  if (v_pieces == vision_pieces && cfg.deepstack_count == 0) {
-    const int b1 = cfg.vision_blocks / 3;
-    const int b2 = (2 * cfg.vision_blocks) / 3;
-    return {
-        {0, b1, -1, 0, 0, false},
-        {b1, b2, -1, 0, 0, false},
-        {b2, cfg.vision_blocks, -1, 0, 0, true},
-    };
-  }
-  throw std::invalid_argument("vision_schedule: unsupported vision piece count " + std::to_string(v_pieces));
-}
-
 namespace detail {
 
 EmbedMeta read_embed_meta(const Safetensors& checkpoint) {
@@ -1595,19 +1435,6 @@ LayerNvfp4 layer_nvfp4_at(const std::byte* slot, int hadamard, bool scales_packe
                           const Config& cfg) {
   Placer view({const_cast<std::byte*>(slot)});
   return walk_layer_nvfp4(view, 0, "", cfg, hadamard, scales_packed, has_pre_scale);
-}
-
-Vision vision_at(std::span<const std::byte* const> slot_ptrs, const Config& cfg) {
-  const int n = int(slot_ptrs.size());
-  std::vector<std::byte*> bases(static_cast<std::size_t>(n));
-  for (int i = 0; i < n; ++i) bases[std::size_t(i)] = const_cast<std::byte*>(slot_ptrs[std::size_t(i)]);
-  Placer view(std::move(bases));
-  return walk_vision(view, cfg, n);
-}
-
-Vision vision_at(const std::byte* v0, const std::byte* v1, const std::byte* v2, const Config& cfg) {
-  const std::byte* const ptrs[3] = {v0, v1, v2};
-  return vision_at(ptrs, cfg);
 }
 
 Host load(const Safetensors& checkpoint, const Config& cfg, bool load_vision, bool allow_pin,

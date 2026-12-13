@@ -354,6 +354,8 @@ tela_apply_warnings(tela_h3_latent_upscaler)
 add_library(tela_qwen3vl STATIC
   src/models/qwen3vl/qwen3vl_config.cpp
   src/models/qwen3vl/qwen3vl.cpp
+  src/models/qwen3vl/vision_weights.cpp
+  src/models/qwen3vl/kernels/vision.cu
   src/models/qwen3vl/qwen3vl_weights.cpp
   src/models/qwen3vl/qwen3vl_tokens.cpp
   src/models/qwen3vl/kernels/qwen3vl_kernels.cu
