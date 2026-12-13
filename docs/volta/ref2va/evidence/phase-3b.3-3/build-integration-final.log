@@ -1,0 +1,7 @@
+[ 29%] Built target tela_core
+[ 54%] Built target tela_volta
+[ 67%] Built target tela_volta_nn
+[ 93%] Built target tela_volta_dit
+[ 96%] Building CXX object CMakeFiles/test_volta_integration.dir/tests/volta/integration.cpp.o
+[100%] Linking CXX executable test_volta_integration
+[100%] Built target test_volta_integration

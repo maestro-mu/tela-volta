@@ -1,0 +1,4 @@
+rows=30950 text=180 reference=60 video=30240 audio=470 max_times=3 scratch_bytes=7564058112 arena_bytes=732975884 weight_bytes=20207000320 weight_transfer_bytes=20206999648 refiner_ms=41.646 refiner_linear=0 refiner_attention=0 refiner_epilogue=0 refiner_warnings=0
+step=0 embed_ms=4.02451 blocks_ms=51014.8 attention_ms=31343.9 qkv_out_ms=7327.34 mlp_ms=12075.5 head_ms=9.63514 sampler_ms=1.18138 wall_ms=51029.6 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+reference_sha256=7cd4fcb5b3d2adeaf041d0d48dd06c00f344acb2f0d6af294e99ae3ab7598ba7
+volta_ref2va_request ok

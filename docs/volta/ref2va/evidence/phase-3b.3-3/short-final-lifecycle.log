@@ -1,0 +1,7 @@
+rows=734 text=180 reference=60 video=420 audio=74 max_times=3 scratch_bytes=508032256 arena_bytes=22082828 weight_bytes=20207000320 weight_transfer_bytes=20206999648 refiner_ms=41.8938 refiner_linear=0 refiner_attention=0 refiner_epilogue=0 refiner_warnings=0
+step=0 embed_ms=0.285312 blocks_ms=660.767 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=2.7359 sampler_ms=0.171232 wall_ms=663.987 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+rows=734 text=180 reference=60 video=420 audio=74 max_times=3 scratch_bytes=508032256 arena_bytes=22082828 weight_bytes=20207000320 weight_transfer_bytes=20206999648 refiner_ms=13.2737 refiner_linear=0 refiner_attention=0 refiner_epilogue=0 refiner_warnings=0
+step=0 embed_ms=0.211936 blocks_ms=656.866 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=2.61523 sampler_ms=0.05024 wall_ms=659.77 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+memory_before=33057669120 memory_after=33057669120 pins_before=0 pins_after=0
+reference_sha256=7cd4fcb5b3d2adeaf041d0d48dd06c00f344acb2f0d6af294e99ae3ab7598ba7
+volta_ref2va_request ok

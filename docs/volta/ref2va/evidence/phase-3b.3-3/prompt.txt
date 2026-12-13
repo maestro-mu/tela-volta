@@ -1,0 +1,6 @@
+subject_definitions: A red ceramic mug with a round handle on a wooden table, matching Picture 1.
+summary: The mug stays on the table while thin steam rises slowly.
+retention_analysis: Keep the same red mug, handle, table and background throughout the shot.
+detailed_description: A fixed camera shows the whole mug in soft daylight with deep focus. Thin curls of steam rise above the dark drink. No people appear.
+overall_soundscape: Quiet room ambience and soft distant rain. No speech or singing.
+non_diegetic_music: None.

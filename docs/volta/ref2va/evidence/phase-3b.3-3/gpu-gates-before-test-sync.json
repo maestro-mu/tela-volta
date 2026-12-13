@@ -1,0 +1,46 @@
+[
+  {
+    "name": "l0",
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "/home/mune/tela-phase3b3-3/build-sm70",
+      "--output-on-failure",
+      "-L",
+      "l0",
+      "--no-tests=error"
+    ],
+    "exit_code": 0,
+    "wall_s": 6.577638890999879
+  },
+  {
+    "name": "memcheck-ref2va",
+    "argv": [
+      "/usr/local/cuda-12.9/bin/compute-sanitizer",
+      "--tool",
+      "memcheck",
+      "--error-exitcode",
+      "99",
+      "--leak-check",
+      "full",
+      "/home/mune/tela-phase3b3-3/build-sm70/test_volta_ref2va"
+    ],
+    "exit_code": 0,
+    "wall_s": 0.766232188999993
+  },
+  {
+    "name": "memcheck-integration",
+    "argv": [
+      "/usr/local/cuda-12.9/bin/compute-sanitizer",
+      "--tool",
+      "memcheck",
+      "--error-exitcode",
+      "99",
+      "--leak-check",
+      "full",
+      "/home/mune/tela-phase3b3-3/build-sm70/test_volta_integration"
+    ],
+    "exit_code": 1,
+    "wall_s": 5.4251195550000375
+  }
+]

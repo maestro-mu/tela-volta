@@ -1,0 +1,52 @@
+{
+  "source": "/home/mune/tela-phase3b3-3-artifacts/short.mp4",
+  "frames": [
+    0,
+    5,
+    10,
+    16,
+    21
+  ],
+  "crop": {
+    "frame": 10,
+    "xywh": [
+      80,
+      16,
+      160,
+      160
+    ]
+  },
+  "commands": [
+    [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-i",
+      "/home/mune/tela-phase3b3-3-artifacts/short.mp4",
+      "-vf",
+      "select=eq(n\\,0)+eq(n\\,5)+eq(n\\,10)+eq(n\\,16)+eq(n\\,21),tile=5x1",
+      "-frames:v",
+      "1",
+      "-y",
+      "/home/mune/tela-phase3b3-3-artifacts/short-strip.png"
+    ],
+    [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-i",
+      "/home/mune/tela-phase3b3-3-artifacts/short.mp4",
+      "-vf",
+      "select=eq(n\\,10),crop=160:160:80:16",
+      "-frames:v",
+      "1",
+      "-y",
+      "/home/mune/tela-phase3b3-3-artifacts/short-crop.png"
+    ]
+  ],
+  "files": {
+    "short.mp4": "945c740f59e02271e2769c52ae22739e9f639d22ea5b9927e3dd655de38f68ab",
+    "short-strip.png": "bbec624d0b11e5dae9d70690fbee6313ec8884c7834e76ff291a5f3b29440f77",
+    "short-crop.png": "d87aae6ff3f39b93267995e0fc69da1554977c18d93a8c47f35cb6e066678609"
+  }
+}

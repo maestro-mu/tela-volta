@@ -1,0 +1,11 @@
+rows=734 text=180 reference=60 video=420 audio=74 max_times=3 scratch_bytes=508032256 arena_bytes=22082828 weight_bytes=20207000320 weight_transfer_bytes=20206999648 refiner_ms=42.6639 refiner_linear=0 refiner_attention=0 refiner_epilogue=0 refiner_warnings=82
+step=0 embed_ms=0.285536 blocks_ms=749.088 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=2.65622 sampler_ms=0.152608 wall_ms=752.209 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=82
+step=1 embed_ms=0.197568 blocks_ms=751.644 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=2.57898 sampler_ms=0.045536 wall_ms=754.49 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=82
+step=2 embed_ms=0.193664 blocks_ms=751.245 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=2.56454 sampler_ms=0.044608 wall_ms=754.073 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=82
+step=3 embed_ms=0.197568 blocks_ms=750.449 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=2.57942 sampler_ms=0.045088 wall_ms=753.295 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=82
+step=4 embed_ms=0.1976 blocks_ms=752.279 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=2.58013 sampler_ms=0.045408 wall_ms=755.126 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=82
+step=5 embed_ms=0.199136 blocks_ms=751.253 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=2.56755 sampler_ms=0.045696 wall_ms=754.09 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=82
+step=6 embed_ms=0.200608 blocks_ms=755.026 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=2.59248 sampler_ms=0.045344 wall_ms=757.889 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=82
+step=7 embed_ms=0.1928 blocks_ms=752.816 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=2.56675 sampler_ms=0.01168 wall_ms=755.611 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=82
+reference_sha256=7cd4fcb5b3d2adeaf041d0d48dd06c00f344acb2f0d6af294e99ae3ab7598ba7
+volta_ref2va_request ok

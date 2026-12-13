@@ -1,0 +1,239 @@
+{
+  "video": {
+    "a": {
+      "path": "/home/mune/tela-phase3b3-3/short-eight/result/video.safetensors",
+      "bytes": 161368,
+      "sha256": "5d77629af4a5117b2edb0f0e17a872f67401d85821c26355e65e7ef5c93ca2f6",
+      "metadata": {},
+      "tensors": {
+        "latent": {
+          "dtype": "F32",
+          "shape": [
+            1,
+            24,
+            7,
+            12,
+            20
+          ],
+          "bytes": 161280,
+          "sha256": "f19ab19a6e6d19217db1221c1c245eed7514f194f1420633a44e65c14a208409"
+        }
+      }
+    },
+    "b": {
+      "path": "/home/mune/tela-phase3b3-3/short-final-eight/result/video.safetensors",
+      "bytes": 161368,
+      "sha256": "5d77629af4a5117b2edb0f0e17a872f67401d85821c26355e65e7ef5c93ca2f6",
+      "metadata": {},
+      "tensors": {
+        "latent": {
+          "dtype": "F32",
+          "shape": [
+            1,
+            24,
+            7,
+            12,
+            20
+          ],
+          "bytes": 161280,
+          "sha256": "f19ab19a6e6d19217db1221c1c245eed7514f194f1420633a44e65c14a208409"
+        }
+      }
+    },
+    "file_bit_exact": true
+  },
+  "audio": {
+    "a": {
+      "path": "/home/mune/tela-phase3b3-3/short-eight/result/audio.safetensors",
+      "bytes": 9552,
+      "sha256": "588da8696653c240fd454d25e0dd0e1d634cf0778a9040c48e76bfb98684bfff",
+      "metadata": {},
+      "tensors": {
+        "latent": {
+          "dtype": "F32",
+          "shape": [
+            1,
+            32,
+            2,
+            37
+          ],
+          "bytes": 9472,
+          "sha256": "7ad71e05d64655a9f56de0826f35b8fcb6712baf3035cfc9d7afe09bbd90d4be"
+        }
+      }
+    },
+    "b": {
+      "path": "/home/mune/tela-phase3b3-3/short-final-eight/result/audio.safetensors",
+      "bytes": 9552,
+      "sha256": "588da8696653c240fd454d25e0dd0e1d634cf0778a9040c48e76bfb98684bfff",
+      "metadata": {},
+      "tensors": {
+        "latent": {
+          "dtype": "F32",
+          "shape": [
+            1,
+            32,
+            2,
+            37
+          ],
+          "bytes": 9472,
+          "sha256": "7ad71e05d64655a9f56de0826f35b8fcb6712baf3035cfc9d7afe09bbd90d4be"
+        }
+      }
+    },
+    "file_bit_exact": true
+  },
+  "diagnostic_video": {
+    "a": {
+      "path": "/home/mune/tela-phase3b3-3/short-final-diagnostic/result/video.safetensors",
+      "bytes": 161368,
+      "sha256": "5d77629af4a5117b2edb0f0e17a872f67401d85821c26355e65e7ef5c93ca2f6",
+      "metadata": {},
+      "tensors": {
+        "latent": {
+          "dtype": "F32",
+          "shape": [
+            1,
+            24,
+            7,
+            12,
+            20
+          ],
+          "bytes": 161280,
+          "sha256": "f19ab19a6e6d19217db1221c1c245eed7514f194f1420633a44e65c14a208409"
+        }
+      }
+    },
+    "b": {
+      "path": "/home/mune/tela-phase3b3-3/short-final-eight/result/video.safetensors",
+      "bytes": 161368,
+      "sha256": "5d77629af4a5117b2edb0f0e17a872f67401d85821c26355e65e7ef5c93ca2f6",
+      "metadata": {},
+      "tensors": {
+        "latent": {
+          "dtype": "F32",
+          "shape": [
+            1,
+            24,
+            7,
+            12,
+            20
+          ],
+          "bytes": 161280,
+          "sha256": "f19ab19a6e6d19217db1221c1c245eed7514f194f1420633a44e65c14a208409"
+        }
+      }
+    },
+    "file_bit_exact": true
+  },
+  "diagnostic_audio": {
+    "a": {
+      "path": "/home/mune/tela-phase3b3-3/short-final-diagnostic/result/audio.safetensors",
+      "bytes": 9552,
+      "sha256": "588da8696653c240fd454d25e0dd0e1d634cf0778a9040c48e76bfb98684bfff",
+      "metadata": {},
+      "tensors": {
+        "latent": {
+          "dtype": "F32",
+          "shape": [
+            1,
+            32,
+            2,
+            37
+          ],
+          "bytes": 9472,
+          "sha256": "7ad71e05d64655a9f56de0826f35b8fcb6712baf3035cfc9d7afe09bbd90d4be"
+        }
+      }
+    },
+    "b": {
+      "path": "/home/mune/tela-phase3b3-3/short-final-eight/result/audio.safetensors",
+      "bytes": 9552,
+      "sha256": "588da8696653c240fd454d25e0dd0e1d634cf0778a9040c48e76bfb98684bfff",
+      "metadata": {},
+      "tensors": {
+        "latent": {
+          "dtype": "F32",
+          "shape": [
+            1,
+            32,
+            2,
+            37
+          ],
+          "bytes": 9472,
+          "sha256": "7ad71e05d64655a9f56de0826f35b8fcb6712baf3035cfc9d7afe09bbd90d4be"
+        }
+      }
+    },
+    "file_bit_exact": true
+  },
+  "device_reference_one": {
+    "tensor": {
+      "path": "/home/mune/tela-phase3b3-3/short-final-one/result/reference.safetensors",
+      "bytes": 23120,
+      "sha256": "7ca2c8e8c815286e84b3545be25186d87b378fb3b15fd1af98d517cdfa75d938",
+      "metadata": {},
+      "tensors": {
+        "rows": {
+          "dtype": "F32",
+          "shape": [
+            60,
+            96
+          ],
+          "bytes": 23040,
+          "sha256": "7cd4fcb5b3d2adeaf041d0d48dd06c00f344acb2f0d6af294e99ae3ab7598ba7"
+        }
+      }
+    },
+    "matches_input": true
+  },
+  "device_reference_eight": {
+    "tensor": {
+      "path": "/home/mune/tela-phase3b3-3/short-final-eight/result/reference.safetensors",
+      "bytes": 23120,
+      "sha256": "7ca2c8e8c815286e84b3545be25186d87b378fb3b15fd1af98d517cdfa75d938",
+      "metadata": {},
+      "tensors": {
+        "rows": {
+          "dtype": "F32",
+          "shape": [
+            60,
+            96
+          ],
+          "bytes": 23040,
+          "sha256": "7cd4fcb5b3d2adeaf041d0d48dd06c00f344acb2f0d6af294e99ae3ab7598ba7"
+        }
+      }
+    },
+    "matches_input": true
+  },
+  "cli_video": {
+    "bit_exact": true,
+    "cli_shape": [
+      24,
+      7,
+      12,
+      20
+    ],
+    "direct_shape": [
+      1,
+      24,
+      7,
+      12,
+      20
+    ]
+  },
+  "reference_effect_video": {
+    "changed_elements": 40320,
+    "max_abs": 2.026642680168152,
+    "relative_l2": 0.29902701460206504,
+    "finite": true
+  },
+  "reference_effect_audio": {
+    "changed_elements": 2368,
+    "max_abs": 0.38022199273109436,
+    "relative_l2": 0.06543116816897339,
+    "finite": true
+  },
+  "short_mp4_bit_exact": true
+}

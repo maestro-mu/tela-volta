@@ -1,0 +1,273 @@
+[
+  {
+    "name": "l0-final",
+    "argv": [
+      "ctest",
+      "--test-dir",
+      "/home/mune/tela-phase3b3-3/build-sm70",
+      "--output-on-failure",
+      "-L",
+      "l0",
+      "--no-tests=error"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "wall_s": 6.628166438000335
+  },
+  {
+    "name": "refiner-old-strict",
+    "argv": [
+      "/home/mune/tela-phase3b3-3/refiner-probe-old",
+      "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+      "/home/mune/tela-phase3b3-3/fixture/conditioning.safetensors",
+      "strict"
+    ],
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "wall_s": 2.4695552570001382
+  },
+  {
+    "name": "refiner-current-strict",
+    "argv": [
+      "/home/mune/tela-phase3b3-3/refiner-probe-current",
+      "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+      "/home/mune/tela-phase3b3-3/fixture/conditioning.safetensors",
+      "strict"
+    ],
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "wall_s": 2.4696947879997424
+  },
+  {
+    "name": "refiner-current-diagnostic",
+    "argv": [
+      "/home/mune/tela-phase3b3-3/refiner-probe-current",
+      "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+      "/home/mune/tela-phase3b3-3/fixture/conditioning.safetensors",
+      "diagnostic"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "wall_s": 2.8215625729999374
+  },
+  {
+    "name": "short-final-strict",
+    "argv": [
+      "/home/mune/tela-phase3b3-3/build-sm70/test_volta_ref2va_request",
+      "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+      "/home/mune/tela-phase3b3-3/fixture/short-request.safetensors",
+      "/home/mune/tela-phase3b3-3/short-final-strict",
+      "strict"
+    ],
+    "exit_code": 1,
+    "expected_exit_code": 1,
+    "wall_s": 2.4691892639998514
+  },
+  {
+    "name": "short-final-one",
+    "argv": [
+      "/home/mune/tela-phase3b3-3/build-sm70/test_volta_ref2va_request",
+      "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+      "/home/mune/tela-phase3b3-3/fixture/short-request.safetensors",
+      "/home/mune/tela-phase3b3-3/short-final-one",
+      "one"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "wall_s": 3.17115364700021
+  },
+  {
+    "name": "short-final-eight",
+    "argv": [
+      "/home/mune/tela-phase3b3-3/build-sm70/test_volta_ref2va_request",
+      "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+      "/home/mune/tela-phase3b3-3/fixture/short-request.safetensors",
+      "/home/mune/tela-phase3b3-3/short-final-eight",
+      "eight"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "wall_s": 7.881257062999794
+  },
+  {
+    "name": "short-final-diagnostic",
+    "argv": [
+      "/home/mune/tela-phase3b3-3/build-sm70/test_volta_ref2va_request",
+      "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+      "/home/mune/tela-phase3b3-3/fixture/short-request.safetensors",
+      "/home/mune/tela-phase3b3-3/short-final-diagnostic",
+      "diagnostic"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "wall_s": 8.582571457000086
+  },
+  {
+    "name": "short-final-zero-reference",
+    "argv": [
+      "/home/mune/tela-phase3b3-3/build-sm70/test_volta_ref2va_request",
+      "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+      "/home/mune/tela-phase3b3-3/fixture/short-request.safetensors",
+      "/home/mune/tela-phase3b3-3/short-final-zero-reference",
+      "zero-reference"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "wall_s": 3.1710505409996586
+  },
+  {
+    "name": "short-final-lifecycle",
+    "argv": [
+      "/home/mune/tela-phase3b3-3/build-sm70/test_volta_ref2va_request",
+      "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+      "/home/mune/tela-phase3b3-3/fixture/short-request.safetensors",
+      "/home/mune/tela-phase3b3-3/short-final-lifecycle",
+      "lifecycle"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "wall_s": 8.532443328000227
+  },
+  {
+    "name": "memcheck-reference-block",
+    "argv": [
+      "/usr/local/cuda-12.9/bin/compute-sanitizer",
+      "--tool",
+      "memcheck",
+      "--error-exitcode",
+      "99",
+      "--leak-check",
+      "full",
+      "/home/mune/tela-phase3b3-3/build-sm70/test_volta_integration",
+      "--reference-only"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "wall_s": 1.2167566889997943
+  },
+  {
+    "name": "initcheck-reference-block",
+    "argv": [
+      "/usr/local/cuda-12.9/bin/compute-sanitizer",
+      "--tool",
+      "initcheck",
+      "--error-exitcode",
+      "99",
+      "/home/mune/tela-phase3b3-3/build-sm70/test_volta_integration",
+      "--reference-only"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "wall_s": 1.01657834200023
+  },
+  {
+    "name": "racecheck-reference-block",
+    "argv": [
+      "/usr/local/cuda-12.9/bin/compute-sanitizer",
+      "--tool",
+      "racecheck",
+      "--error-exitcode",
+      "99",
+      "/home/mune/tela-phase3b3-3/build-sm70/test_volta_integration",
+      "--reference-only"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "wall_s": 68.91130506200034
+  },
+  {
+    "name": "synccheck-reference-block",
+    "argv": [
+      "/usr/local/cuda-12.9/bin/compute-sanitizer",
+      "--tool",
+      "synccheck",
+      "--error-exitcode",
+      "99",
+      "/home/mune/tela-phase3b3-3/build-sm70/test_volta_integration",
+      "--reference-only"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "wall_s": 1.3169780460002585
+  },
+  {
+    "name": "memcheck-reference-lifecycle",
+    "argv": [
+      "/usr/local/cuda-12.9/bin/compute-sanitizer",
+      "--tool",
+      "memcheck",
+      "--error-exitcode",
+      "99",
+      "--leak-check",
+      "full",
+      "/home/mune/tela-phase3b3-3/build-sm70/test_volta_ref2va_request",
+      "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+      "/home/mune/tela-phase3b3-3/fixture/short-request.safetensors",
+      "/home/mune/tela-phase3b3-3/reference-memcheck",
+      "lifecycle"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "wall_s": 121.61742656000024
+  },
+  {
+    "name": "memcheck-reference-trace",
+    "argv": [
+      "/usr/local/cuda-12.9/bin/compute-sanitizer",
+      "--tool",
+      "memcheck",
+      "--error-exitcode",
+      "99",
+      "--leak-check",
+      "full",
+      "/home/mune/tela-phase3b3-3/build-sm70/test_volta_ref2va_request",
+      "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+      "/home/mune/tela-phase3b3-3/fixture/short-request.safetensors",
+      "/home/mune/tela-phase3b3-3/reference-trace-memcheck",
+      "one"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "wall_s": 58.18941393099976
+  },
+  {
+    "name": "reference-cli",
+    "argv": [
+      "/home/mune/tela-phase3b3-3/build-sm70/tela",
+      "render",
+      "--checkpoint",
+      "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+      "--models",
+      "/home/mune/ComfyUI/models",
+      "--request",
+      "/home/mune/tela-phase3b3-3/fixture/short-request.safetensors",
+      "--cfg",
+      "1",
+      "--lora",
+      "none",
+      "--quant",
+      "dit=int8",
+      "--quant",
+      "text=int8",
+      "--cuda-graph",
+      "off",
+      "-o",
+      "/home/mune/tela-phase3b3-3/reference-cli.safetensors"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "wall_s": 8.031779468999957
+  },
+  {
+    "name": "short-final-decode",
+    "argv": [
+      "/home/mune/tela-phase3b3-3/decode",
+      "/home/mune/ComfyUI/models",
+      "/home/mune/tela-phase3b3-3/short-final-eight/result",
+      "/home/mune/tela-phase3b3-3/short-final.mp4"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "wall_s": 2.0690267280006083
+  }
+]

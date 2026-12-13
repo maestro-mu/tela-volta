@@ -1,0 +1,39 @@
+-- Volta: native Dense pipeline with FP32 text/DiT and native video/audio codecs
+-- Configuring done (0.3s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/mune/tela-phase3b3-3/build-sm70
+[ 13%] Built target tela_core
+[ 27%] Built target tela_volta
+[ 35%] Built target tela_volta_nn
+[ 41%] Built target tela_volta_text
+[ 50%] Built target tela_volta_codecs
+[ 50%] Building CXX object CMakeFiles/tela_volta_dit.dir/src/models/h3/trajectory.cpp.o
+[ 52%] Building CXX object CMakeFiles/tela_volta_dit.dir/src/models/h3/dit_linears.cpp.o
+[ 52%] Linking CXX static library libtela_volta_dit.a
+[ 63%] Built target tela_volta_dit
+[ 84%] Built target tela_volta_pipeline
+[ 89%] Built target tela_engine
+[ 90%] Linking CXX executable tela
+[100%] Built target tela-cli
+[ 28%] Built target tela_core
+[ 56%] Built target tela_volta
+[ 71%] Built target tela_volta_nn
+[ 96%] Built target tela_volta_dit
+[ 96%] Linking CXX executable test_volta_ref2va
+[100%] Built target test_volta_ref2va
+[ 27%] Built target tela_core
+[ 54%] Built target tela_volta
+[ 69%] Built target tela_volta_nn
+[ 93%] Built target tela_volta_dit
+[ 96%] Building CXX object CMakeFiles/test_volta_integration.dir/tests/volta/integration.cpp.o
+[100%] Linking CXX executable test_volta_integration
+[100%] Built target test_volta_integration
+[ 16%] Built target tela_core
+[ 32%] Built target tela_volta
+[ 41%] Built target tela_volta_nn
+[ 48%] Built target tela_volta_text
+[ 62%] Built target tela_volta_dit
+[ 73%] Built target tela_volta_codecs
+[ 98%] Built target tela_volta_pipeline
+[ 98%] Linking CXX executable test_volta_contract
+[100%] Built target test_volta_contract

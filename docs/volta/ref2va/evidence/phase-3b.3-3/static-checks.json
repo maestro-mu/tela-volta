@@ -1,0 +1,22 @@
+[
+  {
+    "name": "style",
+    "argv": [
+      "python3",
+      "scripts/style_scan.py",
+      ".",
+      "--include-tests",
+      "--strict"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "perf",
+    "argv": [
+      "python3",
+      "scripts/perf_lint.py",
+      "--strict"
+    ],
+    "exit_code": 0
+  }
+]

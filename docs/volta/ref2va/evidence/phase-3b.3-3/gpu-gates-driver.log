@@ -1,0 +1,42 @@
+activity http://127.0.0.1:8188/prompt {"exec_info": {"queue_remaining": 0}}
+activity http://127.0.0.1:8080/health {"status": "ok"}
+Tesla V100-PCIE-32GB, 658 MiB, 0 %
+7611, /home/mune/llama.cpp/build-cuda/bin/llama-server, 346 MiB
+7610, /home/mune/venvs/comfy-v100/bin/python, 308 MiB
+START mutation-carry
+END mutation-carry 1 0.214
+START mutation-mapping
+END mutation-mapping 1 0.214
+START l0
+END l0 0 6.578
+START memcheck-ref2va
+END memcheck-ref2va 0 0.716
+START memcheck-integration
+END memcheck-integration 0 9.733
+START initcheck-ref2va
+END initcheck-ref2va 0 0.566
+START initcheck-integration
+END initcheck-integration 0 6.478
+START racecheck-ref2va
+END racecheck-ref2va 0 41.849
+START racecheck-integration
+END racecheck-integration 0 1034.123
+START synccheck-ref2va
+END synccheck-ref2va 0 0.565
+START synccheck-integration
+END synccheck-integration 0 10.787
+START api-lifecycle
+END api-lifecycle 0 28.775
+START memcheck-api
+END memcheck-api 0 205.942
+START short-one
+END short-one 0 3.221
+START short-eight
+END short-eight 0 7.931
+START short-zero-reference
+END short-zero-reference 0 3.221
+START short-strict
+END short-strict 1 2.47
+START short-decode
+END short-decode 0 2.319
+Tesla V100-PCIE-32GB, 658 MiB, 0 %

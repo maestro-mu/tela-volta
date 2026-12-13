@@ -1,0 +1,7 @@
+activity http://127.0.0.1:8188/prompt {"exec_info": {"queue_remaining": 0}}
+activity http://127.0.0.1:8080/health {"status": "ok"}
+Tesla V100-PCIE-32GB, 658 MiB, 0 %
+7611, /home/mune/llama.cpp/build-cuda/bin/llama-server, 346 MiB
+7610, /home/mune/venvs/comfy-v100/bin/python, 308 MiB
+final byte verifier: build, one/eight, cancel/retry, saved tensor bytes all passed
+Tesla V100-PCIE-32GB, 658 MiB, 0 %

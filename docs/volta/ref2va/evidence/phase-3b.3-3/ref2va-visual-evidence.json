@@ -1,0 +1,48 @@
+{
+  "source_host": "sweet",
+  "source_movie": "/home/mune/tela-phase3b3-3/reference-native-1/native.mp4",
+  "frames": [
+    0,
+    35,
+    70,
+    105,
+    140
+  ],
+  "strip_frame_size": [
+    160,
+    288
+  ],
+  "native_crop": {
+    "frame": 70,
+    "xywh": [
+      160,
+      416,
+      320,
+      320
+    ]
+  },
+  "inspection": "strip and native crop displayed; red mug/background retained, changing steam, no blank frame or visible breakup in sampled views",
+  "owner_full_playback_and_listening_approval": "PENDING",
+  "files": [
+    {
+      "path": "/home/mune/tela-phase3b3-3-artifacts/ref2va-full-run1.mp4",
+      "bytes": 1263179,
+      "sha256": "3e9d9ec28785faadd85217231200bb7c3e41d659538e99cb3180eeee08a57f8b"
+    },
+    {
+      "path": "/home/mune/tela-phase3b3-3-artifacts/ref2va-full-run2.mp4",
+      "bytes": 1263179,
+      "sha256": "3e9d9ec28785faadd85217231200bb7c3e41d659538e99cb3180eeee08a57f8b"
+    },
+    {
+      "path": "/home/mune/tela-phase3b3-3-artifacts/ref2va-full-strip.png",
+      "bytes": 299454,
+      "sha256": "5f6073356189fd023c2480567c4bae945ee01e2507aa61a4db511106cd259b35"
+    },
+    {
+      "path": "/home/mune/tela-phase3b3-3-artifacts/ref2va-full-crop.png",
+      "bytes": 86843,
+      "sha256": "7a4b5456b52d39b33d57ba2e1494799cdcf014db09987c95787396be848fdfb6"
+    }
+  ]
+}

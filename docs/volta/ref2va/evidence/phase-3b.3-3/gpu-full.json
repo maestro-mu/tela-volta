@@ -1,0 +1,122 @@
+[
+  {
+    "name": "t2va-refiner-old-strict",
+    "argv": [
+      "/home/mune/tela-phase3b3-3/refiner-probe-old",
+      "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+      "/home/mune/tela-phase3b3-3/fixture/t2va-refiner-text.safetensors",
+      "strict"
+    ],
+    "exit_code": 1,
+    "expected_exit_code": null,
+    "wall_s": 2.4187132300003213
+  },
+  {
+    "name": "t2va-refiner-current-strict",
+    "argv": [
+      "/home/mune/tela-phase3b3-3/refiner-probe-current",
+      "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+      "/home/mune/tela-phase3b3-3/fixture/t2va-refiner-text.safetensors",
+      "strict"
+    ],
+    "exit_code": 1,
+    "expected_exit_code": null,
+    "wall_s": 2.469741580000118
+  },
+  {
+    "name": "full-one",
+    "argv": [
+      "/home/mune/tela-phase3b3-3/build-sm70/test_volta_ref2va_request",
+      "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+      "/home/mune/tela-phase3b3-3/fixture/full-request.safetensors",
+      "/home/mune/tela-phase3b3-3/full-one",
+      "one"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "wall_s": 53.778233596000064
+  },
+  {
+    "name": "ref2va-repeat2",
+    "argv": [
+      "python3",
+      "/home/mune/tela-phase3b3-3/profile-repeat.py",
+      "/home/mune/tela-phase3b3-3",
+      "ref2va",
+      "python3",
+      "/home/mune/tela-phase3b3-3/render-fixed.py",
+      "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+      "/home/mune/tela-phase3b3-3/fixture/full-request.safetensors",
+      "/home/mune/tela-phase3b3-3/reference-native-{run}",
+      "/home/mune/ComfyUI/models"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "wall_s": 973.9362024239999
+  },
+  {
+    "name": "t2va-latents",
+    "argv": [
+      "/home/mune/tela-phase3b3-3/native-request",
+      "run",
+      "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+      "/home/mune/tela-phase3b3-2/fresh-fixture/request.safetensors",
+      "/home/mune/tela-phase3b3-3/t2va-latents"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "wall_s": 412.36208788299973
+  },
+  {
+    "name": "t2va-repeat2",
+    "argv": [
+      "python3",
+      "/home/mune/tela-phase3b3-3/profile-repeat.py",
+      "/home/mune/tela-phase3b3-3",
+      "t2va",
+      "/home/mune/tela-phase3b3-3/build-sm70/tela",
+      "render",
+      "--checkpoint",
+      "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+      "--models",
+      "/home/mune/ComfyUI/models",
+      "--prompt",
+      "@/home/mune/tela-phase3b3-3/source/native/tests/fixtures/volta_t2va.txt",
+      "--size",
+      "640x1152",
+      "--frames",
+      "141",
+      "--seed",
+      "702026",
+      "--sampler",
+      "lcm",
+      "--knots",
+      "1,0.9882352948188782,0.9729729890823364,0.9523809552192688,0.9230769276618958,0.8780487775802612,0.800000011920929,0.6315789222717285,0",
+      "--cfg",
+      "1",
+      "--shift",
+      "12/3",
+      "--spark",
+      "off",
+      "--reuse",
+      "off",
+      "--audio",
+      "generate",
+      "--lora",
+      "none",
+      "--quant",
+      "dit=int8",
+      "--quant",
+      "text=int8",
+      "--quant",
+      "vae-video-dec=fp16",
+      "--cuda-graph",
+      "off",
+      "-o",
+      "/home/mune/tela-phase3b3-3/native.mp4"
+    ],
+    "exit_code": 0,
+    "expected_exit_code": 0,
+    "wall_s": 972.5832567500001
+  }
+]

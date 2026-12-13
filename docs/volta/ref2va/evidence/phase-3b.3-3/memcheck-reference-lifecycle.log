@@ -1,0 +1,10 @@
+========= COMPUTE-SANITIZER
+rows=734 text=180 reference=60 video=420 audio=74 max_times=3 scratch_bytes=508032256 arena_bytes=22082828 weight_bytes=20207000320 weight_transfer_bytes=20206999648 refiner_ms=1255.09 refiner_linear=0 refiner_attention=0 refiner_epilogue=0 refiner_warnings=0
+step=0 embed_ms=12.0052 blocks_ms=54081.6 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=203.708 sampler_ms=0.38768 wall_ms=54297.2 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+rows=734 text=180 reference=60 video=420 audio=74 max_times=3 scratch_bytes=508032256 arena_bytes=22082828 weight_bytes=20207000320 weight_transfer_bytes=20206999648 refiner_ms=1142.04 refiner_linear=0 refiner_attention=0 refiner_epilogue=0 refiner_warnings=0
+step=0 embed_ms=11.1054 blocks_ms=54101.9 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=200.167 sampler_ms=0.164832 wall_ms=54314.3 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+memory_before=32948617216 memory_after=32948617216 pins_before=0 pins_after=0
+reference_sha256=7cd4fcb5b3d2adeaf041d0d48dd06c00f344acb2f0d6af294e99ae3ab7598ba7
+volta_ref2va_request ok
+========= LEAK SUMMARY: 0 bytes leaked in 0 allocations
+========= ERROR SUMMARY: 0 errors

@@ -1,0 +1,58 @@
+{
+  "source_host": "sweet",
+  "candidate_movie": "/home/mune/tela-phase3b3-3/native-repeat-1.mp4",
+  "baseline_movie": "/home/mune/tela-phase3b3-2/native-repeat-2.mp4",
+  "frames": [
+    0,
+    35,
+    70,
+    105,
+    140
+  ],
+  "strip_frame_size": [
+    160,
+    288
+  ],
+  "native_crop": {
+    "frame": 70,
+    "xywh": [
+      160,
+      416,
+      320,
+      320
+    ]
+  },
+  "pair_images_bit_exact": true,
+  "inspection": "candidate strip and native crop displayed; blue toy boat rotates in bowl; no visible breakup in sampled views; baseline PNG bytes identical",
+  "owner_full_playback_and_listening_approval": "PENDING",
+  "records": [
+    {
+      "name": "baseline",
+      "kind": "strip",
+      "path": "/home/mune/tela-phase3b3-3-artifacts/t2va-baseline-strip.png",
+      "bytes": 360370,
+      "sha256": "8e00cf5555c2753f473fec22f76a4a3e0856b93ba55160f4a75fe0bf4084727d"
+    },
+    {
+      "name": "baseline",
+      "kind": "crop",
+      "path": "/home/mune/tela-phase3b3-3-artifacts/t2va-baseline-crop.png",
+      "bytes": 114908,
+      "sha256": "1d134695d5576e8df84c59af1d7bdf7c5861fc4526c67af9ad4544af90632a8b"
+    },
+    {
+      "name": "candidate",
+      "kind": "strip",
+      "path": "/home/mune/tela-phase3b3-3-artifacts/t2va-candidate-strip.png",
+      "bytes": 360370,
+      "sha256": "8e00cf5555c2753f473fec22f76a4a3e0856b93ba55160f4a75fe0bf4084727d"
+    },
+    {
+      "name": "candidate",
+      "kind": "crop",
+      "path": "/home/mune/tela-phase3b3-3-artifacts/t2va-candidate-crop.png",
+      "bytes": 114908,
+      "sha256": "1d134695d5576e8df84c59af1d7bdf7c5861fc4526c67af9ad4544af90632a8b"
+    }
+  ]
+}

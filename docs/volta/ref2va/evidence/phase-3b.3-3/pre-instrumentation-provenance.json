@@ -1,0 +1,142 @@
+{
+  "host": "sweet",
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "timezone_of_report": "Asia/Tokyo",
+  "requester_gpu_exclusivity_confirmed": true,
+  "gpu_lock": "/tmp/tela-volta-phase2a.lock",
+  "compiler": "g++-14 (Ubuntu 14.3.0-14ubuntu1.1) 14.3.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+  "cuda": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Tue_May_27_02:21:03_PDT_2025\nCuda compilation tools, release 12.9, V12.9.86\nBuild cuda_12.9.r12.9/compiler.36037853_0",
+  "cmake": "cmake version 4.2.3\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).",
+  "gpu": "Tesla V100-PCIE-32GB, 580.196.07, 32768 MiB",
+  "dependencies": [
+    {
+      "path": "/home/mune/tela-phase2c-1cat",
+      "revision": "d02a050666497ba88c9c048f656f46ae544fc170",
+      "tracked_status": ""
+    },
+    {
+      "path": "/home/mune/tela-phase2c-cutlass",
+      "revision": "da5e086dab31d63815acafdac9a9c5893b1c69e2",
+      "tracked_status": ""
+    }
+  ],
+  "source_files": [
+    {
+      "path": "native/CMakeLists.txt",
+      "bytes": 38807,
+      "sha256": "4555691ed96372a968dad6ea4365ae43bd558d1e177109e343ee2943b51325c2"
+    },
+    {
+      "path": "native/cmake/Volta.cmake",
+      "bytes": 7617,
+      "sha256": "d4182f2441c7cc21a17346005702438d4eced2379a89eef57b1abd2b03939a0c"
+    },
+    {
+      "path": "native/cmake/VoltaPipeline.cmake",
+      "bytes": 4520,
+      "sha256": "e522572cefc27c951fd0e73453336ab0b5f566d14e377d9f1a5927682985f327"
+    },
+    {
+      "path": "native/src/models/h3/dit.cpp",
+      "bytes": 49329,
+      "sha256": "8121b8f53c6bb2756224750d6ff3da4fc6a1f524c13b4a25c450cd609e881dc7"
+    },
+    {
+      "path": "native/src/models/h3/dit.h",
+      "bytes": 13277,
+      "sha256": "772e8763b01328d39807cc5c60fb04b978ef20dbdfcb6bdadcada19cf0f10e57"
+    },
+    {
+      "path": "native/src/models/h3/dit_io.cpp",
+      "bytes": 4458,
+      "sha256": "b309f5fd6e5525e72c769686723d25a7b034d373f0cdd651fcaef3d3044fdb88"
+    },
+    {
+      "path": "native/src/models/h3/dit_io.h",
+      "bytes": 957,
+      "sha256": "9e7d6c86faaa7d9a3f9853a2ca1be1884ca97a6b0c70c9789357e42346340e4a"
+    },
+    {
+      "path": "native/src/models/h3/dit_linears.cpp",
+      "bytes": 2479,
+      "sha256": "300a137290dbfd6f993660efb9b5329a38d2ec8c8fb1e2a18ff496659768cd76"
+    },
+    {
+      "path": "native/src/models/h3/dit_sampler.cpp",
+      "bytes": 57701,
+      "sha256": "a89f677a4c60a8e1df6f9162c28aa3d26e603ee292f12c9cdaf43989fb0128cd"
+    },
+    {
+      "path": "native/src/models/h3/dit_step.cpp",
+      "bytes": 2898,
+      "sha256": "22981e07697bf4d5f631a62310aed2a23ff530958a75aa5c292c825172ee2da8"
+    },
+    {
+      "path": "native/src/models/h3/dit_step.h",
+      "bytes": 935,
+      "sha256": "59106078f1a7653f9beb47323cfe35642a4ab17fda600ca96f5bb65adbc97dc9"
+    },
+    {
+      "path": "native/src/models/h3/pipeline_dense.cpp",
+      "bytes": 16030,
+      "sha256": "c882565d71da57fff27049a1b20ce9054fa004f21393381fe197813464b05a8f"
+    },
+    {
+      "path": "native/src/models/h3/trajectory.cpp",
+      "bytes": 46061,
+      "sha256": "aae9317ef8f811298df6b1ebb7c544eaae9c6a1a651f86c6435a94b4a126668e"
+    },
+    {
+      "path": "native/src/models/h3/trajectory.h",
+      "bytes": 2447,
+      "sha256": "ae63931cd06a8e39f6a3a90c9f114c9da35bf0a24c9675b39274b14553829e4e"
+    },
+    {
+      "path": "native/tests/volta/contract.cpp",
+      "bytes": 12276,
+      "sha256": "dfb82672c1dd5f558d08e55a32d445b4e1746cf19e71b0bea84f1481cb629028"
+    },
+    {
+      "path": "native/tests/volta/integration.cpp",
+      "bytes": 21100,
+      "sha256": "200b1763bf6e039f9472ce9438bfa59ff708cc77939041fa624c5eace95df060"
+    },
+    {
+      "path": "native/tests/volta/ref2va.cpp",
+      "bytes": 8194,
+      "sha256": "85ce82cd4d6507a2516ba1fb2428ace4a7190f2023fc476c7a6246a3c941ce98"
+    },
+    {
+      "path": "native/tests/volta/ref2va_request.cpp",
+      "bytes": 4586,
+      "sha256": "9e034969e9da92e424962c56dbf09036c298f802a2e872db499751720f1b224a"
+    }
+  ],
+  "binaries": [
+    {
+      "path": "/home/mune/tela-phase3b3-3/build-sm70/tela",
+      "bytes": 9155152,
+      "sha256": "ff50c71e9539e71522e475476bb3d6654c69761ecbebb24a114359d765f025dd"
+    },
+    {
+      "path": "/home/mune/tela-phase3b3-3/build-sm70/libtela.so",
+      "bytes": 7359600,
+      "sha256": "37523df8ccac7a436e122455b1d6a510c942ed9f5f987184cd0e411cd25447ad"
+    },
+    {
+      "path": "/home/mune/tela-phase3b3-3/build-sm70/test_volta_ref2va",
+      "bytes": 699080,
+      "sha256": "37adf51bac47612956a9d05c9ffafe98fbbed5efd4eff1907d7e1956e6b00e1a"
+    },
+    {
+      "path": "/home/mune/tela-phase3b3-3/build-sm70/test_volta_ref2va_request",
+      "bytes": 5066872,
+      "sha256": "050892efb0e50accc7f58145e712ca4204150c3ecbd8e1e8a650848dbb69a5fb"
+    },
+    {
+      "path": "/home/mune/tela-phase3b3-3/build-sm70/test_volta_integration",
+      "bytes": 2231664,
+      "sha256": "8d3d9fef352764ed5b24c6f97f76db4e6332c3d0f619271d68e182495b5d6880"
+    }
+  ]
+}

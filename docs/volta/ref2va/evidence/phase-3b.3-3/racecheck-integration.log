@@ -1,0 +1,35 @@
+========= COMPUTE-SANITIZER
+block oracle rows=17 rel_l2=7.32494534e-06
+block oracle rows=17 rel_l2=0.000249192676
+block oracle rows=17 rel_l2=7.32494534e-06
+block oracle rows=17 rel_l2=0.000249192676
+block oracle rows=17 rel_l2=7.32494534e-06
+block oracle rows=17 rel_l2=0.000249192676
+block oracle rows=129 rel_l2=5.4133483e-06
+block oracle rows=129 rel_l2=0.000126569255
+block oracle rows=129 rel_l2=5.4133483e-06
+block oracle rows=129 rel_l2=0.000126569255
+block oracle rows=129 rel_l2=5.4133483e-06
+block oracle rows=129 rel_l2=0.000126569255
+block oracle rows=17 rel_l2=7.32494534e-06
+block oracle rows=17 rel_l2=0.000249192676
+block oracle rows=17 rel_l2=7.32494534e-06
+block oracle rows=17 rel_l2=0.000249192676
+block oracle rows=17 rel_l2=7.32494534e-06
+block oracle rows=17 rel_l2=0.000249192676
+block oracle rows=17 rel_l2=5.54422678e-06
+block oracle rows=17 rel_l2=0.000249192676
+block oracle rows=17 rel_l2=3.78918206e-06
+block oracle rows=17 rel_l2=5.54422678e-06
+block oracle rows=17 rel_l2=0.000249192676
+block oracle rows=17 rel_l2=5.54422678e-06
+block oracle rows=17 rel_l2=0.000249192676
+block oracle rows=129 rel_l2=3.50152565e-06
+block oracle rows=129 rel_l2=0.000126569255
+block oracle rows=129 rel_l2=3.40575954e-06
+block oracle rows=129 rel_l2=3.50152565e-06
+block oracle rows=129 rel_l2=0.000126569255
+block oracle rows=129 rel_l2=3.50152565e-06
+block oracle rows=129 rel_l2=0.000126569255
+volta_integration ok
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)

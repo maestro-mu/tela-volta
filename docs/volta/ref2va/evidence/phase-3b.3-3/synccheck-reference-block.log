@@ -1,0 +1,10 @@
+========= COMPUTE-SANITIZER
+block oracle rows=17 rel_l2=1.78156961e-05
+block oracle rows=17 rel_l2=0.000249192676
+block oracle rows=17 rel_l2=9.94031487e-06
+block oracle rows=17 rel_l2=1.78156961e-05
+block oracle rows=17 rel_l2=0.000249192676
+block oracle rows=17 rel_l2=1.78156961e-05
+block oracle rows=17 rel_l2=0.000249192676
+volta_integration ok
+========= ERROR SUMMARY: 0 errors

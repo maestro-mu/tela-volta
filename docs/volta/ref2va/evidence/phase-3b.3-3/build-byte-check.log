@@ -1,0 +1,10 @@
+[ 16%] Built target tela_core
+[ 30%] Built target tela_volta
+[ 37%] Built target tela_volta_nn
+[ 50%] Built target tela_volta_codecs
+[ 71%] Built target tela_volta_text
+[ 71%] Built target tela_volta_dit
+[ 96%] Built target tela_volta_pipeline
+[ 98%] Building CXX object CMakeFiles/test_volta_ref2va_request.dir/tests/volta/ref2va_request.cpp.o
+[100%] Linking CXX executable test_volta_ref2va_request
+[100%] Built target test_volta_ref2va_request

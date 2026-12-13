@@ -1,0 +1,86 @@
+{
+  "phase": "3B.3-3",
+  "start_commit": "d8f6a881d3737e7121e4ec2030d1df9315ce708f",
+  "seed": 703033,
+  "sampler": "LCM",
+  "steps": 8,
+  "cfg": 1,
+  "lora": "none",
+  "graph": false,
+  "checkpoint": "10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+  "checkpoint_sha256": "267331410282a5dab628632d62db1fbac4e96f4e3f8d488099cf33a58bb8e1d2",
+  "fixed_runs": [
+    {
+      "name": "short",
+      "width": 320,
+      "height": 192,
+      "frames": 22
+    },
+    {
+      "name": "full",
+      "width": 640,
+      "height": 1152,
+      "frames": 141
+    }
+  ],
+  "image": {
+    "width": 320,
+    "height": 192,
+    "source": "maestro-mu/sweet tracked scripts/validation/create-h3-test-input.py; dedicated procedural mug; no personal input"
+  },
+  "text": {
+    "source": "dedicated ComfyUI Qwen3-VL INT8 convrot with Vision and DeepStack",
+    "dtype": "torch.float32",
+    "shape": [
+      180,
+      5120
+    ],
+    "non_bf16_values": 921542,
+    "vision_tags": 62,
+    "contract": "ComfyUI FP32 input embeddings and residual states, mixed_precision_ops(full_precision_mm=True); not Native FP32 Vision Encoder proof"
+  },
+  "reference_latent": {
+    "source": "existing ComfyUI Video VAE FP16 encoder, normalized FP32 returned latent",
+    "shape": [
+      1,
+      24,
+      1,
+      12,
+      20
+    ],
+    "dtype": "torch.float32"
+  },
+  "files": {
+    "/home/mune/tela-phase3b3-3/fixture/reference.png": {
+      "bytes": 1573,
+      "sha256": "fedc5b65b2987e09797a979c5f04020c2bb309cc8a3a96d33583025b16b486fa"
+    },
+    "/home/mune/tela-phase3b3-3/fixture/prompt.txt": {
+      "bytes": 525,
+      "sha256": "bddd32637ed4a236f79031b15a0f8d7461a39e6b91a2e248eaa3418741519771"
+    },
+    "/home/mune/tela-phase3b3-3/fixture/conditioning.safetensors": {
+      "bytes": 3711112,
+      "sha256": "a17cbc8a7e9e4672049374b328579e7ef92a2452c586bcfdb702e97f134fd5b6"
+    },
+    "/home/mune/tela-phase3b3-3/fixture/reference-encode.py": {
+      "bytes": 3099,
+      "sha256": "35ee9ed0ab6a101e5a8500aa320391cf49310d5689e9b833645fd7eb925e263c"
+    },
+    "/home/mune/tela-phase3b3-3/fixture/reference-image.py": {
+      "bytes": 901,
+      "sha256": "b5cf3e30c15c7c363273129923e440e5fd0d14e9868f5aa29798d7dfc1473a0d"
+    }
+  },
+  "comfy_revision": "9e7bef501473f86a55fa6a2a6b8eb651e0f1ceac",
+  "initial_encoder_script_sha256": "35ee9ed0ab6a101e5a8500aa320391cf49310d5689e9b833645fd7eb925e263c",
+  "initial_metadata_error": "Encoder completed and safetensors saved; final git revision lookup failed because comfy Path name was shadowed by imported module. This CPU manifest recovers metadata without regenerating tensors.",
+  "source_files": {
+    "comfy/sd.py": "8e35b01c6466ccd9f32d952367fa3f0a94a26bebdc70f383166fd1d6a31ffa8b",
+    "comfy/sd1_clip.py": "4a5fec6088e855c9546855216e9c66461cdbe41848991f8ff87cd17bc42977df",
+    "comfy/ops.py": "fea8afe85306f4e6d5332ad85854c71a5ac9fd74de1aee3195da8ea176de6e5d",
+    "comfy/text_encoders/minimax.py": "4ff6ea7778f8796434700ba1fcc326ff0daa71e77441ea7070eee758758f0d85",
+    "comfy/text_encoders/llama.py": "96450f920aa783284fe43e948a5fbcac4cc16ea895dbe406f0b955c492437b1f",
+    "comfy/ldm/minimax/vae.py": "fd32db0e1fd277fac561c6232323afc53957ed6eb48cc50eca18730a0a6bb0d1"
+  }
+}

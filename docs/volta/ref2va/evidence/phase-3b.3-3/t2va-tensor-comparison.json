@@ -1,0 +1,87 @@
+{
+  "video": {
+    "a": {
+      "path": "/home/mune/tela-phase3b3-2/candidate-latents/video.safetensors",
+      "bytes": 11612248,
+      "sha256": "75f862b17ebafef33a7d72be1db3cf96e04fa2e406adb39c6185adce59ca06ce",
+      "tensors": {
+        "latent": {
+          "dtype": "F32",
+          "shape": [
+            1,
+            24,
+            42,
+            72,
+            40
+          ],
+          "bytes": 11612160,
+          "sha256": "27b3c806bba93feaf399063962ec830cdbb7b5b83aacce945cbc6c368f68b77f",
+          "finite": true
+        }
+      }
+    },
+    "b": {
+      "path": "/home/mune/tela-phase3b3-3/t2va-latents/video.safetensors",
+      "bytes": 11612248,
+      "sha256": "75f862b17ebafef33a7d72be1db3cf96e04fa2e406adb39c6185adce59ca06ce",
+      "tensors": {
+        "latent": {
+          "dtype": "F32",
+          "shape": [
+            1,
+            24,
+            42,
+            72,
+            40
+          ],
+          "bytes": 11612160,
+          "sha256": "27b3c806bba93feaf399063962ec830cdbb7b5b83aacce945cbc6c368f68b77f",
+          "finite": true
+        }
+      }
+    },
+    "file_bit_exact": true
+  },
+  "audio": {
+    "a": {
+      "path": "/home/mune/tela-phase3b3-2/candidate-latents/audio.safetensors",
+      "bytes": 60240,
+      "sha256": "eb0e977def9c5046f512cfa158267c382128a3938d9591768bbd984b4a9e65da",
+      "tensors": {
+        "latent": {
+          "dtype": "F32",
+          "shape": [
+            1,
+            32,
+            2,
+            235
+          ],
+          "bytes": 60160,
+          "sha256": "65c6ae9d26405e5a47a5e7727cec06dace74f3fa6f2eeef953fd84e0dd2c5404",
+          "finite": true
+        }
+      }
+    },
+    "b": {
+      "path": "/home/mune/tela-phase3b3-3/t2va-latents/audio.safetensors",
+      "bytes": 60240,
+      "sha256": "eb0e977def9c5046f512cfa158267c382128a3938d9591768bbd984b4a9e65da",
+      "tensors": {
+        "latent": {
+          "dtype": "F32",
+          "shape": [
+            1,
+            32,
+            2,
+            235
+          ],
+          "bytes": 60160,
+          "sha256": "65c6ae9d26405e5a47a5e7727cec06dace74f3fa6f2eeef953fd84e0dd2c5404",
+          "finite": true
+        }
+      }
+    },
+    "file_bit_exact": true
+  },
+  "all_bit_exact": true
+}

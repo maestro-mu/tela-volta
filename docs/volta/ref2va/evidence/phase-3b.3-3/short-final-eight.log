@@ -1,0 +1,11 @@
+rows=734 text=180 reference=60 video=420 audio=74 max_times=3 scratch_bytes=508032256 arena_bytes=38347532 weight_bytes=20207000320 weight_transfer_bytes=20206999648 refiner_ms=41.8356 refiner_linear=0 refiner_attention=0 refiner_epilogue=0 refiner_warnings=0
+step=0 embed_ms=0.352832 blocks_ms=659.15 attention_ms=87.3185 qkv_out_ms=223.127 mlp_ms=338.485 head_ms=2.9745 sampler_ms=0.148704 wall_ms=662.654 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=1 embed_ms=0.212896 blocks_ms=659.373 attention_ms=87.7701 qkv_out_ms=224.092 mlp_ms=339.429 head_ms=2.81786 sampler_ms=0.045248 wall_ms=662.475 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=2 embed_ms=0.199072 blocks_ms=661.424 attention_ms=87.98 qkv_out_ms=224.697 mlp_ms=340.65 head_ms=2.80544 sampler_ms=0.0464 wall_ms=664.503 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=3 embed_ms=0.20128 blocks_ms=661.7 attention_ms=87.9094 qkv_out_ms=224.728 mlp_ms=340.973 head_ms=2.82467 sampler_ms=0.044576 wall_ms=664.794 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=4 embed_ms=0.203712 blocks_ms=664.153 attention_ms=88.3722 qkv_out_ms=225.61 mlp_ms=342.064 head_ms=2.80666 sampler_ms=0.04416 wall_ms=667.232 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=5 embed_ms=0.20112 blocks_ms=661.47 attention_ms=87.9073 qkv_out_ms=224.756 mlp_ms=340.718 head_ms=2.79194 sampler_ms=0.047616 wall_ms=664.535 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=6 embed_ms=0.19552 blocks_ms=661.283 attention_ms=87.8776 qkv_out_ms=224.587 mlp_ms=340.736 head_ms=2.79722 sampler_ms=0.044384 wall_ms=664.344 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=7 embed_ms=0.201824 blocks_ms=661.763 attention_ms=87.9022 qkv_out_ms=224.798 mlp_ms=340.959 head_ms=2.82966 sampler_ms=0.009888 wall_ms=664.829 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+reference_sha256=7cd4fcb5b3d2adeaf041d0d48dd06c00f344acb2f0d6af294e99ae3ab7598ba7
+volta_ref2va_request ok

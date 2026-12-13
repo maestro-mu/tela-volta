@@ -1,0 +1,11 @@
+rows=734 text=180 reference=60 video=420 audio=74 max_times=3 scratch_bytes=508032256 arena_bytes=38347532 weight_bytes=20207000320 weight_transfer_bytes=20206999648 refiner_ms=41.7307 refiner_linear=0 refiner_attention=0 refiner_epilogue=0 refiner_warnings=0
+step=0 embed_ms=0.36128 blocks_ms=662.186 attention_ms=87.7886 qkv_out_ms=224.164 mlp_ms=339.958 head_ms=2.99811 sampler_ms=0.156832 wall_ms=665.734 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=1 embed_ms=0.205568 blocks_ms=661.401 attention_ms=87.9749 qkv_out_ms=224.478 mlp_ms=340.859 head_ms=2.83235 sampler_ms=0.045088 wall_ms=664.513 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=2 embed_ms=0.202944 blocks_ms=662.424 attention_ms=88.0824 qkv_out_ms=224.925 mlp_ms=341.328 head_ms=2.8344 sampler_ms=0.045088 wall_ms=665.535 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=3 embed_ms=0.196192 blocks_ms=663.362 attention_ms=88.2831 qkv_out_ms=225.348 mlp_ms=341.629 head_ms=2.82192 sampler_ms=0.0504 wall_ms=666.459 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=4 embed_ms=0.198592 blocks_ms=664.963 attention_ms=88.4982 qkv_out_ms=226.002 mlp_ms=342.357 head_ms=2.85014 sampler_ms=0.04368 wall_ms=668.085 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=5 embed_ms=0.197888 blocks_ms=663.693 attention_ms=88.2872 qkv_out_ms=225.338 mlp_ms=341.949 head_ms=2.80765 sampler_ms=0.044192 wall_ms=666.772 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=6 embed_ms=0.20112 blocks_ms=662.834 attention_ms=88.0712 qkv_out_ms=225.133 mlp_ms=341.522 head_ms=2.90563 sampler_ms=0.055776 wall_ms=666.029 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=7 embed_ms=0.211328 blocks_ms=664.681 attention_ms=88.364 qkv_out_ms=225.759 mlp_ms=342.427 head_ms=2.84813 sampler_ms=0.01088 wall_ms=667.781 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+reference_sha256=7cd4fcb5b3d2adeaf041d0d48dd06c00f344acb2f0d6af294e99ae3ab7598ba7
+volta_ref2va_request ok

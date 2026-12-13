@@ -1,0 +1,31 @@
+{
+  "cli_video": {
+    "bit_exact": true,
+    "cli_shape": [
+      24,
+      7,
+      12,
+      20
+    ],
+    "direct_shape": [
+      1,
+      24,
+      7,
+      12,
+      20
+    ]
+  },
+  "reference_effect_video": {
+    "changed_elements": 40320,
+    "max_abs": 2.026642680168152,
+    "relative_l2": 0.29902701460206504,
+    "finite": true
+  },
+  "reference_effect_audio": {
+    "changed_elements": 2368,
+    "max_abs": 0.38022199273109436,
+    "relative_l2": 0.06543116816897339,
+    "finite": true
+  },
+  "short_mp4_bit_exact": true
+}

@@ -1,0 +1,20 @@
+"/home/mune/tela-phase3b3-3/fixture/short-request.safetensors" rows=734 text=180 reference=60 video_t=7 video_h=12 video_w=20 audio_t=37
+sigma=1 unique_times=2
+sigma=0.988235 unique_times=3
+sigma=0.972973 unique_times=3
+sigma=0.952381 unique_times=3
+sigma=0.923077 unique_times=3
+sigma=0.878049 unique_times=3
+sigma=0.8 unique_times=3
+sigma=0.631579 unique_times=3
+sigma=0 unique_times=2
+"/home/mune/tela-phase3b3-3/fixture/full-request.safetensors" rows=30950 text=180 reference=60 video_t=42 video_h=72 video_w=40 audio_t=235
+sigma=1 unique_times=2
+sigma=0.988235 unique_times=3
+sigma=0.972973 unique_times=3
+sigma=0.952381 unique_times=3
+sigma=0.923077 unique_times=3
+sigma=0.878049 unique_times=3
+sigma=0.8 unique_times=3
+sigma=0.631579 unique_times=3
+sigma=0 unique_times=2

@@ -1,0 +1,28 @@
+activity http://127.0.0.1:8188/prompt {"exec_info": {"queue_remaining": 0}}
+activity http://127.0.0.1:8080/health {"status": "ok"}
+Tesla V100-PCIE-32GB, 658 MiB, 0 %
+7611, /home/mune/llama.cpp/build-cuda/bin/llama-server, 346 MiB
+7610, /home/mune/venvs/comfy-v100/bin/python, 308 MiB
+Test project /home/mune/tela-phase3b3-3/build-sm70
+    Start 7: volta_ref2va
+1/2 Test #7: volta_ref2va .....................   Passed    0.27 sec
+    Start 9: volta_integration
+2/2 Test #9: volta_integration ................***Failed    0.34 sec
+volta_integration FAILED: FP64 integrated block full-row/full-column/full-key oracle
+block oracle rows=17 rel_l2=1.78156961e-05
+block oracle rows=17 rel_l2=0.000249192676
+block oracle rows=17 rel_l2=0.000116415314
+
+
+50% tests passed, 1 tests failed out of 2
+
+Label Time Summary:
+l0       =   0.61 sec*proc (2 tests)
+volta    =   0.61 sec*proc (2 tests)
+
+Total Test time (real) =   0.61 sec
+
+The following tests FAILED:
+	  9 - volta_integration (Failed)                        l0 volta
+Errors while running CTest
+Tesla V100-PCIE-32GB, 658 MiB, 2 %

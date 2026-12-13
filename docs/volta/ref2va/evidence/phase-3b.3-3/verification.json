@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "phase": "3B.3-3",
+  "recorded_date_jst": "2026-12-13",
+  "status": "normal fixed-Request and T2VA regression validated; strict numerical gate unmet; requester review pending",
+  "git": {
+    "repository": "maestro-mu/tela-volta",
+    "branch": "feature/volta-ref2va",
+    "start": "d8f6a881d3737e7121e4ec2030d1df9315ce708f",
+    "shared_extraction_commit": "33287a0aa8f18a2a7b116f02047e970e5d0cf4f7",
+    "measurement_commit": "007e7ed4ce332e711ceb0a1858f7c54112cbdfad",
+    "final_test_commit": "3fc3ed94e38a4f0741e4a9c783a9eb25c5958c44",
+    "measurement_identity": "measurement-provenance.json",
+    "source_integrity": "source-integrity.json",
+    "report_commits_separate_from_measured_source": true
+  },
+  "environment": {
+    "host": "sweet",
+    "gpu": "Tesla V100 PCIe 32 GB",
+    "arch": "sm_70 only",
+    "cuda": "12.9.86",
+    "cxx": "GCC14.3.0",
+    "driver": "580.196.07",
+    "gpu_lock": "/tmp/tela-volta-phase2a.lock",
+    "requester_gpu_exclusivity_confirmed": true,
+    "maximum_build_parallelism": 4,
+    "build_during_gpu_measurement": false,
+    "services_or_clock_changes": false,
+    "new_models_or_paid_gpus": false,
+    "c_abi_version": 5,
+    "c_export_count": 21,
+    "c_header_and_exports_unchanged": true
+  },
+  "fixture": {
+    "manifest": "fixture-manifest.json",
+    "source": "dedicated procedural mug and six-section prompt; direct dedicated existing ComfyUI encoder process",
+    "text": "actual F32 [180,5120], 921542/921600 values differ under BF16 roundtrip; Vision62 rows",
+    "native_fp32_vision_encoder_proof": false,
+    "reference_encoder": "existing FP16 Video VAE, normalized F32 [1,24,1,12,20]",
+    "packing": "shared engine::pack; fixed short/full seed703033 LCM8 CFG1 shifts12/3 LoRA none GraphOFF"
+  },
+  "checks": {
+    "cpu": {
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "log": "cpu-final.log"
+    },
+    "l0": {
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "log": "l0-final.log"
+    },
+    "host_asan_ubsan_lsan": {
+      "passed": true,
+      "log": "host-sanitizer.log"
+    },
+    "modern_common_debug_werror": {
+      "passed": 5,
+      "evidence": "modern-common.json",
+      "full_link_or_gpu": false
+    },
+    "sm70_release": {
+      "passed": true,
+      "cmake_warnings_as_errors": false,
+      "log": "build-final.log"
+    },
+    "changed_sm70_host_werror": {
+      "passed": 9,
+      "failed": 0,
+      "scope": "actual compile flags + -Werror -fsyntax-only; no measured binary replaced",
+      "evidence": "strict-host-compile.json"
+    },
+    "spills": {
+      "kernel_arch_entries": 200,
+      "hot": 0,
+      "existing_cold_allowlist": 1,
+      "evidence": "spills.json"
+    },
+    "focused_sanitizers": {
+      "runs": 12,
+      "errors_or_hazards": 0,
+      "evidence": [
+        "gpu-gates.json",
+        "gpu-final.json"
+      ]
+    },
+    "actual_model_memchecks": {
+      "runs": 3,
+      "errors": 0,
+      "leaked_bytes": 0,
+      "evidence": [
+        "memcheck-api.log",
+        "memcheck-reference-lifecycle.log",
+        "memcheck-reference-trace.log"
+      ]
+    },
+    "c_api_bf16_fp32_cancel_retry": "PASS; api-lifecycle.log, memcheck-api.log",
+    "reference_cancel_retry_and_graph_rejection": "PASS; short-final-lifecycle.log, memcheck-reference-lifecycle.log",
+    "negative_regression_proof": {
+      "old_production_contract_exit": 1,
+      "mapping_mutant_exit": 1,
+      "tiny_sigma_carry_mutant_exit": 1,
+      "evidence": [
+        "mutation-build.log",
+        "mutation-mapping.log",
+        "mutation-carry.log"
+      ]
+    },
+    "static": "static-checks.json",
+    "source_audits": "audits.md",
+    "final_test_byte_verification": {
+      "passed": true,
+      "evidence": [
+        "final-byte-check.json",
+        "verifier-tensor-comparison.json"
+      ]
+    }
+  },
+  "strict_real_model": {
+    "status": "FAIL / pending precision investigation; thresholds unchanged",
+    "failure_stage": "refiner, before reference layout execution",
+    "reference_comfy_text": {
+      "current": {
+        "linear": 9,
+        "attention": 124,
+        "epilogue": 2
+      },
+      "old_backend_also_fails": true
+    },
+    "saved_native_t2va_text": {
+      "current": {
+        "linear": 11,
+        "attention": 124,
+        "epilogue": 2
+      },
+      "old_backend_also_fails": true
+    },
+    "diagnostic": {
+      "finite_short_eight_step": true,
+      "fatal_channels": 0,
+      "warnings": 82,
+      "components": {
+        "a16_range_loss": 2,
+        "attention_conversion_loss": 16,
+        "attention_precision_loss": 64
+      }
+    },
+    "expected_nonzero_command_exit_is_numerical_pass": false,
+    "kernel_sources_or_oracle_thresholds_changed": false,
+    "evidence": [
+      "refiner-old-strict.log",
+      "refiner-current-strict.log",
+      "t2va-refiner-old-strict.log",
+      "t2va-refiner-current-strict.log",
+      "short-final-strict.log",
+      "short-final-diagnostic.log"
+    ]
+  },
+  "normal_ref2va": {
+    "short_one_eight_and_native_decode": "PASS; gpu-final.json",
+    "full_one_eight_repeat_native_decode": "PASS; gpu-full.json",
+    "full_latent_and_trace_bytes": {
+      "repeat_file_count": 25,
+      "all_bit_exact": true,
+      "all_saved_values_finite": true,
+      "one_vs_eight_step0_and_trace_prefix_bit_exact": true,
+      "evidence": "full-tensor-comparison.json"
+    },
+    "device_reference_immutable": {
+      "bit_exact": true,
+      "cond_video_payload_sha256": "7cd4fcb5b3d2adeaf041d0d48dd06c00f344acb2f0d6af294e99ae3ab7598ba7",
+      "full_frozen_fixture_files_unchanged": 8,
+      "evidence": [
+        "short-comparison.json",
+        "full-tensor-comparison.json"
+      ]
+    },
+    "reference_effect": "short-comparison.json; changed output is not semantic identity proof",
+    "media": "ref2va-media-comparison.json",
+    "all_141_rgb_decoded_pcm_and_mp4_repeat_bit_exact": true,
+    "external_full_ref2va_golden": "NOT RUN"
+  },
+  "t2va_regression": {
+    "all_bit_exact": true,
+    "video": {
+      "path": "/home/mune/tela-phase3b3-3/t2va-latents/video.safetensors",
+      "bytes": 11612248,
+      "sha256": "75f862b17ebafef33a7d72be1db3cf96e04fa2e406adb39c6185adce59ca06ce",
+      "tensors": {
+        "latent": {
+          "dtype": "F32",
+          "shape": [
+            1,
+            24,
+            42,
+            72,
+            40
+          ],
+          "bytes": 11612160,
+          "sha256": "27b3c806bba93feaf399063962ec830cdbb7b5b83aacce945cbc6c368f68b77f",
+          "finite": true
+        }
+      }
+    },
+    "audio": {
+      "path": "/home/mune/tela-phase3b3-3/t2va-latents/audio.safetensors",
+      "bytes": 60240,
+      "sha256": "eb0e977def9c5046f512cfa158267c382128a3938d9591768bbd984b4a9e65da",
+      "tensors": {
+        "latent": {
+          "dtype": "F32",
+          "shape": [
+            1,
+            32,
+            2,
+            235
+          ],
+          "bytes": 60160,
+          "sha256": "65c6ae9d26405e5a47a5e7727cec06dace74f3fa6f2eeef953fd84e0dd2c5404",
+          "finite": true
+        }
+      }
+    },
+    "latents": "t2va-tensor-comparison.json",
+    "media": "t2va-media-comparison.json",
+    "two_repeats_all_141_rgb_frames_decoded_pcm_and_mp4_bit_exact": true,
+    "baseline_not_regenerated": true,
+    "baseline_evidence": "../phase-3b.3-2/media-comparison.json"
+  },
+  "performance": "performance.json",
+  "visual_review": {
+    "short": "short-visuals.json",
+    "full_ref2va": "ref2va-visual-evidence.json",
+    "t2va": "t2va-visual-evidence.json",
+    "five_frame_strips_and_native_crops_displayed": true,
+    "owner_full_playback_and_listening_approval": "PENDING"
+  },
+  "inherited_or_not_run": {
+    "block49_custom_raw_row_lse": "historical FAIL; not resolved here",
+    "official_golden_and_full_model_cfg_graph": "NOT RUN",
+    "modern_full_link_and_gpu": "NOT RUN",
+    "windows_runtime": "NOT RUN",
+    "full_pipeline_racecheck": "NOT RUN; focused suites and lifecycle memchecks are separate",
+    "full_sm70_engine_suites": [
+      "engine_inpaint",
+      "engine_codecopsd",
+      "engine_modalities_samplers"
+    ],
+    "native_vision_video_audio_encoders": "NOT IMPLEMENTED in this phase",
+    "full_loader_model_pipeline_registry_unification": "later phases; current legacy ownership explicitly retained",
+    "phase_3b3_4": "NOT STARTED; requester review/approval required",
+    "overall_ref2va_project": "not complete; requires both 3B.3-7 and 3B.3-8"
+  },
+  "phase_unconditionally_complete": false
+}

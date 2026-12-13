@@ -1,0 +1,92 @@
+[
+  {
+    "name": "build-byte-check",
+    "argv": [
+      "cmake",
+      "--build",
+      "/home/mune/tela-phase3b3-3/build-sm70",
+      "--target",
+      "test_volta_ref2va_request",
+      "--parallel",
+      "4"
+    ],
+    "exit_code": 0,
+    "wall_s": 4.282405952999397
+  },
+  {
+    "name": "byte-check-one",
+    "argv": [
+      "/home/mune/tela-phase3b3-3/build-sm70/test_volta_ref2va_request",
+      "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+      "/home/mune/tela-phase3b3-3/fixture/short-request.safetensors",
+      "/home/mune/tela-phase3b3-3/byte-check-one",
+      "one"
+    ],
+    "exit_code": 0,
+    "wall_s": 3.13479738299975
+  },
+  {
+    "name": "byte-check-eight",
+    "argv": [
+      "/home/mune/tela-phase3b3-3/build-sm70/test_volta_ref2va_request",
+      "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+      "/home/mune/tela-phase3b3-3/fixture/short-request.safetensors",
+      "/home/mune/tela-phase3b3-3/byte-check-eight",
+      "eight"
+    ],
+    "exit_code": 0,
+    "wall_s": 7.910024672999498
+  },
+  {
+    "name": "byte-check-lifecycle",
+    "argv": [
+      "/home/mune/tela-phase3b3-3/build-sm70/test_volta_ref2va_request",
+      "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+      "/home/mune/tela-phase3b3-3/fixture/short-request.safetensors",
+      "/home/mune/tela-phase3b3-3/byte-check-lifecycle",
+      "lifecycle"
+    ],
+    "exit_code": 0,
+    "wall_s": 8.593885227999635
+  },
+  {
+    "name": "byte-check-tensors",
+    "argv": [
+      "/home/mune/venvs/comfy-v100/bin/python",
+      "/home/mune/tela-phase3b3-3/tensor-compare.py",
+      "/home/mune/tela-phase3b3-3",
+      "verifier"
+    ],
+    "exit_code": 0,
+    "wall_s": 0.2519454670000414
+  },
+  {
+    "name": "short-byte-comparison",
+    "argv": [
+      "/home/mune/venvs/comfy-v100/bin/python",
+      "/home/mune/tela-phase3b3-3/fixture-freeze.py",
+      "--compare-only"
+    ],
+    "exit_code": 0,
+    "wall_s": 0.11304970599940134
+  },
+  {
+    "name": "strict-host-compile",
+    "argv": [
+      "python3",
+      "/home/mune/tela-phase3b3-3/strict-host-compile.py",
+      "/home/mune/tela-phase3b3-3"
+    ],
+    "exit_code": 0,
+    "wall_s": 21.249246948999826
+  },
+  {
+    "name": "final-provenance",
+    "argv": [
+      "python3",
+      "/home/mune/tela-phase3b3-3/provenance.py"
+    ],
+    "exit_code": 0,
+    "wall_s": 0.15283000399995217
+  }
+]

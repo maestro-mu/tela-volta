@@ -1,0 +1,49 @@
+rows=30950 text=180 reference=60 video=30240 audio=470 max_times=3 scratch_bytes=7564058112 arena_bytes=746567692 weight_bytes=20207000320 weight_transfer_bytes=20206999648 refiner_ms=74.5608 refiner_linear=0 refiner_attention=0 refiner_epilogue=0 refiner_warnings=0
+step=0 embed_ms=4.05469 blocks_ms=51184.4 attention_ms=31512.1 qkv_out_ms=7323.53 mlp_ms=12080.4 head_ms=9.28915 sampler_ms=187.314 wall_ms=51385 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=1 embed_ms=4.2401 blocks_ms=51320.7 attention_ms=31571.3 qkv_out_ms=7364 mlp_ms=12117 head_ms=9.33088 sampler_ms=1.0873 wall_ms=51335.2 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=2 embed_ms=4.20125 blocks_ms=51441.9 attention_ms=31674.7 qkv_out_ms=7368.75 mlp_ms=12130.1 head_ms=9.33917 sampler_ms=1.07798 wall_ms=51456.3 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=3 embed_ms=4.29437 blocks_ms=51496 attention_ms=31717.1 qkv_out_ms=7378.23 mlp_ms=12131.9 head_ms=9.43859 sampler_ms=1.08915 wall_ms=51510.6 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=4 embed_ms=4.03082 blocks_ms=51495.4 attention_ms=31722.3 qkv_out_ms=7373.5 mlp_ms=12131.1 head_ms=9.24358 sampler_ms=1.08346 wall_ms=51509.5 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=5 embed_ms=4.30051 blocks_ms=51412.7 attention_ms=31632 qkv_out_ms=7374.62 mlp_ms=12137.4 head_ms=9.22224 sampler_ms=1.0792 wall_ms=51427 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=6 embed_ms=4.2616 blocks_ms=51378.4 attention_ms=31592.7 qkv_out_ms=7380.59 mlp_ms=12136.6 head_ms=9.42077 sampler_ms=1.07933 wall_ms=51392.8 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=7 embed_ms=4.0225 blocks_ms=51514.3 attention_ms=31731.2 qkv_out_ms=7373.96 mlp_ms=12140.6 head_ms=9.25955 sampler_ms=0.06192 wall_ms=51527.4 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+reference_sha256=7cd4fcb5b3d2adeaf041d0d48dd06c00f344acb2f0d6af294e99ae3ab7598ba7
+volta_ref2va_request ok
+frames=141 width=640 height=1152 stereo_samples=188000 rgb24_sha256=0a76d257c3135dae4701da6a01b93c979e728a1ec6c53cc62990cf4d7711b8fd native_pcm_sha256=8db11d0dc2ae535b5f0514d2fa852eaaf178c0943c5c44a4148c1188fd5e99f5
+fixed_request_dit_process_s= 415.267506614 decode_process_s= 34.44695413299996 fixed_request_total_s= 449.71446190700044
+rows=30950 text=180 reference=60 video=30240 audio=470 max_times=3 scratch_bytes=7564058112 arena_bytes=746567692 weight_bytes=20207000320 weight_transfer_bytes=20206999648 refiner_ms=47.8343 refiner_linear=0 refiner_attention=0 refiner_epilogue=0 refiner_warnings=0
+step=0 embed_ms=4.02586 blocks_ms=51225.7 attention_ms=31526.8 qkv_out_ms=7341.43 mlp_ms=12089.1 head_ms=9.61494 sampler_ms=191.111 wall_ms=51430.2 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=1 embed_ms=4.31453 blocks_ms=51451.2 attention_ms=31681.5 qkv_out_ms=7368.48 mlp_ms=12132.6 head_ms=9.3327 sampler_ms=1.08346 wall_ms=51465.7 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=2 embed_ms=4.31347 blocks_ms=51491.3 attention_ms=31714.2 qkv_out_ms=7377.09 mlp_ms=12131.5 head_ms=9.25091 sampler_ms=1.08125 wall_ms=51505.6 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=3 embed_ms=4.22621 blocks_ms=51435.6 attention_ms=31649 qkv_out_ms=7376.74 mlp_ms=12141.3 head_ms=9.27994 sampler_ms=1.08499 wall_ms=51449.9 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=4 embed_ms=4.29853 blocks_ms=51521.8 attention_ms=31731 qkv_out_ms=7377.38 mlp_ms=12144.9 head_ms=9.22835 sampler_ms=1.08432 wall_ms=51536 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=5 embed_ms=4.30202 blocks_ms=51515 attention_ms=31721.3 qkv_out_ms=7387.88 mlp_ms=12137.1 head_ms=9.31533 sampler_ms=1.08237 wall_ms=51529.4 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=6 embed_ms=3.98522 blocks_ms=51397.4 attention_ms=31615.2 qkv_out_ms=7375.15 mlp_ms=12138.5 head_ms=9.26086 sampler_ms=1.07949 wall_ms=51411.4 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=7 embed_ms=4.30054 blocks_ms=51352.2 attention_ms=31578.2 qkv_out_ms=7375.19 mlp_ms=12130.2 head_ms=9.33085 sampler_ms=0.062304 wall_ms=51365.6 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+reference_sha256=7cd4fcb5b3d2adeaf041d0d48dd06c00f344acb2f0d6af294e99ae3ab7598ba7
+volta_ref2va_request ok
+frames=141 width=640 height=1152 stereo_samples=188000 rgb24_sha256=0a76d257c3135dae4701da6a01b93c979e728a1ec6c53cc62990cf4d7711b8fd native_pcm_sha256=8db11d0dc2ae535b5f0514d2fa852eaaf178c0943c5c44a4148c1188fd5e99f5
+fixed_request_dit_process_s= 415.24738108099973 decode_process_s= 34.62585179500002 fixed_request_total_s= 449.8732338159998
+
+=== profile_mem scorecard ===
+Command: python3 /home/mune/tela-phase3b3-3/render-fixed.py /home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors /home/mune/tela-phase3b3-3/fixture/full-request.safetensors /home/mune/tela-phase3b3-3/reference-native-{run} /home/mune/ComfyUI/models
+
+--- Run 1 (cold) : PASS [OK, exit=0] ---
+  Wall / CPU (user + sys)                          : 449.804 s  (user 198.501 s, sys 261.037 s)
+  Host RAM (Peak RSS / PSS / PrivDirty)            : 19893.66 MB  /  19849.45 MB  /  1078.33 MB
+  Swap / Virtual / Cgroup Peak                     : 0.00 MB  /  52581.06 MB  /  n/a
+  Page Faults (Major [disk] / Minor)               : 0  /  550954
+  Disk I/O (Read / Write / Cancelled)              : 0.00 MB  /  417.01 MB  /  1.44 MB
+  Syscall I/O (rchar / wchar / syscr / syscw)      : 5171.71 MB / 509.73 MB / 10921 / 161
+  Process Hygiene (FDs / VMAs / Threads / Orphans) : 52 / 1592 / 102 / 0
+  GPU[0] VRAM (Base / Peak PID / Delta / Leak)     : 931.80 MiB / 27508.00 MiB / 27508.00 MiB / 0.00 MiB
+
+--- Run 2 (warm-1) : PASS [OK, exit=0] ---
+  Wall / CPU (user + sys)                          : 449.938 s  (user 199.110 s, sys 261.707 s)
+  Host RAM (Peak RSS / PSS / PrivDirty)            : 19893.56 MB  /  19849.42 MB  /  1073.23 MB
+  Swap / Virtual / Cgroup Peak                     : 0.00 MB  /  52581.06 MB  /  n/a
+  Page Faults (Major [disk] / Minor)               : 0  /  548927
+  Disk I/O (Read / Write / Cancelled)              : 0.00 MB  /  211.16 MB  /  1.44 MB
+  Syscall I/O (rchar / wchar / syscr / syscw)      : 5171.71 MB / 509.73 MB / 10921 / 115
+  Process Hygiene (FDs / VMAs / Threads / Orphans) : 52 / 1599 / 102 / 0
+  GPU[0] VRAM (Base / Peak PID / Delta / Leak)     : 931.80 MiB / 27508.00 MiB / 27508.00 MiB / 0.00 MiB

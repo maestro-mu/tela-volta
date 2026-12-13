@@ -1,0 +1,187 @@
+{
+  "measurement_commit": "007e7ed4ce332e711ceb0a1858f7c54112cbdfad",
+  "all_measurement_sources_match_commit": true,
+  "sources": [
+    {
+      "path": "native/CMakeLists.txt",
+      "committed_sha256": "4555691ed96372a968dad6ea4365ae43bd558d1e177109e343ee2943b51325c2",
+      "measurement_sha256": "4555691ed96372a968dad6ea4365ae43bd558d1e177109e343ee2943b51325c2",
+      "equal": true
+    },
+    {
+      "path": "native/cmake/Volta.cmake",
+      "committed_sha256": "d4182f2441c7cc21a17346005702438d4eced2379a89eef57b1abd2b03939a0c",
+      "measurement_sha256": "d4182f2441c7cc21a17346005702438d4eced2379a89eef57b1abd2b03939a0c",
+      "equal": true
+    },
+    {
+      "path": "native/cmake/VoltaPipeline.cmake",
+      "committed_sha256": "e522572cefc27c951fd0e73453336ab0b5f566d14e377d9f1a5927682985f327",
+      "measurement_sha256": "e522572cefc27c951fd0e73453336ab0b5f566d14e377d9f1a5927682985f327",
+      "equal": true
+    },
+    {
+      "path": "native/src/models/h3/dit.cpp",
+      "committed_sha256": "8121b8f53c6bb2756224750d6ff3da4fc6a1f524c13b4a25c450cd609e881dc7",
+      "measurement_sha256": "8121b8f53c6bb2756224750d6ff3da4fc6a1f524c13b4a25c450cd609e881dc7",
+      "equal": true
+    },
+    {
+      "path": "native/src/models/h3/dit.h",
+      "committed_sha256": "772e8763b01328d39807cc5c60fb04b978ef20dbdfcb6bdadcada19cf0f10e57",
+      "measurement_sha256": "772e8763b01328d39807cc5c60fb04b978ef20dbdfcb6bdadcada19cf0f10e57",
+      "equal": true
+    },
+    {
+      "path": "native/src/models/h3/dit_io.cpp",
+      "committed_sha256": "b309f5fd6e5525e72c769686723d25a7b034d373f0cdd651fcaef3d3044fdb88",
+      "measurement_sha256": "b309f5fd6e5525e72c769686723d25a7b034d373f0cdd651fcaef3d3044fdb88",
+      "equal": true
+    },
+    {
+      "path": "native/src/models/h3/dit_io.h",
+      "committed_sha256": "9e7d6c86faaa7d9a3f9853a2ca1be1884ca97a6b0c70c9789357e42346340e4a",
+      "measurement_sha256": "9e7d6c86faaa7d9a3f9853a2ca1be1884ca97a6b0c70c9789357e42346340e4a",
+      "equal": true
+    },
+    {
+      "path": "native/src/models/h3/dit_linears.cpp",
+      "committed_sha256": "300a137290dbfd6f993660efb9b5329a38d2ec8c8fb1e2a18ff496659768cd76",
+      "measurement_sha256": "300a137290dbfd6f993660efb9b5329a38d2ec8c8fb1e2a18ff496659768cd76",
+      "equal": true
+    },
+    {
+      "path": "native/src/models/h3/dit_sampler.cpp",
+      "committed_sha256": "a89f677a4c60a8e1df6f9162c28aa3d26e603ee292f12c9cdaf43989fb0128cd",
+      "measurement_sha256": "a89f677a4c60a8e1df6f9162c28aa3d26e603ee292f12c9cdaf43989fb0128cd",
+      "equal": true
+    },
+    {
+      "path": "native/src/models/h3/dit_step.cpp",
+      "committed_sha256": "22981e07697bf4d5f631a62310aed2a23ff530958a75aa5c292c825172ee2da8",
+      "measurement_sha256": "22981e07697bf4d5f631a62310aed2a23ff530958a75aa5c292c825172ee2da8",
+      "equal": true
+    },
+    {
+      "path": "native/src/models/h3/dit_step.h",
+      "committed_sha256": "59106078f1a7653f9beb47323cfe35642a4ab17fda600ca96f5bb65adbc97dc9",
+      "measurement_sha256": "59106078f1a7653f9beb47323cfe35642a4ab17fda600ca96f5bb65adbc97dc9",
+      "equal": true
+    },
+    {
+      "path": "native/src/models/h3/pipeline_dense.cpp",
+      "committed_sha256": "c882565d71da57fff27049a1b20ce9054fa004f21393381fe197813464b05a8f",
+      "measurement_sha256": "c882565d71da57fff27049a1b20ce9054fa004f21393381fe197813464b05a8f",
+      "equal": true
+    },
+    {
+      "path": "native/src/models/h3/trajectory.cpp",
+      "committed_sha256": "ba1379e787bef1717010c9b53fed384c54d49e3780cce744bded1094944cfa6e",
+      "measurement_sha256": "ba1379e787bef1717010c9b53fed384c54d49e3780cce744bded1094944cfa6e",
+      "equal": true
+    },
+    {
+      "path": "native/src/models/h3/trajectory.h",
+      "committed_sha256": "31328a2832b5769abb50842f2db52d4507122524f67f4f163d2f75ff7458462d",
+      "measurement_sha256": "31328a2832b5769abb50842f2db52d4507122524f67f4f163d2f75ff7458462d",
+      "equal": true
+    },
+    {
+      "path": "native/tests/volta/contract.cpp",
+      "committed_sha256": "dfb82672c1dd5f558d08e55a32d445b4e1746cf19e71b0bea84f1481cb629028",
+      "measurement_sha256": "dfb82672c1dd5f558d08e55a32d445b4e1746cf19e71b0bea84f1481cb629028",
+      "equal": true
+    },
+    {
+      "path": "native/tests/volta/integration.cpp",
+      "committed_sha256": "64c7f20d7e39487bfe6460299de16ccdf3f20ea87da5b69e89c6e96f9db5b7d2",
+      "measurement_sha256": "64c7f20d7e39487bfe6460299de16ccdf3f20ea87da5b69e89c6e96f9db5b7d2",
+      "equal": true
+    },
+    {
+      "path": "native/tests/volta/ref2va.cpp",
+      "committed_sha256": "85ce82cd4d6507a2516ba1fb2428ace4a7190f2023fc476c7a6246a3c941ce98",
+      "measurement_sha256": "85ce82cd4d6507a2516ba1fb2428ace4a7190f2023fc476c7a6246a3c941ce98",
+      "equal": true
+    },
+    {
+      "path": "native/tests/volta/ref2va_request.cpp",
+      "committed_sha256": "a065187fddc6d20dd81052b668474e8cebd138d561e04ad1c141b8d0ffe08139",
+      "measurement_sha256": "a065187fddc6d20dd81052b668474e8cebd138d561e04ad1c141b8d0ffe08139",
+      "equal": true
+    }
+  ],
+  "c_abi": {
+    "version": 5,
+    "engine_header_sha256": {
+      "d8f6a88": "0766630491b95dd2131bc863dd69a73691c0e6f1c6f5e8585b910b399f250957",
+      "007e7ed4ce332e711ceb0a1858f7c54112cbdfad": "0766630491b95dd2131bc863dd69a73691c0e6f1c6f5e8585b910b399f250957"
+    },
+    "export_count": 21,
+    "exports_equal": true,
+    "libraries": [
+      {
+        "path": "/home/mune/tela-phase3b3-2/build-sm70/libtela.so",
+        "exports": [
+          "tela_abi_version",
+          "tela_audio_ref_bytes",
+          "tela_cancel",
+          "tela_close",
+          "tela_error",
+          "tela_free_vram",
+          "tela_get_audio_latent",
+          "tela_get_output_spec",
+          "tela_inputs_bytes",
+          "tela_open",
+          "tela_open_ex",
+          "tela_output_spec_bytes",
+          "tela_outputs_bytes",
+          "tela_picture_bytes",
+          "tela_preview_mode",
+          "tela_progress_event_bytes",
+          "tela_quantize_checkpoint",
+          "tela_render",
+          "tela_set",
+          "tela_set_progress",
+          "tela_video_bytes"
+        ]
+      },
+      {
+        "path": "/home/mune/tela-phase3b3-3/build-sm70/libtela.so",
+        "exports": [
+          "tela_abi_version",
+          "tela_audio_ref_bytes",
+          "tela_cancel",
+          "tela_close",
+          "tela_error",
+          "tela_free_vram",
+          "tela_get_audio_latent",
+          "tela_get_output_spec",
+          "tela_inputs_bytes",
+          "tela_open",
+          "tela_open_ex",
+          "tela_output_spec_bytes",
+          "tela_outputs_bytes",
+          "tela_picture_bytes",
+          "tela_preview_mode",
+          "tela_progress_event_bytes",
+          "tela_quantize_checkpoint",
+          "tela_render",
+          "tela_set",
+          "tela_set_progress",
+          "tela_video_bytes"
+        ]
+      }
+    ]
+  },
+  "final_test_only_change": "ref2va_request.cpp byte comparison; final focused verification and binary hash recorded separately",
+  "final_test_commit": "3fc3ed94e38a4f0741e4a9c783a9eb25c5958c44",
+  "final_source_differences": [
+    {
+      "path": "native/tests/volta/ref2va_request.cpp",
+      "measurement_sha256": "a065187fddc6d20dd81052b668474e8cebd138d561e04ad1c141b8d0ffe08139",
+      "final_sha256": "aa52967efbe0e47dbf92efe0fb7ddb2066807d156b9dfe4ceffcbcb2683c7f2a"
+    }
+  ],
+  "production_and_other_test_binaries_unchanged": true
+}

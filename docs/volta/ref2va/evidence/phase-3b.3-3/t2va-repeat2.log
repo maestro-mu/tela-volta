@@ -1,0 +1,43 @@
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+clip i=1/1 guide=none out=/home/mune/tela-phase3b3-3/native.mp4 hit=0 encode_ms=2619.104177 sample_ms=412123.754285 decode_ms=32099.932610 s=448.283194
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+clip i=1/1 guide=none out=/home/mune/tela-phase3b3-3/native_00001.mp4 hit=0 encode_ms=2643.506396 sample_ms=412572.954857 decode_ms=31861.901887 s=448.562798
+
+=== profile_mem scorecard ===
+Command: /home/mune/tela-phase3b3-3/build-sm70/tela render --checkpoint /home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors --models /home/mune/ComfyUI/models --prompt @/home/mune/tela-phase3b3-3/source/native/tests/fixtures/volta_t2va.txt --size 640x1152 --frames 141 --seed 702026 --sampler lcm --knots 1,0.9882352948188782,0.9729729890823364,0.9523809552192688,0.9230769276618958,0.8780487775802612,0.800000011920929,0.6315789222717285,0 --cfg 1 --shift 12/3 --spark off --reuse off --audio generate --lora none --quant dit=int8 --quant text=int8 --quant vae-video-dec=fp16 --cuda-graph off -o /home/mune/tela-phase3b3-3/native.mp4
+
+--- Run 1 (cold) : PASS [OK, exit=0] ---
+  Wall / CPU (user + sys)                          : 448.913 s  (user 211.099 s, sys 254.474 s)
+  Host RAM (Peak RSS / PSS / PrivDirty)            : 19913.47 MB  /  19865.81 MB  /  1267.66 MB
+  Swap / Virtual / Cgroup Peak                     : 0.00 MB  /  79029.35 MB  /  n/a
+  Page Faults (Major [disk] / Minor)               : 0  /  478563
+  Disk I/O (Read / Write / Cancelled)              : 0.00 MB  /  4.72 MB  /  1.44 MB
+  Syscall I/O (rchar / wchar / syscr / syscw)      : 28441.88 MB / 305.37 MB / 15110 / 72
+  Process Hygiene (FDs / VMAs / Threads / Orphans) : 50 / 1555 / 104 / 0
+  GPU[0] VRAM (Base / Peak PID / Delta / Leak)     : 931.80 MiB / 27454.00 MiB / 27454.00 MiB / 0.00 MiB
+
+--- Run 2 (warm-1) : PASS [OK, exit=0] ---
+  Wall / CPU (user + sys)                          : 449.174 s  (user 207.524 s, sys 258.466 s)
+  Host RAM (Peak RSS / PSS / PrivDirty)            : 19915.00 MB  /  19876.58 MB  /  1254.13 MB
+  Swap / Virtual / Cgroup Peak                     : 0.00 MB  /  79029.34 MB  /  n/a
+  Page Faults (Major [disk] / Minor)               : 0  /  475772
+  Disk I/O (Read / Write / Cancelled)              : 0.00 MB  /  4.72 MB  /  1.44 MB
+  Syscall I/O (rchar / wchar / syscr / syscw)      : 28441.88 MB / 305.37 MB / 15110 / 72
+  Process Hygiene (FDs / VMAs / Threads / Orphans) : 50 / 1544 / 104 / 0
+  GPU[0] VRAM (Base / Peak PID / Delta / Leak)     : 931.80 MiB / 27454.00 MiB / 27454.00 MiB / 0.00 MiB

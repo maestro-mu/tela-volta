@@ -1,0 +1,35 @@
+=== TELA 0-TOKEN STYLE & DUPLICATE PRE-SCAN ===
+  1_kernels           :   0 / 107 dirty files (skip 107 clean files!)
+  2_models_nn         :   0 / 207 dirty files (skip 207 clean files!)
+  3_core_engine_cli   :   0 /  74 dirty files (skip 74 clean files!)
+  4_tests_build_docs  :   0 / 322 dirty files (skip 322 clean files!)
+
+Rule hit counts:
+
+Renamed copy-pasted functions (structural clones): 1
+  native/src/models/relayvsr/pipeline.cpp:409 (family) == native/src/models/seedvr2/pipeline.cpp:549 (family)
+
+Cross-file same-name duplicate helpers: 40
+  bf16_to_f32: native/src/kernels/norm/norm.cu:1003, native/src/models/qwen3vl/qwen3vl.h:424
+  build_refmod: native/src/engine/registry.cpp:22, native/src/engine/registry_dense.cpp:9
+  builtin_families: native/src/engine/registry.cpp:28, native/src/engine/registry_dense.cpp:14
+  carve_scratch: native/src/kernels/linear/compat/a16.cu:42, native/src/models/h3/ref_lora.cpp:44
+  carve_weights: native/src/models/h3/latent_upscaler.cpp:130, native/src/models/h3/video_vae_fp16.cpp:44
+  check_finite: native/src/kernels/norm/f32.cu:120, native/src/models/common/plato_key.cpp:26
+  cp_async16: native/src/kernels/common/l2.cuh:157, native/src/kernels/common/l2.cuh:368, native/src/kernels/common/mma.cuh:71, native/src/kernels/common/mma.cuh:77
+  cp_async_wait: native/src/kernels/common/mma.cuh:104, native/src/kernels/linear/int4_common.cuh:311
+  detect_prefix: native/src/models/relayvsr/options.cpp:21, native/src/models/seedvr2/options.cpp:19
+  dispatch: native/src/kernels/attn/compat/leaf.cu:189, native/src/kernels/attn/dense.cu:666, native/src/kernels/attn/spark/exact.cu:938
+  dispatch_bool: native/src/kernels/attn/chunked.cu:801, native/src/kernels/common/launch.cuh:56, native/src/kernels/linear/nvfp4_quant_common.cuh:489, native/src/kernels/linear/nvfp4_quant_common.cuh:495
+  f32_to_bf16: native/src/kernels/norm/norm.cu:994, native/src/models/qwen3vl/qwen3vl.h:432
+
+Cross-file 7-line copy-paste pairs: 9
+  native/src/kernels/attn/window2d.cu <-> native/src/kernels/flash/flash.cu
+  native/src/kernels/linear/nvfp4_quant_120a.cu <-> native/src/kernels/linear/nvfp4_quant_common.cuh
+  native/src/models/relayvsr/dit.cpp <-> native/src/models/seedvr2/dit.cpp
+  native/src/models/relayvsr/dit.h <-> native/src/models/seedvr2/dit.h
+  native/src/models/relayvsr/dit_weights.cpp <-> native/src/models/seedvr2/dit_weights.cpp
+  native/src/models/relayvsr/options.cpp <-> native/src/models/seedvr2/options.cpp
+  native/src/models/relayvsr/pipeline.cpp <-> native/src/models/seedvr2/pipeline.cpp
+  native/src/kernels/linear/nvfp4_quant.cu <-> native/src/kernels/linear/nvfp4_quant_common.cuh
+  native/src/kernels/linear/int4_gemm.cu <-> native/src/kernels/linear/w4a8_gemm.cu

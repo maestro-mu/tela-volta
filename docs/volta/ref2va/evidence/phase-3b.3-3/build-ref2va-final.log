@@ -1,0 +1,7 @@
+[ 30%] Built target tela_core
+[ 56%] Built target tela_volta
+[ 70%] Built target tela_volta_nn
+[ 96%] Built target tela_volta_dit
+[100%] Building CXX object CMakeFiles/test_volta_ref2va.dir/tests/volta/ref2va.cpp.o
+[100%] Linking CXX executable test_volta_ref2va
+[100%] Built target test_volta_ref2va

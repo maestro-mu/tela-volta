@@ -1,0 +1,102 @@
+[  1%] Building CXX object CMakeFiles/tela_core.dir/src/core/arena.cpp.o
+[  3%] Building CXX object CMakeFiles/tela_core.dir/src/core/heap.cpp.o
+[  3%] Building CXX object CMakeFiles/tela_core.dir/src/core/log.cpp.o
+[  4%] Building CXX object CMakeFiles/tela_core.dir/src/core/check.cpp.o
+[  6%] Building CXX object CMakeFiles/tela_core.dir/src/core/os/mem.cpp.o
+[  6%] Building CXX object CMakeFiles/tela_core.dir/src/core/os/proc.cpp.o
+[  7%] Building CXX object CMakeFiles/tela_core.dir/src/core/os/term.cpp.o
+[  9%] Building CXX object CMakeFiles/tela_core.dir/src/core/os/fs.cpp.o
+[  9%] Building CXX object CMakeFiles/tela_core.dir/src/core/perf.cpp.o
+[ 10%] Building CXX object CMakeFiles/tela_core.dir/src/core/pinned_uploader.cpp.o
+[ 12%] Building CXX object CMakeFiles/tela_core.dir/src/core/ring.cpp.o
+[ 12%] Building CXX object CMakeFiles/tela_core.dir/src/core/safetensors.cpp.o
+[ 13%] Building CXX object CMakeFiles/tela_core.dir/src/core/spill_file.cpp.o
+[ 15%] Linking CXX static library libtela_core.a
+[ 15%] Built target tela_core
+[ 15%] Building CUDA object CMakeFiles/tela_volta.dir/src/kernels/linear/compat/a16.cu.o
+[ 15%] Building CXX object CMakeFiles/tela_volta.dir/src/gpu/profile.cpp.o
+[ 16%] Building CXX object CMakeFiles/tela_volta.dir/src/gpu/capability.cpp.o
+[ 18%] Building CXX object CMakeFiles/tela_volta.dir/src/kernels/linear/blas.cpp.o
+[ 19%] Building CUDA object CMakeFiles/tela_volta.dir/src/kernels/norm/f32.cu.o
+[ 21%] Building CUDA object CMakeFiles/tela_volta.dir/src/kernels/norm/norm.cu.o
+[ 21%] Building CUDA object CMakeFiles/tela_volta.dir/src/kernels/common/l2.cu.o
+[ 22%] Building CXX object CMakeFiles/tela_volta.dir/src/models/common/vram.cpp.o
+[ 24%] Building CXX object CMakeFiles/tela_volta.dir/src/models/common/checkpoint.cpp.o
+[ 24%] Building CXX object CMakeFiles/tela_volta.dir/src/kernels/attn/compat/component.cpp.o
+[ 25%] Building CUDA object CMakeFiles/tela_volta.dir/src/kernels/attn/compat/prepare.cu.o
+[ 27%] Building CUDA object CMakeFiles/tela_volta.dir/src/kernels/attn/compat/leaf.cu.o
+[ 27%] Linking CXX static library libtela_volta.a
+[ 27%] Built target tela_volta
+[ 28%] Building CXX object CMakeFiles/tela_volta_nn.dir/src/nn/norm_layer.cpp.o
+[ 28%] Building CXX object CMakeFiles/tela_volta_nn.dir/src/nn/f32/linear.cpp.o
+[ 30%] Building CXX object CMakeFiles/tela_volta_nn.dir/src/nn/f32/norm.cpp.o
+[ 31%] Building CXX object CMakeFiles/tela_volta_nn.dir/src/nn/bounds.cpp.o
+[ 31%] Building CXX object CMakeFiles/tela_volta_nn.dir/src/nn/f32/mlp.cpp.o
+[ 33%] Linking CXX static library libtela_volta_nn.a
+[ 33%] Built target tela_volta_nn
+[ 34%] Building CXX object CMakeFiles/tela_volta_text.dir/src/models/qwen3vl/qwen3vl_config.cpp.o
+[ 36%] Building CUDA object CMakeFiles/tela_volta_codecs.dir/src/kernels/conv/conv1d.cu.o
+[ 37%] Building CXX object CMakeFiles/tela_volta_codecs.dir/src/kernels/conv/conv1d.cpp.o
+[ 39%] Building CXX object CMakeFiles/tela_volta_dit.dir/src/models/common/graph.cpp.o
+[ 40%] Building CXX object CMakeFiles/tela_volta_dit.dir/src/models/h3/dense.cpp.o
+[ 40%] Building CXX object CMakeFiles/tela_volta_codecs.dir/src/models/h3/audio_vae.cpp.o
+[ 42%] Building CXX object CMakeFiles/tela_volta_codecs.dir/src/models/h3/audio_vae_weights.cpp.o
+[ 43%] Building CUDA object CMakeFiles/tela_volta_codecs.dir/src/models/h3/kernels/audio_vae_kernels.cu.o
+[ 43%] Building CXX object CMakeFiles/tela_volta_dit.dir/src/models/h3/trajectory.cpp.o
+[ 45%] Building CXX object CMakeFiles/tela_volta_text.dir/src/models/qwen3vl/f32.cpp.o
+[ 46%] Building CUDA object CMakeFiles/tela_volta_codecs.dir/src/models/h3/kernels/video_vae_patch.cu.o
+[ 46%] Building CXX object CMakeFiles/tela_volta_codecs.dir/src/models/h3/video_vae_blend.cpp.o
+[ 46%] Building CXX object CMakeFiles/tela_volta_text.dir/src/models/qwen3vl/qwen3vl_tokens.cpp.o
+[ 48%] Building CXX object CMakeFiles/tela_volta_codecs.dir/src/models/h3/video_vae_fp16.cpp.o
+ptxas warning : Local memory used for function '_ZN4tela3vae51_GLOBAL__N__b7f84ce2_18_video_vae_patch_cu_76091a1b17build_rope_kernelEiiiiP6float2Pi', size of stack frame: 32 bytes
+[ 50%] Building CXX object CMakeFiles/tela_volta_codecs.dir/src/models/common/tile.cpp.o
+[ 51%] Building CXX object CMakeFiles/tela_volta_text.dir/src/models/common/tokenizer.cpp.o
+[ 53%] Building CXX object CMakeFiles/tela_volta_dit.dir/src/models/h3/dit_io.cpp.o
+[ 54%] Building CXX object CMakeFiles/tela_volta_dit.dir/src/models/h3/dit_step.cpp.o
+[ 56%] Building CXX object CMakeFiles/tela_volta_text.dir/src/models/common/tokenizer_load.cpp.o
+[ 56%] Linking CXX static library libtela_volta_codecs.a
+[ 56%] Built target tela_volta_codecs
+[ 56%] Building CXX object CMakeFiles/tela_volta_dit.dir/src/models/h3/timestep.cpp.o
+/home/mune/tela-phase3b3-3/source/native/src/models/h3/dit_io.cpp: In function ‘void tela::model::embed_layout_inputs(const HeadIoWeights&, const InputBuffers<State>&, const Request&, float, const float*, bool, cudaStream_t)’:
+/home/mune/tela-phase3b3-3/source/native/src/models/h3/dit_io.cpp:38:9: error: there are no arguments to ‘require_audio_stream’ that depend on a template parameter, so a declaration of ‘require_audio_stream’ must be available [-fpermissive]
+   38 |         require_audio_stream(w.audio_patch != nullptr);
+      |         ^~~~~~~~~~~~~~~~~~~~
+/home/mune/tela-phase3b3-3/source/native/src/models/h3/dit_io.cpp:38:9: note: (if you use ‘-fpermissive’, G++ will accept your code, but allowing the use of an undeclared name is deprecated)
+/home/mune/tela-phase3b3-3/source/native/src/models/h3/dit_io.cpp:44:9: error: there are no arguments to ‘require_audio_stream’ that depend on a template parameter, so a declaration of ‘require_audio_stream’ must be available [-fpermissive]
+   44 |         require_audio_stream(w.audio_patch != nullptr);
+      |         ^~~~~~~~~~~~~~~~~~~~
+/home/mune/tela-phase3b3-3/source/native/src/models/h3/dit_io.cpp: In instantiation of ‘void tela::model::embed_layout_inputs(const HeadIoWeights&, const InputBuffers<State>&, const Request&, float, const float*, bool, cudaStream_t) [with State = float; cudaStream_t = CUstream_st*]’:
+/home/mune/tela-phase3b3-3/source/native/src/models/h3/dit_io.cpp:73:67:   required from here
+   73 |                                   const float*, bool, cudaStream_t);
+      |                                                                   ^
+/home/mune/tela-phase3b3-3/source/native/src/models/h3/dit_io.cpp:38:29: error: ‘require_audio_stream’ was not declared in this scope
+   38 |         require_audio_stream(w.audio_patch != nullptr);
+      |         ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/mune/tela-phase3b3-3/source/native/src/models/h3/dit_io.cpp:44:29: error: ‘require_audio_stream’ was not declared in this scope, and no declarations were found by argument-dependent lookup at the point of instantiation
+   44 |         require_audio_stream(w.audio_patch != nullptr);
+      |         ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/mune/tela-phase3b3-3/source/native/src/models/h3/dit_io.cpp:38:29: note: ‘require_audio_stream’ declared here, later in the translation unit
+   38 |         require_audio_stream(w.audio_patch != nullptr);
+      |         ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/mune/tela-phase3b3-3/source/native/src/models/h3/dit_io.cpp: In instantiation of ‘void tela::model::embed_layout_inputs(const HeadIoWeights&, const InputBuffers<State>&, const Request&, float, const float*, bool, cudaStream_t) [with State = __nv_bfloat16; cudaStream_t = CUstream_st*]’:
+/home/mune/tela-phase3b3-3/source/native/src/models/h3/dit_io.cpp:75:67:   required from here
+   75 |                                   const float*, bool, cudaStream_t);
+      |                                                                   ^
+/home/mune/tela-phase3b3-3/source/native/src/models/h3/dit_io.cpp:38:29: error: ‘require_audio_stream’ was not declared in this scope
+   38 |         require_audio_stream(w.audio_patch != nullptr);
+      |         ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/mune/tela-phase3b3-3/source/native/src/models/h3/dit_io.cpp:44:29: error: ‘require_audio_stream’ was not declared in this scope, and no declarations were found by argument-dependent lookup at the point of instantiation
+   44 |         require_audio_stream(w.audio_patch != nullptr);
+      |         ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/mune/tela-phase3b3-3/source/native/src/models/h3/dit_io.cpp:38:29: note: ‘require_audio_stream’ declared here, later in the translation unit
+   38 |         require_audio_stream(w.audio_patch != nullptr);
+      |         ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+gmake[3]: *** [CMakeFiles/tela_volta_dit.dir/build.make:121: CMakeFiles/tela_volta_dit.dir/src/models/h3/dit_io.cpp.o] Error 1
+gmake[3]: *** Waiting for unfinished jobs....
+[ 56%] Building CXX object CMakeFiles/tela_volta_text.dir/src/models/h3/prompt_format.cpp.o
+gmake[2]: *** [CMakeFiles/Makefile2:282: CMakeFiles/tela_volta_dit.dir/all] Error 2
+gmake[2]: *** Waiting for unfinished jobs....
+[ 57%] Linking CXX static library libtela_volta_text.a
+[ 57%] Built target tela_volta_text
+gmake[1]: *** [CMakeFiles/Makefile2:963: CMakeFiles/tela-cli.dir/rule] Error 2
+gmake: *** [Makefile:465: tela-cli] Error 2

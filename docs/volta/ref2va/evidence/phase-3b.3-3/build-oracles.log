@@ -1,0 +1,22 @@
+[ 30%] Built target tela_core
+[ 60%] Built target tela_volta
+[ 73%] Built target tela_volta_nn
+[ 96%] Built target tela_volta_dit
+[100%] Building CXX object CMakeFiles/test_volta_ref2va.dir/tests/volta/ref2va.cpp.o
+[100%] Linking CXX executable test_volta_ref2va
+[100%] Built target test_volta_ref2va
+[ 29%] Built target tela_core
+[ 58%] Built target tela_volta
+[ 70%] Built target tela_volta_nn
+[ 93%] Built target tela_volta_dit
+[ 96%] Building CXX object CMakeFiles/test_volta_integration.dir/tests/volta/integration.cpp.o
+[100%] Linking CXX executable test_volta_integration
+[100%] Built target test_volta_integration
+[ 16%] Built target tela_core
+[ 32%] Built target tela_volta
+[ 39%] Built target tela_volta_nn
+[ 60%] Built target tela_volta_codecs
+[ 60%] Built target tela_volta_text
+[ 73%] Built target tela_volta_dit
+[ 98%] Built target tela_volta_pipeline
+[100%] Built target test_volta_contract

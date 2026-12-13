@@ -1,0 +1,1443 @@
+{
+  "one": {
+    "attention-scales.safetensors": {
+      "a": {
+        "path": "/home/mune/tela-phase3b3-3/short-final-one/result/attention-scales.safetensors",
+        "bytes": 100880,
+        "sha256": "b55056be7a5b5bc1c61a41226fd40c374e772e1a73390843c1453c11b3b2990e",
+        "tensors": {
+          "scales": {
+            "dtype": "I32",
+            "shape": [
+              1,
+              50,
+              9,
+              56
+            ],
+            "bytes": 100800,
+            "sha256": "432c24d72750cb462fc47b7497dd6887cdaeec6707e12c88b3c708fbaf2fdd39",
+            "finite": true
+          }
+        }
+      },
+      "b": {
+        "path": "/home/mune/tela-phase3b3-3/byte-check-one/result/attention-scales.safetensors",
+        "bytes": 100880,
+        "sha256": "b55056be7a5b5bc1c61a41226fd40c374e772e1a73390843c1453c11b3b2990e",
+        "tensors": {
+          "scales": {
+            "dtype": "I32",
+            "shape": [
+              1,
+              50,
+              9,
+              56
+            ],
+            "bytes": 100800,
+            "sha256": "432c24d72750cb462fc47b7497dd6887cdaeec6707e12c88b3c708fbaf2fdd39",
+            "finite": true
+          }
+        }
+      },
+      "file_bit_exact": true
+    },
+    "audio.safetensors": {
+      "a": {
+        "path": "/home/mune/tela-phase3b3-3/short-final-one/result/audio.safetensors",
+        "bytes": 9552,
+        "sha256": "d4bf684d33305f76fc0e74237b259f6f03f72c7d50ac36b0dc3a60b4351357e0",
+        "tensors": {
+          "latent": {
+            "dtype": "F32",
+            "shape": [
+              1,
+              32,
+              2,
+              37
+            ],
+            "bytes": 9472,
+            "sha256": "61bbb6c597a7783e35041d923d2e8e2951711aae1f50d3fae94e7883b2d14396",
+            "finite": true
+          }
+        }
+      },
+      "b": {
+        "path": "/home/mune/tela-phase3b3-3/byte-check-one/result/audio.safetensors",
+        "bytes": 9552,
+        "sha256": "d4bf684d33305f76fc0e74237b259f6f03f72c7d50ac36b0dc3a60b4351357e0",
+        "tensors": {
+          "latent": {
+            "dtype": "F32",
+            "shape": [
+              1,
+              32,
+              2,
+              37
+            ],
+            "bytes": 9472,
+            "sha256": "61bbb6c597a7783e35041d923d2e8e2951711aae1f50d3fae94e7883b2d14396",
+            "finite": true
+          }
+        }
+      },
+      "file_bit_exact": true
+    },
+    "block-samples.safetensors": {
+      "a": {
+        "path": "/home/mune/tela-phase3b3-3/short-final-one/result/block-samples.safetensors",
+        "bytes": 1096792,
+        "sha256": "6fc86d84616bbc3e7766a0cde6d1dabb440542b0147baea54ffb3779a0145663",
+        "tensors": {
+          "hidden": {
+            "dtype": "F32",
+            "shape": [
+              1,
+              3,
+              17,
+              5376
+            ],
+            "bytes": 1096704,
+            "sha256": "d91a7a5142e3f2e087d22031459ff4da7e3dc22b260055a088e344ef3e83e18e",
+            "finite": true
+          }
+        }
+      },
+      "b": {
+        "path": "/home/mune/tela-phase3b3-3/byte-check-one/result/block-samples.safetensors",
+        "bytes": 1096792,
+        "sha256": "6fc86d84616bbc3e7766a0cde6d1dabb440542b0147baea54ffb3779a0145663",
+        "tensors": {
+          "hidden": {
+            "dtype": "F32",
+            "shape": [
+              1,
+              3,
+              17,
+              5376
+            ],
+            "bytes": 1096704,
+            "sha256": "d91a7a5142e3f2e087d22031459ff4da7e3dc22b260055a088e344ef3e83e18e",
+            "finite": true
+          }
+        }
+      },
+      "file_bit_exact": true
+    },
+    "embed-values.safetensors": {
+      "a": {
+        "path": "/home/mune/tela-phase3b3-3/short-final-one/result/embed-values.safetensors",
+        "bytes": 731216,
+        "sha256": "eb46b36857a90480523930cafaa378026b9cda8daaad8778fe41d4a060c86ccb",
+        "tensors": {
+          "hidden": {
+            "dtype": "F32",
+            "shape": [
+              2,
+              17,
+              5376
+            ],
+            "bytes": 731136,
+            "sha256": "e4820f7f34edb1d3108340727312ef02a548bb7356002de5ffccba5d9d22958e",
+            "finite": true
+          }
+        }
+      },
+      "b": {
+        "path": "/home/mune/tela-phase3b3-3/byte-check-one/result/embed-values.safetensors",
+        "bytes": 731216,
+        "sha256": "eb46b36857a90480523930cafaa378026b9cda8daaad8778fe41d4a060c86ccb",
+        "tensors": {
+          "hidden": {
+            "dtype": "F32",
+            "shape": [
+              2,
+              17,
+              5376
+            ],
+            "bytes": 731136,
+            "sha256": "e4820f7f34edb1d3108340727312ef02a548bb7356002de5ffccba5d9d22958e",
+            "finite": true
+          }
+        }
+      },
+      "file_bit_exact": true
+    },
+    "head-inputs.safetensors": {
+      "a": {
+        "path": "/home/mune/tela-phase3b3-3/short-final-one/result/head-inputs.safetensors",
+        "bytes": 731224,
+        "sha256": "de4840c4bc66f345c8a66da1c6ceed4543145d97970960e837055cb279a068a8",
+        "tensors": {
+          "hidden": {
+            "dtype": "F32",
+            "shape": [
+              1,
+              2,
+              17,
+              5376
+            ],
+            "bytes": 731136,
+            "sha256": "c799d921c407eab94d2c484ab63879920dd27f8fcca0b839e09849ef1aec68f9",
+            "finite": true
+          }
+        }
+      },
+      "b": {
+        "path": "/home/mune/tela-phase3b3-3/byte-check-one/result/head-inputs.safetensors",
+        "bytes": 731224,
+        "sha256": "de4840c4bc66f345c8a66da1c6ceed4543145d97970960e837055cb279a068a8",
+        "tensors": {
+          "hidden": {
+            "dtype": "F32",
+            "shape": [
+              1,
+              2,
+              17,
+              5376
+            ],
+            "bytes": 731136,
+            "sha256": "c799d921c407eab94d2c484ab63879920dd27f8fcca0b839e09849ef1aec68f9",
+            "finite": true
+          }
+        }
+      },
+      "file_bit_exact": true
+    },
+    "head-values.safetensors": {
+      "a": {
+        "path": "/home/mune/tela-phase3b3-3/short-final-one/result/head-values.safetensors",
+        "bytes": 13136,
+        "sha256": "37fa10da6f9fbe73a1ae81409da6f8d722d73914ef05ee8d6eb674d2757ebb71",
+        "tensors": {
+          "values": {
+            "dtype": "F32",
+            "shape": [
+              1,
+              2,
+              17,
+              96
+            ],
+            "bytes": 13056,
+            "sha256": "e169924fb4db5480e2cc378e3538dfe62dd0b3c660277bde3dac31e14c2d2ada",
+            "finite": true
+          }
+        }
+      },
+      "b": {
+        "path": "/home/mune/tela-phase3b3-3/byte-check-one/result/head-values.safetensors",
+        "bytes": 13136,
+        "sha256": "37fa10da6f9fbe73a1ae81409da6f8d722d73914ef05ee8d6eb674d2757ebb71",
+        "tensors": {
+          "values": {
+            "dtype": "F32",
+            "shape": [
+              1,
+              2,
+              17,
+              96
+            ],
+            "bytes": 13056,
+            "sha256": "e169924fb4db5480e2cc378e3538dfe62dd0b3c660277bde3dac31e14c2d2ada",
+            "finite": true
+          }
+        }
+      },
+      "file_bit_exact": true
+    },
+    "latent-0.safetensors": {
+      "a": {
+        "path": "/home/mune/tela-phase3b3-3/short-final-one/result/latent-0.safetensors",
+        "bytes": 170832,
+        "sha256": "f59ef0fc3446256dfe860232aae070bb157f18287bcedd8aea267cca714b7a5c",
+        "tensors": {
+          "packed": {
+            "dtype": "F32",
+            "shape": [
+              42688
+            ],
+            "bytes": 170752,
+            "sha256": "3d2b627a1a08d79729d826852df83fd1f8776019cea75a1bc92a4e02143b0790",
+            "finite": true
+          }
+        }
+      },
+      "b": {
+        "path": "/home/mune/tela-phase3b3-3/byte-check-one/result/latent-0.safetensors",
+        "bytes": 170832,
+        "sha256": "f59ef0fc3446256dfe860232aae070bb157f18287bcedd8aea267cca714b7a5c",
+        "tensors": {
+          "packed": {
+            "dtype": "F32",
+            "shape": [
+              42688
+            ],
+            "bytes": 170752,
+            "sha256": "3d2b627a1a08d79729d826852df83fd1f8776019cea75a1bc92a4e02143b0790",
+            "finite": true
+          }
+        }
+      },
+      "file_bit_exact": true
+    },
+    "prediction-0.safetensors": {
+      "a": {
+        "path": "/home/mune/tela-phase3b3-3/short-final-one/result/prediction-0.safetensors",
+        "bytes": 170832,
+        "sha256": "30746bbaeef40926802a2c1fb7cdd84497396012efab94972ba6fcb0d17b5114",
+        "tensors": {
+          "packed": {
+            "dtype": "F32",
+            "shape": [
+              42688
+            ],
+            "bytes": 170752,
+            "sha256": "aeaab4682d14f25a6344cae1af4ec8f712551dd75f74e5837f536750b5b242fb",
+            "finite": true
+          }
+        }
+      },
+      "b": {
+        "path": "/home/mune/tela-phase3b3-3/byte-check-one/result/prediction-0.safetensors",
+        "bytes": 170832,
+        "sha256": "30746bbaeef40926802a2c1fb7cdd84497396012efab94972ba6fcb0d17b5114",
+        "tensors": {
+          "packed": {
+            "dtype": "F32",
+            "shape": [
+              42688
+            ],
+            "bytes": 170752,
+            "sha256": "aeaab4682d14f25a6344cae1af4ec8f712551dd75f74e5837f536750b5b242fb",
+            "finite": true
+          }
+        }
+      },
+      "file_bit_exact": true
+    },
+    "reference.safetensors": {
+      "a": {
+        "path": "/home/mune/tela-phase3b3-3/short-final-one/result/reference.safetensors",
+        "bytes": 23120,
+        "sha256": "7ca2c8e8c815286e84b3545be25186d87b378fb3b15fd1af98d517cdfa75d938",
+        "tensors": {
+          "rows": {
+            "dtype": "F32",
+            "shape": [
+              60,
+              96
+            ],
+            "bytes": 23040,
+            "sha256": "7cd4fcb5b3d2adeaf041d0d48dd06c00f344acb2f0d6af294e99ae3ab7598ba7",
+            "finite": true
+          }
+        }
+      },
+      "b": {
+        "path": "/home/mune/tela-phase3b3-3/byte-check-one/result/reference.safetensors",
+        "bytes": 23120,
+        "sha256": "7ca2c8e8c815286e84b3545be25186d87b378fb3b15fd1af98d517cdfa75d938",
+        "tensors": {
+          "rows": {
+            "dtype": "F32",
+            "shape": [
+              60,
+              96
+            ],
+            "bytes": 23040,
+            "sha256": "7cd4fcb5b3d2adeaf041d0d48dd06c00f344acb2f0d6af294e99ae3ab7598ba7",
+            "finite": true
+          }
+        }
+      },
+      "file_bit_exact": true
+    },
+    "refined.safetensors": {
+      "a": {
+        "path": "/home/mune/tela-phase3b3-3/short-final-one/result/refined.safetensors",
+        "bytes": 3870800,
+        "sha256": "bc20b6d1715a9883201ef9c1d0ca129b4655cc591a5d89d4114fc5fa3f71d3c2",
+        "tensors": {
+          "hidden": {
+            "dtype": "F32",
+            "shape": [
+              180,
+              5376
+            ],
+            "bytes": 3870720,
+            "sha256": "2a2d74f1cd5f287c680387eafabbd040123fa84522c75e26081585e536a6ab62",
+            "finite": true
+          }
+        }
+      },
+      "b": {
+        "path": "/home/mune/tela-phase3b3-3/byte-check-one/result/refined.safetensors",
+        "bytes": 3870800,
+        "sha256": "bc20b6d1715a9883201ef9c1d0ca129b4655cc591a5d89d4114fc5fa3f71d3c2",
+        "tensors": {
+          "hidden": {
+            "dtype": "F32",
+            "shape": [
+              180,
+              5376
+            ],
+            "bytes": 3870720,
+            "sha256": "2a2d74f1cd5f287c680387eafabbd040123fa84522c75e26081585e536a6ab62",
+            "finite": true
+          }
+        }
+      },
+      "file_bit_exact": true
+    },
+    "video.safetensors": {
+      "a": {
+        "path": "/home/mune/tela-phase3b3-3/short-final-one/result/video.safetensors",
+        "bytes": 161368,
+        "sha256": "a66390791212bcf3dd5e8d25ca7a54f8273b5897f20929e5d595bb8093ac8e24",
+        "tensors": {
+          "latent": {
+            "dtype": "F32",
+            "shape": [
+              1,
+              24,
+              7,
+              12,
+              20
+            ],
+            "bytes": 161280,
+            "sha256": "6ab984ac88ac3cc5ad21c9e74b094fd57bf57204158427adfc961ee773596056",
+            "finite": true
+          }
+        }
+      },
+      "b": {
+        "path": "/home/mune/tela-phase3b3-3/byte-check-one/result/video.safetensors",
+        "bytes": 161368,
+        "sha256": "a66390791212bcf3dd5e8d25ca7a54f8273b5897f20929e5d595bb8093ac8e24",
+        "tensors": {
+          "latent": {
+            "dtype": "F32",
+            "shape": [
+              1,
+              24,
+              7,
+              12,
+              20
+            ],
+            "bytes": 161280,
+            "sha256": "6ab984ac88ac3cc5ad21c9e74b094fd57bf57204158427adfc961ee773596056",
+            "finite": true
+          }
+        }
+      },
+      "file_bit_exact": true
+    }
+  },
+  "eight": {
+    "attention-scales.safetensors": {
+      "a": {
+        "path": "/home/mune/tela-phase3b3-3/short-final-eight/result/attention-scales.safetensors",
+        "bytes": 806480,
+        "sha256": "dd11046d98338303b803d9664c6144ef507fa046b276fa94d2c8f4ed4e7b0c5e",
+        "tensors": {
+          "scales": {
+            "dtype": "I32",
+            "shape": [
+              8,
+              50,
+              9,
+              56
+            ],
+            "bytes": 806400,
+            "sha256": "dd3b9c2710e4ee92f5e0a66df936f68aedd1dbb224bd0189475be03ef51a6a0f",
+            "finite": true
+          }
+        }
+      },
+      "b": {
+        "path": "/home/mune/tela-phase3b3-3/byte-check-eight/result/attention-scales.safetensors",
+        "bytes": 806480,
+        "sha256": "dd11046d98338303b803d9664c6144ef507fa046b276fa94d2c8f4ed4e7b0c5e",
+        "tensors": {
+          "scales": {
+            "dtype": "I32",
+            "shape": [
+              8,
+              50,
+              9,
+              56
+            ],
+            "bytes": 806400,
+            "sha256": "dd3b9c2710e4ee92f5e0a66df936f68aedd1dbb224bd0189475be03ef51a6a0f",
+            "finite": true
+          }
+        }
+      },
+      "file_bit_exact": true
+    },
+    "audio.safetensors": {
+      "a": {
+        "path": "/home/mune/tela-phase3b3-3/short-final-eight/result/audio.safetensors",
+        "bytes": 9552,
+        "sha256": "588da8696653c240fd454d25e0dd0e1d634cf0778a9040c48e76bfb98684bfff",
+        "tensors": {
+          "latent": {
+            "dtype": "F32",
+            "shape": [
+              1,
+              32,
+              2,
+              37
+            ],
+            "bytes": 9472,
+            "sha256": "7ad71e05d64655a9f56de0826f35b8fcb6712baf3035cfc9d7afe09bbd90d4be",
+            "finite": true
+          }
+        }
+      },
+      "b": {
+        "path": "/home/mune/tela-phase3b3-3/byte-check-eight/result/audio.safetensors",
+        "bytes": 9552,
+        "sha256": "588da8696653c240fd454d25e0dd0e1d634cf0778a9040c48e76bfb98684bfff",
+        "tensors": {
+          "latent": {
+            "dtype": "F32",
+            "shape": [
+              1,
+              32,
+              2,
+              37
+            ],
+            "bytes": 9472,
+            "sha256": "7ad71e05d64655a9f56de0826f35b8fcb6712baf3035cfc9d7afe09bbd90d4be",
+            "finite": true
+          }
+        }
+      },
+      "file_bit_exact": true
+    },
+    "block-samples.safetensors": {
+      "a": {
+        "path": "/home/mune/tela-phase3b3-3/short-final-eight/result/block-samples.safetensors",
+        "bytes": 8773720,
+        "sha256": "96569b7fcf1cc684ab501b8a6b2a597f2b093d1c94aa9d3f4cdc4d693966b13f",
+        "tensors": {
+          "hidden": {
+            "dtype": "F32",
+            "shape": [
+              8,
+              3,
+              17,
+              5376
+            ],
+            "bytes": 8773632,
+            "sha256": "99c9725a3f8ef3c3611d055a0ff48291b451110f7bffc752f294b29fa59c0dc3",
+            "finite": true
+          }
+        }
+      },
+      "b": {
+        "path": "/home/mune/tela-phase3b3-3/byte-check-eight/result/block-samples.safetensors",
+        "bytes": 8773720,
+        "sha256": "96569b7fcf1cc684ab501b8a6b2a597f2b093d1c94aa9d3f4cdc4d693966b13f",
+        "tensors": {
+          "hidden": {
+            "dtype": "F32",
+            "shape": [
+              8,
+              3,
+              17,
+              5376
+            ],
+            "bytes": 8773632,
+            "sha256": "99c9725a3f8ef3c3611d055a0ff48291b451110f7bffc752f294b29fa59c0dc3",
+            "finite": true
+          }
+        }
+      },
+      "file_bit_exact": true
+    },
+    "embed-values.safetensors": {
+      "a": {
+        "path": "/home/mune/tela-phase3b3-3/short-final-eight/result/embed-values.safetensors",
+        "bytes": 731216,
+        "sha256": "eb46b36857a90480523930cafaa378026b9cda8daaad8778fe41d4a060c86ccb",
+        "tensors": {
+          "hidden": {
+            "dtype": "F32",
+            "shape": [
+              2,
+              17,
+              5376
+            ],
+            "bytes": 731136,
+            "sha256": "e4820f7f34edb1d3108340727312ef02a548bb7356002de5ffccba5d9d22958e",
+            "finite": true
+          }
+        }
+      },
+      "b": {
+        "path": "/home/mune/tela-phase3b3-3/byte-check-eight/result/embed-values.safetensors",
+        "bytes": 731216,
+        "sha256": "eb46b36857a90480523930cafaa378026b9cda8daaad8778fe41d4a060c86ccb",
+        "tensors": {
+          "hidden": {
+            "dtype": "F32",
+            "shape": [
+              2,
+              17,
+              5376
+            ],
+            "bytes": 731136,
+            "sha256": "e4820f7f34edb1d3108340727312ef02a548bb7356002de5ffccba5d9d22958e",
+            "finite": true
+          }
+        }
+      },
+      "file_bit_exact": true
+    },
+    "head-inputs.safetensors": {
+      "a": {
+        "path": "/home/mune/tela-phase3b3-3/short-final-eight/result/head-inputs.safetensors",
+        "bytes": 5849176,
+        "sha256": "2b73d747c8ccaeb9508b1464f058692b36ba3fca77ef9d827ff46c46b42ac2cb",
+        "tensors": {
+          "hidden": {
+            "dtype": "F32",
+            "shape": [
+              8,
+              2,
+              17,
+              5376
+            ],
+            "bytes": 5849088,
+            "sha256": "05ef73d09cec48845ea3a292d5011a0fa231b317333c8c37f2177e4d166aecdb",
+            "finite": true
+          }
+        }
+      },
+      "b": {
+        "path": "/home/mune/tela-phase3b3-3/byte-check-eight/result/head-inputs.safetensors",
+        "bytes": 5849176,
+        "sha256": "2b73d747c8ccaeb9508b1464f058692b36ba3fca77ef9d827ff46c46b42ac2cb",
+        "tensors": {
+          "hidden": {
+            "dtype": "F32",
+            "shape": [
+              8,
+              2,
+              17,
+              5376
+            ],
+            "bytes": 5849088,
+            "sha256": "05ef73d09cec48845ea3a292d5011a0fa231b317333c8c37f2177e4d166aecdb",
+            "finite": true
+          }
+        }
+      },
+      "file_bit_exact": true
+    },
+    "head-values.safetensors": {
+      "a": {
+        "path": "/home/mune/tela-phase3b3-3/short-final-eight/result/head-values.safetensors",
+        "bytes": 104528,
+        "sha256": "1d90ae4847c9420fe88ff044034005e9c2ffa52f4cedfda4ba4e1248015154a4",
+        "tensors": {
+          "values": {
+            "dtype": "F32",
+            "shape": [
+              8,
+              2,
+              17,
+              96
+            ],
+            "bytes": 104448,
+            "sha256": "6f370281d3ad624726c6cf35cdae32b6760691c3b1cb435e427c8192d170393e",
+            "finite": true
+          }
+        }
+      },
+      "b": {
+        "path": "/home/mune/tela-phase3b3-3/byte-check-eight/result/head-values.safetensors",
+        "bytes": 104528,
+        "sha256": "1d90ae4847c9420fe88ff044034005e9c2ffa52f4cedfda4ba4e1248015154a4",
+        "tensors": {
+          "values": {
+            "dtype": "F32",
+            "shape": [
+              8,
+              2,
+              17,
+              96
+            ],
+            "bytes": 104448,
+            "sha256": "6f370281d3ad624726c6cf35cdae32b6760691c3b1cb435e427c8192d170393e",
+            "finite": true
+          }
+        }
+      },
+      "file_bit_exact": true
+    },
+    "latent-0.safetensors": {
+      "a": {
+        "path": "/home/mune/tela-phase3b3-3/short-final-eight/result/latent-0.safetensors",
+        "bytes": 170832,
+        "sha256": "f59ef0fc3446256dfe860232aae070bb157f18287bcedd8aea267cca714b7a5c",
+        "tensors": {
+          "packed": {
+            "dtype": "F32",
+            "shape": [
+              42688
+            ],
+            "bytes": 170752,
+            "sha256": "3d2b627a1a08d79729d826852df83fd1f8776019cea75a1bc92a4e02143b0790",
+            "finite": true
+          }
+        }
+      },
+      "b": {
+        "path": "/home/mune/tela-phase3b3-3/byte-check-eight/result/latent-0.safetensors",
+        "bytes": 170832,
+        "sha256": "f59ef0fc3446256dfe860232aae070bb157f18287bcedd8aea267cca714b7a5c",
+        "tensors": {
+          "packed": {
+            "dtype": "F32",
+            "shape": [
+              42688
+            ],
+            "bytes": 170752,
+            "sha256": "3d2b627a1a08d79729d826852df83fd1f8776019cea75a1bc92a4e02143b0790",
+            "finite": true
+          }
+        }
+      },
+      "file_bit_exact": true
+    },
+    "latent-1.safetensors": {
+      "a": {
+        "path": "/home/mune/tela-phase3b3-3/short-final-eight/result/latent-1.safetensors",
+        "bytes": 170832,
+        "sha256": "1b504f05570538dda39d1473b195a2f588d87508a89f2f96a763b1312b27d879",
+        "tensors": {
+          "packed": {
+            "dtype": "F32",
+            "shape": [
+              42688
+            ],
+            "bytes": 170752,
+            "sha256": "84781483751f2d7f2f30a202b431e6fe7f5507255ae1416d6746a356bf7c26f8",
+            "finite": true
+          }
+        }
+      },
+      "b": {
+        "path": "/home/mune/tela-phase3b3-3/byte-check-eight/result/latent-1.safetensors",
+        "bytes": 170832,
+        "sha256": "1b504f05570538dda39d1473b195a2f588d87508a89f2f96a763b1312b27d879",
+        "tensors": {
+          "packed": {
+            "dtype": "F32",
+            "shape": [
+              42688
+            ],
+            "bytes": 170752,
+            "sha256": "84781483751f2d7f2f30a202b431e6fe7f5507255ae1416d6746a356bf7c26f8",
+            "finite": true
+          }
+        }
+      },
+      "file_bit_exact": true
+    },
+    "latent-2.safetensors": {
+      "a": {
+        "path": "/home/mune/tela-phase3b3-3/short-final-eight/result/latent-2.safetensors",
+        "bytes": 170832,
+        "sha256": "dc12140f0b35b61fb2a5b2cb9288af59dc629f09f57c049bb8b70811d4d6756b",
+        "tensors": {
+          "packed": {
+            "dtype": "F32",
+            "shape": [
+              42688
+            ],
+            "bytes": 170752,
+            "sha256": "912428ba85368fbd45cf7466049ab56fc4ceac6adb543314c875e4a3500a6a25",
+            "finite": true
+          }
+        }
+      },
+      "b": {
+        "path": "/home/mune/tela-phase3b3-3/byte-check-eight/result/latent-2.safetensors",
+        "bytes": 170832,
+        "sha256": "dc12140f0b35b61fb2a5b2cb9288af59dc629f09f57c049bb8b70811d4d6756b",
+        "tensors": {
+          "packed": {
+            "dtype": "F32",
+            "shape": [
+              42688
+            ],
+            "bytes": 170752,
+            "sha256": "912428ba85368fbd45cf7466049ab56fc4ceac6adb543314c875e4a3500a6a25",
+            "finite": true
+          }
+        }
+      },
+      "file_bit_exact": true
+    },
+    "latent-3.safetensors": {
+      "a": {
+        "path": "/home/mune/tela-phase3b3-3/short-final-eight/result/latent-3.safetensors",
+        "bytes": 170832,
+        "sha256": "12b523c52cf31a6c85b0c2fb3a61cefae78702908570324c90cfc8e106cf51dd",
+        "tensors": {
+          "packed": {
+            "dtype": "F32",
+            "shape": [
+              42688
+            ],
+            "bytes": 170752,
+            "sha256": "01fa94378685bd212316c0fda67fe7528553281300b85461ae5ac63e9982400f",
+            "finite": true
+          }
+        }
+      },
+      "b": {
+        "path": "/home/mune/tela-phase3b3-3/byte-check-eight/result/latent-3.safetensors",
+        "bytes": 170832,
+        "sha256": "12b523c52cf31a6c85b0c2fb3a61cefae78702908570324c90cfc8e106cf51dd",
+        "tensors": {
+          "packed": {
+            "dtype": "F32",
+            "shape": [
+              42688
+            ],
+            "bytes": 170752,
+            "sha256": "01fa94378685bd212316c0fda67fe7528553281300b85461ae5ac63e9982400f",
+            "finite": true
+          }
+        }
+      },
+      "file_bit_exact": true
+    },
+    "latent-4.safetensors": {
+      "a": {
+        "path": "/home/mune/tela-phase3b3-3/short-final-eight/result/latent-4.safetensors",
+        "bytes": 170832,
+        "sha256": "330bdf561b5d96c68b67bd6ed2653d11267e00f2c79c97734040bfe940cde25d",
+        "tensors": {
+          "packed": {
+            "dtype": "F32",
+            "shape": [
+              42688
+            ],
+            "bytes": 170752,
+            "sha256": "0fc05c680028231f343d35748b7497e849a19aaabe6c472bc782da86cf4f4d08",
+            "finite": true
+          }
+        }
+      },
+      "b": {
+        "path": "/home/mune/tela-phase3b3-3/byte-check-eight/result/latent-4.safetensors",
+        "bytes": 170832,
+        "sha256": "330bdf561b5d96c68b67bd6ed2653d11267e00f2c79c97734040bfe940cde25d",
+        "tensors": {
+          "packed": {
+            "dtype": "F32",
+            "shape": [
+              42688
+            ],
+            "bytes": 170752,
+            "sha256": "0fc05c680028231f343d35748b7497e849a19aaabe6c472bc782da86cf4f4d08",
+            "finite": true
+          }
+        }
+      },
+      "file_bit_exact": true
+    },
+    "latent-5.safetensors": {
+      "a": {
+        "path": "/home/mune/tela-phase3b3-3/short-final-eight/result/latent-5.safetensors",
+        "bytes": 170832,
+        "sha256": "7b0567dc2469bcbc66996888d555c30d92037c5f12048d51e3e1c2ae26c91922",
+        "tensors": {
+          "packed": {
+            "dtype": "F32",
+            "shape": [
+              42688
+            ],
+            "bytes": 170752,
+            "sha256": "e6bab0cdc2e404071937458b8b43665524f3c01d640180ae87deba1ba233f352",
+            "finite": true
+          }
+        }
+      },
+      "b": {
+        "path": "/home/mune/tela-phase3b3-3/byte-check-eight/result/latent-5.safetensors",
+        "bytes": 170832,
+        "sha256": "7b0567dc2469bcbc66996888d555c30d92037c5f12048d51e3e1c2ae26c91922",
+        "tensors": {
+          "packed": {
+            "dtype": "F32",
+            "shape": [
+              42688
+            ],
+            "bytes": 170752,
+            "sha256": "e6bab0cdc2e404071937458b8b43665524f3c01d640180ae87deba1ba233f352",
+            "finite": true
+          }
+        }
+      },
+      "file_bit_exact": true
+    },
+    "latent-6.safetensors": {
+      "a": {
+        "path": "/home/mune/tela-phase3b3-3/short-final-eight/result/latent-6.safetensors",
+        "bytes": 170832,
+        "sha256": "58c63f53a949f52bcdd1d3c21b93a9012b993bc454d7ba47ed0fd6e9ce797322",
+        "tensors": {
+          "packed": {
+            "dtype": "F32",
+            "shape": [
+              42688
+            ],
+            "bytes": 170752,
+            "sha256": "19b6b45bf2a73667e51499c486c565a0f1d1001a9e91684c4158c28802545180",
+            "finite": true
+          }
+        }
+      },
+      "b": {
+        "path": "/home/mune/tela-phase3b3-3/byte-check-eight/result/latent-6.safetensors",
+        "bytes": 170832,
+        "sha256": "58c63f53a949f52bcdd1d3c21b93a9012b993bc454d7ba47ed0fd6e9ce797322",
+        "tensors": {
+          "packed": {
+            "dtype": "F32",
+            "shape": [
+              42688
+            ],
+            "bytes": 170752,
+            "sha256": "19b6b45bf2a73667e51499c486c565a0f1d1001a9e91684c4158c28802545180",
+            "finite": true
+          }
+        }
+      },
+      "file_bit_exact": true
+    },
+    "latent-7.safetensors": {
+      "a": {
+        "path": "/home/mune/tela-phase3b3-3/short-final-eight/result/latent-7.safetensors",
+        "bytes": 170832,
+        "sha256": "8442b73a2d6998de88a032f72a7e603dfcac8025eec2454b51fd50e796e07373",
+        "tensors": {
+          "packed": {
+            "dtype": "F32",
+            "shape": [
+              42688
+            ],
+            "bytes": 170752,
+            "sha256": "f176b436597d29a273381c0280c3f1db808b324a6a01123196eb16d9635c5c5a",
+            "finite": true
+          }
+        }
+      },
+      "b": {
+        "path": "/home/mune/tela-phase3b3-3/byte-check-eight/result/latent-7.safetensors",
+        "bytes": 170832,
+        "sha256": "8442b73a2d6998de88a032f72a7e603dfcac8025eec2454b51fd50e796e07373",
+        "tensors": {
+          "packed": {
+            "dtype": "F32",
+            "shape": [
+              42688
+            ],
+            "bytes": 170752,
+            "sha256": "f176b436597d29a273381c0280c3f1db808b324a6a01123196eb16d9635c5c5a",
+            "finite": true
+          }
+        }
+      },
+      "file_bit_exact": true
+    },
+    "prediction-0.safetensors": {
+      "a": {
+        "path": "/home/mune/tela-phase3b3-3/short-final-eight/result/prediction-0.safetensors",
+        "bytes": 170832,
+        "sha256": "30746bbaeef40926802a2c1fb7cdd84497396012efab94972ba6fcb0d17b5114",
+        "tensors": {
+          "packed": {
+            "dtype": "F32",
+            "shape": [
+              42688
+            ],
+            "bytes": 170752,
+            "sha256": "aeaab4682d14f25a6344cae1af4ec8f712551dd75f74e5837f536750b5b242fb",
+            "finite": true
+          }
+        }
+      },
+      "b": {
+        "path": "/home/mune/tela-phase3b3-3/byte-check-eight/result/prediction-0.safetensors",
+        "bytes": 170832,
+        "sha256": "30746bbaeef40926802a2c1fb7cdd84497396012efab94972ba6fcb0d17b5114",
+        "tensors": {
+          "packed": {
+            "dtype": "F32",
+            "shape": [
+              42688
+            ],
+            "bytes": 170752,
+            "sha256": "aeaab4682d14f25a6344cae1af4ec8f712551dd75f74e5837f536750b5b242fb",
+            "finite": true
+          }
+        }
+      },
+      "file_bit_exact": true
+    },
+    "prediction-1.safetensors": {
+      "a": {
+        "path": "/home/mune/tela-phase3b3-3/short-final-eight/result/prediction-1.safetensors",
+        "bytes": 170832,
+        "sha256": "09c664b0b45bb89e15333bb223b481df76202ee04bb1ea0effa3275f2f776967",
+        "tensors": {
+          "packed": {
+            "dtype": "F32",
+            "shape": [
+              42688
+            ],
+            "bytes": 170752,
+            "sha256": "aa51b41f6ec0e4688a6ca74f9b1396df8e6c761b8aeda2da420f57eb06df4b74",
+            "finite": true
+          }
+        }
+      },
+      "b": {
+        "path": "/home/mune/tela-phase3b3-3/byte-check-eight/result/prediction-1.safetensors",
+        "bytes": 170832,
+        "sha256": "09c664b0b45bb89e15333bb223b481df76202ee04bb1ea0effa3275f2f776967",
+        "tensors": {
+          "packed": {
+            "dtype": "F32",
+            "shape": [
+              42688
+            ],
+            "bytes": 170752,
+            "sha256": "aa51b41f6ec0e4688a6ca74f9b1396df8e6c761b8aeda2da420f57eb06df4b74",
+            "finite": true
+          }
+        }
+      },
+      "file_bit_exact": true
+    },
+    "prediction-2.safetensors": {
+      "a": {
+        "path": "/home/mune/tela-phase3b3-3/short-final-eight/result/prediction-2.safetensors",
+        "bytes": 170832,
+        "sha256": "7d8b2965cb69237b8ad183b206ebabc1800f4d47c3f4a110d5ef4e4c09c41c00",
+        "tensors": {
+          "packed": {
+            "dtype": "F32",
+            "shape": [
+              42688
+            ],
+            "bytes": 170752,
+            "sha256": "8f404840ed94d67c455d39ce2577bfb69daa28052e02cbfa87df2309abd52ff3",
+            "finite": true
+          }
+        }
+      },
+      "b": {
+        "path": "/home/mune/tela-phase3b3-3/byte-check-eight/result/prediction-2.safetensors",
+        "bytes": 170832,
+        "sha256": "7d8b2965cb69237b8ad183b206ebabc1800f4d47c3f4a110d5ef4e4c09c41c00",
+        "tensors": {
+          "packed": {
+            "dtype": "F32",
+            "shape": [
+              42688
+            ],
+            "bytes": 170752,
+            "sha256": "8f404840ed94d67c455d39ce2577bfb69daa28052e02cbfa87df2309abd52ff3",
+            "finite": true
+          }
+        }
+      },
+      "file_bit_exact": true
+    },
+    "prediction-3.safetensors": {
+      "a": {
+        "path": "/home/mune/tela-phase3b3-3/short-final-eight/result/prediction-3.safetensors",
+        "bytes": 170832,
+        "sha256": "9a526fadc9d673ca05903e52412e36a251d4240b4771f32f37a40318a7f5d65a",
+        "tensors": {
+          "packed": {
+            "dtype": "F32",
+            "shape": [
+              42688
+            ],
+            "bytes": 170752,
+            "sha256": "8ac956815209b50b9735bc9b87b193ffee4afc236493436b9cd6ba2c68090392",
+            "finite": true
+          }
+        }
+      },
+      "b": {
+        "path": "/home/mune/tela-phase3b3-3/byte-check-eight/result/prediction-3.safetensors",
+        "bytes": 170832,
+        "sha256": "9a526fadc9d673ca05903e52412e36a251d4240b4771f32f37a40318a7f5d65a",
+        "tensors": {
+          "packed": {
+            "dtype": "F32",
+            "shape": [
+              42688
+            ],
+            "bytes": 170752,
+            "sha256": "8ac956815209b50b9735bc9b87b193ffee4afc236493436b9cd6ba2c68090392",
+            "finite": true
+          }
+        }
+      },
+      "file_bit_exact": true
+    },
+    "prediction-4.safetensors": {
+      "a": {
+        "path": "/home/mune/tela-phase3b3-3/short-final-eight/result/prediction-4.safetensors",
+        "bytes": 170832,
+        "sha256": "5141262dcd87f381ade24baad4ef16b06f5ffdb781423c11fa3fe162084d3cf1",
+        "tensors": {
+          "packed": {
+            "dtype": "F32",
+            "shape": [
+              42688
+            ],
+            "bytes": 170752,
+            "sha256": "dcf79365bea2234f154e73918b6de225c4d71ead0ea49656fe5f1d3292fc5eff",
+            "finite": true
+          }
+        }
+      },
+      "b": {
+        "path": "/home/mune/tela-phase3b3-3/byte-check-eight/result/prediction-4.safetensors",
+        "bytes": 170832,
+        "sha256": "5141262dcd87f381ade24baad4ef16b06f5ffdb781423c11fa3fe162084d3cf1",
+        "tensors": {
+          "packed": {
+            "dtype": "F32",
+            "shape": [
+              42688
+            ],
+            "bytes": 170752,
+            "sha256": "dcf79365bea2234f154e73918b6de225c4d71ead0ea49656fe5f1d3292fc5eff",
+            "finite": true
+          }
+        }
+      },
+      "file_bit_exact": true
+    },
+    "prediction-5.safetensors": {
+      "a": {
+        "path": "/home/mune/tela-phase3b3-3/short-final-eight/result/prediction-5.safetensors",
+        "bytes": 170832,
+        "sha256": "80e1cc311c81e476fcdee6b6534321a933796cb2a7bb39a3d7c0e1fb251e9293",
+        "tensors": {
+          "packed": {
+            "dtype": "F32",
+            "shape": [
+              42688
+            ],
+            "bytes": 170752,
+            "sha256": "187a7297218ab29c521f2eaf3677660c049eb2618acd1076b5935476a78500e6",
+            "finite": true
+          }
+        }
+      },
+      "b": {
+        "path": "/home/mune/tela-phase3b3-3/byte-check-eight/result/prediction-5.safetensors",
+        "bytes": 170832,
+        "sha256": "80e1cc311c81e476fcdee6b6534321a933796cb2a7bb39a3d7c0e1fb251e9293",
+        "tensors": {
+          "packed": {
+            "dtype": "F32",
+            "shape": [
+              42688
+            ],
+            "bytes": 170752,
+            "sha256": "187a7297218ab29c521f2eaf3677660c049eb2618acd1076b5935476a78500e6",
+            "finite": true
+          }
+        }
+      },
+      "file_bit_exact": true
+    },
+    "prediction-6.safetensors": {
+      "a": {
+        "path": "/home/mune/tela-phase3b3-3/short-final-eight/result/prediction-6.safetensors",
+        "bytes": 170832,
+        "sha256": "e4d8d3ba9e55560f39aef7eaf94059cf1cc2e9062b718eb2c513942feeae9e02",
+        "tensors": {
+          "packed": {
+            "dtype": "F32",
+            "shape": [
+              42688
+            ],
+            "bytes": 170752,
+            "sha256": "356dec396c0e5dc36a19ba8299896c8ba365527236e3ec9a772075ca8083cbfd",
+            "finite": true
+          }
+        }
+      },
+      "b": {
+        "path": "/home/mune/tela-phase3b3-3/byte-check-eight/result/prediction-6.safetensors",
+        "bytes": 170832,
+        "sha256": "e4d8d3ba9e55560f39aef7eaf94059cf1cc2e9062b718eb2c513942feeae9e02",
+        "tensors": {
+          "packed": {
+            "dtype": "F32",
+            "shape": [
+              42688
+            ],
+            "bytes": 170752,
+            "sha256": "356dec396c0e5dc36a19ba8299896c8ba365527236e3ec9a772075ca8083cbfd",
+            "finite": true
+          }
+        }
+      },
+      "file_bit_exact": true
+    },
+    "prediction-7.safetensors": {
+      "a": {
+        "path": "/home/mune/tela-phase3b3-3/short-final-eight/result/prediction-7.safetensors",
+        "bytes": 170832,
+        "sha256": "8442b73a2d6998de88a032f72a7e603dfcac8025eec2454b51fd50e796e07373",
+        "tensors": {
+          "packed": {
+            "dtype": "F32",
+            "shape": [
+              42688
+            ],
+            "bytes": 170752,
+            "sha256": "f176b436597d29a273381c0280c3f1db808b324a6a01123196eb16d9635c5c5a",
+            "finite": true
+          }
+        }
+      },
+      "b": {
+        "path": "/home/mune/tela-phase3b3-3/byte-check-eight/result/prediction-7.safetensors",
+        "bytes": 170832,
+        "sha256": "8442b73a2d6998de88a032f72a7e603dfcac8025eec2454b51fd50e796e07373",
+        "tensors": {
+          "packed": {
+            "dtype": "F32",
+            "shape": [
+              42688
+            ],
+            "bytes": 170752,
+            "sha256": "f176b436597d29a273381c0280c3f1db808b324a6a01123196eb16d9635c5c5a",
+            "finite": true
+          }
+        }
+      },
+      "file_bit_exact": true
+    },
+    "reference.safetensors": {
+      "a": {
+        "path": "/home/mune/tela-phase3b3-3/short-final-eight/result/reference.safetensors",
+        "bytes": 23120,
+        "sha256": "7ca2c8e8c815286e84b3545be25186d87b378fb3b15fd1af98d517cdfa75d938",
+        "tensors": {
+          "rows": {
+            "dtype": "F32",
+            "shape": [
+              60,
+              96
+            ],
+            "bytes": 23040,
+            "sha256": "7cd4fcb5b3d2adeaf041d0d48dd06c00f344acb2f0d6af294e99ae3ab7598ba7",
+            "finite": true
+          }
+        }
+      },
+      "b": {
+        "path": "/home/mune/tela-phase3b3-3/byte-check-eight/result/reference.safetensors",
+        "bytes": 23120,
+        "sha256": "7ca2c8e8c815286e84b3545be25186d87b378fb3b15fd1af98d517cdfa75d938",
+        "tensors": {
+          "rows": {
+            "dtype": "F32",
+            "shape": [
+              60,
+              96
+            ],
+            "bytes": 23040,
+            "sha256": "7cd4fcb5b3d2adeaf041d0d48dd06c00f344acb2f0d6af294e99ae3ab7598ba7",
+            "finite": true
+          }
+        }
+      },
+      "file_bit_exact": true
+    },
+    "refined.safetensors": {
+      "a": {
+        "path": "/home/mune/tela-phase3b3-3/short-final-eight/result/refined.safetensors",
+        "bytes": 3870800,
+        "sha256": "bc20b6d1715a9883201ef9c1d0ca129b4655cc591a5d89d4114fc5fa3f71d3c2",
+        "tensors": {
+          "hidden": {
+            "dtype": "F32",
+            "shape": [
+              180,
+              5376
+            ],
+            "bytes": 3870720,
+            "sha256": "2a2d74f1cd5f287c680387eafabbd040123fa84522c75e26081585e536a6ab62",
+            "finite": true
+          }
+        }
+      },
+      "b": {
+        "path": "/home/mune/tela-phase3b3-3/byte-check-eight/result/refined.safetensors",
+        "bytes": 3870800,
+        "sha256": "bc20b6d1715a9883201ef9c1d0ca129b4655cc591a5d89d4114fc5fa3f71d3c2",
+        "tensors": {
+          "hidden": {
+            "dtype": "F32",
+            "shape": [
+              180,
+              5376
+            ],
+            "bytes": 3870720,
+            "sha256": "2a2d74f1cd5f287c680387eafabbd040123fa84522c75e26081585e536a6ab62",
+            "finite": true
+          }
+        }
+      },
+      "file_bit_exact": true
+    },
+    "video.safetensors": {
+      "a": {
+        "path": "/home/mune/tela-phase3b3-3/short-final-eight/result/video.safetensors",
+        "bytes": 161368,
+        "sha256": "5d77629af4a5117b2edb0f0e17a872f67401d85821c26355e65e7ef5c93ca2f6",
+        "tensors": {
+          "latent": {
+            "dtype": "F32",
+            "shape": [
+              1,
+              24,
+              7,
+              12,
+              20
+            ],
+            "bytes": 161280,
+            "sha256": "f19ab19a6e6d19217db1221c1c245eed7514f194f1420633a44e65c14a208409",
+            "finite": true
+          }
+        }
+      },
+      "b": {
+        "path": "/home/mune/tela-phase3b3-3/byte-check-eight/result/video.safetensors",
+        "bytes": 161368,
+        "sha256": "5d77629af4a5117b2edb0f0e17a872f67401d85821c26355e65e7ef5c93ca2f6",
+        "tensors": {
+          "latent": {
+            "dtype": "F32",
+            "shape": [
+              1,
+              24,
+              7,
+              12,
+              20
+            ],
+            "bytes": 161280,
+            "sha256": "f19ab19a6e6d19217db1221c1c245eed7514f194f1420633a44e65c14a208409",
+            "finite": true
+          }
+        }
+      },
+      "file_bit_exact": true
+    }
+  },
+  "retry_video": {
+    "a": {
+      "path": "/home/mune/tela-phase3b3-3/byte-check-lifecycle/result/video.safetensors",
+      "bytes": 161368,
+      "sha256": "a66390791212bcf3dd5e8d25ca7a54f8273b5897f20929e5d595bb8093ac8e24",
+      "tensors": {
+        "latent": {
+          "dtype": "F32",
+          "shape": [
+            1,
+            24,
+            7,
+            12,
+            20
+          ],
+          "bytes": 161280,
+          "sha256": "6ab984ac88ac3cc5ad21c9e74b094fd57bf57204158427adfc961ee773596056",
+          "finite": true
+        }
+      }
+    },
+    "b": {
+      "path": "/home/mune/tela-phase3b3-3/byte-check-lifecycle/retry/video.safetensors",
+      "bytes": 161368,
+      "sha256": "a66390791212bcf3dd5e8d25ca7a54f8273b5897f20929e5d595bb8093ac8e24",
+      "tensors": {
+        "latent": {
+          "dtype": "F32",
+          "shape": [
+            1,
+            24,
+            7,
+            12,
+            20
+          ],
+          "bytes": 161280,
+          "sha256": "6ab984ac88ac3cc5ad21c9e74b094fd57bf57204158427adfc961ee773596056",
+          "finite": true
+        }
+      }
+    },
+    "file_bit_exact": true
+  },
+  "retry_audio": {
+    "a": {
+      "path": "/home/mune/tela-phase3b3-3/byte-check-lifecycle/result/audio.safetensors",
+      "bytes": 9552,
+      "sha256": "d4bf684d33305f76fc0e74237b259f6f03f72c7d50ac36b0dc3a60b4351357e0",
+      "tensors": {
+        "latent": {
+          "dtype": "F32",
+          "shape": [
+            1,
+            32,
+            2,
+            37
+          ],
+          "bytes": 9472,
+          "sha256": "61bbb6c597a7783e35041d923d2e8e2951711aae1f50d3fae94e7883b2d14396",
+          "finite": true
+        }
+      }
+    },
+    "b": {
+      "path": "/home/mune/tela-phase3b3-3/byte-check-lifecycle/retry/audio.safetensors",
+      "bytes": 9552,
+      "sha256": "d4bf684d33305f76fc0e74237b259f6f03f72c7d50ac36b0dc3a60b4351357e0",
+      "tensors": {
+        "latent": {
+          "dtype": "F32",
+          "shape": [
+            1,
+            32,
+            2,
+            37
+          ],
+          "bytes": 9472,
+          "sha256": "61bbb6c597a7783e35041d923d2e8e2951711aae1f50d3fae94e7883b2d14396",
+          "finite": true
+        }
+      }
+    },
+    "file_bit_exact": true
+  },
+  "all_bit_exact": true
+}

@@ -1,0 +1,26 @@
+activity http://127.0.0.1:8188/prompt {"exec_info": {"queue_remaining": 0}}
+activity http://127.0.0.1:8080/health {"status": "ok"}
+Tesla V100-PCIE-32GB, 658 MiB, 0 %
+7611, /home/mune/llama.cpp/build-cuda/bin/llama-server, 346 MiB
+7610, /home/mune/venvs/comfy-v100/bin/python, 308 MiB
+WARNING:root:WARNING: You need pytorch with cu130 or higher to use optimized CUDA operations.
+WARNING WARNING WARNING
+If you are on nvidia 20 series and above it is required that you update your pytorch to cu130 or higher.
+
+reference latent torch.Size([1, 24, 1, 12, 20]) torch.float32
+reference text torch.Size([180, 5120]) torch.float32 vision tags 62
+fatal: cannot change to '<module 'comfy' (namespace) from ['/home/mune/ComfyUI/comfy']>': No such file or directory
+Traceback (most recent call last):
+  File "/home/mune/tela-phase3b3-3/fixture/reference-encode.py", line 55, in <module>
+    'comfy_revision': subprocess.check_output(['git', '-C', str(comfy), 'rev-parse', 'HEAD'], text=True).strip(),
+                      ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 473, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['git', '-C', "<module 'comfy' (namespace) from ['/home/mune/ComfyUI/comfy']>", 'rev-parse', 'HEAD']' returned non-zero exit status 128.
+Tesla V100-PCIE-32GB, 658 MiB, 0 %
