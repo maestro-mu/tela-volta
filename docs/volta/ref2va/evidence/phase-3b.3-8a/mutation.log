@@ -1,0 +1,2 @@
+volta_contract ok
+supports_image forced true, exit 1  volta_contract FAILED: Volta H3 probe and pipeline must advertise video with audio only

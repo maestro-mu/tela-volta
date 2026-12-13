@@ -1,0 +1,171 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock build-sm70/test_volta_ref2va_api /home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors /home/mune/ComfyUI/models /home/mune/tela-phase3b3-3/fixture/reference.png /home/mune/tela-phase3b3-3/fixture/prompt.txt 1,0.9882352948188782,0.9729729890823364,0.9523809552192688,0.9230769276618958,0.8780487775802612,0.800000011920929,0.6315789222717285,0 lifecycle /home/mune/tela-phase3b3-8a/run/alias.safetensors
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=--steps + --shift steps=4 shift=12/3 s0=(1.0000,1.0000) s1=(0.9730,0.9000)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=--steps + --shift steps=4 shift=12/3 s0=(1.0000,1.0000) s1=(0.9730,0.9000)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=--steps + --shift steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=--steps + --shift steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=--steps + --shift steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=--steps + --shift steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=--steps + --shift steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=--steps + --shift steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+cache prompt=miss sheet=miss guide=miss sound=miss
+[tela:perf] prompt_ms=2824.385 sheet_ms=223.529
+[tela:perf] pack_ms=6.676 dit_load_ms=2198.426 dit_upload_ms=1687.805 denoise_ms=5338.296 video_decode_ms=1227.122 audio_decode_ms=611.294
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+refused Volta native: expected at most one sheet with matching pointer and count
+refused Volta native: expected at most one sheet with matching pointer and count
+refused Volta native: expected at most one sheet with matching pointer and count
+refused Volta native: expected at most one sheet with matching pointer and count
+refused Volta native: expected at most one sheet with matching pointer and count
+refused Volta native: conflicting sheet inputs
+refused Volta native: request conflicts with raw references
+refused Volta native: reference video and audio are unsupported
+refused Volta native: reference video and audio are unsupported
+refused Volta native: video with CFG disabled and no negative prompt is required
+refused inputs: the output size 31x192 is not a positive multiple of 32
+refused Volta native: expected one unscoped RGB24 image with each dimension in [1,32768]
+refused Volta native: expected one unscoped RGB24 image with each dimension in [1,32768]
+refused Volta native: expected one unscoped RGB24 image with each dimension in [1,32768]
+refused inputs: sheet 1 megapixels must be non-negative
+refused Volta native: expected one unscoped RGB24 image with each dimension in [1,32768]
+refused Volta native: expected one unscoped RGB24 image with each dimension in [1,32768]
+refused quant=vae-video-enc=int8 Volta native: video encoder requires --quant vae-video-enc=fp16
+refused ref-mask=missing.png Volta native: reference edits, negative prompts and windowing are unavailable
+refused ref-tokens=codec Volta native: reference edits, negative prompts and windowing are unavailable
+refused cfg=2 Volta native: use Dense CFG1 with generated audio, no Spark/reuse/LoRA/windows/pins/inpaint/DWD
+refused first-frame=missing.png Volta native: use Dense CFG1 with generated audio, no Spark/reuse/LoRA/windows/pins/inpaint/DWD
+refused pins=0 Volta native: use Dense CFG1 with generated audio, no Spark/reuse/LoRA/windows/pins/inpaint/DWD
+refused spark=on Volta native: use Dense CFG1 with generated audio, no Spark/reuse/LoRA/windows/pins/inpaint/DWD
+refused reuse=on Volta native: use Dense CFG1 with generated audio, no Spark/reuse/LoRA/windows/pins/inpaint/DWD
+refused quant=text=bf16 text_encoder 'qwen3vl_32b_minimax_h3_bf16.safetensors' not found (searched: /home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_bf16.safetensors [explicit])
+refused Volta Ref2VA requires INT8 DiT and text and --cuda-graph off
+refused Volta Ref2VA with LCM requires 8 steps
+refused Qwen FP32: full resident TE exceeds VRAM plan
+render frames=22 size=320x192 fps=24 samples=29600 rate=32000 hit=0 blocks=400 previews=8 stages=6 peak_bytes=26046496768 rgb=0ea83845286434bef4e42080cacdd9bb82f760c600d1da25638a721aa2b21aa5 pcm=c8d7df7f559b91c45e6809a36d7003e147282cb5744355ddb690cd4b22ef1196 video=7cd9531e05299482d1fec4b0ab57598091ec642d8d22d8d010cd104f0402d1fa
+cache prompt=hit sheet=hit guide=hit sound=hit
+[tela:perf] prompt_ms=0.000 sheet_ms=0.000
+[tela:perf] pack_ms=6.171 dit_load_ms=1965.305 dit_upload_ms=1684.442 denoise_ms=5338.057 video_decode_ms=1174.709 audio_decode_ms=608.348
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+render frames=22 size=320x192 fps=24 samples=29600 rate=32000 hit=1 blocks=400 previews=8 stages=6 peak_bytes=21757820928 rgb=0ea83845286434bef4e42080cacdd9bb82f760c600d1da25638a721aa2b21aa5 pcm=c8d7df7f559b91c45e6809a36d7003e147282cb5744355ddb690cd4b22ef1196 video=7cd9531e05299482d1fec4b0ab57598091ec642d8d22d8d010cd104f0402d1fa
+cache prompt=miss sheet=hit guide=hit sound=hit
+[tela:perf] prompt_ms=2821.241 sheet_ms=0.000
+[tela:perf] pack_ms=4.287 dit_load_ms=2410.343 dit_upload_ms=1690.540 denoise_ms=5341.442 video_decode_ms=1192.778 audio_decode_ms=605.810
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+render frames=22 size=320x192 fps=24 samples=29600 rate=32000 hit=0 blocks=400 previews=8 stages=6 peak_bytes=26050691072 rgb=517447780d20ce364fb0fde93ec530282b9c0c5cce610cc714db59a423ab5335 pcm=bf7c39ca58e320e08a6d59a5335c42e8b24296bf60b01124b659e2831319c6fa video=efe9cecb880f431aaef6ebaf02f63fc12bb748a08d88ca08e838ca0d6dd7ea73
+cache prompt=miss sheet=hit guide=hit sound=hit
+[tela:perf] prompt_ms=2815.957 sheet_ms=0.000
+[tela:perf] pack_ms=4.267 dit_load_ms=2401.673 dit_upload_ms=1681.982 denoise_ms=5341.240 video_decode_ms=1181.143 audio_decode_ms=602.008
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+render frames=22 size=320x192 fps=24 samples=29600 rate=32000 hit=0 blocks=400 previews=8 stages=6 peak_bytes=26048593920 rgb=0ea83845286434bef4e42080cacdd9bb82f760c600d1da25638a721aa2b21aa5 pcm=c8d7df7f559b91c45e6809a36d7003e147282cb5744355ddb690cd4b22ef1196 video=7cd9531e05299482d1fec4b0ab57598091ec642d8d22d8d010cd104f0402d1fa
+cache prompt=miss sheet=miss guide=hit sound=hit
+[tela:perf] prompt_ms=2855.306 sheet_ms=221.637
+cache prompt=hit sheet=hit guide=hit sound=hit
+[tela:perf] prompt_ms=0.000 sheet_ms=0.000
+[tela:perf] pack_ms=4.284 dit_load_ms=2123.485 dit_upload_ms=1678.411 denoise_ms=5345.467 video_decode_ms=1176.531 audio_decode_ms=603.549
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+refused render cancelled
+render frames=22 size=320x192 fps=24 samples=29600 rate=32000 hit=1 blocks=400 previews=8 stages=6 peak_bytes=21757820928 rgb=0ea83845286434bef4e42080cacdd9bb82f760c600d1da25638a721aa2b21aa5 pcm=c8d7df7f559b91c45e6809a36d7003e147282cb5744355ddb690cd4b22ef1196 video=7cd9531e05299482d1fec4b0ab57598091ec642d8d22d8d010cd104f0402d1fa
+cache prompt=miss sheet=miss guide=hit sound=hit
+[tela:perf] prompt_ms=2795.115 sheet_ms=221.712
+[tela:perf] pack_ms=4.315 dit_load_ms=2212.901 dit_upload_ms=1684.393 denoise_ms=5334.991 video_decode_ms=1175.379 audio_decode_ms=605.978
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+render frames=22 size=320x192 fps=24 samples=29600 rate=32000 hit=0 blocks=400 previews=8 stages=6 peak_bytes=26048593920 rgb=d576f38d7b080829e935a568bc75342a472993e49ace39606cef113b879c6adb pcm=ef3e77b1fee50b1ecb9423e786830d51778a155680414933246035a76e878de8 video=26dc54dbdcb14e323443b904f51880dd21f4c68a9100986c64be69bbd4c76b38
+cache prompt=miss sheet=miss guide=hit sound=hit
+[tela:perf] prompt_ms=2783.879 sheet_ms=211.245
+[tela:perf] pack_ms=4.216 dit_load_ms=2228.031 dit_upload_ms=1691.248 denoise_ms=5063.170 video_decode_ms=1178.422 audio_decode_ms=607.046
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+render frames=22 size=320x192 fps=24 samples=29600 rate=32000 hit=0 blocks=400 previews=8 stages=6 peak_bytes=26027622400 rgb=7a2ffb8a382bded04856925c68947c05f48311c4e8fa963ca68737c7a70534e1 pcm=1ca73d0fca35c360e140b146490479639d92228c6cdad6c680b219be20d42d75 video=eaa7b64d046ed5e9640924a113e83658ffa4eb38fc7ad791257ea2fe6606f7ed
+cache prompt=miss sheet=miss guide=hit sound=hit
+[tela:perf] prompt_ms=2862.771 sheet_ms=220.938
+[tela:perf] pack_ms=4.345 dit_load_ms=2223.563 dit_upload_ms=1693.621 denoise_ms=5339.862 video_decode_ms=1197.622 audio_decode_ms=609.718
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+render frames=22 size=320x192 fps=24 samples=29600 rate=32000 hit=0 blocks=400 previews=8 stages=6 peak_bytes=26048593920 rgb=0ea83845286434bef4e42080cacdd9bb82f760c600d1da25638a721aa2b21aa5 pcm=c8d7df7f559b91c45e6809a36d7003e147282cb5744355ddb690cd4b22ef1196 video=7cd9531e05299482d1fec4b0ab57598091ec642d8d22d8d010cd104f0402d1fa
+schedule source=--steps + --shift steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=--steps + --shift steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+cache prompt=miss sheet=miss guide=miss sound=miss
+[tela:perf] prompt_ms=2909.079 sheet_ms=221.044
+[tela:perf] pack_ms=4.389 dit_load_ms=2206.682 dit_upload_ms=1691.409 denoise_ms=5338.196 video_decode_ms=1174.118 audio_decode_ms=602.078
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+render frames=22 size=320x192 fps=24 samples=29600 rate=32000 hit=0 blocks=400 previews=8 stages=6 peak_bytes=26048593920 rgb=0ea83845286434bef4e42080cacdd9bb82f760c600d1da25638a721aa2b21aa5 pcm=c8d7df7f559b91c45e6809a36d7003e147282cb5744355ddb690cd4b22ef1196 video=7cd9531e05299482d1fec4b0ab57598091ec642d8d22d8d010cd104f0402d1fa
+schedule source=--steps + --shift steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+cache prompt=hit sheet=hit guide=hit sound=hit
+[tela:perf] prompt_ms=0.000 sheet_ms=0.000
+[tela:perf] pack_ms=4.327 dit_load_ms=1980.010 dit_upload_ms=1711.404 denoise_ms=5347.064 video_decode_ms=1179.276 audio_decode_ms=602.402
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+render frames=22 size=320x192 fps=24 samples=29600 rate=32000 hit=1 blocks=400 previews=8 stages=6 peak_bytes=21757820928 rgb=0ea83845286434bef4e42080cacdd9bb82f760c600d1da25638a721aa2b21aa5 pcm=c8d7df7f559b91c45e6809a36d7003e147282cb5744355ddb690cd4b22ef1196 video=7cd9531e05299482d1fec4b0ab57598091ec642d8d22d8d010cd104f0402d1fa
+cache prompt=miss sheet=miss guide=hit sound=hit
+[tela:perf] prompt_ms=2671.038 sheet_ms=0.001
+[tela:perf] pack_ms=4.277 dit_load_ms=2413.198 dit_upload_ms=1693.908 denoise_ms=4479.940 video_decode_ms=1184.979 audio_decode_ms=605.751
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+render frames=22 size=320x192 fps=24 samples=29600 rate=32000 hit=0 blocks=400 previews=8 stages=6 peak_bytes=26017136640 rgb=3f78fd90b4849dc5e65e5813160c2b72762d6f5126c8f88ac52061b18fb2f0a2 pcm=496f07e3d2c6f551f536214c60214988bb26d8f04dd823e290c26ca2de65c8aa video=00619dd81a836c226b85ce705463d856d4eda1772d81bb23d0de57347240cf6a
+cache prompt=miss sheet=miss guide=hit sound=hit
+[tela:perf] prompt_ms=2874.062 sheet_ms=220.599
+[tela:perf] pack_ms=4.345 dit_load_ms=2225.675 dit_upload_ms=1695.548 denoise_ms=5328.975 video_decode_ms=1201.973 audio_decode_ms=603.994
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+render frames=22 size=320x192 fps=24 samples=29600 rate=32000 hit=0 blocks=400 previews=8 stages=6 peak_bytes=26048593920 rgb=0ea83845286434bef4e42080cacdd9bb82f760c600d1da25638a721aa2b21aa5 pcm=c8d7df7f559b91c45e6809a36d7003e147282cb5744355ddb690cd4b22ef1196 video=7cd9531e05299482d1fec4b0ab57598091ec642d8d22d8d010cd104f0402d1fa
+cache prompt=miss sheet=miss guide=hit sound=hit
+[tela:perf] prompt_ms=2663.872 sheet_ms=0.001
+[tela:perf] pack_ms=4.057 dit_load_ms=2410.351 dit_upload_ms=1690.452 denoise_ms=4479.675 video_decode_ms=1176.628 audio_decode_ms=604.466
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+render frames=22 size=320x192 fps=24 samples=29600 rate=32000 hit=0 blocks=400 previews=8 stages=6 peak_bytes=26017136640 rgb=3f78fd90b4849dc5e65e5813160c2b72762d6f5126c8f88ac52061b18fb2f0a2 pcm=496f07e3d2c6f551f536214c60214988bb26d8f04dd823e290c26ca2de65c8aa video=00619dd81a836c226b85ce705463d856d4eda1772d81bb23d0de57347240cf6a
+volta_ref2va_api ok
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

@@ -1,0 +1,29 @@
+d02a050666497ba88c9c048f656f46ae544fc170
+clean
+da5e086dab31d63815acafdac9a9c5893b1c69e2
+clean
+151949e632ab920c9d3692515736c9e1c7c6b98795f3a132b70ca3f7b5672e45  ../tela-phase3b3-7.1/build-sm70/tela
+04b79ecf02a67ecff0737633126aa31a42e808cb03756a5a43e67bca2a64fad1  ../tela-phase3b3-7.1/build-sm70/libtela.so
+39ff841dd3ec6734f021acfb4855e047245eafa9b83b3d0fb5ca50ab1eb2f316  ../tela-phase3b3-7.1/observed/tela
+CMAKE_BUILD_TYPE:STRING=Release
+CMAKE_CUDA_ARCHITECTURES:UNINITIALIZED=70
+CMAKE_CUDA_COMPILER_LAUNCHER:UNINITIALIZED=ccache
+CMAKE_CXX_COMPILER_LAUNCHER:UNINITIALIZED=ccache
+TELA_TESTS:BOOL=ON
+TELA_VOLTA_CUTLASS_ROOT:PATH=/home/mune/tela-phase2c-cutlass
+TELA_VOLTA_FMHA_ROOT:PATH=/home/mune/tela-phase2c-1cat
+TELA_WARNINGS_AS_ERRORS:BOOL=OFF
+ptxas warning : Local memory used for function '_ZN4tela12text_encoder41_GLOBAL__N__16e28340_9_vision_cu_0af68a0617build_rope_kernelEPKiPK4int2iiiP6float2', size of stack frame: 40 bytes
+ptxas warning : Local memory used for function '_ZN4tela3vae51_GLOBAL__N__5c2c5188_18_video_vae_patch_cu_76091a1b17build_rope_kernelEiiiiP6float2Pi', size of stack frame: 32 bytes
+[ 67%] Building CXX object CMakeFiles/tela_volta_pipeline.dir/src/models/h3/pipeline_dense.cpp.o
+[ 86%] Building CXX object CMakeFiles/tela_engine.dir/src/engine/registry_dense.cpp.o
+[ 98%] Building CXX object CMakeFiles/tela.dir/src/engine/registry_dense.cpp.o
+[100%] Building CXX object CMakeFiles/test_volta_contract.dir/tests/volta/contract.cpp.o
+-- Installing: /home/mune/tela-phase3b3-8a/install/bin/tela
+-- Installing: /home/mune/tela-phase3b3-8a/install/lib/libtela.so
+-- Installing: /home/mune/tela-phase3b3-8a/install/share/tela/licenses/LICENSE
+-- Installing: /home/mune/tela-phase3b3-8a/install/share/tela/licenses/THIRD_PARTY_NOTICES.txt
+-- Installing: /home/mune/tela-phase3b3-8a/install/share/tela/licenses/CUTLASS-BSD3.txt
+-- Installing: /home/mune/tela-phase3b3-8a/install/share/tela/licenses/1Cat-FlashAttention-BSD3.txt
+name, driver_version, memory.total [MiB], memory.used [MiB], utilization.gpu [%]
+Tesla V100-PCIE-32GB, 580.196.07, 32768 MiB, 658 MiB, 0 %

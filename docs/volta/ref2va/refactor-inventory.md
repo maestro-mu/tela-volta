@@ -59,13 +59,13 @@
 | KEEP-SHARED / C | timestep.cpp assign_modulation, layout.cpp regroup/output_segment | init_render_tables, capture_head_outputs | 行と時刻の割当てを再利用 | row_mod は int32 | 最大時刻数で確保 | Request | 非連続行、参照60行 | 維持 |
 | KEEP-SHARED / C | dit_io.cpp embed_layout_inputs, project_output | evaluate_with_capture から同じ実体化を使用 | State ごとの丸めと参照の範囲を保持 | float の row_t は拒否、出力 float | InputBuffers は view | layout | embed と head の行順・時刻 | 維持 |
 | ADAPT / C | trajectory.cpp の step 内50 block と Ring::lease | dit.cpp run_dit_blocks_eager, run_dit_blocks, run_block_impl | block 順・lease・通知を共有し plan と block 実行を分離 | float h と BF16 h | 前計画、block 内確保なし | typed buffers | 全行、block 0/24/49、cancel | 同じ順序と転送を確認後 |
-| KEEP-BACKEND / C | dense.cpp Block::run, Workspace::finish、nn/f32、kernels/attn/compat | plan と nn::Linear/MLP、標準 attention | Dense、Norm、A16、数値 status を既存実装で実行 | FP16 operand、FP32 累積・状態 | workspace を再利用 | pick_block | Oracle、wide、非有限、spill | 維持 |
+| KEEP-BACKEND / C | dense.cpp Block::run, Workspace::finish、nn/f32、kernels/attn/compat | plan と nn::Linear / nn::Mlp、標準 attention | Dense、Norm、A16、数値 status を既存実装で実行 | FP16 operand、FP32 累積・状態 | workspace を再利用 | pick_block | Oracle、wide、非有限、spill | 維持 |
 | ADAPT / C | trajectory の resident block replay | dit_graph.h WarmShapeKey / GraphKey | 型・配置・世代・アドレスを含め、移動で無効化 | 型間 replay 禁止 | graph が参照中の領域を保持 | residency | 対応構成のみ eager 一致、参照/res 拒否 | 旧キーは再計画一致後 |
 | REUSE / C | check_schedule、sigmas と step_mods | common/sampler.h eval_schedule, nfe_count、dit_sampler.cpp run_denoise_loop | 単段の評価列を利用、未対応の CFG 等を入口で除外 | sigma float | 計画を loop 外へ | 対応範囲 | 1/2/8 段、NFE=8 | 評価列の個別巡回は同一性確認後 |
 | KEEP-SHARED / C | dit_sampler_internal.h StepHistory、dit_step.cpp step_sampler | 標準も同じ更新を呼ぶ | d1/d2、push、終端、noise_count を保持 | x、予測、履歴は float | LCM 途中 noise 1組、res 履歴最大1組 | 生成部の長さ | sampler_oracle、初回 null・終端・全段 | 維持 |
 | ADAPT / C | run_trajectory の X0→更新→有限性検査 | run_denoise_loop の mask / cache / 更新と後続通知 | 通知位置、cancel、既存同期点を維持。StepNoiseStage は任意 | 参照は更新しない | 二重 staging を避ける | history と eval | 53 block 中断・retry | 共通 step loop 後 |
 | ADAPT / B→C | TrajectoryResult video/audio, steps | dit.h Result、Codecs::decode、H3Pipeline::render | audio の座標系と公開可否を固定 | SM70 返却時に既に ÷4 | vector は move | 出力契約 | PCM と非公開 audio latent | 二重補正がない時に個別返却を削除 |
-| REMOVE / C | run_trajectory 内 load→refine→step の司令部 | load, prepare, render | 診断保存を production の呼出側へ隔離 | FP32 trace 維持 | 通常時に trace 確保なし | 上記全項目 | 旧 fixture、実モデル、性能 | 専用進行の参照なし、診断維持 |
+| REMOVE / C | run_trajectory 内 load→refine→step の制御 | load, prepare, render | 診断保存を production の呼出側へ隔離 | FP32 trace 維持 | 通常時に trace 確保なし | 上記全項目 | 旧 fixture、実モデル、性能 | 専用進行の参照なし、診断維持 |
 
 ### Loader・Residency
 
@@ -75,7 +75,7 @@
 | ADAPT / C | common/checkpoint.cpp linear_format、Upload::raw | detail::check_linear, resolve_tensor, quant::verify_convrot_256 | root、shape と形式検査を共有、許容 schema と scale 検査を保持 | I8 codes + F32 scale | mmap 所有を借用より長く | descriptor | 不正 scale/metadata/mixed | 同一入力集合で個別検査を削除 |
 | ADAPT / C | Upload::add/linear, WeightOffset::bind, BlockData::bind | load_linear, load_non_block_weights, Weights, Block | 群別の保存・実行形式を計画に明記 | bias、Norm、RoPE の丸め維持 | 固定→Refiner→主ブロック、256 B 境界 | 検証済み metadata | codes、scale、bias、payload | 全群の byte 比較後 |
 | ADAPT / C | fixed.linear と refiners[i].storage | plan_dit_residency, load_refiner_pinned, materialize_bf16_linear | resident/退避の見積りと bind を同時修正 | INT8 を BF16 化しない | host shadow と転送量を計測 | 群別の計画 | 両配置、refined、OOM | BF16 固定経路への依存を解消時 |
-| KEEP-SHARED / C | core/Arena, Bump, Slots、vram::usable_bytes | layout_dit_slots, eval_dit_modes | 同じ部品で生存区間を再計画 | sizeof(State) で測る | scratch と永続域を分離 | dtype・shape | 容量、alias、予算不足 | 維持 |
+| KEEP-SHARED / C | core/arena.h Arena, Slots、core/bump.h Bump、vram::usable_bytes | layout_dit_slots, eval_dit_modes | 同じ部品で生存区間を再計画 | sizeof(State) で測る | scratch と永続域を分離 | dtype・shape | 容量、alias、予算不足 | 維持 |
 | ADAPT / C | Arena weights, ring_arena、WeightSource | Model::heap/branch_heap, stream_dit_blocks, prepare_dit_plan | 一つの重み owner から resident と tail を供給 | 変換なし | VMM、host shadow、pin、spill | 一致する offsets | 常駐50、少数常駐、grow/shrink | 二重常駐解消後 |
 | REUSE / C | Ring::prefetch/lease、PinnedUploader | core/ring.cpp, pinned_uploader.cpp | 既存の FIFO と drain を使用 | bytes を保持 | slot 消費完了後に再利用 | 供給元寿命 | 中断・転送失敗・pin 復元 | 部品を維持 |
 | REMOVE / C | trajectory.cpp Upload, BlockData, 個別 copies 列 | detail::Load, Weights, Heap | 所有・転送を上記へ移す | 再量子化禁止 | 旧 host 変換配列の廃止 | resident と tail が両立 | load 回数、peak、bit-exact | 全 loader 経路移行後 |

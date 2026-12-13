@@ -1,0 +1,40 @@
+100% tests passed, 0 tests failed out of 13
+#define TELA_ABI_VERSION 5u
+tela_abi_version
+tela_audio_ref_bytes
+tela_cancel
+tela_close
+tela_error
+tela_free_vram
+tela_get_audio_latent
+tela_get_output_spec
+tela_inputs_bytes
+tela_open
+tela_open_ex
+tela_output_spec_bytes
+tela_outputs_bytes
+tela_picture_bytes
+tela_preview_mode
+tela_progress_event_bytes
+tela_quantize_checkpoint
+tela_render
+tela_set
+tela_set_progress
+tela_video_bytes
+f5bb48b59e45ad3f1481627d8906448b456ebed0d31a874cdf2a12f1e3a8854f  install/share/tela/licenses/1Cat-FlashAttention-BSD3.txt
+7bc733829f16663593865344541c6dcc433beb6b6b555c8f86a43e9b399993cf  install/share/tela/licenses/CUTLASS-BSD3.txt
+5240e720645145e6954402270874884196f157c66c2ade168b47352cd67a9db2  install/share/tela/licenses/LICENSE
+8912e67bb6e6a9d30bbb4e390c611842a031849a6eac25c7e34a219452363800  install/share/tela/licenses/THIRD_PARTY_NOTICES.txt
+7d7c02971ee00d23ad082e515379326c59b0c698b84f3daf5b87a0698a4c5343  base/tela
+7d7c02971ee00d23ad082e515379326c59b0c698b84f3daf5b87a0698a4c5343  build-sm70/tela
+0ed20e5f74c3f8ebd631714c42e52fff0093b0f5a64de1e8a8bffb3ef74e14a8  base/libtela.so
+0ed20e5f74c3f8ebd631714c42e52fff0093b0f5a64de1e8a8bffb3ef74e14a8  build-sm70/libtela.so
+ee0f400510f518b785594d53b851f1ad5d4722e148d3fe07490dd6d972cafcc4  base/pipeline_dense.cpp.o
+ee0f400510f518b785594d53b851f1ad5d4722e148d3fe07490dd6d972cafcc4  build-sm70/CMakeFiles/tela_volta_pipeline.dir/src/models/h3/pipeline_dense.cpp.o
+04df0cba501a6dae1e288dff8fda54a83a0aa3439b0868a2306d12d5deba57a8  base/pipeline.cpp.o
+9329841447b4b96bcbcf96e448303c9f6b1da6291a8a978aad51f36c5c1a634b  modern/CMakeFiles/tela_h3_pipeline.dir/src/models/h3/pipeline.cpp.o
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| ALLOWLIST(cold) | `sm_70` | `tela::text_encoder::build_rope_kernel` | `CMakeFiles/tela_volta_text.dir/src/models/qwen3vl/kernels/vision.cu.o` | 32 | 0 | **40** | **0** | **2** | **3** |
+| ALLOWLIST(cold) | `sm_70` | `tela::vae::build_rope_kernel` | `CMakeFiles/tela_volta_codecs.dir/src/models/h3/kernels/video_vae_patch.cu.o` | 30 | 0 | **32** | **0** | **48** | **72** |
+
+Summary: **0** hot spill(s), **2** allowlisted cold spill(s), **223** total kernel-arch entries checked.

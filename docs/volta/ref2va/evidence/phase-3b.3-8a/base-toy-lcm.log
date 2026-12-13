@@ -1,0 +1,33 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock env OBSERVE=short TRACE_DIR=run/base-toy-lcm /home/mune/tela-phase3b3-7.1/observed/tela render --checkpoint /home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors --models /home/mune/ComfyUI/models --sampler lcm --knots 1,0.9882352948188782,0.9729729890823364,0.9523809552192688,0.9230769276618958,0.8780487775802612,0.800000011920929,0.6315789222717285,0 --cfg 1 --shift 12/3 --spark off --reuse off --audio generate --lora none --quant dit=int8 --quant text=int8 --quant vae-video-dec=fp16 --cuda-graph off --encode-cache off --prompt @/home/mune/tela-phase3b3-8a/source/native/tests/fixtures/volta_t2va.txt --seed 702026 --size 320x192 --frames 22 -o run/base-toy-lcm.mp4
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+open_ms=284.456
+boundary render ms=289.429649 device_bytes=1012793344 pinned_bytes=0
+cache prompt=miss sheet=miss guide=miss sound=miss
+boundary conditioned ms=2925.919261 device_bytes=1014890496 pinned_bytes=0
+prompt rows=91 features=5120 fp32=1 vision=0 tags=0 kept=91 sha256=8992710926bb2ad87c0ce7028633a1c129c2e02f8fe70b14816f0c9d12da7770
+[tela:perf] prompt_ms=2636.399 sheet_ms=0.000
+boundary dit ms=2939.105125 device_bytes=1014890496 pinned_bytes=0
+layout rows=585 ref_begin=585 ref_end=585 engine_180=180 timesteps=12222222
+boundary dit_return ms=10006.137709 device_bytes=1014890496 pinned_bytes=0
+trajectory ref_unchanged=1 pinned_bytes=0 vram_bytes=21732655104 rows=585 video=08a91f71fb601f107ad1e59390fc1f566850b6fdb8c9dbac4e8e4485da7cea4d audio=852a906fd5111b51c81ea9eb833a56591505121a230d1a4acb9199956b8285ea
+boundary video ms=10007.299645 device_bytes=1014890496 pinned_bytes=0
+boundary video_return ms=11201.299613 device_bytes=6192758784 pinned_bytes=67125248
+boundary audio ms=11755.456018 device_bytes=1325268992 pinned_bytes=0
+boundary audio_return ms=11822.438746 device_bytes=1325268992 pinned_bytes=67125248
+[tela:perf] pack_ms=5.168 dit_load_ms=2377.974 dit_upload_ms=1677.311 denoise_ms=4441.165 video_decode_ms=1213.049 audio_decode_ms=608.788
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+raw rgb=98f198fba4319d7f20f070ac1235154d75de53fd418e07fff9809e382f335098 pcm=2bc1f7a4765b5a880a809be800d8b1972461742fc6bd92a26ad908cc2108d5ac
+step_ms 552.238197 553.807752 553.645654 553.636153 555.070961 554.458732 554.833999 555.349953
+boundary return ms=11847.325782 device_bytes=1016987648 pinned_bytes=0
+mp4_ms=147.801261
+clip i=1/1 guide=none out=run/base-toy-lcm.mp4 hit=0 encode_ms=2644.447905 sample_ms=7067.843803 decode_ms=1821.837164 s=11.705894
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

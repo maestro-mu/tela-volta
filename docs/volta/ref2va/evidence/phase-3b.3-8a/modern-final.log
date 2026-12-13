@@ -1,0 +1,16 @@
+-- Configuring done (0.3s)
+-- Generating done (0.2s)
+-- Build files have been written to: /home/mune/tela-phase3b3-8a/modern
+CMakeFiles/tela_h3_pipeline.dir/src/models/h3/pipeline.cpp.o -O3 -Werror
+9329841447b4b96bcbcf96e448303c9f6b1da6291a8a978aad51f36c5c1a634b  CMakeFiles/tela_h3_pipeline.dir/src/models/h3/pipeline.cpp.o
+CMakeFiles/tela_engine.dir/src/engine/registry.cpp.o -O3 -Werror
+3902445a0b8ceb96f569c4e4137f5a9382b0f0bb3bae5b905f8b6386eb370d9f  CMakeFiles/tela_engine.dir/src/engine/registry.cpp.o
+CMakeFiles/tela.dir/src/engine/registry.cpp.o -O3 -Werror
+3902445a0b8ceb96f569c4e4137f5a9382b0f0bb3bae5b905f8b6386eb370d9f  CMakeFiles/tela.dir/src/engine/registry.cpp.o
+CMakeFiles/test_engine_registry.dir/tests/cpu/engine_registry.cpp.o -O3 -Werror
+4f8cb53174cc6e85e0d060a4a811945588b28c39435eb45a6cd83791ec8972fb  CMakeFiles/test_engine_registry.dir/tests/cpu/engine_registry.cpp.o
+CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_sampler.cpp.o -O3 -Werror
+    inlined from ‘tela::model::{anonymous}::build_h3_modes(const tela::model::Model&, int, const tela::plan::Settings&, bool, bool)::<lambda(int, int, bool, bool, tela::model::RingMode)>’ at /home/mune/tela-phase3b3-8a/source/native/src/models/h3/dit_sampler.cpp:533:20,
+/usr/include/c++/14/bits/stl_construct.h:97:14: error: writing 2 bytes into a region of size 0 [-Werror=stringop-overflow=]
+/usr/include/c++/14/bits/stl_construct.h:97:14: error: writing 1 byte into a region of size 0 [-Werror=stringop-overflow=]
+dit_sampler.cpp FAILED (GCC 14.3), excluded from compile passes

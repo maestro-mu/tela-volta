@@ -8,7 +8,9 @@ Phase 3B.3-0（`d240ed5`）の案C、-1 の規約と基準、[-2 の共有状態
 
 [3B.3-6](phase-3b.3-6-report.md) は依頼者承認済み。全 27 層と 4 個の Merger の同一入力 FP64 比較は事前上限内。画像特徴 60 行とタグ 62 行を区別し、初期置換と LM 0–2 層後の加算を全要素照合した。ComfyUI との最終文章状態の相対 L2 は 0.009929。外部互換性の合否は未定。既存の Refiner strict、Video VAE、Block49 の raw / row / LSE 未達と公式 golden 未取得を引き継ぐ。
 
-**2026-12-13 の依頼者判断**　[3B.3-7](phase-3b.3-7-report.md) と [3B.3-7.1](phase-3b.3-7.1-report.md) の機能実装は承認済み。Native Ref2VA、res_multistep、性能・メモリ管理と従来の LCM 回帰を受け入れた。**音声の最終聴感評価は保留**。構造整理の開始条件から外し、[固定した比較基準](evidence/phase-3b.3-8a/baseline.json)で 8A を開始する。 以下の調査時点の課題一覧は履歴として残し、実装結果と残件は各 Phase 報告を優先する。
+**2026-12-13 の依頼者判断**　[3B.3-7](phase-3b.3-7-report.md) と [3B.3-7.1](phase-3b.3-7.1-report.md) の機能実装は承認済み。Native Ref2VA、res_multistep、性能・メモリ管理と従来の LCM 回帰を受け入れた。**音声の最終聴感評価は保留**。構造整理の開始条件から外し、[固定した比較基準](evidence/phase-3b.3-8a/baseline.json)を 8A に適用した。
+
+**8A はレビュー待ち**。[現行構造の再調査](refactor-inventory.md)を基に[統合設計](refactor-design.md)をまとめた。[先行実装と回帰結果](phase-3b.3-8a-report.md)の対象は H3 の出力能力の組み立て。依頼者の承認後に[移行計画](refactor-migration-plan.md)に沿って 8B に進む。以下の初期調査時点の課題は履歴として残し、実装結果と残件は各 Phase 報告を優先する。
 
 ## 1. 最初の対応範囲
 
@@ -62,7 +64,10 @@ Phase 3B.3-0（`d240ed5`）の案C、-1 の規約と基準、[-2 の共有状態
 | 3B.3-6（承認済み） | Vision と LM の順序を共有、D72、DeepStack、FP32 出力、段階的な重み転送 | -5.1 まで承認済み。単一画像、再利用と Graph は OFF | [証拠](evidence/phase-3b.3-6/README.md)。4 条件で短尺を比較。toy boat の文章、Request、全尺 RGB、PCM、MP4 は bit-exact |
 | [3B.3-7（機能承認済み）](phase-3b.3-7-report.md) | 既存の DensePipeline で T2VA と Ref2VA を選択。画像前処理、Cache、geometry、pack を共有 | -3/-5/-6。画像1枚、INT8、FP16 映像 VAE、LCM8、CFG1、Graph OFF | [実機の証拠](evidence/phase-3b.3-7/README.md)。数値保留と本人による視聴確認を区別。共通 Pipeline への移行は -8 |
 | [3B.3-7.1（機能承認済み）](phase-3b.3-7.1-report.md) | 既定の LCM を維持。T2VA と静止画1枚に共有 res_multistep と FP32 履歴を接続 | -7。INT8、Dense、CFG1、shift 12/3、Graph OFF。比較は同じ8段 | [数値・回帰・試聴手順](evidence/phase-3b.3-7.1/README.md)。本人の聴感評価と機能合格を区別 |
-| 3B.3-8: アーキテクチャ的完了 | pipeline_dense/registry_dense、trajectoryのloader/control、CMake早期return | 8A 調査・先行抽出 → 8B Pipeline / Codecs / Registry → 8C DiT / Loader / Residency → 8D build・最終回帰 | T2VA/Ref2VA共有Pipeline、独立制御/weight/sampler/build重複解消、明示backend、rebase容易性。数値kernelは保持可 |
+| [3B.3-8A（完了候補）](phase-3b.3-8a-report.md) | 構造と本家差分を再調査。probe と実行時の ModelSpec を共通化 | -7.1 機能承認済み | SM70 製品同一、短尺4条件、CPU・GPU・ABI、Modern の変更範囲を確認。本人レビュー待ち |
+| 3B.3-8B | H3Pipeline と Codecs に接続、Registry を一本化 | 8A の依頼者承認後 | T2VA / Ref2VA で共有。受付、cache 確定、中断と解放を守り、pipeline_dense と registry_dense を削除 |
+| 3B.3-8C | Model の保存形式・配置から DiT 実行、sampler の進行へ順に接続 | 8B 後。Refiner の INT8 維持と FP32 状態が前提 | 専用の重み管理と trajectory の重複制御を解消。検証済みの演算は明示的な backend に残す |
+| 3B.3-8D | ISA 別のソース選択、共通 target、install と最終回帰 | 8B・8C 後 | SM70 早期 return と重複 target の撤去、配布、全尺・性能・メモリと数値の検証 |
 | 後続 | 複数参照/音声/動画、LoRA拡張、residency、W4A16、Spark | 個別の能力・予算・Oracleを追加 | 新Pipeline/新DiTを作らず共有境界へ追加 |
 
 最短の技術検証経路は-2→-3で参照意味処理を先に試すこと。画像全体を使う生成には-5と-6も必須である。画像圧縮と画像の意味抽出は別経路なので、一方だけでRef2VA完成としない。全体規模はL〜XLで、既存独立エンジンを単純に延長してもVision/Conv/行配置の難所は消えない。
