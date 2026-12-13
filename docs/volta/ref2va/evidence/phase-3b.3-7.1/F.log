@@ -1,0 +1,38 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock env TRACE_DIR=run/F COMPARE_REQUEST=run/F.safetensors ./capture render --checkpoint /home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors --models /home/mune/ComfyUI/models --sampler res_multistep --knots 1,0.9882352948188782,0.9729729890823364,0.9523809552192688,0.9230769276618958,0.8780487775802612,0.800000011920929,0.6315789222717285,0 --cfg 1 --shift 12/3 --spark off --reuse off --audio generate --lora none --quant dit=int8 --quant text=int8 --quant vae-video-dec=fp16 --cuda-graph off --encode-cache off --prompt subject_definitions: A red ceramic mug with a round handle on a wooden table, matching Picture 1.
+summary: The mug stays on the table while thin steam rises slowly.
+retention_analysis: Keep the same red mug, handle, table and background throughout the shot.
+detailed_description: A fixed camera shows the whole mug in soft daylight with deep focus. Thin curls of steam rise above the dark drink. No people appear.
+overall_soundscape: Quiet room ambience and soft distant rain. No speech or singing.
+non_diegetic_music: None.
+ --ref /home/mune/tela-phase3b3-3/fixture/reference.png:320x192 --seed 703033 --size 640x1152 --frames 141 -o run/F.mp4
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+cache prompt=miss sheet=miss guide=miss sound=miss
+[tela:perf] prompt_ms=2900.906 sheet_ms=224.142
+[tela:perf] pack_ms=56.767 dit_load_ms=2027.153 dit_upload_ms=1675.534 denoise_ms=413249.387 video_decode_ms=31457.676 audio_decode_ms=667.815
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+clip i=1/1 guide=none out=run/F.mp4 hit=0 encode_ms=3125.095662 sample_ms=415554.752496 decode_ms=32125.490940 s=452.075123
+NFE=8 arena_bytes=730302988 ref_rows=60 pinned_bytes=0
+wall_ms=51550.588485 sampler_ms=0.197760 warnings=0
+wall_ms=51620.304904 sampler_ms=0.128576 warnings=0
+wall_ms=51717.370886 sampler_ms=0.128032 warnings=0
+wall_ms=51718.531334 sampler_ms=0.127296 warnings=0
+wall_ms=51711.079885 sampler_ms=0.126656 warnings=0
+wall_ms=51650.754904 sampler_ms=0.126912 warnings=0
+wall_ms=51652.110432 sampler_ms=0.127872 warnings=0
+wall_ms=51620.682854 sampler_ms=0.066080 warnings=0
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+d4b7bab30db90c47b20b278f1a9cb9e47ebd23a0c4a7ade5cd5655d845af2b87  run/F.mp4
+8661aab317c59f22ad86b8574d33f489953e7a3b4ba291d589510893bae75804  run/F/audio.f32
+33ad2cbe0f5deadc91df846cba3348c41bee4e09460bf052f4f028a88f66ab10  run/F/packed.safetensors
+992cf0002d92abed5fdfa5bc9c75bbf866379a3cf9cede1603fb17ea53a3d2c3  run/F/pcm.f32
+ef33c66573e07e26f45c51cca6210b1b1e13e5217339520ecf33635ee6c06a45  run/F/request.safetensors
+0a99c0036f9363063b28ef0b3dfc718de9409e2d50ad75532caddd80ca08c3f6  run/F/video.f32
