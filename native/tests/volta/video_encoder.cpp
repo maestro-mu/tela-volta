@@ -142,24 +142,27 @@ void lifecycle(const fs::path& checkpoint, std::vector<__half> input, cudaStream
   require(check::error_of(run).find("non-finite") != std::string::npos, "Inf input accepted");
   input[0] = old;
   same(expected, run(), "numerical retry");
-  {
-    std::atomic<bool> listening{false};
-    std::jthread request([&](std::stop_token stop) {
-      listening.store(true);
-      while (!stop.stop_requested()) {
-        if (cudaStreamQuery(stream) == cudaErrorNotReady) {
-          cancel.store(true);
-          return;
+  for (cudaStream_t current : {stream, cudaStream_t{}}) {
+    stream = current;
+    {
+      std::atomic<bool> listening{false};
+      std::jthread request([&](std::stop_token stop) {
+        listening.store(true);
+        while (!stop.stop_requested()) {
+          if (cudaStreamQuery(stream) == cudaErrorNotReady) {
+            cancel.store(true);
+            return;
+          }
+          std::this_thread::yield();
         }
-        std::this_thread::yield();
-      }
-    });
-    while (!listening.load()) std::this_thread::yield();
-    require(check::error_of(run) == "cancelled", "expected in-flight cancellation");
+      });
+      while (!listening.load()) std::this_thread::yield();
+      require(check::error_of(run) == "cancelled", "expected in-flight cancellation");
+    }
+    require(cudaStreamQuery(stream) == cudaSuccess, "stream still busy after cancellation");
+    cancel.store(false);
+    same(expected, run(), "cancel retry");
   }
-  CUDA_CHECK(cudaStreamQuery(stream));
-  cancel.store(false);
-  same(expected, run(), "cancel retry");
   std::puts("invalid shapes, video, int8, graph, budget, numerical failure and in-flight cancellation checked, retry exact");
 }
 

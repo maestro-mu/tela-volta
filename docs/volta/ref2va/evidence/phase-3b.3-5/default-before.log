@@ -1,0 +1,6 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock build-sm70/test_volta_video_encoder /home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors reference lifecycle
+volta_video_encoder FAILED: stream still busy after cancellation
+capture probe: convolve: graph capture is unsupported
+exit 1
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
