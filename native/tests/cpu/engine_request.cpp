@@ -156,6 +156,15 @@ int main() {
       engine::request::write(syn_req, base_file);
       check_round_trip(base_file, written_file, engine::request::read(base_file));
 
+      auto deterministic = syn_s;
+      deterministic.sampler = model::Sampler::res_multistep;
+      const auto res = engine::pack(syn_enc, syn_in, deterministic);
+      check::require(res.sampler == deterministic.sampler && res.step_noise_video.empty() && res.step_noise_audio.empty() &&
+                     same(res.noise_video, syn_req.noise_video) && same(res.noise_audio, syn_req.noise_audio) &&
+                     same(res.video, syn_req.video) && same(res.audio, syn_req.audio), "res_multistep uses only initial noise");
+      engine::request::write(res, written_file);
+      check::require(same(engine::request::read(written_file), res), "res_multistep request round-trip");
+
       model::Request unmasked = syn_req;
       unmasked.mask_video.clear();
       engine::request::write(unmasked, written_file);

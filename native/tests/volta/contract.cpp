@@ -21,9 +21,48 @@ int main() {
           {4,5,layout::Kind::video,1,1,1}}};
       r.layout=layout::regroup(segs,std::vector<double>(15),std::vector<std::uint8_t>(2,1));
       r.video.resize(model::video_in); r.audio.resize(2*model::audio_in);
+      r.noise_video=r.video; r.noise_audio=r.audio;
       r.step_noise_video={std::vector<float>(r.video.size())};
       r.step_noise_audio={std::vector<float>(r.audio.size())};
       model::dense::check_request(r);
+      const auto rejected = [](const model::Request& bad) {
+        check::require(!check::error_of([&] { model::dense::check_request(bad); }).empty(),
+                       "invalid sampler inputs must fail before GPU execution");
+      };
+      auto res = r;
+      res.sampler = model::Sampler::res_multistep;
+      res.step_noise_video.clear();
+      res.step_noise_audio.clear();
+      model::dense::check_request(res);
+      for (const auto& [name, sampler] : model::sampler_names) {
+        if (sampler == model::Sampler::lcm || sampler == res.sampler) continue;
+        auto bad = model::needs_step_noise(sampler) ? r : res;
+        bad.sampler = sampler;
+        rejected(bad);
+      }
+      for (const auto* request : {&r, &res}) {
+        for (int defect = 0; defect < 10; ++defect) {
+          auto bad = *request;
+          if (defect == 0) bad.noise_video.clear();
+          if (defect == 1) bad.noise_audio.push_back(1.f);
+          if (defect == 2) bad.noise_video[0] = std::numeric_limits<float>::infinity();
+          if (defect == 3) bad.noise_audio[0] = std::numeric_limits<float>::quiet_NaN();
+          if (defect == 4) bad.sigmas[0] = 0.9f;
+          if (defect == 5) bad.sigmas[1] = 1.f;
+          if (defect == 6) bad.sigmas[1] = std::numeric_limits<float>::quiet_NaN();
+          if (defect == 7) bad.sigmas.back() = 0.1f;
+          if (defect == 8) bad.step_noise_audio.push_back(r.audio);
+          if (defect == 9) bad.step_noise_video.push_back(r.video);
+          rejected(bad);
+        }
+      }
+      res.sigmas = {1.f, 0.f};
+      model::dense::check_request(res);
+      res.sigmas.clear();
+      for (int i = 1000; i >= 0; --i) res.sigmas.push_back(float(i) / 1000);
+      model::dense::check_request(res);
+      res.sigmas.insert(res.sigmas.begin() + 1, 0.9995f);
+      rejected(res);
       for (int defect=0;defect<8;++defect) {
         auto bad=r;
         if (defect==0) bad.layout.tags[0]=2;
@@ -46,6 +85,7 @@ int main() {
       r.text=TextStates(std::vector<float>(2*model::text_dim),2,model::text_dim);
       r.video.resize(2*model::video_in); r.audio.resize(4*model::audio_in);
       r.cond_video.resize(2*model::video_in,0.25f);
+      r.noise_video=r.video; r.noise_audio=r.audio;
       r.step_noise_video={std::vector<float>(r.video.size())};
       r.step_noise_audio={std::vector<float>(r.audio.size())};
       const std::vector<layout::Segment> segments{{0,2,layout::Kind::text},{2,4,layout::Kind::ref_img,1,1,2},

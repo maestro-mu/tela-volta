@@ -26,6 +26,16 @@ namespace {
 using Clock = std::chrono::steady_clock;
 double elapsed(Clock::time_point start) { return std::chrono::duration<double,std::milli>(Clock::now()-start).count(); }
 
+void check_sampler(const model::Options& o, model::Sampler sampler, float cfg_scale) {
+  if (o.has_explicit_sampler && sampler != o.pack.sampler)
+    throw std::runtime_error("Volta native: --sampler conflicts with saved request");
+  if (sampler == model::Sampler::res_multistep &&
+      (o.attention.cuda_graph != plan::CudaGraph::off || o.overrides.weights != linear::Format::int8 ||
+       o.text_precision != text_encoder::WeightPrecision::int8 || (o.has_explicit_cfg && o.cfg_scale != 1.f) ||
+       (cfg_scale != 0.f && cfg_scale != 1.f)))
+    throw std::runtime_error("Volta native: res_multistep requires INT8 DiT and text, CFG1 and --cuda-graph off");
+}
+
 model::Options checked(const engine::Options& common) {
   auto o = model::parse(common);
   if (o.latent_upscaler.active() || o.stop_after_step || o.pack.resume_step || !o.is_decode)
@@ -49,15 +59,18 @@ model::Options checked(const engine::Options& common) {
       !o.refmods.empty() || !o.dwd_adapter.empty() || !o.plato_key.empty() || !o.first_frame.empty() ||
       !o.last_frame.empty() || !o.canvas.empty() || o.window_frames || !o.pack.pins.empty() ||
       o.pack.is_remake || o.pack.is_facefix || o.codec_opsd.is_enabled || o.cfg_scale>1.f ||
-      o.pack.sampler!=model::Sampler::lcm || o.pack.shift_video!=model::shift_video ||
+      o.pack.shift_video!=model::shift_video ||
       o.pack.shift_audio!=model::shift_audio || o.pack.denoise!=1.f ||
       (o.has_explicit_audio_mode && o.pack.audio_mode!=engine::AudioMode::generate) ||
       !o.mask.empty() || !o.capture_hessians.empty() || o.is_preload_codecs ||
       (o.has_explicit_text_precision && o.text_precision!=text_encoder::WeightPrecision::int8 &&
        o.text_precision!=text_encoder::WeightPrecision::bf16))
-    throw std::runtime_error("Volta native: use Dense CFG1 LCM with generated audio, no Spark/reuse/LoRA/windows/pins/inpaint/DWD");
+    throw std::runtime_error("Volta native: use Dense CFG1 with generated audio, no Spark/reuse/LoRA/windows/pins/inpaint/DWD");
   o.pack.audio_mode=engine::AudioMode::generate;
+  if (o.steps > model::dense::k_max_steps)
+    throw std::runtime_error("Volta native: at most 1000 steps");
   model::build_default_knots(o);
+  model::dense::check_schedule(o.pack.sampler, o.pack.knots);
   const auto roots=parse::model_search_roots(o.has_explicit_models ? o.models : std::filesystem::path{});
   o.text_encoder=parse::resolve_model(o.text_encoder,"text_encoders",roots,"text_encoder");
   o.video_vae=parse::resolve_model(o.video_vae,"vae",roots,"video_vae");
@@ -90,6 +103,7 @@ model::Options checked(const engine::Options& common) {
   if (o.has_explicit_text_precision && ((o.text_precision==text_encoder::WeightPrecision::bf16)!=(text_stored==linear::Format::bf16)))
     throw std::runtime_error("Volta native: requested text storage does not match checkpoint");
   o.text_precision=text_stored==linear::Format::bf16 ? text_encoder::WeightPrecision::bf16 : text_encoder::WeightPrecision::int8;
+  check_sampler(o, o.pack.sampler, 0.f);
   if (!o.tokenizer.empty()) o.tokenizer=parse::resolve_model(o.tokenizer,"text_encoders",roots,"tokenizer");
   o.tokenizer=engine::find_tokenizer({.tokenizer=o.tokenizer,.models=o.models,.has_explicit_models=o.has_explicit_models});
   return o;
@@ -105,6 +119,7 @@ void check_input(const tela_inputs& in, const model::Options& options) {
   if (in.frames == 1 || !std::isfinite(in.cfg_scale) || in.cfg_scale < 0 || in.cfg_scale > 1 ||
       (in.prompt_neg && *in.prompt_neg))
     throw std::runtime_error("Volta native: video with CFG disabled and no negative prompt is required");
+  if (!captured) check_sampler(options, options.pack.sampler, in.cfg_scale);
   if (in.sheet_count < 0 || in.sheet_count > 1 || (in.sheets != nullptr) != (in.sheet_count == 1))
     throw std::runtime_error("Volta native: expected at most one sheet with matching pointer and count");
   const bool legacy = in.sheet || in.sheet_width || in.sheet_height;
@@ -115,9 +130,11 @@ void check_input(const tela_inputs& in, const model::Options& options) {
     throw std::runtime_error("Volta native: conflicting sheet inputs");
   if (!pic.rgb || pic.width <= 0 || pic.height <= 0 || pic.width > 32768 || pic.height > 32768 || pic.window_mask)
     throw std::runtime_error("Volta native: expected one unscoped RGB24 image with each dimension in [1,32768]");
-  if (options.attention.cuda_graph != plan::CudaGraph::off || options.pack.knots.size() != 9 ||
+  if (options.pack.sampler == model::Sampler::lcm && options.pack.knots.size() != 9)
+    throw std::runtime_error("Volta Ref2VA with LCM requires 8 steps");
+  if (options.attention.cuda_graph != plan::CudaGraph::off ||
       options.overrides.weights != linear::Format::int8 || options.text_precision != text_encoder::WeightPrecision::int8)
-    throw std::runtime_error("Volta Ref2VA requires INT8 DiT and text, LCM 8 steps and --cuda-graph off");
+    throw std::runtime_error("Volta Ref2VA requires INT8 DiT and text and --cuda-graph off");
 }
 
 struct DenseCodecs {
@@ -200,6 +217,7 @@ class DensePipeline final : public engine::Pipeline {
     int progress_steps=int(options_.pack.knots.size())-1, packed_rows=0;
     if (captured) {
       request=engine::request::read(in.request);
+      check_sampler(options_, request.sampler, in.cfg_scale);
       if (request.text.dtype() == Dtype::bf16) {
         std::vector<float> values;
         values.reserve(request.text.size());
@@ -256,8 +274,8 @@ class DensePipeline final : public engine::Pipeline {
       throw_if_cancelled(cancel_);
       start = Clock::now();
       request = engine::pack(encoded.encoded, in, options_.pack);
+      model::dense::check_request(request);
     }
-    model::dense::check_request(request);
     const int rows=request.layout.rows;
     packed_rows=rows;
     out.pack_ms=elapsed(start);

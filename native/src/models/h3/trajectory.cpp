@@ -1,6 +1,6 @@
 #include "models/common/checkpoint.h"
 #include "models/h3/trajectory.h"
-#include "models/h3/dit.h"
+#include "models/h3/dit_sampler_internal.h"
 #include "models/h3/dit_io.h"
 
 #include "core/bump.h"
@@ -183,10 +183,21 @@ void save_tensor(const std::filesystem::path& path, const std::string& name, con
 
 }
 
+void check_schedule(Sampler sampler, std::span<const float> sigmas) {
+  if (sampler != Sampler::lcm && sampler != Sampler::res_multistep)
+    throw std::runtime_error("Volta native: supported samplers are lcm and res_multistep");
+  if (sigmas.size() < 2 || sigmas.size() > k_max_steps + 1 || sigmas.front() != 1.f || sigmas.back() != 0.f)
+    throw std::runtime_error("trajectory: explicit full sigma schedule required");
+  for (std::size_t i = 1; i < sigmas.size(); ++i)
+    if (!std::isfinite(sigmas[i]) || sigmas[i] >= sigmas[i - 1]) throw std::runtime_error("trajectory: invalid sigma order");
+}
+
 void check_request(const Request& r) {
+  check_schedule(r.sampler, r.sigmas);
   layout::validate(r.layout);
   if (!r.control_latent.empty() || !r.cond_audio.empty() || !r.mask_video.empty() || !r.mask_audio.empty() ||
-      !std::isfinite(r.cfg_scale) || r.cfg_scale > 1.f || r.cfg_scale < 0.f || r.sampler != Sampler::lcm ||
+      !std::isfinite(r.cfg_scale) || r.cfg_scale > 1.f || r.cfg_scale < 0.f ||
+      (r.sampler == Sampler::res_multistep && r.cfg_scale != 0.f && r.cfg_scale != 1.f) ||
       r.shift_video != model::shift_video || r.shift_audio != model::shift_audio ||
       r.audio_scale != model::shift_video / model::shift_audio || !r.text_uncond.empty() ||
       r.layout_uncond.rows || !r.extra_layouts.empty() || r.layout_no_kf.rows || r.layout_uncond_no_kf.rows ||
@@ -196,7 +207,7 @@ void check_request(const Request& r) {
   if (r.video_t <= 0 || r.video_t > 8192 || r.video_h <= 0 || r.video_h > 8192 || r.video_w <= 0 ||
       r.video_w > 8192 || r.video_h % patch || r.video_w % patch || r.audio_t <= 0 || r.audio_t > 1000000 ||
       r.text.empty() || r.text.dtype() != Dtype::f32 || r.text.features() != text_dim || r.text.rows() > 32768 ||
-      r.sigmas.size() < 2 || r.sigmas.size() > 1001 || r.layout.rows > 1000000 ||
+      r.layout.rows > 1000000 ||
       !std::isfinite(r.visual_aug) || r.visual_aug < 0.f || r.visual_aug > 1.f ||
       !std::isfinite(r.audio_aug) || r.audio_aug < 0.f || r.audio_aug > 1.f)
     throw std::runtime_error("Volta native: invalid request geometry, precision or augmentation");
@@ -224,7 +235,9 @@ void check_request(const Request& r) {
       std::size_t(audio.end - audio.begin) * audio_in != na || r.video.size() != nv || r.audio.size() != na ||
       r.cond_video.size() != std::size_t(reference_rows) * video_in)
     throw std::runtime_error("Volta native: latent or conditioning shape mismatch");
-  const auto count = r.sigmas.size() - 2;
+  if (r.noise_video.size() != nv || r.noise_audio.size() != na)
+    throw std::runtime_error("Volta native: initial noise modality shape mismatch");
+  const auto count = std::size_t(noise_count(r.sampler, r.sigmas));
   if (r.step_noise_video.size() != count || r.step_noise_audio.size() != count)
     throw std::runtime_error("Volta native: step noise count mismatch");
   for (std::size_t step = 0; step < count; ++step)
@@ -234,6 +247,7 @@ void check_request(const Request& r) {
     if (std::any_of(values.begin(), values.end(), [](float value) { return !std::isfinite(value); }))
       throw std::runtime_error("Volta native: nonfinite latent, conditioning or noise");
   };
+  finite(r.noise_video); finite(r.noise_audio);
   finite(r.cond_video); finite(r.video); finite(r.audio);
   for (const auto& values : r.step_noise_video) finite(values);
   for (const auto& values : r.step_noise_audio) finite(values);
@@ -277,10 +291,7 @@ static TrajectoryResult run_trajectory(const std::filesystem::path& checkpoint_p
   const int vr = vt * (vh / patch) * (vw / patch), ar = audio_streams * at, rows = canonical ? canonical->layout.rows : text + ar + vr;
   const auto nv = std::size_t(vt) * vh * vw * latent_channels, na = std::size_t(at) * audio_streams * audio_in, floats = nv + na;
   const auto sigmas = input.sigmas;
-  if (sigmas.size() < 2 || sigmas.size() > 1001 || sigmas.front() != 1.f || sigmas.back() != 0.f)
-    throw std::runtime_error("trajectory: explicit full sigma schedule required");
-  for (std::size_t i = 1; i < sigmas.size(); ++i)
-    if (!std::isfinite(sigmas[i]) || sigmas[i] >= sigmas[i - 1]) throw std::runtime_error("trajectory: invalid sigma order");
+  if (!canonical) check_schedule(Sampler::lcm, sigmas);
   const int count = int(sigmas.size()) - 1, steps = options.steps ? options.steps : count;
   if (steps <= 0 || steps > count) throw std::runtime_error("trajectory: invalid step limit");
   if (input.text.size() != std::size_t(text)*text_dim || input.video.size()!=nv || input.audio.size()!=na ||
@@ -407,7 +418,11 @@ static TrajectoryResult run_trajectory(const std::filesystem::path& checkpoint_p
   slots.add(modulation, std::size_t(max_timesteps) * modalities * 6 * hidden, 0, 8);
   slots.add(curve, std::size_t(max_timesteps) * curve_dim, 0, 8);
   slots.add(head_mod, std::size_t(max_timesteps) * 2 * hidden, 0, 8);
-  slots.add(x, floats, 0, 8); slots.add(prediction, floats, 0, 8); slots.add(noise, floats, 0, 8);
+  slots.add(x, floats, 0, 8);
+  slots.add(prediction, floats, 0, 8);
+  slots.add(noise, noise_count(canonical->sampler, sigmas) ? floats : 0, 0, 8);
+  detail::StepHistory history;
+  slots.add(history.prev, steps > 1 && history_count(canonical->sampler) ? floats : 0, 0, 8);
   slots.add(vrows, std::size_t(vr) * video_in, 1, 1); slots.add(arows, std::size_t(ar) * audio_in, 1, 1);
   slots.add(head_rows, std::max(nv, na), 7, 7);
   slots.add(rope, std::size_t(rows) * 4 * 3 * rope_freqs, 0, 8);
@@ -646,7 +661,8 @@ static TrajectoryResult run_trajectory(const std::filesystem::path& checkpoint_p
     if (!workspace->finish().ok()) throw std::runtime_error("trajectory: fatal head status at step " + std::to_string(step));
     events.record(3, stream);
     if (options.on_step_x0) options.on_step_x0(step,prediction,milliseconds(step_begin));
-    step_sampler(*canonical, latents, step, prediction, nullptr, nullptr, x, stream);
+    step_sampler(*canonical, latents, step, prediction, history.d1(step), history.d2(step), x, stream);
+    if (step + 1 < steps) history.push(prediction, floats, stream);
     norm::f32::check_finite(x, floats, workspace->status() + 2, stream);
     events.record(4, stream); events.values.back().sync();
     if (!workspace->finish().ok()) throw std::runtime_error("trajectory: fatal scheduler status at step " + std::to_string(step));
@@ -673,6 +689,12 @@ static TrajectoryResult run_trajectory(const std::filesystem::path& checkpoint_p
     const auto archive_begin = Clock::now();
     if (!output.empty()) save_tensor(output / ("prediction-" + std::to_string(step) + ".safetensors"), "packed", prediction, {std::int64_t(floats)}, stream);
     if (!output.empty()) save_tensor(output / ("latent-" + std::to_string(step) + ".safetensors"), "packed", x, {std::int64_t(floats)}, stream);
+    if (options.trace && history.prev) {
+      save_tensor(output / ("history-" + std::to_string(step) + ".safetensors"), "packed", history.prev, {std::int64_t(floats)}, stream);
+      if (cond_video)
+        save_tensor(output / ("reference-" + std::to_string(step) + ".safetensors"), "rows", cond_video,
+                    {std::int64_t(canonical->cond_video.size()/video_in),video_in}, stream);
+    }
     result.output_ms += milliseconds(archive_begin);
   }
   result.wall_ms = milliseconds(begin) - result.output_ms;
@@ -712,6 +734,8 @@ TrajectoryResult denoise(const std::filesystem::path& checkpoint, const Trajecto
 TrajectoryResult denoise(const std::filesystem::path& checkpoint, const Request& request,
                          int device, cudaStream_t stream, TrajectoryOptions options, const std::filesystem::path& output) {
   check_request(request);
+  if (options.graph && request.sampler == Sampler::res_multistep)
+    throw std::runtime_error("Volta native: res_multistep requires --cuda-graph off");
   if (options.graph && !request.cond_video.empty())
     throw std::runtime_error("Volta native: reference CUDA Graph is not qualified");
   const TrajectoryInput input{request.video_t,request.video_h,request.video_w,request.audio_t,
@@ -735,7 +759,7 @@ TrajectoryResult denoise(const std::filesystem::path& checkpoint, const std::fil
   const auto rows=text_shape[0]+a[3]*audio_streams+v[2]*(v[3]/patch)*(v[4]/patch);
   if (rows>1000000) throw std::runtime_error("trajectory: sequence exceeds bounded plan");
   const auto& sigmas_shape=inputs.at("sigmas").shape;
-  if (sigmas_shape.size()!=1 || sigmas_shape[0]<2 || sigmas_shape[0]>1001)
+  if (sigmas_shape.size()!=1 || sigmas_shape[0]<2 || sigmas_shape[0]>k_max_steps+1)
     throw std::runtime_error("trajectory: sigma schedule shape");
   const auto count=sigmas_shape[0]-1;
   expect_tensor(inputs,"row_mod",Dtype::i32,{count,rows});

@@ -1,10 +1,13 @@
 #include "check.h"
 #include "int8_oracle.h"
 #include "models/h3/kernels/dit_embed.h"
+#include "models/h3/dit_sampler_internal.h"
 #include "models/h3/config.h"
 #include "models/common/sampler.h"
 #include "kernels/norm/f32.h"
 
+#include <cstdio>
+#include <cstring>
 #include <limits>
 
 using namespace tela;
@@ -90,6 +93,58 @@ void modulation() {
                  "AdaLN keeps canonical input alignment rejection");
 }
 
+void multistep(int steps, std::size_t nv, std::size_t na) {
+  model::Request r;
+  r.sampler = model::Sampler::res_multistep;
+  r.shift_video = model::shift_video;
+  for (int i = steps; i >= 0; --i) {
+    const float t = float(i) / steps;
+    r.sigmas.push_back(12 * t / (1 + 11 * t));
+  }
+  const auto evals = model::eval_schedule(r.sampler, r.sigmas);
+  check::require(model::nfe_count(r.sampler, r.sigmas) == steps && int(evals.size()) == steps &&
+                 model::history_count(r.sampler) == 1 && !model::needs_step_noise(r.sampler) &&
+                 model::noise_count(r.sampler, r.sigmas) == 0, "one evaluation per step, one history, no noise");
+
+  const auto n = nv + na;
+  const auto scale = [](std::size_t i) { return i % 3 == 0 ? 1e25f : i % 3 == 1 ? 1e-25f : 1.f; };
+  std::vector<float> x(n), current(n), previous(n);
+  for (std::size_t i = 0; i < n; ++i) x[i] = scale(i) * float(int(i % 31) - 15) / 16;
+  std::vector<double> expected(x.begin(), x.end());
+  oracle::Buffer<float> state(x), prediction(n), past(n);
+  model::detail::StepHistory history{past.pointer};
+  const model::Latents latents{.video_floats = nv, .floats = n};
+  double peak = 0;
+  for (int step = 0; step < steps; ++step) {
+    const double s = r.sigmas[step], t = r.sigmas[step + 1], ratio = t / s;
+    check::require(evals[step].step == step && !evals[step].stage && evals[step].sigma == s &&
+                   evals[step].sigma_next == t && bool(history.d1(step)) == (step > 0), "step order and history");
+    // Integrate the linear extrapolant of x0 against exp(u-h) on [0,h].
+    const double slope = step && t ? (-std::log(ratio) - (1 - ratio)) / std::log(r.sigmas[step - 1] / s) : 0;
+    const auto c = model::step_coeffs(r.sampler, r.sigmas, step);
+    check::require(std::abs(c.c_x - ratio) <= 1e-6 && std::abs(c.w0 - (1 - ratio + slope)) <= 1e-6 &&
+                   std::abs(c.w1 + slope) <= 1e-6 && !c.w2 && !c.c_eps, "FP64 multistep coefficients");
+    for (std::size_t i = 0; i < n; ++i) {
+      current[i] = scale(i) * float(int((13 * i + 7 * step) % 63) - 31) / 32;
+      expected[i] = ratio * expected[i] + (1 - ratio) * current[i] + slope * (double(current[i]) - previous[i]);
+    }
+    model::detail::upload(prediction.pointer, current, nullptr);
+    model::step_sampler(r, latents, step, prediction.pointer, history.d1(step), history.d2(step), state.pointer, nullptr);
+    if (step + 1 < steps) history.push(prediction.pointer, n, nullptr);
+    const auto actual = state.download();
+    for (std::size_t i = 0; i < n; ++i) {
+      const double error = std::abs(actual[i] - expected[i]) / scale(i);
+      check::require(error <= 2e-6, "FP64 video/audio update");
+      peak = std::max(peak, error);
+    }
+    if (!t) check::require(!std::memcmp(actual.data(), current.data(), n * sizeof(float)), "terminal state");
+    if (step + 1 < steps)
+      check::require(!std::memcmp(past.download().data(), current.data(), n * sizeof(float)), "FP32 history");
+    previous.swap(current);
+  }
+  std::printf("res_multistep steps=%d video=%zu audio=%zu peak_scaled_error=%.9g\n", steps, nv, na, peak);
+}
+
 void scheduler() {
   std::vector<float> x{1, 2, 3, 4}, prediction{4, 3, 2, 1}, noise{.25f, -.5f, 1.f, 2.f};
   const std::vector<float> sigma{1.f, .5f, 0.f};
@@ -112,5 +167,13 @@ void scheduler() {
 }
 
 int main() {
-  return check::run("volta_trajectory", [] { fixed_projections(); heads(false); heads(true); modulation(); scheduler(); });
+  return check::run("volta_trajectory", [] {
+    fixed_projections();
+    heads(false);
+    heads(true);
+    modulation();
+    scheduler();
+    for (int steps : {1, 2, 8}) multistep(steps, 193, 66);
+    multistep(8, 24 * 42 * 72 * 40, 32 * 2 * 235);
+  });
 }

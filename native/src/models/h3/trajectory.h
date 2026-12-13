@@ -48,6 +48,8 @@ struct TrajectoryInput {
   std::span<const std::int32_t> row_mod;
 };
 
+inline constexpr int k_max_steps = 1000;
+void check_schedule(Sampler sampler, std::span<const float> sigmas);
 void check_request(const Request& request);
 TrajectoryResult denoise(const std::filesystem::path& checkpoint, const Request& request,
                          int device, cudaStream_t stream, TrajectoryOptions options = {},
