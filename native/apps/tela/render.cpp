@@ -256,6 +256,8 @@ RenderCli parse_args(const std::vector<std::string>& args) {
   if (!cli.batch_guides.empty() && !cli.refs.guides.empty()) usage("--guides cannot be combined with video --ref");
   if (cli.spec.width > 0 && cli.spec.height == 0) usage("--width requires --height");
   if (cli.spec.height > 0 && cli.spec.width == 0) usage("--height requires --width");
+  if (!cli.request.empty() && (!cli.spec.refs.empty() || !guide_lists.empty()))
+    usage("--request cannot be combined with raw references");
   if (!cli.request.empty() && cli.output.empty()) usage("--request requires -o <latent.safetensors>");
   if (!cli.shots.empty() && !cli.batch_guides.empty()) usage("--shots cannot be combined with --guides");
   if (!cli.shots.empty() && !cli.request.empty()) usage("--shots cannot be combined with --request");

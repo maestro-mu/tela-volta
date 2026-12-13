@@ -76,6 +76,7 @@ struct Options : engine::Options {
   bool has_explicit_knots = false;
   bool has_explicit_video_vae = false;
   bool has_explicit_video_vae_decode = false;
+  bool has_explicit_vae_encode_precision = false;
   bool has_explicit_vae_decode_precision = false;
   bool has_explicit_image_vae = false;
   bool has_explicit_text_precision = false;

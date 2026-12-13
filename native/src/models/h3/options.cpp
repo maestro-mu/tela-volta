@@ -105,6 +105,7 @@ void apply_h3_quant(Options& options, std::string_view value) {
   if (part == "vae-video-enc") {
     static constexpr std::pair<std::string_view, bool> k_enc[] = {{"int8", true}, {"fp16", false}};
     options.is_vae_encode_int8 = named("quant", value, k_enc, type);
+    options.has_explicit_vae_encode_precision = true;
   } else if (part == "vae-video-dec") {
     static constexpr std::pair<std::string_view, vae::DecodePrecision> k_dec[] = {
         {"int8", vae::DecodePrecision::int8},
