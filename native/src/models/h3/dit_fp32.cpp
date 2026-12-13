@@ -186,7 +186,6 @@ std::unique_ptr<DitModel<float>> load(const std::filesystem::path& path, const T
     slots.add(b.refiner_stage, refiner_bytes, detail::setup, detail::refiner);
   }
   plan_dit_residency(*model, options, blocks, slots.peak(), result);
-  model->heap.grow(result.weight_bytes);
   slots.place_into(model->arena, 0);
   static_assert(text_dim <= hidden);
   b.text_states = b.text;
@@ -195,7 +194,11 @@ std::unique_ptr<DitModel<float>> load(const std::filesystem::path& path, const T
   if (b.refiner_stage) stage_refiner(*model, l, linears, b.refiner_stage, refiner_bytes);
   else load_refiner(l, w, linears);
   if (model->heap.used() != w.non_block_bytes) throw std::logic_error("H3 fixed layout mismatch");
+  // A host tail needs the mapped boundary during placement. Resident views can wait until upload.
+  const bool tail = options.resident < block_count;
+  if (tail) model->heap.grow(result.weight_bytes);
   place_blocks(*model, l, linears, blocks, options.source, steps);
+  if (!tail) model->heap.grow(result.weight_bytes);
   if (model->heap.mapped() != result.weight_bytes) throw std::logic_error("H3 heap plan mismatch");
   result.weight_transfer_bytes = 0;
   for (const auto& copy : staging.copies) result.weight_transfer_bytes += copy.src.bytes;
