@@ -79,6 +79,10 @@ target_link_libraries(tela_volta_codecs PUBLIC tela_volta_nn)
 tela_apply_warnings(tela_volta_codecs)
 if(TARGET tela_volta_dit)
   target_sources(tela_volta_codecs PRIVATE
+    src/kernels/conv/prepare.cu
+    src/kernels/conv/weight.cu
+    src/kernels/conv/compat/leaf.cu
+    src/models/h3/video_vae_encode.cpp
     src/models/h3/kernels/video_vae_patch.cu
     src/models/h3/video_vae_blend.cpp
     src/models/h3/video_vae_fp16.cpp
@@ -113,28 +117,27 @@ if(TELA_TESTS)
     tela_apply_warnings(test_volta_video_ops)
     add_test(NAME volta_video_ops COMMAND test_volta_video_ops)
     set_tests_properties(volta_video_ops PROPERTIES LABELS "l0;volta" RESOURCE_LOCK gpu)
-    # Only prepare.cu is linkable on SM70. Keep the shared encoder compile check out of product targets.
-    add_library(tela_volta_encoder_check STATIC
-      src/kernels/conv/prepare.cu
-      src/models/h3/video_vae_encode.cpp
-    )
-    target_link_libraries(tela_volta_encoder_check PUBLIC tela_volta_codecs)
-    tela_apply_warnings(tela_volta_encoder_check)
 
     add_executable(test_kernels_conv_prepare tests/l0/kernels_conv_prepare.cpp)
-    target_include_directories(test_kernels_conv_prepare PRIVATE tests)
-    target_include_directories(test_kernels_conv_prepare SYSTEM PRIVATE third_party)
-    target_link_libraries(test_kernels_conv_prepare PRIVATE tela_volta_encoder_check)
-    tela_apply_warnings(test_kernels_conv_prepare)
-    if(NOT MSVC)
-      target_compile_options(test_kernels_conv_prepare PRIVATE -fno-fast-math -ffp-contract=off)
-    endif()
+    add_executable(test_volta_encoder_conv tests/volta/encoder_conv.cpp)
+    foreach(_test kernels_conv_prepare volta_encoder_conv)
+      target_include_directories(test_${_test} PRIVATE tests)
+      target_include_directories(test_${_test} SYSTEM PRIVATE third_party)
+      target_link_libraries(test_${_test} PRIVATE tela_volta_codecs)
+      tela_apply_warnings(test_${_test})
+      if(NOT MSVC)
+        target_compile_options(test_${_test} PRIVATE -fno-fast-math -ffp-contract=off)
+      endif()
+    endforeach()
     add_test(NAME kernels_conv_prepare COMMAND test_kernels_conv_prepare)
-    set_tests_properties(kernels_conv_prepare PROPERTIES LABELS "l0;volta" RESOURCE_LOCK gpu SKIP_RETURN_CODE 77)
+    add_test(NAME volta_encoder_conv COMMAND test_volta_encoder_conv small)
+    set_tests_properties(kernels_conv_prepare volta_encoder_conv PROPERTIES LABELS "l0;volta" RESOURCE_LOCK gpu SKIP_RETURN_CODE 77)
+    add_test(NAME volta_encoder_shapes COMMAND test_volta_encoder_conv)
+    set_tests_properties(volta_encoder_shapes PROPERTIES LABELS "l1;volta" RESOURCE_LOCK gpu SKIP_RETURN_CODE 77)
 
     add_executable(test_volta_video_plan tests/volta/video_plan.cpp)
     target_include_directories(test_volta_video_plan PRIVATE tests)
-    target_link_libraries(test_volta_video_plan PRIVATE tela_volta_encoder_check)
+    target_link_libraries(test_volta_video_plan PRIVATE tela_volta_codecs)
     tela_apply_warnings(test_volta_video_plan)
     add_test(NAME volta_video_plan COMMAND test_volta_video_plan)
     set_tests_properties(volta_video_plan PROPERTIES LABELS cpu)

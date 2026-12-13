@@ -1,6 +1,7 @@
 #include "core/bump.h"
 #include "core/check.h"
 #include "kernels/common/launch.cuh"
+#include "kernels/common/regions.h"
 #include "kernels/conv/conv.h"
 #include "kernels/linear/blas.h"
 
@@ -52,9 +53,9 @@ void validate_stream(cudaStream_t stream, int device) {
 }
 
 Workspace bind_workspace(void* data, std::size_t bytes, cudaStream_t stream) {
-  TELA_CHECK(data && reinterpret_cast<std::uintptr_t>(data) % 256 == 0 && bytes >= 256 + k_blas_bytes &&
-             bytes <= std::numeric_limits<std::uintptr_t>::max() - reinterpret_cast<std::uintptr_t>(data),
-             "convolve: invalid workspace");
+  kernels::end({data, bytes});
+  kernels::aligned(data, 256);
+  TELA_CHECK(bytes >= 256 + k_blas_bytes, "convolve: invalid workspace");
   int device = -1;
   CUDA_CHECK(cudaGetDevice(&device));
   validate_stream(stream, device);
@@ -96,28 +97,21 @@ int product(int a, int b) {
   return a * b;
 }
 
-struct Region {
-  const void* data;
-  std::size_t bytes;
-};
-
 void validate_buffers(const Input& x, const Weight& w, int rows, int inner, const __half* residual, __half* y) {
   const auto& ws = x.workspace;
   const auto s = x.shape;
   const auto input = product(product(s.n, s.h), product(s.w, s.c)) * sizeof(__half);
   const auto output = product(product(s.n, rows), w.k) * sizeof(__half);
-  const Region regions[] = {{x.codes, input}, {w.codes, product(w.k, inner) * sizeof(__half)},
+  const kernels::Region regions[] = {{x.codes, input}, {w.codes, product(w.k, inner) * sizeof(__half)},
                             {w.bias, std::size_t(w.k) * sizeof(float)}, {ws.data, ws.bytes},
                             {y, output}, {residual, output}};
   const int count = residual && residual != y ? 6 : 5;
   for (int i = 0; i < count; ++i) {
-    const Region a = regions[i];
-    TELA_CHECK(a.data && kernels::is_aligned16(a.data) &&
-               a.bytes <= std::numeric_limits<std::uintptr_t>::max() - reinterpret_cast<std::uintptr_t>(a.data),
-               "convolve: invalid or unaligned buffer");
-    for (int j = 0; j < i; ++j)
-      TELA_CHECK(!overlaps(a.data, a.bytes, regions[j].data, regions[j].bytes), "convolve: overlapping buffers");
-    gpu::require_device_pointer(a.data, ws.device);
+    const auto a = regions[i];
+    kernels::end(a);
+    kernels::aligned(a.pointer, 16);
+    for (int j = 0; j < i; ++j) kernels::disjoint(a, regions[j]);
+    gpu::require_device_pointer(a.pointer, ws.device);
   }
 }
 
