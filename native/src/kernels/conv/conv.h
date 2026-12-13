@@ -26,10 +26,19 @@ struct Pad {
   int front = 0, top = 0, bottom = 0, left = 0, right = 0;
 };
 
+struct Workspace {
+  void* data = nullptr;
+  std::size_t bytes = 0;
+  unsigned* status = nullptr;
+  cudaStream_t stream = nullptr;
+  int device = -1;
+};
+
 struct Input {
   const void* codes = nullptr;
   const float* scale = nullptr;
   Shape shape;
+  Workspace workspace{};
 };
 
 struct Weight {
@@ -45,6 +54,10 @@ void stats(Path path, const __half* x, Shape shape, int groups, float eps, float
 std::size_t prepared_bytes(Format format, Shape x, Pad pad, int channels);
 Input prepare(Path path, Format format, const __half* x, Shape shape, const float* stats, const __half* gamma,
               const __half* beta, int groups, Pad pad, int channels, void* memory, cudaStream_t stream);
+
+std::size_t workspace_bytes(int rows, int inner, int channels, bool direct);
+Workspace bind_workspace(void* data, std::size_t bytes, cudaStream_t stream);
+void validate_stream(cudaStream_t stream, int device);
 
 void convolve(Path path, Format format, const Input& x, const Weight& w, int stride_t, int stride_hw,
               const __half* residual, __half* y, cudaStream_t stream);

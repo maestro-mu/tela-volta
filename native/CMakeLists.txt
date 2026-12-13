@@ -162,7 +162,7 @@ endif()
 
 file(GLOB_RECURSE _tela_kernel_sources CONFIGURE_DEPENDS src/kernels/*.cpp src/kernels/*.cu)
 list(FILTER _tela_kernel_sources EXCLUDE REGEX "(^|/)w4a4_c\\.cu$")
-list(FILTER _tela_kernel_sources EXCLUDE REGEX "attn/compat(\\.(cpp|cu)$|/)")
+list(FILTER _tela_kernel_sources EXCLUDE REGEX "(attn|conv)/compat(\\.(cpp|cu)$|/)")
 set(_tela_kernel_120a_sources ${_tela_kernel_sources})
 list(FILTER _tela_kernel_sources EXCLUDE REGEX "_120a\\.cu$")
 list(FILTER _tela_kernel_120a_sources INCLUDE REGEX "_120a\\.cu$")
