@@ -122,11 +122,7 @@ struct HeadIoWeights {
   const float *video_patch_bias = nullptr, *audio_patch_bias = nullptr, *head_adaln_bias = nullptr;
 };
 
-struct RefinerBlock {
-  linear::Weight qkv, out, fc1, fc2;
-  std::array<std::span<const lora::Factors>, 4> branch;
-  const __nv_bfloat16 *norm1 = nullptr, *norm2 = nullptr, *q_norm = nullptr, *k_norm = nullptr;
-};
+using RefinerBlock = Block;
 
 struct ProjectionFormats {
   linear::Format blocks = linear::Format::bf16;
@@ -137,6 +133,7 @@ struct ProjectionFormats {
 };
 
 struct Weights {
+  ProjectionFormats formats;
   std::array<Block, block_count> blocks;
   std::array<RefinerBlock, refiner_block_count> refiner;
   linear::Weight condition;

@@ -140,6 +140,22 @@ struct Bf16Materialized {
 };
 Bf16Materialized materialize_bf16_linear(const Load& l, const lora::Linear& lin, void* d_out,
                                          __nv_bfloat16* host_dst, std::vector<__nv_bfloat16>& host_tmp);
+template<class NormFn, class LinearFn>
+void load_refiner(Weights& w, const H3Linears& linears, NormFn&& norm, LinearFn&& projection) {
+  std::size_t index = 0;
+  for (int i = 0; i < refiner_block_count; ++i) {
+    const std::string at = "token_refiner.blocks." + std::to_string(i) + ".";
+    auto& block = w.refiner[i];
+    block.norm1 = norm(at + "norm1.weight", {hidden});
+    block.norm2 = norm(at + "norm2.weight", {hidden});
+    block.q_norm = norm(at + "attn.q_norm.weight", {head_dim});
+    block.k_norm = norm(at + "attn.k_norm.weight", {head_dim});
+    for (auto* weight : {&block.qkv, &block.out, &block.fc1, &block.fc2})
+      *weight = projection(linears.refiner_gemms()[index++], w.formats.refiner[i]);
+  }
+  w.condition = projection(linears.condition(), w.formats.condition);
+}
+
 std::size_t block_header_bytes();
 void load_block_header(const Load& l, int i, Block& block);
 void download_stage_range(const Load& l, std::byte* host_dst, const std::byte* stage_src, std::size_t bytes);

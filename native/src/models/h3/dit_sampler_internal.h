@@ -35,14 +35,17 @@ inline RefinerStageLayout refiner_stage_layout(const Weights& w) noexcept {
   out.qk_bytes = round_up(std::size_t(head_dim) * sizeof(__nv_bfloat16), std::size_t(256));
   out.norm_bytes = 2 * out.n1_bytes + 2 * out.qk_bytes;
   if (w.condition.rows > 0 && w.condition.cols > 0)
-    out.max_lin_bytes = std::max(out.max_lin_bytes,
-                                 linear::weight_bytes(linear::Format::bf16, w.condition.rows, w.condition.cols));
-  for (const RefinerBlock& block : w.refiner) {
-    const std::size_t fc1 = round_up(linear::weight_bytes(linear::Format::bf16, block.fc1.rows, block.fc1.cols), std::size_t(256));
-    const std::size_t fc2 = round_up(linear::weight_bytes(linear::Format::bf16, block.fc2.rows, block.fc2.cols), std::size_t(256));
+    out.max_lin_bytes = linear::stored_bytes(w.formats.condition, w.condition.rows, w.condition.cols);
+  for (int i = 0; i < refiner_block_count; ++i) {
+    const RefinerBlock& block = w.refiner[i];
+    const auto bytes = [&](const linear::Weight& weight) {
+      return linear::stored_bytes(w.formats.refiner[i], weight.rows, weight.cols);
+    };
+    const auto fc1 = round_up(bytes(block.fc1), std::size_t(256));
+    const auto fc2 = round_up(bytes(block.fc2), std::size_t(256));
     out.max_mlp_pair_bytes = std::max(out.max_mlp_pair_bytes, fc1 + fc2);
     for (const linear::Weight* lw : {&block.qkv, &block.out, &block.fc1, &block.fc2})
-      out.max_lin_bytes = std::max(out.max_lin_bytes, linear::weight_bytes(linear::Format::bf16, lw->rows, lw->cols));
+      out.max_lin_bytes = std::max(out.max_lin_bytes, bytes(*lw));
   }
   return out;
 }

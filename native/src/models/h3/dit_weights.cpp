@@ -143,19 +143,15 @@ namespace {
 
 void load_refiner_pinned(Model& model, const Load& l, const H3Linears& h3_lin, void* out_stage) {
   using bf16 = __nv_bfloat16;
-  const auto ref_lins = h3_lin.refiner_gemms();
-  const lora::Linear& cond_lin = h3_lin.condition();
   Bump measure = Bump::measure();
-  std::size_t idx = 0;
-  for (int i = 0; i < refiner_block_count; ++i) {
-    measure.alloc<bf16>(hidden);
-    measure.alloc<bf16>(hidden);
-    measure.alloc<bf16>(head_dim);
-    measure.alloc<bf16>(head_dim);
-    for (int j = 0; j < 4; ++j, ++idx)
-      measure.alloc<std::byte>(linear::weight_bytes(Format::bf16, ref_lins[idx].rows, ref_lins[idx].cols));
-  }
-  measure.alloc<std::byte>(linear::weight_bytes(Format::bf16, cond_lin.rows, cond_lin.cols));
+  Weights layout;
+  layout.formats = model.weights.formats;
+  load_refiner(layout, h3_lin,
+      [&](const std::string&, std::initializer_list<std::int64_t> shape) { return measure.alloc<bf16>(*shape.begin()); },
+      [&](const lora::Linear& lin, linear::Format format) {
+        measure.alloc(linear::stored_bytes(format, lin.rows, lin.cols));
+        return linear::Weight{};
+      });
   model.refiner_pinned = Pinned::unpinned(measure.bytes());
   Bump host = Bump::over(model.refiner_pinned->data(), model.refiner_pinned->size());
   auto alloc_host = [&](std::size_t b) { return host.alloc<std::byte>(b); };
@@ -170,8 +166,9 @@ void load_refiner_pinned(Model& model, const Load& l, const H3Linears& h3_lin, v
   };
 
   std::vector<bf16> host_tmp;
-  auto load_host_linear = [&](const lora::Linear& lin, linear::Weight& dst_w) {
-    std::byte* dst = alloc_host(linear::weight_bytes(Format::bf16, lin.rows, lin.cols));
+  auto load_host_linear = [&](const lora::Linear& lin, Format format) {
+    if (format != Format::bf16) throw std::logic_error("Modern refiner materialization requires BF16");
+    std::byte* dst = alloc_host(linear::stored_bytes(format, lin.rows, lin.cols));
     const Bf16Materialized m = materialize_bf16_linear(l, lin, out_stage, reinterpret_cast<bf16*>(dst), host_tmp);
     if (m.kind == Bf16Source::raw_host) {
       host_batch.push_back({dst, m.raw});
@@ -183,20 +180,9 @@ void load_refiner_pinned(Model& model, const Load& l, const H3Linears& h3_lin, v
         gpu::sync_download(l.stream);
       }
     }
-    dst_w = wrap_weight(dst, Format::bf16, lin.rows, lin.cols);
+    return wrap_weight(dst, format, lin.rows, lin.cols);
   };
-  std::size_t ridx = 0;
-  for (int i = 0; i < refiner_block_count; ++i) {
-    const std::string at = "token_refiner.blocks." + std::to_string(i) + ".";
-    RefinerBlock& block = model.weights.refiner[i];
-    block.norm1 = copy_tensor_to_host(at + "norm1.weight", {hidden});
-    block.norm2 = copy_tensor_to_host(at + "norm2.weight", {hidden});
-    block.q_norm = copy_tensor_to_host(at + "attn.q_norm.weight", {head_dim});
-    block.k_norm = copy_tensor_to_host(at + "attn.k_norm.weight", {head_dim});
-    for (linear::Weight* weight : {&block.qkv, &block.out, &block.fc1, &block.fc2})
-      load_host_linear(ref_lins[ridx++], *weight);
-  }
-  load_host_linear(cond_lin, model.weights.condition);
+  load_refiner(model.weights, h3_lin, copy_tensor_to_host, load_host_linear);
   if (!host_batch.empty()) read_host_batch(l, host_batch);
 }
 
@@ -683,25 +669,28 @@ ResidencyPlan plan_dit_residency(const Model& model, const detail::Load& l, cons
     }
   }
 
-  auto scan_non_block = [&](const lora::Linear& lin, bool is_refiner_or_cond) {
+  auto scan_non_block = [&](const lora::Linear& lin, std::optional<Format> projection) {
+    const Format output = projection.value_or(Format::bf16);
     const std::size_t br_bytes = lin.branch == lora::BranchKind::shadow_fold
                                      ? shadow_fold_branch_bytes(stack, lin)
                                      : round_up(lora::factor_bytes(stack, lora::Apply::branch, lin.key), std::size_t(256));
     plan.expected_branch_bytes += br_bytes;
     plan.branch_non_block_bytes += br_bytes;
-    if (is_refiner_or_cond) refiner_cond_bytes += linear::weight_bytes(Format::bf16, lin.rows, lin.cols);
+    if (projection) refiner_cond_bytes += linear::stored_bytes(output, lin.rows, lin.cols);
     const std::size_t fbytes = lora::factor_bytes(stack, lora::Apply::fold, lin.key);
-    const Format stored = (is_refiner_or_cond || fbytes > 0) ? detail::check_linear(l, lin) : Format::bf16;
-    if (fbytes > 0 || stored != Format::bf16) {
+    const Format stored = (projection || fbytes > 0) ? detail::check_linear(l, lin) : Format::bf16;
+    if (fbytes > 0 || stored != output) {
       plan.ref_value_bytes = std::max(plan.ref_value_bytes, std::size_t(lin.rows) * lin.cols * sizeof(float));
       plan.ref_stage_bytes = std::max(plan.ref_stage_bytes, linear::weight_bytes(stored, lin.rows, lin.cols));
       plan.ref_factor_bytes = std::max(plan.ref_factor_bytes, fbytes);
-      plan.ref_out_bytes = std::max(plan.ref_out_bytes, linear::weight_bytes(Format::bf16, lin.rows, lin.cols));
+      plan.ref_out_bytes = std::max(plan.ref_out_bytes, linear::stored_bytes(output, lin.rows, lin.cols));
     }
   };
-  for (const lora::Linear& lin : h3_lin.refiner_gemms()) scan_non_block(lin, true);
-  scan_non_block(h3_lin.condition(), true);
-  for (const lora::Linear& lin : h3_lin.head_io()) scan_non_block(lin, false);
+  const auto& formats = model.weights.formats;
+  for (std::size_t i = 0; i < h3_lin.refiner_gemms().size(); ++i)
+    scan_non_block(h3_lin.refiner_gemms()[i], formats.refiner[i / 4]);
+  scan_non_block(h3_lin.condition(), formats.condition);
+  for (const lora::Linear& lin : h3_lin.head_io()) scan_non_block(lin, std::nullopt);
 
   const std::size_t arena_floor = detail::load_arena_floor_bytes(model);
   plan.offload_refiner =
@@ -817,6 +806,7 @@ void load(Model& model, const std::filesystem::path& checkpoint, const lora::Sta
   model.refiner_pinned.reset();
   model.vram_budget = w4a4.vram_budget;
   Weights& w = model.weights = {};
+  w.formats.blocks = model.profile.precision.weights;
 
   const bool has_audio = detail::has_tensor(l, "audio_patch_proj.weight");
   const PddConfig pdd = detail::detect_pdd_config(file, l);
@@ -839,22 +829,14 @@ void load(Model& model, const std::filesystem::path& checkpoint, const lora::Sta
 
   load_non_block_weights(file, l, w);
 
-  const auto ref_lins = h3_lin.refiner_gemms();
   if (plan.offload_refiner) {
     detail::load_refiner_pinned(model, l, h3_lin, ref_out_stage);
   } else {
-    std::size_t ridx = 0;
-    for (int i = 0; i < refiner_block_count; ++i) {
-      const std::string at = "token_refiner.blocks." + std::to_string(i) + ".";
-      RefinerBlock& block = w.refiner[i];
-      block.norm1 = detail::upload<bf16>(l, at + "norm1.weight", {hidden});
-      block.norm2 = detail::upload<bf16>(l, at + "norm2.weight", {hidden});
-      block.q_norm = detail::upload<bf16>(l, at + "attn.q_norm.weight", {head_dim});
-      block.k_norm = detail::upload<bf16>(l, at + "attn.k_norm.weight", {head_dim});
-      for (linear::Weight* weight : {&block.qkv, &block.out, &block.fc1, &block.fc2})
-        *weight = detail::load_linear(l, ref_lins[ridx++], Format::bf16);
-    }
-    w.condition = detail::load_linear(l, h3_lin.condition(), Format::bf16);
+    detail::load_refiner(w, h3_lin,
+        [&](const std::string& key, std::initializer_list<std::int64_t> shape) {
+          return detail::upload<bf16>(l, key, shape);
+        },
+        [&](const lora::Linear& lin, Format format) { return detail::load_linear(l, lin, format); });
   }
   if (lora::has_bias_entries(l.stack, lora::Apply::fold, h3_lin.condition().key)) {
     const detail::ResolvedTensor rb = detail::resolve_tensor(l, "condition_proj.bias");

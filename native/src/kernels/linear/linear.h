@@ -1,6 +1,9 @@
 #pragma once
 
 #include "kernels/norm/norm.h"
+#include "core/math.h"
+
+#include <stdexcept>
 
 #include <cuda_bf16.h>
 #include <cuda_fp16.h>
@@ -96,6 +99,13 @@ struct SwiGLUBranch {
   const __nv_bfloat16* up = nullptr;
   int rank = 0;
 };
+
+inline std::size_t stored_bytes(Format format, int rows, int cols) {
+  const std::size_t codes = std::size_t(rows) * cols;
+  if (format == Format::int8) return round_up(codes, 256) + round_up(std::size_t(rows) * sizeof(float), 256);
+  if (format == Format::bf16) return codes * sizeof(__nv_bfloat16);
+  throw std::invalid_argument("expected a BF16 or INT8 linear");
+}
 
 std::size_t weight_bytes(Format format, int rows, int cols);
 Weight slice_rows(const Weight& w, Format format, int row_begin, int count);

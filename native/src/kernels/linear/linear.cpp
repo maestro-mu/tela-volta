@@ -32,10 +32,9 @@ constexpr Kind kind_of(Format format, Path path) {
 }
 
 std::size_t weight_bytes(Format format, int rows, int cols) {
-  const std::size_t codes = std::size_t(rows) * cols;
   switch (format) {
-    case Format::int8: return round_up(codes, 256) + round_up(std::size_t(rows) * sizeof(float), 256);
-    case Format::bf16: return codes * sizeof(__nv_bfloat16);
+    case Format::int8:
+    case Format::bf16: return stored_bytes(format, rows, cols);
     case Format::int4: return int4::weight_bytes(rows, cols, int4::default_rank, int4::default_group_size);
     case Format::nvfp4: return nvfp4::weight_bytes(rows, cols);
   }
