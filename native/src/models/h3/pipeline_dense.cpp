@@ -188,7 +188,7 @@ struct DenseCodecs {
 
 class DensePipeline final : public engine::Pipeline {
  public:
-  engine::ModelSpec spec() const override { return {.family="h3",.total_blocks=model::block_count,.spatial_multiple=32,.latent_channels=model::latent_channels,.default_fps=24.f,.supports_video=true,.supports_audio=true,.supports_image=false}; }
+  engine::ModelSpec spec() const override { return model_spec(ModelVariant::video_only); }
   engine::RenderMeta meta() const override { return {"h3",options_.checkpoint.filename().string(),quant()}; }
   void set_cancel_flag(const std::atomic<bool>* flag) noexcept override { cancel_=flag; }
   void configure(const engine::Options& common,const gpu::Profile&,cudaStream_t,
@@ -357,7 +357,7 @@ const engine::Family& family() {
       .name="h3",
       .probe=[](const Safetensors& st)->std::optional<engine::ModelSpec> {
         if (!st.has("blocks.0.attn.qkv_proj.weight") || !st.has("audio_patch_proj.weight")) return std::nullopt;
-        return engine::ModelSpec{.family="h3",.total_blocks=model::block_count,.spatial_multiple=32,.latent_channels=model::latent_channels,.default_fps=24.f,.supports_video=true,.supports_audio=true,.supports_image=false};
+        return model_spec(ModelVariant::video_only);
       },
       .options=&model::option_defs,
       .validate=[](const engine::Options& o) { (void)checked(o); },

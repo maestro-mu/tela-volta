@@ -2,6 +2,7 @@
 #include "gpu/capability.h"
 #include "kernels/norm/f32.h"
 #include "models/h3/dit.h"
+#include "models/h3/pipeline.h"
 #include "models/h3/trajectory.h"
 
 #include <limits>
@@ -9,8 +10,47 @@
 
 using namespace tela;
 
+namespace {
+
+void check_h3_specs() {
+  using models::h3::ModelVariant;
+  const auto image = models::h3::model_spec(ModelVariant::image_only);
+  const auto both = models::h3::model_spec(ModelVariant::image_and_video);
+  check::require(image.supports_image && !image.supports_video && !image.supports_audio &&
+                 !image.supports_controlnet && image.default_fps == 0.f, "H3 image-only capabilities");
+  check::require(both.supports_image && both.supports_video && both.supports_audio &&
+                 both.supports_controlnet && both.default_fps == 24.f, "H3 image and video capabilities");
+
+  const auto& family = models::h3::family();
+  check::ScratchDir tmp("volta-probe");
+  const auto path = tmp.dir / "probe.safetensors";
+  const auto probe = [&](std::initializer_list<const char*> keys) {
+    const std::byte value{};
+    std::vector<std::pair<std::string, TensorView>> tensors;
+    for (const char* key : keys) tensors.emplace_back(key, TensorView{Dtype::i8, {1}, &value, 1});
+    write_safetensors(path, tensors);
+    return family.probe(Safetensors(path));
+  };
+  constexpr auto qkv = "blocks.0.attn.qkv_proj.weight";
+  constexpr auto audio = "audio_patch_proj.weight";
+  check::require(!probe({qkv}) && !probe({audio}) && !probe({"blocks.0.attn.qkv_proj.q_weight", audio}) &&
+                 !probe({"diffusion_model.blocks.0.attn.qkv_proj.weight", audio}), "Volta H3 checkpoint keys");
+  const auto video = probe({qkv, audio});
+  check::require(video.has_value(), "Volta H3 checkpoint not recognized");
+  const auto pipeline = family.create();
+  for (const auto& spec : {*video, pipeline->spec()}) {
+    check::require(std::string_view(spec.family) == "h3" && spec.total_blocks == 50 && spec.spatial_multiple == 32 &&
+                   spec.latent_channels == 24 && spec.default_fps == 24.f && spec.supports_video && spec.supports_audio &&
+                   !spec.supports_image && !spec.supports_controlnet && spec.requires_prompt && !spec.is_upscaler &&
+                   spec.min_vram_bytes == 0, "Volta H3 probe and pipeline must advertise video with audio only");
+  }
+}
+
+}
+
 int main() {
   return check::run("volta_contract", [] {
+    check_h3_specs();
     {
       model::Request r;
       r.video_t=1; r.video_h=2; r.video_w=2; r.audio_t=1;
