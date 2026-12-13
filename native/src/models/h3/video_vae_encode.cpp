@@ -471,7 +471,7 @@ struct Encoder::Impl {
       throw std::runtime_error("vae encoder: insufficient scratch or VRAM budget");
     PinnedUploader::DrainGuard drain(uploader);
     // nullptr skips teardown.
-    gpu::StreamSyncGuard stream_guard{k_still_only && !stream ? cudaStreamLegacy : stream};
+    gpu::StreamSyncGuard stream_guard{stream ? stream : cudaStreamLegacy};
     nn::Ctx c = nn::Ctx::over(scratch, scratch_bytes, stream);
 
     auto weights_ws = c.alloc_ws(prepared_weights_bytes(p.single));
