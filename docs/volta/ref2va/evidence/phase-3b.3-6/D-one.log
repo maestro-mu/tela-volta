@@ -1,0 +1,8 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock build-sm70/test_volta_ref2va_request /home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors run/D.safetensors run/D-one one
+rows=734 text=180 reference=60 video=420 audio=74 max_times=3 scratch_bytes=508032256 arena_bytes=24755724 weight_bytes=20207000320 weight_transfer_bytes=20206999648 refiner_ms=41.9021 refiner_linear=0 refiner_attention=0 refiner_epilogue=0 refiner_warnings=0
+step=0 embed_ms=0.354784 blocks_ms=660.083 attention_ms=87.635 qkv_out_ms=223.159 mlp_ms=339.01 head_ms=3.06653 sampler_ms=0.184672 wall_ms=663.722 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+reference_sha256=792712e17f9326f91863e721a2b47b611fb3667bd1d79bdf03517b25d6e6beaf
+volta_ref2va_request ok
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

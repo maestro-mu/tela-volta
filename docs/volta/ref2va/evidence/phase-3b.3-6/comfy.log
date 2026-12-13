@@ -1,0 +1,35 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock /home/mune/venvs/comfy-v100/bin/python -B source/docs/volta/ref2va/evidence/phase-3b.3-6/reference.py
+WARNING:root:WARNING: You need pytorch with cu130 or higher to use optimized CUDA operations.
+WARNING WARNING WARNING
+If you are on nvidia 20 series and above it is required that you update your pytorch to cu130 or higher.
+
+pixels [240, 1536] torch.float32
+patch [240, 1152] torch.float32
+positioned [240, 1152] torch.float32
+block0 [240, 1152] torch.float32
+block8 [240, 1152] torch.float32
+ds0 [60, 5120] torch.float32
+block16 [240, 1152] torch.float32
+ds1 [60, 5120] torch.float32
+block24 [240, 1152] torch.float32
+ds2 [60, 5120] torch.float32
+block26 [240, 1152] torch.float32
+merged [60, 5120] torch.float32
+positions [3, 180] torch.float32
+initial [1, 180, 5120] torch.float32
+lm0 [1, 180, 5120] torch.float32
+post0 [1, 180, 5120] torch.float32
+lm1 [1, 180, 5120] torch.float32
+post1 [1, 180, 5120] torch.float32
+lm2 [1, 180, 5120] torch.float32
+post2 [1, 180, 5120] torch.float32
+lm3 [1, 180, 5120] torch.float32
+lm24 [1, 180, 5120] torch.float32
+lm49 [1, 180, 5120] torch.float32
+final [180, 5120] torch.float32
+tags [180] torch.int64
+ids f16a4fe1b075b400bde435fdcfe3686c4b8aa77dce0605a5d95557e321dbcec6
+final d1f96b324d4aecb90daef8244369ca0848174384b17af6a9686c25765e8ceece
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

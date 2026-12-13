@@ -1,0 +1,5 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock build-sm70/tela-volta-text /home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors source/native/assets/qwen2-tokenizer source/native/tests/fixtures/volta_t2va.txt toy.safetensors
+text_rows=91 encode_ms=2734.189034
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

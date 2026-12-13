@@ -1,0 +1,23 @@
+bcfc67e -> a59b9d9: identity.sh output byte-identical
+13 modern objects byte-identical
+100% tests passed, 0 tests failed out of 12
+Summary: **0** hot spill(s), **2** allowlisted cold spill(s), **223** total kernel-arch entries checked.
+native/CMakeLists.txt: OK
+native/cmake/Volta.cmake: OK
+native/src/models/qwen3vl/f32.cpp: OK
+native/src/models/qwen3vl/f32.h: OK
+native/src/models/qwen3vl/kernels/qwen3vl_kernels.cu: OK
+native/src/models/qwen3vl/kernels/vision.cu: OK
+native/src/models/qwen3vl/qwen3vl.cpp: OK
+native/src/models/qwen3vl/qwen3vl.h: OK
+native/src/models/qwen3vl/qwen3vl_weights.cpp: OK
+native/src/models/qwen3vl/sequence.h: OK
+native/src/models/qwen3vl/vision.h: OK
+native/src/models/qwen3vl/vision_f32.cpp: OK
+native/src/models/qwen3vl/vision_f32.h: OK
+native/src/models/qwen3vl/vision_weights.cpp: OK
+native/src/models/qwen3vl/weight_layout.h: OK
+native/tests/volta/component.cpp: OK
+native/tests/volta/text.cpp: OK
+native/tests/volta/vision.cpp: OK
+native/tests/volta/vision_tokens.cpp: OK

@@ -1,0 +1,50 @@
+-- The CXX compiler identification is GNU 14.3.0
+-- The CUDA compiler identification is NVIDIA 12.9.86 with host compiler GNU 14.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++-14 - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Detecting CUDA compiler ABI info
+-- Detecting CUDA compiler ABI info - done
+-- Check for working CUDA compiler: /usr/local/cuda-12.9/bin/nvcc - skipped
+-- Detecting CUDA compile features
+-- Detecting CUDA compile features - done
+-- Found CUDAToolkit: /usr/local/cuda-12.9/targets/x86_64-linux/include (found version "12.9.86")
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done (3.4s)
+-- Generating done (0.3s)
+-- Build files have been written to: /home/mune/tela-phase3b3-6/modern-final
+[0/2] Re-checking globbed directories...
+[1/14] Building CXX object CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/vision_weights.cpp.o
+[2/14] Building CXX object CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/qwen3vl_config.cpp.o
+[3/14] Building CXX object CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/qwen3vl.cpp.o
+[4/14] Building CXX object CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/qwen3vl_tokens.cpp.o
+[5/14] Building CXX object CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/qwen3vl_weights.cpp.o
+[6/14] Building CUDA object CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/kernels/vision.cu.o
+ptxas warning : Local memory used for function '_ZN4tela12text_encoder41_GLOBAL__N__a1e5993e_9_vision_cu_0af68a0617build_rope_kernelEPKiPK4int2iiiP6float2', size of stack frame: 40 bytes
+ptxas warning : Local memory used for function '_ZN4tela12text_encoder41_GLOBAL__N__a1e5993e_9_vision_cu_0af68a0617build_rope_kernelEPKiPK4int2iiiP6float2', size of stack frame: 40 bytes
+[7/14] Building CUDA object CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/kernels/qwen3vl_kernels.cu.o
+ptxas warning : Value of threads per SM for entry _ZN4tela12text_encoder51_GLOBAL__N__0ca10e9c_18_qwen3vl_kernels_cu_36a478cb27rms_norm_f32_to_bf16_kernelILi5120EEEvPKfPK13__nv_bfloat16fPS5_ is out of range. .minnctapersm will be ignored
+ptxas warning : Value of threads per SM for entry _ZN4tela12text_encoder51_GLOBAL__N__0ca10e9c_18_qwen3vl_kernels_cu_36a478cb29rms_norm_quantize_int8_kernelILi5120EEEvPKfPK13__nv_bfloat16fPaPf is out of range. .minnctapersm will be ignored
+[8/14] Building CXX object CMakeFiles/tela_h3_pipeline.dir/src/models/h3/codecs.cpp.o
+[9/14] Building CXX object CMakeFiles/tela_h3_pipeline.dir/src/models/h3/prompt_encode.cpp.o
+[10/14] Building CXX object CMakeFiles/test_text_encoder_kernels.dir/tests/l0/text_encoder_kernels.cpp.o
+[11/14] Building CXX object CMakeFiles/test_text_encoder_layer.dir/tests/l1/text_encoder_layer.cpp.o
+[12/14] Building CXX object CMakeFiles/test_text_encoder_vision.dir/tests/l1/text_encoder_vision.cpp.o
+[13/14] Building CXX object CMakeFiles/test_text_encoder_weights.dir/tests/l1/text_encoder_weights.cpp.o
+71f3a26cca3e1b3f15d8b7ec2564feb3b726b02be05711ed616d66446b675744  modern-final/CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/qwen3vl_config.cpp.o
+2c6fdaa0aed2b7a8b8a43a7ad123eb9e2490c33433ab11f7759db5aa809518f3  modern-final/CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/qwen3vl.cpp.o
+9034c2db618cf2b095d2d44df6ac59d6ccb5c7f50dcb7ba49b89b727600b4155  modern-final/CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/vision_weights.cpp.o
+af0091ea21542e5c1dc92885718fb83ca0f24cc475c929ee034902554ab0542e  modern-final/CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/kernels/vision.cu.o
+284ae3e490a4f46d4db9dfb8395c70f7f788a268a1674ac345386f5d45e306c6  modern-final/CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/qwen3vl_weights.cpp.o
+a80559954770a8d1592c28b6f8bf94fd32e6912550c5a24590e0de5b5570160f  modern-final/CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/qwen3vl_tokens.cpp.o
+565fe362a1c0b2bd2b638e402ddc99632bb6c1073b6be9d9d1e454a9bbd627a4  modern-final/CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/kernels/qwen3vl_kernels.cu.o
+188a7c716df83ebeb0b930fa5c2dca528490e57be114524b1a274df3f8892864  modern-final/CMakeFiles/tela_h3_pipeline.dir/src/models/h3/codecs.cpp.o
+ffd54c34fb37b7f5fcd2f4b5b2660f2b375b4b4f119f9f9fa85301e18b8438cb  modern-final/CMakeFiles/tela_h3_pipeline.dir/src/models/h3/prompt_encode.cpp.o
+92c4e7deb981b78d1bb1cc5f108b7476be9df3c7f8550d0c196a96ac69047239  modern-final/CMakeFiles/test_text_encoder_kernels.dir/tests/l0/text_encoder_kernels.cpp.o
+a610a0007231886b8352c31a7f42bed6584bbe2a1859445c5d72985f003bf201  modern-final/CMakeFiles/test_text_encoder_layer.dir/tests/l1/text_encoder_layer.cpp.o
+7d252e882bd570c624e8999dfeef523665e5170dd90737c19c06c9f985cb2549  modern-final/CMakeFiles/test_text_encoder_vision.dir/tests/l1/text_encoder_vision.cpp.o
+ff5ab1c820fc4bf10da52dfb6fbec8894c250b5bc2ae992caac348efd2ec6776  modern-final/CMakeFiles/test_text_encoder_weights.dir/tests/l1/text_encoder_weights.cpp.o

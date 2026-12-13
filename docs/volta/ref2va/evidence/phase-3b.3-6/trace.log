@@ -1,0 +1,7 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock ./probe /home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors source/native/assets/qwen2-tokenizer /home/mune/tela-phase3b3-3/fixture /home/mune/tela-phase3b3-5/reference/rgb.u8 /home/mune/tela-phase3b3-5/traced/rgb/latent.f32 run trace
+model_ms=7.60083 tokenizer_ms=109.775 before_bytes=1012793344
+encode_ms=2886.86 after_bytes=1014890496 pinned=0 text=f91d2d42351ab19a9cd4af1f71b79766cf45e33d3612bc942cf47f050a2fac7c
+multimodal ok
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

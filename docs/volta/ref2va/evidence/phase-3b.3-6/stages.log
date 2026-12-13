@@ -1,0 +1,4 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock python3 -B source/docs/volta/ref2va/evidence/phase-3b.3-6/stages.py ./probe /home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors source/native/assets/qwen2-tokenizer /home/mune/tela-phase3b3-3/fixture /home/mune/tela-phase3b3-5/reference/rgb.u8 /home/mune/tela-phase3b3-5/traced/rgb/latent.f32 run
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

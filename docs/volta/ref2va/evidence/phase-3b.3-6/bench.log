@@ -1,0 +1,32 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock ./probe /home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors source/native/assets/qwen2-tokenizer /home/mune/tela-phase3b3-3/fixture /home/mune/tela-phase3b3-5/reference/rgb.u8 /home/mune/tela-phase3b3-5/traced/rgb/latent.f32 run bench
+model_ms=7.58213 tokenizer_ms=109.549 before_bytes=1012793344
+vision device_used_bytes=2073952256 pinned_bytes=0
+vision_done device_used_bytes=2076049408 pinned_bytes=67125248
+switch device_used_bytes=1021181952 pinned_bytes=67125248
+uploaded device_used_bytes=25417351168 pinned_bytes=67125248
+initial device_used_bytes=26046496768 pinned_bytes=67125248
+encode_ms=2825.17 after_bytes=1014890496 pinned=0 text=f91d2d42351ab19a9cd4af1f71b79766cf45e33d3612bc942cf47f050a2fac7c
+vision_h2d_ms=112.742
+until_attended_ms=7.44038
+until_block_ms=12.0586
+until_block_begin_ms=34.686
+until_initial_ms=0.648832
+until_lm_ms=387.672
+until_merge_begin_ms=0.017408
+until_merger_ms=2.70541
+until_patch_ms=45.0959
+until_patch_begin_ms=41.7526
+until_pixels_ms=0.347136
+until_positioned_ms=0.045056
+until_post_ms=0.04608
+until_preprocess_ms=0.048128
+until_qkv_ms=7.64826
+until_readback_ms=0.4392
+until_switch_ms=1.05763
+until_upload_ms=49.4376
+until_uploaded_ms=2210.15
+until_vision_done_ms=0.020416
+multimodal ok
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

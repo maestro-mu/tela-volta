@@ -1,0 +1,44 @@
+{
+  "start": {
+    "first_ms": 132.3993549995066,
+    "samples": 193,
+    "min_mib": 12.0,
+    "max_mib": 314.0
+  },
+  "vision": {
+    "first_ms": 315.01391300116666,
+    "samples": 168,
+    "min_mib": 1322.0,
+    "max_mib": 1322.0
+  },
+  "vision_done": {
+    "first_ms": 465.4282269984833,
+    "samples": 1,
+    "min_mib": 316.0,
+    "max_mib": 316.0
+  },
+  "switch": {
+    "first_ms": 465.8543479999935,
+    "samples": 2563,
+    "min_mib": 316.0,
+    "max_mib": 23582.0
+  },
+  "uploaded": {
+    "first_ms": 2728.466730997752,
+    "samples": 1,
+    "min_mib": 24182.0,
+    "max_mib": 24182.0
+  },
+  "initial": {
+    "first_ms": 2728.90764299882,
+    "samples": 462,
+    "min_mib": 310.0,
+    "max_mib": 24182.0
+  },
+  "released": {
+    "first_ms": 3151.394900000014,
+    "samples": 123,
+    "min_mib": 310.0,
+    "max_mib": 310.0
+  }
+}

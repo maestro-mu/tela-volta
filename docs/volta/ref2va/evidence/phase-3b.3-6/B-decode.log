@@ -1,0 +1,5 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock ./decode /home/mune/ComfyUI/models run/B-eight/result run/B.mp4
+frames=22 width=320 height=192 stereo_samples=29600 rgb24_sha256=22e7e7582b667d7eb3e1ea108adef5b1be0a2c51e56470a97d4461bfdfdcdfc0 native_pcm_sha256=e3a481dce6416bd2d3fcea21fd9852f1d73cb75b684a61c6443090ed9e79c16c
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

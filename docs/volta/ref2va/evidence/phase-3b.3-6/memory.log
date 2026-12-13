@@ -1,0 +1,85 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock python3 source/scripts/profile_mem.py --ram-cap 50G --repeat 2 --warm-max-write-mb 0 --max-swap-mb 0 --max-vram-leak-mb 0 --forbid-orphans --forbid-nonzero --poll-ms 10 --json logs/memory.json -- ./probe /home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors source/native/assets/qwen2-tokenizer /home/mune/tela-phase3b3-3/fixture /home/mune/tela-phase3b3-5/reference/rgb.u8 /home/mune/tela-phase3b3-5/traced/rgb/latent.f32 run bench
+Referenced but unset environment variable evaluates to an empty string: rel
+model_ms=7.52431 tokenizer_ms=128.781 before_bytes=1012793344
+vision device_used_bytes=2073952256 pinned_bytes=0
+vision_done device_used_bytes=2076049408 pinned_bytes=67125248
+switch device_used_bytes=1021181952 pinned_bytes=67125248
+uploaded device_used_bytes=25417351168 pinned_bytes=67125248
+initial device_used_bytes=26046496768 pinned_bytes=67125248
+encode_ms=2837.53 after_bytes=1014890496 pinned=0 text=f91d2d42351ab19a9cd4af1f71b79766cf45e33d3612bc942cf47f050a2fac7c
+vision_h2d_ms=110.972
+until_attended_ms=7.27142
+until_block_ms=12.2214
+until_block_begin_ms=34.3614
+until_initial_ms=0.620928
+until_lm_ms=387.382
+until_merge_begin_ms=0.016384
+until_merger_ms=2.72589
+until_patch_ms=48.3625
+until_patch_begin_ms=40.4316
+until_pixels_ms=0.33792
+until_positioned_ms=0.039936
+until_post_ms=0.045056
+until_preprocess_ms=0.049152
+until_qkv_ms=18.7279
+until_readback_ms=0.446272
+until_switch_ms=1.0712
+until_upload_ms=43.1117
+until_uploaded_ms=2215.79
+until_vision_done_ms=0.020992
+multimodal ok
+Referenced but unset environment variable evaluates to an empty string: rel
+model_ms=7.55856 tokenizer_ms=126.957 before_bytes=1012793344
+vision device_used_bytes=2073952256 pinned_bytes=0
+vision_done device_used_bytes=2076049408 pinned_bytes=67125248
+switch device_used_bytes=1021181952 pinned_bytes=67125248
+uploaded device_used_bytes=25417351168 pinned_bytes=67125248
+initial device_used_bytes=26046496768 pinned_bytes=67125248
+encode_ms=2909.53 after_bytes=1014890496 pinned=0 text=f91d2d42351ab19a9cd4af1f71b79766cf45e33d3612bc942cf47f050a2fac7c
+vision_h2d_ms=175.605
+until_attended_ms=7.05229
+until_block_ms=12.3761
+until_block_begin_ms=34.7873
+until_initial_ms=0.620576
+until_lm_ms=386.511
+until_merge_begin_ms=0.009216
+until_merger_ms=2.73101
+until_patch_ms=78.4753
+until_patch_begin_ms=78.3933
+until_pixels_ms=0.500736
+until_positioned_ms=0.044032
+until_post_ms=0.045056
+until_preprocess_ms=0.049152
+until_qkv_ms=8.87091
+until_readback_ms=0.420224
+until_switch_ms=4.94598
+until_upload_ms=49.8397
+until_uploaded_ms=2209
+until_vision_done_ms=0.021024
+multimodal ok
+
+=== profile_mem scorecard [ram-cap=50G] ===
+Command: ./probe /home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors source/native/assets/qwen2-tokenizer /home/mune/tela-phase3b3-3/fixture /home/mune/tela-phase3b3-5/reference/rgb.u8 /home/mune/tela-phase3b3-5/traced/rgb/latent.f32 run bench
+
+--- Run 1 (cold) : PASS [OK, exit=0] ---
+  Wall / CPU (user + sys)                          : 3.369 s  (user 1.750 s, sys 3.887 s)
+  Host RAM (Peak RSS / PSS / PrivDirty)            : 458.54 MB  /  418.21 MB  /  269.04 MB
+  Swap / Virtual / Cgroup Peak                     : 0.00 MB  /  56200.79 MB  /  265.54 MB
+  Page Faults (Major [disk] / Minor)               : 0  /  57319
+  Disk I/O (Read / Write / Cancelled)              : 0.00 MB  /  0.00 MB  /  0.00 MB
+  Syscall I/O (rchar / wchar / syscr / syscw)      : 24404.37 MB / 0.00 MB / 4499 / 20
+  Process Hygiene (FDs / VMAs / Threads / Orphans) : 46 / 196 / 8 / 0
+  GPU[0] VRAM (Base / Peak PID / Delta / Leak)     : 931.80 MiB / 24182.00 MiB / 24182.00 MiB / 0.00 MiB
+
+--- Run 2 (warm-1) : PASS [OK, exit=0] ---
+  Wall / CPU (user + sys)                          : 3.436 s  (user 1.852 s, sys 3.935 s)
+  Host RAM (Peak RSS / PSS / PrivDirty)            : 458.71 MB  /  418.43 MB  /  269.05 MB
+  Swap / Virtual / Cgroup Peak                     : 0.00 MB  /  56200.79 MB  /  265.03 MB
+  Page Faults (Major [disk] / Minor)               : 0  /  57316
+  Disk I/O (Read / Write / Cancelled)              : 0.00 MB  /  0.00 MB  /  0.00 MB
+  Syscall I/O (rchar / wchar / syscr / syscw)      : 24404.37 MB / 0.00 MB / 4499 / 20
+  Process Hygiene (FDs / VMAs / Threads / Orphans) : 46 / 193 / 8 / 0
+  GPU[0] VRAM (Base / Peak PID / Delta / Leak)     : 931.80 MiB / 24182.00 MiB / 24182.00 MiB / 0.00 MiB
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

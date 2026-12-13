@@ -1,0 +1,12 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock build-sm70/test_volta_vision
+pixel_max=1.33701e-07 rope_max=2.96185e-08
+layernorm rel_l2=5.76181e-08 max_row=8.77283e-08 max_abs=2.21918e-07
+w16 rel_l2=0.000205347 max_row=0.000214147 max_abs=0.000612239
+merger rel_l2=0.000296114 max_row=0.000329071 max_abs=0.000467203
+layernorm rel_l2=6.47659e-08 max_row=8.47296e-08 max_abs=2.42072e-07
+w16 rel_l2=0.000208994 max_row=0.00021284 max_abs=0.000506247
+merger rel_l2=0.000284244 max_row=0.000292863 max_abs=0.000432838
+volta_vision ok
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

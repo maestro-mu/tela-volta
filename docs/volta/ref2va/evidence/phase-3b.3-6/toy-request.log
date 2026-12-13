@@ -1,0 +1,7 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock ./native-request encode /home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors /home/mune/ComfyUI/models source/native/tests/fixtures/volta_t2va.txt /home/mune/tela-phase3b3-2/fresh-fixture/inputs.safetensors toy
+fresh_fp32_text_sha256=8992710926bb2ad87c0ce7028633a1c129c2e02f8fe70b14816f0c9d12da7770
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+2ad9c7359fc225216255c8667787396558808f00d06d82f56d8e60f9026dba23  toy/inputs.safetensors
+c8ad4e4a6bce95b89ed8287e7964a7fa69370d7e80907dae222759d798e76e76  toy/request.safetensors

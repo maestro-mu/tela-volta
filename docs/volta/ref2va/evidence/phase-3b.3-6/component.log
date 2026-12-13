@@ -1,0 +1,7 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock build-sm70/test_volta_component
+component vision q=240 k=240 h=16 kv=16 d=72 dv=72 b=1 layout=2 raw_max=2.71782962e-05 raw_l2=0.00114340274 raw_p99=1.59491144e-05 near0=2.61947377e-05 raw_lse=1.07013671e-05 prepared_max=2.60439875e-05 prepared_lse=5.69740868e-07 head_max=2.71782962e-05 row_max=2.71782962e-05 scratch=9004800 graph_diff=0
+component vision-segments q=37 k=37 h=16 kv=16 d=72 dv=72 b=1 layout=2 raw_max=8.73000919e-05 raw_l2=0.000214241546 raw_p99=5.16156903e-05 near0=6.55565889e-05 raw_lse=3.53877451e-05 prepared_max=8.72455421e-05 prepared_lse=2.84205627e-07 head_max=8.73000919e-05 row_max=8.73000919e-05 scratch=1389568 graph_diff=0
+volta_component ok
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

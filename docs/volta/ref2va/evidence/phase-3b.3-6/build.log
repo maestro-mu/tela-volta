@@ -1,0 +1,191 @@
+[ 14%] Built target tela_core
+[ 27%] Built target tela_volta
+[ 33%] Built target tela_volta_nn
+[ 33%] Building CXX object CMakeFiles/tela_volta_text.dir/src/models/qwen3vl/f32.cpp.o
+[ 45%] Built target tela_volta_dit
+[ 58%] Built target tela_volta_codecs
+[ 58%] Linking CXX static library libtela_volta_text.a
+[ 67%] Built target tela_volta_text
+[ 87%] Built target tela_volta_pipeline
+[ 90%] Built target tela_engine
+[ 91%] Linking CXX executable tela
+[100%] Built target tela-cli
+[ 16%] Built target tela_core
+[ 30%] Built target tela_volta
+[ 37%] Built target tela_volta_nn
+[ 50%] Built target tela_volta_dit
+[ 64%] Built target tela_volta_codecs
+[ 75%] Built target tela_volta_text
+[ 96%] Built target tela_volta_pipeline
+[ 98%] Linking CXX shared library libtela.so
+[100%] Built target tela
+[ 32%] Built target tela_core
+[ 60%] Built target tela_volta
+[ 75%] Built target tela_volta_nn
+[ 96%] Built target tela_volta_text
+[ 96%] Linking CXX executable tela-volta-text
+[100%] Built target tela-volta-text
+[ 16%] Built target tela_core
+[ 30%] Built target tela_volta
+[ 38%] Built target tela_volta_nn
+[ 52%] Built target tela_volta_codecs
+[ 65%] Built target tela_volta_dit
+[ 76%] Built target tela_volta_text
+[ 98%] Built target tela_volta_pipeline
+[100%] Linking CXX executable test_volta_ref2va_request
+[100%] Built target test_volta_ref2va_request
+[ 30%] Built target tela_core
+[ 56%] Built target tela_volta
+[ 70%] Built target tela_volta_nn
+[ 96%] Built target tela_volta_codecs
+[100%] Built target test_volta_video_plan
+[ 30%] Built target tela_core
+[ 56%] Built target tela_volta
+[ 70%] Built target tela_volta_nn
+[ 96%] Built target tela_volta_codecs
+[100%] Built target test_kernels_conv_prepare
+[ 16%] Built target tela_core
+[ 30%] Built target tela_volta
+[ 38%] Built target tela_volta_nn
+[ 49%] Built target tela_volta_text
+[ 74%] Built target tela_volta_dit
+[ 76%] Built target tela_volta_codecs
+[ 98%] Built target tela_volta_pipeline
+[100%] Linking CXX executable test_volta_contract
+[100%] Built target test_volta_contract
+[ 16%] Built target tela_core
+[ 30%] Built target tela_volta
+[ 38%] Built target tela_volta_nn
+[ 50%] Built target tela_volta_dit
+[ 65%] Built target tela_volta_codecs
+[ 76%] Built target tela_volta_text
+[ 98%] Built target tela_volta_pipeline
+[100%] Linking CXX executable test_text_precision
+[100%] Built target test_text_precision
+[ 16%] Built target tela_core
+[ 30%] Built target tela_volta
+[ 38%] Built target tela_volta_nn
+[ 52%] Built target tela_volta_text
+[ 63%] Built target tela_volta_codecs
+[ 76%] Built target tela_volta_dit
+[ 98%] Built target tela_volta_pipeline
+[ 98%] Linking CXX executable test_text_states
+[100%] Built target test_text_states
+[ 16%] Built target tela_core
+[ 30%] Built target tela_volta
+[ 37%] Built target tela_volta_nn
+[ 48%] Built target tela_volta_text
+[ 60%] Built target tela_volta_dit
+[ 75%] Built target tela_volta_codecs
+[ 96%] Built target tela_volta_pipeline
+[ 98%] Linking CXX executable test_layout_regroup
+[100%] Built target test_layout_regroup
+[ 16%] Built target tela_core
+[ 30%] Built target tela_volta
+[ 38%] Built target tela_volta_nn
+[ 50%] Built target tela_volta_text
+[ 61%] Built target tela_volta_dit
+[ 76%] Built target tela_volta_codecs
+[ 98%] Built target tela_volta_pipeline
+[100%] Linking CXX executable test_model_modulation
+[100%] Built target test_model_modulation
+[ 16%] Built target tela_core
+[ 30%] Built target tela_volta
+[ 38%] Built target tela_volta_nn
+[ 52%] Built target tela_volta_codecs
+[ 69%] Built target tela_volta_text
+[ 76%] Built target tela_volta_dit
+[ 98%] Built target tela_volta_pipeline
+[100%] Linking CXX executable test_engine_pack
+[100%] Built target test_engine_pack
+[ 16%] Built target tela_core
+[ 30%] Built target tela_volta
+[ 38%] Built target tela_volta_nn
+[ 49%] Built target tela_volta_text
+[ 61%] Built target tela_volta_dit
+[ 76%] Built target tela_volta_codecs
+[ 98%] Built target tela_volta_pipeline
+[ 98%] Linking CXX executable test_engine_request
+[100%] Built target test_engine_request
+[ 16%] Built target tela_core
+[ 30%] Built target tela_volta
+[ 37%] Built target tela_volta_nn
+[ 51%] Built target tela_volta_codecs
+[ 62%] Built target tela_volta_text
+[ 75%] Built target tela_volta_dit
+[ 96%] Built target tela_volta_pipeline
+[ 98%] Linking CXX executable test_engine_cache
+[100%] Built target test_engine_cache
+[ 16%] Built target tela_core
+[ 30%] Built target tela_volta
+[ 38%] Built target tela_volta_nn
+[ 52%] Built target tela_volta_codecs
+[ 70%] Built target tela_volta_dit
+[ 76%] Built target tela_volta_text
+[ 98%] Built target tela_volta_pipeline
+[100%] Linking CXX executable test_model_blob_store
+[100%] Built target test_model_blob_store
+[ 16%] Built target tela_core
+[ 30%] Built target tela_volta
+[ 38%] Built target tela_volta_nn
+[ 50%] Built target tela_volta_dit
+[ 65%] Built target tela_volta_codecs
+[ 76%] Built target tela_volta_text
+[ 98%] Built target tela_volta_pipeline
+[100%] Linking CXX executable test_engine_geometry
+[100%] Built target test_engine_geometry
+[ 50%] Built target tela_core
+[ 94%] Built target tela_volta
+[100%] Built target test_volta_a16
+[ 32%] Built target tela_core
+[ 60%] Built target tela_volta
+[ 75%] Built target tela_volta_nn
+[ 96%] Built target tela_volta_text
+[ 96%] Building CXX object CMakeFiles/test_volta_text.dir/tests/volta/text.cpp.o
+[100%] Linking CXX executable test_volta_text
+[100%] Built target test_volta_text
+[ 30%] Built target tela_core
+[ 56%] Built target tela_volta
+[ 70%] Built target tela_volta_nn
+[ 96%] Built target tela_volta_codecs
+[100%] Built target test_volta_video_ops
+[ 47%] Built target tela_core
+[ 89%] Built target tela_volta
+[100%] Built target test_volta_component
+[ 30%] Built target tela_core
+[ 56%] Built target tela_volta
+[ 70%] Built target tela_volta_nn
+[ 93%] Built target tela_volta_dit
+[100%] Built target test_volta_ref2va
+[ 31%] Built target tela_core
+[ 58%] Built target tela_volta
+[ 72%] Built target tela_volta_nn
+[ 96%] Built target tela_volta_dit
+[100%] Built target test_volta_trajectory
+[ 31%] Built target tela_core
+[ 58%] Built target tela_volta
+[ 72%] Built target tela_volta_nn
+[ 96%] Built target tela_volta_dit
+[100%] Built target test_volta_integration
+[ 30%] Built target tela_core
+[ 56%] Built target tela_volta
+[ 70%] Built target tela_volta_nn
+[ 96%] Built target tela_volta_codecs
+[100%] Built target test_volta_encoder_conv
+[ 30%] Built target tela_core
+[ 56%] Built target tela_volta
+[ 70%] Built target tela_volta_nn
+[ 96%] Built target tela_volta_codecs
+[100%] Built target test_volta_video_encoder
+[ 32%] Built target tela_core
+[ 60%] Built target tela_volta
+[ 75%] Built target tela_volta_nn
+[ 96%] Built target tela_volta_text
+[ 96%] Linking CXX executable test_volta_vision
+[100%] Built target test_volta_vision
+[ 31%] Built target tela_core
+[ 58%] Built target tela_volta
+[ 72%] Built target tela_volta_nn
+[ 93%] Built target tela_volta_text
+[ 96%] Linking CXX executable test_volta_vision_tokens
+[100%] Built target test_volta_vision_tokens

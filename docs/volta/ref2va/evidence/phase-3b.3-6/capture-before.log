@@ -1,0 +1,7 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock ./probe /home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors source/native/assets/qwen2-tokenizer /home/mune/tela-phase3b3-3/fixture /home/mune/tela-phase3b3-5/reference/rgb.u8 /home/mune/tela-phase3b3-5/traced/rgb/latent.f32 run lifecycle
+model_ms=7.59295 tokenizer_ms=112.375 before_bytes=1012793344
+capture=/home/mune/tela-phase3b3-6/source/native/src/models/qwen3vl/f32.cpp:307: cudaStreamGetDevice(stream, &owner): operation not permitted when stream is capturing
+multimodal FAILED: /home/mune/tela-phase3b3-6/source/docs/volta/ref2va/evidence/phase-3b.3-6/probe.cpp:125: cudaStreamEndCapture(stream,&graph): operation failed due to a previous error during capture
+exit 1
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

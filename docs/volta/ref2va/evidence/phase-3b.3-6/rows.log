@@ -1,0 +1,27 @@
+UpdateCTestConfiguration  from :/home/mune/tela-phase3b3-6/build-sm70/DartConfiguration.tcl
+Test project /home/mune/tela-phase3b3-6/build-sm70
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 3
+    Start 3: volta_vision_tokens
+
+3: Test command: /home/mune/tela-phase3b3-6/build-sm70/test_volta_vision_tokens "/home/mune/tela-phase3b3-6/source/native/assets/qwen2-tokenizer" "/home/mune/tela-phase3b3-6/source/native/../docs/volta/ref2va/evidence/phase-3b.3-3/prompt.txt"
+3: Working Directory: /home/mune/tela-phase3b3-6/build-sm70
+3: Test timeout computed to be: 10000000
+3: ids=f16a4fe1b075b400bde435fdcfe3686c4b8aa77dce0605a5d95557e321dbcec6 positions=7857feb49d498892325939da9fd37ca95f610b1f23b62ac61889374f46c57f60 tags=9269b32a752d54e8acc5dfe8de4d3c965235cbe7d49e6eb63f74af9e837c1e3e
+3: vision_tokens ok
+1/1 Test #3: volta_vision_tokens ..............   Passed    0.13 sec
+
+The following tests passed:
+	volta_vision_tokens
+
+100% tests passed, 0 tests failed out of 1
+
+Label Time Summary:
+cpu    =   0.13 sec*proc (1 test)
+
+Total Test time (real) =   0.13 sec

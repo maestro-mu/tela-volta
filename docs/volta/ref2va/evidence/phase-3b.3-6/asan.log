@@ -1,0 +1,21 @@
+ids=f16a4fe1b075b400bde435fdcfe3686c4b8aa77dce0605a5d95557e321dbcec6 positions=7857feb49d498892325939da9fd37ca95f610b1f23b62ac61889374f46c57f60 tags=9269b32a752d54e8acc5dfe8de4d3c965235cbe7d49e6eb63f74af9e837c1e3e
+vision_tokens ok
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock env ASAN_OPTIONS=detect_leaks=1:protect_shadow_gap=0 tmp/asan-probe /home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors source/native/assets/qwen2-tokenizer /home/mune/tela-phase3b3-3/fixture /home/mune/tela-phase3b3-5/reference/rgb.u8 /home/mune/tela-phase3b3-5/traced/rgb/latent.f32 run lifecycle
+model_ms=38.6322 tokenizer_ms=568.373 before_bytes=1012793344
+capture=Qwen FP32: expected an eager stream on the encoder device
+cancel=block after_bytes=1014890496
+cancel=switch after_bytes=1014890496
+cancel=upload after_bytes=1014890496
+cancel=lm after_bytes=1014890496
+encode_ms=3511.55 after_bytes=1014890496 pinned=0 text=f91d2d42351ab19a9cd4af1f71b79766cf45e33d3612bc942cf47f050a2fac7c
+multimodal ok
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock env ASAN_OPTIONS=detect_leaks=1:protect_shadow_gap=0 tmp/asan-text
+text coded=0 relative_l2=0.000115510778 max_abs=0.000414131535
+text coded=1 relative_l2=0.000114451616 max_abs=0.000569082435
+volta_text ok
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

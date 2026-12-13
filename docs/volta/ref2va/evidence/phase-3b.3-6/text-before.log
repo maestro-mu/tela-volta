@@ -1,0 +1,5 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock tmp/text-before
+volta_text FAILED: TE failure retained pinned staging
+exit 1
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
