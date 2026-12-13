@@ -7,6 +7,15 @@
 
 using namespace tela;
 
+namespace {
+
+bool same_bits(std::span<const float> a, std::span<const float> b) {
+  const auto left=std::as_bytes(a), right=std::as_bytes(b);
+  return std::equal(left.begin(),left.end(),right.begin(),right.end());
+}
+
+}
+
 int main(int argc, char** argv) {
   if (argc!=5) return 2;
   return check::run("volta_ref2va_request",[&] {
@@ -35,7 +44,7 @@ int main(int argc, char** argv) {
                      result.video.size()==request.video.size() && result.audio.size()==request.audio.size(),
                      "reference rows and generated latent shapes follow the shared Request");
       if (options.trace)
-        check::require(read_as<float>(Safetensors(out/"reference.safetensors"),"rows")==request.cond_video,
+        check::require(same_bits(read_as<float>(Safetensors(out/"reference.safetensors"),"rows"),request.cond_video),
                        "device reference conditioning is bit-exact after the executed trajectory");
       for (const auto* values:{&result.video,&result.audio})
         check::require(std::all_of(values->begin(),values->end(),[](float v) { return std::isfinite(v); }),"finite real-model output");
@@ -59,7 +68,7 @@ int main(int argc, char** argv) {
     };
     const std::filesystem::path root=argv[3];
     const auto baseline=run(root/"result");
-    if (mode!="zero-reference") check::require(request.cond_video==original,"source reference latent is immutable");
+    if (mode!="zero-reference") check::require(same_bits(request.cond_video,original),"source reference latent is immutable");
     if (mode=="lifecycle") {
       std::size_t before=0,after=0,total=0;
       CUDA_CHECK(cudaMemGetInfo(&before,&total));
@@ -75,7 +84,7 @@ int main(int argc, char** argv) {
       const auto retry=run(root/"retry");
       CUDA_CHECK(cudaMemGetInfo(&after,&total));
       check::require(before==after && pins==Pinned::total_pinned_bytes(),"reference failure and retry release VRAM and pins");
-      check::require(baseline.video==retry.video && baseline.audio==retry.audio && request.cond_video==original,
+      check::require(same_bits(baseline.video,retry.video) && same_bits(baseline.audio,retry.audio) && same_bits(request.cond_video,original),
                      "reference retry is bit-exact and preserves original conditioning");
       std::cout<<"memory_before="<<before<<" memory_after="<<after<<" pins_before="<<pins
           <<" pins_after="<<Pinned::total_pinned_bytes()<<'\n';
