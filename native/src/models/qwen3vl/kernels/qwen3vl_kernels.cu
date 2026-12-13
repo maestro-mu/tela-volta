@@ -400,6 +400,8 @@ reduce_prompt_attn_kernel(const __nv_bfloat16* __restrict__ clip_qkv, const __nv
   }
 }
 
+}
+
 template <class FastFn, class GenericFn>
 void dispatch_hidden(int hidden, FastFn&& fast, GenericFn&& generic) {
   switch (hidden) {
