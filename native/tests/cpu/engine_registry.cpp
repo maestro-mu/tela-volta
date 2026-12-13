@@ -65,7 +65,8 @@ int main() {
     const auto p_vid = engine::probe_model(h3_vid);
     require(p_vid.has_value() && p_vid->family != nullptr, "H3 video checkpoint probed");
     require(std::string_view(p_vid->family->name) == "h3" && std::string_view(p_vid->spec.family) == "h3" &&
-                p_vid->spec.supports_video && p_vid->spec.supports_audio &&
+                p_vid->spec.supports_video && p_vid->spec.supports_audio && p_vid->spec.supports_image &&
+                p_vid->spec.supports_controlnet && p_vid->spec.total_blocks == 50 && p_vid->spec.spatial_multiple == 32 &&
                 p_vid->spec.latent_channels == 24 && std::fabs(p_vid->spec.default_fps - 24.f) < 1e-6f &&
                 p_vid->total_bytes > 0,
             "H3 video ModelSpec fields");
@@ -75,7 +76,8 @@ int main() {
     const auto p_img = engine::probe_model(h3_img);
     require(p_img.has_value() && p_img->family != nullptr, "H3 image-only checkpoint probed");
     require(std::string_view(p_img->family->name) == "h3" && !p_img->spec.supports_video &&
-                !p_img->spec.supports_audio && p_img->spec.default_fps == 0.f,
+                !p_img->spec.supports_audio && p_img->spec.supports_image && !p_img->spec.supports_controlnet &&
+                p_img->spec.default_fps == 0.f,
             "H3 image-only ModelSpec reports supports_video=false");
 
     const fs::path alien = tmp.dir / "flux.safetensors";

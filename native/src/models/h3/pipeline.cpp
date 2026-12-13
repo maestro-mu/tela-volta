@@ -49,6 +49,7 @@ using models::h3::Clock;
 using models::h3::CodecAction;
 using models::h3::ConfigurePlan;
 using models::h3::ConfigureSnapshot;
+using models::h3::ModelVariant;
 using models::h3::ProgressRelay;
 using models::h3::RenderState;
 using models::h3::WeightAction;
@@ -428,15 +429,7 @@ class H3Pipeline final : public engine::Pipeline {
   }
 
   engine::ModelSpec spec() const override {
-    const bool has_audio = model_.weights.has_audio;
-    return {.family = "h3",
-            .total_blocks = model::block_count,
-            .spatial_multiple = 32,
-            .latent_channels = model::latent_channels,
-            .default_fps = has_audio ? 24.f : 0.f,
-            .supports_video = has_audio,
-            .supports_audio = has_audio,
-            .supports_controlnet = has_audio};
+    return models::h3::model_spec(model_.weights.has_audio ? ModelVariant::image_and_video : ModelVariant::image_only);
   }
 
   engine::RenderMeta meta() const override {
@@ -1074,14 +1067,7 @@ const engine::Family& family() {
             has_any_key(st, {"model.diffusion_model.audio_patch_proj.weight", "diffusion_model.audio_patch_proj.weight",
                              "audio_patch_proj.weight", "transformer.audio_proj_in.weight", "audio_proj_in.weight",
                              "model.diffusion_model.audio_proj_in.weight"});
-        return engine::ModelSpec{.family = "h3",
-                                 .total_blocks = model::block_count,
-                                 .spatial_multiple = 32,
-                                 .latent_channels = model::latent_channels,
-                                 .default_fps = has_audio ? 24.f : 0.f,
-                                 .supports_video = has_audio,
-                                 .supports_audio = has_audio,
-                                 .supports_controlnet = has_audio};
+        return model_spec(has_audio ? ModelVariant::image_and_video : ModelVariant::image_only);
       },
       .options = &model::option_defs,
       .validate = &validate_options,
