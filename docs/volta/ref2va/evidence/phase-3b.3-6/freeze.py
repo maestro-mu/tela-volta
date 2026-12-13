@@ -42,7 +42,7 @@ def read(f, base, view):
 for path,n,sha in [(toy,91,"8992710926bb2ad87c0ce7028633a1c129c2e02f8fe70b14816f0c9d12da7770"),
                    (fixture / "conditioning.safetensors",180,"d1f96b324d4aecb90daef8244369ca0848174384b17af6a9686c25765e8ceece")]:
     with path.open("rb") as f:
-        v = header(f)["text"]
+        v = header(f)["text_states" if path == toy else "text"]
         assert v["dtype"] == "F32" and v["shape"] == [n,5120]
         assert hashlib.sha256(read(f,f.tell(),v)).hexdigest() == sha
         checks[path.name + "/text"] = sha
