@@ -1,0 +1,12 @@
+{
+  "targets": 3,
+  "arches": [
+    "sm_75",
+    "sm_86"
+  ],
+  "total_entries": 120,
+  "hot_spill_count": 0,
+  "cold_spill_count": 0,
+  "spills": [],
+  "all": null
+}

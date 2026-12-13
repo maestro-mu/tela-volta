@@ -1,0 +1,35 @@
+{
+  "synthetic": {
+    "layers": 34,
+    "outputs_checked": 604160,
+    "max_floor_ratio": 1.0000203434675818,
+    "worst_layer": "encoder.down.0.downsample.conv"
+  },
+  "mug": {
+    "layers": 34,
+    "outputs_checked": 604160,
+    "max_floor_ratio": 1.0006248377670266,
+    "worst_layer": "encoder.down.0.block.0.conv1"
+  },
+  "rgb": {
+    "latent_sha256": "035f33611d7c39e6c240ea5f464d5575335212deedf431ca0d41f9e786cf61ea",
+    "relative_l2": 0.002647149649127466,
+    "limit": 0.002,
+    "failed": {
+      "taps": 38,
+      "joined": true,
+      "latent": true
+    }
+  },
+  "model": {
+    "latent_sha256": "035f33611d7c39e6c240ea5f464d5575335212deedf431ca0d41f9e786cf61ea",
+    "relative_l2": 0.002647149649127466,
+    "limit": 0.002,
+    "failed": {
+      "taps": 38,
+      "joined": true,
+      "latent": true
+    }
+  },
+  "external_encoder_parity": "FAIL"
+}

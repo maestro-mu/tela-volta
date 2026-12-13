@@ -1,0 +1,11 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock compute-sanitizer --error-exitcode 90 --tool memcheck --leak-check full build-sm70/test_volta_video_encoder /home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors reference lifecycle
+========= COMPUTE-SANITIZER
+capture probe: convolve: graph capture is unsupported
+invalid shapes, video, int8, graph, budget, numerical failure and in-flight cancellation checked, retry exact
+pinned_after_bytes=0
+volta_video_encoder ok
+========= LEAK SUMMARY: 0 bytes leaked in 0 allocations
+========= ERROR SUMMARY: 0 errors
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

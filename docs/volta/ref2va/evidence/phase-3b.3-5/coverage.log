@@ -1,0 +1,20 @@
+build-sm70/CMakeFiles/tela_volta.dir/src/kernels/attn/compat/leaf.cu.o 4 4 equal keys True
+build-sm70/CMakeFiles/tela_volta.dir/src/kernels/attn/compat/prepare.cu.o 16 16 equal keys True
+build-sm70/CMakeFiles/tela_volta.dir/src/kernels/common/l2.cu.o 0 0 equal keys True
+verified empty SM70 code sections l2.cu.o
+build-sm70/CMakeFiles/tela_volta.dir/src/kernels/linear/compat/a16.cu.o 13 13 equal keys True
+build-sm70/CMakeFiles/tela_volta.dir/src/kernels/norm/f32.cu.o 5 5 equal keys True
+build-sm70/CMakeFiles/tela_volta.dir/src/kernels/norm/norm.cu.o 100 100 equal keys True
+build-sm70/CMakeFiles/tela_volta_codecs.dir/src/kernels/conv/compat/leaf.cu.o 2 2 equal keys True
+build-sm70/CMakeFiles/tela_volta_codecs.dir/src/kernels/conv/conv1d.cu.o 8 8 equal keys True
+build-sm70/CMakeFiles/tela_volta_codecs.dir/src/kernels/conv/packing.cu.o 3 3 equal keys True
+build-sm70/CMakeFiles/tela_volta_codecs.dir/src/kernels/conv/prepare.cu.o 9 9 equal keys True
+build-sm70/CMakeFiles/tela_volta_codecs.dir/src/models/h3/kernels/audio_vae_kernels.cu.o 10 10 equal keys True
+build-sm70/CMakeFiles/tela_volta_codecs.dir/src/models/h3/kernels/video_vae_patch.cu.o 20 20 equal keys True
+build-sm70/CMakeFiles/tela_volta_dit.dir/src/models/common/sampler.cu.o 4 4 equal keys True
+build-sm70/CMakeFiles/tela_volta_dit.dir/src/models/h3/kernels/dit_embed.cu.o 20 20 equal keys True
+build-sm70 214 verified
+modern/CMakeFiles/tela_kernels.dir/src/kernels/conv/convolve.cu.o 96 96 equal keys True
+modern/CMakeFiles/tela_kernels.dir/src/kernels/conv/packing.cu.o 6 6 equal keys True
+modern/CMakeFiles/tela_kernels.dir/src/kernels/conv/prepare.cu.o 18 18 equal keys True
+modern 120 verified

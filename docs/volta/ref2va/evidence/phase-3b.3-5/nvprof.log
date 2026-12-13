@@ -1,0 +1,9 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock nvprof --csv --print-gpu-trace --log-file tmp/events.csv build-sm70/test_volta_video_encoder /home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors reference profile
+load_ms=87.215556 weights_pin_bytes=360677376 scratch_bytes=211083776
+run=0 encode_ms=112.440049 pinned_bytes=427843584
+run=1 encode_ms=60.009233 pinned_bytes=427843584
+pinned_after_bytes=0
+volta_video_encoder ok
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

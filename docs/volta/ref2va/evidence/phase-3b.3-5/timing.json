@@ -1,0 +1,571 @@
+{
+  "trace_sha256": "601f6fa00b9e144357ba642ca9b5f5e396e848a62459f0054e7d2e2a6703d87d",
+  "profiler": "nvprof GPU trace",
+  "runs": [
+    {
+      "gpu_busy_ms": {
+        "HtoD_weights": 28.459414999999996,
+        "prepare_weight": 3.9718929999999997,
+        "memset": 0.19385500000000028,
+        "HtoD_input": 0.020222999999999998,
+        "extract_tiles": 0.00496,
+        "write": 1.462699,
+        "im2col": 3.3883559999999986,
+        "gemm": 17.40297399999996,
+        "epilogue": 2.2170609999999997,
+        "partial": 0.7695579999999999,
+        "finalize": 0.132352,
+        "DtoD": 0.001664,
+        "DtoH": 0.0064
+      },
+      "counts": {
+        "HtoD_weights": 69,
+        "prepare_weight": 34,
+        "memset": 155,
+        "HtoD_input": 2,
+        "extract_tiles": 1,
+        "write": 30,
+        "im2col": 660,
+        "gemm": 692,
+        "epilogue": 690,
+        "partial": 25,
+        "finalize": 25,
+        "DtoD": 1,
+        "DtoH": 2
+      },
+      "per_layer_gpu_ms": {
+        "encoder.conv_in": {
+          "write": 0.019776,
+          "im2col": 0.33576999999999974,
+          "gemm": 0.4607350000000003,
+          "epilogue": 0.25769299999999973
+        },
+        "encoder.down.0.block.0.conv1": {
+          "partial": 0.049631,
+          "finalize": 0.013152,
+          "write": 0.086975,
+          "im2col": 0.43734100000000004,
+          "gemm": 1.7646169999999994,
+          "epilogue": 0.2576899999999998
+        },
+        "encoder.down.0.block.0.conv2": {
+          "partial": 0.049119,
+          "finalize": 0.008928,
+          "write": 0.083423,
+          "im2col": 0.436795,
+          "gemm": 1.7651949999999996,
+          "epilogue": 0.2778229999999999
+        },
+        "encoder.down.0.block.1.conv1": {
+          "partial": 0.049503,
+          "finalize": 0.008927,
+          "write": 0.083135,
+          "im2col": 0.434602,
+          "gemm": 1.7633730000000005,
+          "epilogue": 0.25526299999999974
+        },
+        "encoder.down.0.block.1.conv2": {
+          "partial": 0.049664,
+          "finalize": 0.008928,
+          "write": 0.082847,
+          "im2col": 0.4362829999999998,
+          "gemm": 1.7627349999999995,
+          "epilogue": 0.27967700000000006
+        },
+        "encoder.down.0.downsample.conv": {
+          "write": 0.077503,
+          "im2col": 0.12153299999999999,
+          "gemm": 0.44021800000000005,
+          "epilogue": 0.06419
+        },
+        "encoder.down.1.block.0.conv1": {
+          "partial": 0.028864,
+          "finalize": 0.005089,
+          "write": 0.048672,
+          "im2col": 0.110432,
+          "gemm": 0.668377,
+          "epilogue": 0.09878000000000003
+        },
+        "encoder.down.1.block.0.nin_shortcut": {
+          "gemm": 0.15129,
+          "epilogue": 0.09552000000000004
+        },
+        "encoder.down.1.block.0.conv2": {
+          "partial": 0.036479,
+          "finalize": 0.006656,
+          "write": 0.061727,
+          "im2col": 0.20092499999999996,
+          "gemm": 1.277905,
+          "epilogue": 0.12095999999999998
+        },
+        "encoder.down.1.block.1.conv1": {
+          "partial": 0.036639,
+          "finalize": 0.006656,
+          "write": 0.061727,
+          "im2col": 0.20210799999999995,
+          "gemm": 1.2628969999999997,
+          "epilogue": 0.11023799999999999
+        },
+        "encoder.down.1.block.1.conv2": {
+          "partial": 0.037055,
+          "finalize": 0.006656,
+          "write": 0.062464,
+          "im2col": 0.20124799999999998,
+          "gemm": 1.274737,
+          "epilogue": 0.11993399999999999
+        },
+        "encoder.down.1.downsample.conv": {
+          "write": 0.046047,
+          "im2col": 0.066525,
+          "gemm": 0.326654,
+          "epilogue": 0.027582999999999996
+        },
+        "encoder.down.2.block.0.conv1": {
+          "partial": 0.026304,
+          "finalize": 0.004672,
+          "write": 0.042239,
+          "im2col": 0.050047,
+          "gemm": 0.316029,
+          "epilogue": 0.028224
+        },
+        "encoder.down.2.block.0.conv2": {
+          "partial": 0.026272,
+          "finalize": 0.004672,
+          "write": 0.041951,
+          "im2col": 0.047199000000000005,
+          "gemm": 0.31574,
+          "epilogue": 0.028513000000000004
+        },
+        "encoder.down.2.block.1.conv1": {
+          "partial": 0.026176,
+          "finalize": 0.004672,
+          "write": 0.042751,
+          "im2col": 0.048927000000000005,
+          "gemm": 0.31974,
+          "epilogue": 0.027871
+        },
+        "encoder.down.2.block.1.conv2": {
+          "partial": 0.025887,
+          "finalize": 0.004672,
+          "write": 0.042592,
+          "im2col": 0.048190000000000004,
+          "gemm": 0.31858899999999996,
+          "epilogue": 0.029918999999999998
+        },
+        "encoder.down.2.downsample.conv": {
+          "write": 0.029503,
+          "im2col": 0.013663999999999999,
+          "gemm": 0.08777599999999999,
+          "epilogue": 0.007904
+        },
+        "encoder.down.3.block.0.conv1": {
+          "partial": 0.023456,
+          "finalize": 0.00336,
+          "write": 0.040159,
+          "im2col": 0.011776,
+          "gemm": 0.097792,
+          "epilogue": 0.011648
+        },
+        "encoder.down.3.block.0.nin_shortcut": {
+          "gemm": 0.022942,
+          "epilogue": 0.010881
+        },
+        "encoder.down.3.block.0.conv2": {
+          "partial": 0.025056,
+          "finalize": 0.003904,
+          "write": 0.040511,
+          "im2col": 0.022433,
+          "gemm": 0.178334,
+          "epilogue": 0.011264
+        },
+        "encoder.down.3.block.1.conv1": {
+          "partial": 0.0256,
+          "finalize": 0.007776,
+          "write": 0.045407,
+          "im2col": 0.022303999999999997,
+          "gemm": 0.17542200000000002,
+          "epilogue": 0.010239999999999999
+        },
+        "encoder.down.3.block.1.conv2": {
+          "partial": 0.024832,
+          "finalize": 0.003872,
+          "write": 0.040351,
+          "im2col": 0.022176,
+          "gemm": 0.177791,
+          "epilogue": 0.010846999999999999
+        },
+        "encoder.down.3.downsample.conv": {
+          "write": 0.026879,
+          "im2col": 0.009504,
+          "gemm": 0.28527800000000003,
+          "epilogue": 0.005952
+        },
+        "encoder.down.4.block.0.conv1": {
+          "partial": 0.024416,
+          "finalize": 0.003136,
+          "write": 0.039392,
+          "im2col": 0.008736,
+          "gemm": 0.275741,
+          "epilogue": 0.005345
+        },
+        "encoder.down.4.block.0.conv2": {
+          "partial": 0.022816,
+          "finalize": 0.003168,
+          "write": 0.038848,
+          "im2col": 0.009184000000000001,
+          "gemm": 0.27961199999999997,
+          "epilogue": 0.006336
+        },
+        "encoder.down.4.block.1.conv1": {
+          "partial": 0.024768,
+          "finalize": 0.003168,
+          "write": 0.038943,
+          "im2col": 0.008671,
+          "gemm": 0.276862,
+          "epilogue": 0.005984
+        },
+        "encoder.down.4.block.1.conv2": {
+          "partial": 0.023424,
+          "finalize": 0.003167,
+          "write": 0.039264,
+          "im2col": 0.008607,
+          "gemm": 0.277149,
+          "epilogue": 0.005759
+        },
+        "encoder.down.5.block.0.conv1": {
+          "partial": 0.023071,
+          "finalize": 0.003168,
+          "write": 0.038912,
+          "im2col": 0.008993,
+          "gemm": 0.198718,
+          "epilogue": 0.0075829999999999995
+        },
+        "encoder.down.5.block.0.nin_shortcut": {
+          "gemm": 0.029536,
+          "epilogue": 0.00624
+        },
+        "encoder.down.5.block.0.conv2": {
+          "partial": 0.027647,
+          "finalize": 0.003872,
+          "write": 0.041151,
+          "im2col": 0.015168000000000001,
+          "gemm": 0.265021,
+          "epilogue": 0.007904000000000001
+        },
+        "encoder.down.5.block.1.conv1": {
+          "partial": 0.027711,
+          "finalize": 0.00336,
+          "write": 0.040128,
+          "im2col": 0.01584,
+          "gemm": 0.26959599999999995,
+          "epilogue": 0.00768
+        },
+        "encoder.down.5.block.1.conv2": {
+          "partial": 0.027776,
+          "finalize": 0.00336,
+          "write": 0.039679,
+          "im2col": 0.014943000000000001,
+          "gemm": 0.271133,
+          "epilogue": 0.007744
+        },
+        "encoder.conv_out": {
+          "partial": 0.027392,
+          "finalize": 0.003361,
+          "write": 0.039743,
+          "im2col": 0.018432,
+          "gemm": 0.038784,
+          "epilogue": 0.004384
+        },
+        "quant_conv": {
+          "gemm": 0.0066560000000000005,
+          "epilogue": 0.0034879999999999998
+        }
+      },
+      "weight_stage_elapsed_ms": 33.01575100000002,
+      "stream_interval_ms": 112.22857600000003
+    },
+    {
+      "gpu_busy_ms": {
+        "HtoD_weights": 27.696419000000002,
+        "prepare_weight": 3.9590899999999993,
+        "memset": 0.19538900000000023,
+        "HtoD_input": 0.019552,
+        "extract_tiles": 0.005824,
+        "write": 1.458636,
+        "im2col": 3.3803500000000017,
+        "gemm": 17.40920899999997,
+        "epilogue": 2.216391999999999,
+        "partial": 0.7667120000000002,
+        "finalize": 0.13008000000000003,
+        "DtoD": 0.001696,
+        "DtoH": 0.005056
+      },
+      "counts": {
+        "HtoD_weights": 69,
+        "prepare_weight": 34,
+        "memset": 155,
+        "HtoD_input": 2,
+        "extract_tiles": 1,
+        "write": 30,
+        "im2col": 660,
+        "gemm": 692,
+        "epilogue": 690,
+        "partial": 25,
+        "finalize": 25,
+        "DtoD": 1,
+        "DtoH": 2
+      },
+      "per_layer_gpu_ms": {
+        "encoder.conv_in": {
+          "write": 0.021376,
+          "im2col": 0.3316689999999997,
+          "gemm": 0.4580430000000001,
+          "epilogue": 0.25698699999999974
+        },
+        "encoder.down.0.block.0.conv1": {
+          "partial": 0.048319,
+          "finalize": 0.013185,
+          "write": 0.085151,
+          "im2col": 0.4362859999999999,
+          "gemm": 1.7655799999999995,
+          "epilogue": 0.25801199999999985
+        },
+        "encoder.down.0.block.0.conv2": {
+          "partial": 0.049376,
+          "finalize": 0.008928,
+          "write": 0.085823,
+          "im2col": 0.436763,
+          "gemm": 1.7645229999999996,
+          "epilogue": 0.279711
+        },
+        "encoder.down.0.block.1.conv1": {
+          "partial": 0.048607,
+          "finalize": 0.008928,
+          "write": 0.083935,
+          "im2col": 0.43472000000000005,
+          "gemm": 1.7649119999999996,
+          "epilogue": 0.25557899999999967
+        },
+        "encoder.down.0.block.1.conv2": {
+          "partial": 0.0488,
+          "finalize": 0.008895,
+          "write": 0.083134,
+          "im2col": 0.43625199999999986,
+          "gemm": 1.7640440000000008,
+          "epilogue": 0.277501
+        },
+        "encoder.down.0.downsample.conv": {
+          "write": 0.077119,
+          "im2col": 0.12147000000000002,
+          "gemm": 0.44098899999999996,
+          "epilogue": 0.06390399999999999
+        },
+        "encoder.down.1.block.0.conv1": {
+          "partial": 0.028832,
+          "finalize": 0.005088,
+          "write": 0.048864,
+          "im2col": 0.11081299999999998,
+          "gemm": 0.6681480000000001,
+          "epilogue": 0.096992
+        },
+        "encoder.down.1.block.0.nin_shortcut": {
+          "gemm": 0.15110099999999999,
+          "epilogue": 0.097435
+        },
+        "encoder.down.1.block.0.conv2": {
+          "partial": 0.036319,
+          "finalize": 0.006656,
+          "write": 0.062784,
+          "im2col": 0.20076399999999997,
+          "gemm": 1.2780659999999997,
+          "epilogue": 0.12156800000000002
+        },
+        "encoder.down.1.block.1.conv1": {
+          "partial": 0.038047,
+          "finalize": 0.006656,
+          "write": 0.062367,
+          "im2col": 0.20463699999999996,
+          "gemm": 1.2625140000000001,
+          "epilogue": 0.11122899999999997
+        },
+        "encoder.down.1.block.1.conv2": {
+          "partial": 0.036191,
+          "finalize": 0.006656,
+          "write": 0.061599,
+          "im2col": 0.198561,
+          "gemm": 1.273169,
+          "epilogue": 0.11939100000000001
+        },
+        "encoder.down.1.downsample.conv": {
+          "write": 0.044607,
+          "im2col": 0.067489,
+          "gemm": 0.326749,
+          "epilogue": 0.026815
+        },
+        "encoder.down.2.block.0.conv1": {
+          "partial": 0.026176,
+          "finalize": 0.004672,
+          "write": 0.04208,
+          "im2col": 0.04943800000000001,
+          "gemm": 0.31615600000000005,
+          "epilogue": 0.028255000000000002
+        },
+        "encoder.down.2.block.0.conv2": {
+          "partial": 0.026848,
+          "finalize": 0.004672,
+          "write": 0.042367,
+          "im2col": 0.04768,
+          "gemm": 0.31526099999999996,
+          "epilogue": 0.028961000000000004
+        },
+        "encoder.down.2.block.1.conv1": {
+          "partial": 0.026112,
+          "finalize": 0.004672,
+          "write": 0.042335,
+          "im2col": 0.048673,
+          "gemm": 0.31862,
+          "epilogue": 0.027457000000000002
+        },
+        "encoder.down.2.block.1.conv2": {
+          "partial": 0.02656,
+          "finalize": 0.004672,
+          "write": 0.042143,
+          "im2col": 0.048767000000000005,
+          "gemm": 0.31775600000000004,
+          "epilogue": 0.029951
+        },
+        "encoder.down.2.downsample.conv": {
+          "write": 0.029503,
+          "im2col": 0.014241,
+          "gemm": 0.088254,
+          "epilogue": 0.00784
+        },
+        "encoder.down.3.block.0.conv1": {
+          "partial": 0.023616,
+          "finalize": 0.004416,
+          "write": 0.039839,
+          "im2col": 0.011488000000000002,
+          "gemm": 0.098463,
+          "epilogue": 0.011616999999999999
+        },
+        "encoder.down.3.block.0.nin_shortcut": {
+          "gemm": 0.022784,
+          "epilogue": 0.010912
+        },
+        "encoder.down.3.block.0.conv2": {
+          "partial": 0.024768,
+          "finalize": 0.003904,
+          "write": 0.040447,
+          "im2col": 0.022784,
+          "gemm": 0.182942,
+          "epilogue": 0.010912
+        },
+        "encoder.down.3.block.1.conv1": {
+          "partial": 0.024479,
+          "finalize": 0.004224,
+          "write": 0.04048,
+          "im2col": 0.023136,
+          "gemm": 0.176253,
+          "epilogue": 0.010368
+        },
+        "encoder.down.3.block.1.conv2": {
+          "partial": 0.024544,
+          "finalize": 0.003872,
+          "write": 0.040415,
+          "im2col": 0.022624,
+          "gemm": 0.17971,
+          "epilogue": 0.01056
+        },
+        "encoder.down.3.downsample.conv": {
+          "write": 0.02608,
+          "im2col": 0.009345000000000001,
+          "gemm": 0.28498900000000005,
+          "epilogue": 0.006144
+        },
+        "encoder.down.4.block.0.conv1": {
+          "partial": 0.024768,
+          "finalize": 0.003904,
+          "write": 0.039007,
+          "im2col": 0.008927000000000001,
+          "gemm": 0.275261,
+          "epilogue": 0.005377
+        },
+        "encoder.down.4.block.0.conv2": {
+          "partial": 0.023232,
+          "finalize": 0.003168,
+          "write": 0.039104,
+          "im2col": 0.009152,
+          "gemm": 0.278364,
+          "epilogue": 0.0064010000000000004
+        },
+        "encoder.down.4.block.1.conv1": {
+          "partial": 0.024479,
+          "finalize": 0.003168,
+          "write": 0.039072,
+          "im2col": 0.008928,
+          "gemm": 0.277565,
+          "epilogue": 0.005664
+        },
+        "encoder.down.4.block.1.conv2": {
+          "partial": 0.023296,
+          "finalize": 0.003168,
+          "write": 0.039232,
+          "im2col": 0.008672,
+          "gemm": 0.276636,
+          "epilogue": 0.005824
+        },
+        "encoder.down.5.block.0.conv1": {
+          "partial": 0.02336,
+          "finalize": 0.003136,
+          "write": 0.038943,
+          "im2col": 0.00928,
+          "gemm": 0.198206,
+          "epilogue": 0.0075840000000000005
+        },
+        "encoder.down.5.block.0.nin_shortcut": {
+          "gemm": 0.028767,
+          "epilogue": 0.006177
+        },
+        "encoder.down.5.block.0.conv2": {
+          "partial": 0.027104,
+          "finalize": 0.00336,
+          "write": 0.041471,
+          "im2col": 0.014943,
+          "gemm": 0.27091,
+          "epilogue": 0.007968
+        },
+        "encoder.down.5.block.1.conv1": {
+          "partial": 0.02736,
+          "finalize": 0.00336,
+          "write": 0.039744,
+          "im2col": 0.014752,
+          "gemm": 0.273949,
+          "epilogue": 0.007776
+        },
+        "encoder.down.5.block.1.conv2": {
+          "partial": 0.028191,
+          "finalize": 0.00336,
+          "write": 0.039936,
+          "im2col": 0.013888000000000001,
+          "gemm": 0.268061,
+          "epilogue": 0.008416
+        },
+        "encoder.conv_out": {
+          "partial": 0.027328,
+          "finalize": 0.00336,
+          "write": 0.039679,
+          "im2col": 0.014207999999999998,
+          "gemm": 0.035744,
+          "epilogue": 0.003616
+        },
+        "quant_conv": {
+          "gemm": 0.00672,
+          "epilogue": 0.0034879999999999998
+        }
+      },
+      "weight_stage_elapsed_ms": 32.01249899999999,
+      "stream_interval_ms": 59.84069400000004
+    }
+  ],
+  "unprofiled_kernel_trace_off_warm_host_median_ms": 58.695054
+}

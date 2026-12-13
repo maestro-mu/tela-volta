@@ -1,0 +1,26 @@
+{
+  "targets": 14,
+  "arches": [
+    "sm_70"
+  ],
+  "total_entries": 214,
+  "hot_spill_count": 0,
+  "cold_spill_count": 1,
+  "spills": [
+    {
+      "file": "CMakeFiles/tela_volta_codecs.dir/src/models/h3/kernels/video_vae_patch.cu.o",
+      "arch": "sm_70",
+      "mangled": "_ZN4tela3vae51_GLOBAL__N__fa862410_18_video_vae_patch_cu_76091a1b17build_rope_kernelEiiiiP6float2Pi",
+      "name": "tela::vae::build_rope_kernel",
+      "regs": 30,
+      "smem": 0,
+      "stack": 32,
+      "local": 0,
+      "stl": 48,
+      "ldl": 72,
+      "hot": false,
+      "allowlisted": true
+    }
+  ],
+  "all": null
+}

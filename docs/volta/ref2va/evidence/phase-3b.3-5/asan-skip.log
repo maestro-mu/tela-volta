@@ -1,0 +1,5 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock tmp/sanitized /home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors reference lifecycle
+volta_video_encoder skipped: no CUDA device
+exit 77
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
