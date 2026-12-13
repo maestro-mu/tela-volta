@@ -36,7 +36,6 @@ using linear::Format;
 
 constexpr std::int64_t k_adaln_rows = 6 * modalities * hidden;
 
-
 }
 
 linear::Weight load_linear(const Load& l, const lora::Linear& linear, Format target) {

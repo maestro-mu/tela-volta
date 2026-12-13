@@ -296,6 +296,7 @@ target_compile_definitions(tela_engine_util PRIVATE TELA_STATIC TELA_ASSETS_DIR=
 tela_apply_warnings(tela_engine_util)
 
 add_library(tela_h3_dit STATIC
+  src/models/h3/checkpoint.cpp
   src/models/h3/controlnet.cpp
   src/models/h3/layout.cpp
   src/models/h3/lora_policy.cpp
