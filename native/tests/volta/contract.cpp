@@ -20,10 +20,13 @@ int main() {
       const std::array<layout::Segment,3> segs{{{0,2,layout::Kind::text},{2,4,layout::Kind::audio},
           {4,5,layout::Kind::video,1,1,1}}};
       r.layout=layout::regroup(segs,std::vector<double>(15),std::vector<std::uint8_t>(2,1));
+      r.video.resize(model::video_in); r.audio.resize(2*model::audio_in);
+      r.step_noise_video={std::vector<float>(r.video.size())};
+      r.step_noise_audio={std::vector<float>(r.audio.size())};
       model::dense::check_request(r);
       for (int defect=0;defect<8;++defect) {
         auto bad=r;
-        if (defect==0) bad.layout.tags[0]=0;
+        if (defect==0) bad.layout.tags[0]=2;
         if (defect==1) bad.stop_after_step=1;
         if (defect==2) bad.min_timesteps=4;
         if (defect==3) bad.force_row_mod=true;
@@ -34,6 +37,49 @@ int main() {
         check::require(!check::error_of([&] { model::dense::check_request(bad); }).empty(),
                        "unsupported packed features rejected before GPU execution");
       }
+    }
+    {
+      model::Request r;
+      r.video_t=1; r.video_h=2; r.video_w=4; r.audio_t=2;
+      r.shift_video=model::shift_video; r.shift_audio=model::shift_audio; r.audio_scale=4.f;
+      r.visual_aug=0.999f; r.sigmas={1.f,0.5f,0.f};
+      r.text=TextStates(std::vector<float>(2*model::text_dim),2,model::text_dim);
+      r.video.resize(2*model::video_in); r.audio.resize(4*model::audio_in);
+      r.cond_video.resize(2*model::video_in,0.25f);
+      r.step_noise_video={std::vector<float>(r.video.size())};
+      r.step_noise_audio={std::vector<float>(r.audio.size())};
+      const std::vector<layout::Segment> segments{{0,2,layout::Kind::text},{2,4,layout::Kind::ref_img,1,1,2},
+          {4,8,layout::Kind::audio},{8,10,layout::Kind::video,1,1,2}};
+      r.layout=layout::regroup(segments,std::vector<double>(30),std::vector<std::uint8_t>{1,0});
+      model::dense::check_request(r);
+      check::require(r.layout.engine_row[2]!=2 && model::assign_modulation(r,0.5f).timesteps.size()==3,
+                     "packed reference admits Vision rows, nonidentity mapping and three timesteps");
+      for (int defect=0;defect<17;++defect) {
+        auto bad=r;
+        if (defect==0) bad.cond_video.pop_back();
+        if (defect==1) bad.cond_video.push_back(0.f);
+        if (defect==2) bad.cond_video[0]=std::numeric_limits<float>::quiet_NaN();
+        if (defect==3) bad.cond_video[0]=std::numeric_limits<float>::infinity();
+        if (defect==4) bad.visual_aug=std::numeric_limits<float>::quiet_NaN();
+        if (defect==5) bad.visual_aug=1.1f;
+        if (defect==6) { bad.step_noise_video[0].pop_back(); bad.step_noise_audio[0].push_back(0.f); }
+        if (defect==7) bad.step_noise_video.clear();
+        if (defect==8) bad.step_noise_audio[0][0]=std::numeric_limits<float>::infinity();
+        if (defect==9) bad.text=TextStates(std::vector<float>(model::text_dim),1,model::text_dim);
+        if (defect==10) bad.layout.engine_row[2]=bad.layout.engine_row[0];
+        if (defect==11) std::swap(bad.layout.engine_row[2],bad.layout.engine_row[3]);
+        if (defect==12) bad.layout.segments[1].is_sparse=true;
+        if (defect==13) bad.layout.segments[1].kind=layout::Kind::cond;
+        if (defect==14) { bad.layout.segments[1].t=2; bad.layout.segments[1].w=1; }
+        if (defect==15) bad.video.pop_back();
+        if (defect==16) bad.sampler=model::Sampler::euler;
+        check::require(!check::error_of([&] { model::dense::check_request(bad); }).empty(),
+                       "reference admission rejects malformed shapes, times, maps, data and unsupported modes");
+      }
+      r.layout.engine_row={8,9,0,1,2,3,4,5,6,7};
+      model::dense::check_request(r);
+      check::require(layout::output_segment(r.layout,layout::Kind::video).begin==6,
+                     "generated heads exclude reference rows under a nonzero text offset");
     }
     alignas(16) std::array<float, 32> values{};
     alignas(16) unsigned status = 0;

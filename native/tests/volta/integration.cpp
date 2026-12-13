@@ -2,11 +2,13 @@
 #include "core/ring.h"
 #include "int8_oracle.h"
 #include "models/h3/dense.h"
+#include "models/h3/dit.h"
 #include "nn/f32/norm.h"
 #include "volta/integration_oracle.h"
 
 #include <bit>
 #include <limits>
+#include <string_view>
 
 using namespace tela;
 namespace dense = model::dense;
@@ -64,7 +66,7 @@ void primitives() {
   check::require(status.download()[0] & 1, "invalid row_mod detected without OOB");
 }
 
-void blocks(int rows) {
+void blocks(int rows, bool reference=false) {
   const dense::Shape shape{rows, 256, 2, 256, 7, 1024 * 1024};
   gpu::Stream stream = gpu::Stream::create(true, true);
   oracle::Buffer<__nv_bfloat16> qkv(matrix(768, 256)), out(matrix(256, 256));
@@ -79,11 +81,19 @@ void blocks(int rows) {
     rope[at + 1] = bf(-std::sin(angle)); rope[at + 2] = bf(std::sin(angle));
   }
   oracle::Buffer<__nv_bfloat16> qk_norm(qk_weight), rotations(rope);
-  std::vector<float> hidden(std::size_t(rows) * 256), table(2 * 6 * 256, 0);
-  std::vector<std::int32_t> mods(rows);
+  model::Request request;
+  request.video_t=1; request.video_h=2; request.video_w=2*(rows-5); request.audio_t=1;
+  request.shift_video=model::shift_video; request.shift_audio=model::shift_audio; request.visual_aug=0.999f;
+  const std::vector<layout::Segment> segments{{0,1,layout::Kind::text},{1,3,layout::Kind::ref_img,1,1,2},
+      {3,5,layout::Kind::audio},{5,rows,layout::Kind::video,1,1,rows-5}};
+  request.layout=layout::regroup(segments,std::vector<double>(std::size_t(rows)*3),std::vector<std::uint8_t>{0});
+  const auto mod=model::assign_modulation(request,0.5f);
+  const int mod_count=reference ? int(mod.timesteps.size())*model::modalities : 2;
+  std::vector<float> hidden(std::size_t(rows) * 256), table(mod_count * 6 * 256, 0);
+  auto mods=mod.row_mod;
+  if (!reference) for (int i=0;i<rows;++i) mods[i]=i%2;
   for (std::size_t i = 0; i < hidden.size(); ++i) hidden[i] = float(int(i * 13 % 127) - 63) / 64;
-  for (int i = 0; i < rows; ++i) mods[i] = i % 2;
-  for (int m = 0; m < 2; ++m) for (int i = 0; i < 256; ++i) {
+  for (int m = 0; m < mod_count; ++m) for (int i = 0; i < 256; ++i) {
     table[m * 1536 + 2 * 256 + i] = float(m + 1) / 4;
     table[m * 1536 + 5 * 256 + i] = .25f;
   }
@@ -97,7 +107,7 @@ void blocks(int rows) {
   weights.norm1 = weights.norm2 = norm.pointer;
   weights.q_norm = weights.k_norm = qk_norm.pointer;
   const gpu::BlockPolicy policy{gpu::BlockBackend::a16_fp32, linear::Format::bf16};
-  const dense::Input input{h.pointer, modulation.pointer, {nullptr, row_mod.pointer, 0, 2, 1536}, rotations.pointer, 1, 2, 3};
+  const dense::Input input{h.pointer, modulation.pointer, {nullptr, row_mod.pointer, 0, mod_count, 1536}, rotations.pointer, 1, 2, 3};
   std::vector<double> expected_attention;
   const auto expected = block_oracle::run(std::vector<double>(hidden.begin(), hidden.end()), table, mods,
       {matrix(768, 256), matrix(256, 256), matrix(512, 256), matrix(256, 256)},
@@ -114,6 +124,28 @@ void blocks(int rows) {
     block_oracle::compare(eager, expected);
     block_oracle::compare(attention_output.download(), expected_attention, .004);
     check::require(eager != hidden, "nonzero attention/MLP gates execute");
+    if (reference && numeric == kernels::numeric::Policy::normal) {
+      const auto original=hidden;
+      const int first=request.layout.engine_row[1];
+      for (int row=first;row<first+2;++row)
+        for (int c=0;c<256;++c) hidden[std::size_t(row)*256+c]*=-2.f;
+      restore(); block.reset(); block.run(1,2,3,false,trace);
+      check::require(block.finish().ok(),"reference perturbation completes with clean status");
+      const auto changed=h.download();
+      const auto expected_changed=block_oracle::run(std::vector<double>(hidden.begin(),hidden.end()),table,mods,
+          {matrix(768,256),matrix(256,256),matrix(512,256),matrix(256,256)},
+          std::vector<__nv_bfloat16>(256,bf(1)),qk_weight,rope);
+      block_oracle::compare(changed,expected_changed);
+      const int generated=layout::output_segment(request.layout,layout::Kind::video).begin;
+      check::require(!std::equal(changed.begin()+std::size_t(generated)*256,
+          changed.begin()+std::size_t(generated+rows-5)*256,eager.begin()+std::size_t(generated)*256),
+          "reference rows affect generated rows through Dense Attention");
+      check::require(!std::equal(changed.begin()+std::size_t(first)*256,changed.begin()+std::size_t(first+2)*256,
+                                hidden.begin()+std::size_t(first)*256),
+                     "reference hidden states evolve inside the transformer block");
+      hidden=original;
+      restore(); block.reset();
+    }
     auto bad_trace = trace;
     bad_trace.values[0] = {h.pointer, hidden.size() * sizeof(float)};
     check::require(!check::error_of([&] { block.run(1, 2, 3, false, bad_trace); }).empty(), "trace cannot alias residual input");
@@ -300,11 +332,15 @@ void ring_lifetime() {
 
 }
 
-int main() {
-  return check::run("volta_integration", [] {
+int main(int argc,char** argv) {
+  const bool focused=argc==2 && std::string_view(argv[1])=="--reference-only";
+  if (argc!=1 && !focused) return 2;
+  return check::run("volta_integration", [focused] {
     check::require(gpu::read(0).cc == 70, "required V100 hardware");
+    if (focused) { blocks(17,true); return; }
     primitives();
     for (int rows : {17, 129, 17}) blocks(rows);
+    for (int rows:{17,129}) blocks(rows,true);
     ring_lifetime();
   });
 }

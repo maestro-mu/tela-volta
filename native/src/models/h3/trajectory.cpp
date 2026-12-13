@@ -1,6 +1,7 @@
 #include "models/common/checkpoint.h"
 #include "models/h3/trajectory.h"
 #include "models/h3/dit.h"
+#include "models/h3/dit_io.h"
 
 #include "core/bump.h"
 #include "core/duty.h"
@@ -94,6 +95,11 @@ class Upload {
     return offset;
   }
   std::size_t bytes() const { return round_up(measure_.bytes(), std::size_t(256)); }
+  std::size_t payload_bytes() const {
+    std::size_t result=0;
+    for (const auto& value:values_) result+=value.source ? value.size : value.bytes.size();
+    return result;
+  }
   void upload(std::byte* target, cudaStream_t stream) const {
     for (const auto& copy : copies())
       CUDA_CHECK(cudaMemcpyAsync(target + copy.offset, copy.host, copy.bytes, cudaMemcpyHostToDevice, stream));
@@ -128,14 +134,15 @@ struct BlockData {
   std::array<WeightOffset, 4> linears;
   std::array<std::size_t, 4> norms{};
   Format storage;
-  BlockData(const Safetensors& file, const std::string& prefix) : upload(file) {
-    storage = tela::checkpoint::linear_format(file, prefix + "attn.qkv_proj", 3 * heads * head_dim, hidden);
-    const std::array<std::string, 4> stems{"attn.qkv_proj", "attn.out_proj", "mlp.fc1", "mlp.fc2"};
-    const std::array<int, 4> n{3 * heads * head_dim, hidden, 2 * ffn, hidden}, k{hidden, heads * head_dim, hidden, ffn};
-    for (int i = 0; i < 4; ++i) {
-      if (tela::checkpoint::linear_format(file, prefix + stems[i], n[i], k[i]) != storage)
-        throw std::runtime_error("mixed block projection formats unavailable");
-      linears[i] = upload.linear(prefix + stems[i], n[i], k[i]);
+  BlockData(const Safetensors& file, const std::string& prefix, std::span<const lora::Linear> projections) : upload(file) {
+    if (projections.size()!=linears.size()) throw std::runtime_error("trajectory: invalid block descriptor count");
+    for (std::size_t i=0;i<projections.size();++i) {
+      const auto& desc=projections[i];
+      const auto key=desc.key.substr(std::string_view("diffusion_model.").size());
+      const auto format=tela::checkpoint::linear_format(file,key,desc.rows,desc.cols);
+      if (i==0) storage=format;
+      if (format!=storage) throw std::runtime_error("mixed block projection formats unavailable");
+      linears[i]=upload.linear(key,desc.rows,desc.cols);
     }
     norms[0] = upload.add<bf16>(prefix + "norm1.weight", {hidden});
     norms[1] = upload.add<bf16>(prefix + "norm2.weight", {hidden});
@@ -176,38 +183,60 @@ void save_tensor(const std::filesystem::path& path, const std::string& name, con
 
 }
 
-void check_request(const Request& request) {
-  layout::validate(request.layout);
-  if (!request.control_latent.empty() || !request.cond_video.empty() || !request.cond_audio.empty() || !request.mask_video.empty() ||
-    !request.mask_audio.empty() || !std::isfinite(request.cfg_scale) || request.cfg_scale>1.f || request.sampler!=model::Sampler::lcm ||
-    request.shift_video!=model::shift_video || request.shift_audio!=model::shift_audio ||
-    request.audio_scale!=model::shift_video/model::shift_audio || !request.text_uncond.empty() ||
-    request.layout_uncond.rows || !request.extra_layouts.empty() || request.layout_no_kf.rows ||
-    request.layout_uncond_no_kf.rows || !request.dwd_adapter.empty() || request.diff_diffusion ||
-    request.keyframe_until!=0.f || request.stop_after_step!=0 || request.cond_video_no_kf_rows!=0 ||
-    request.min_timesteps!=0 || request.min_ranges!=0 || request.force_row_mod || request.force_video_head_t ||
-    std::any_of(request.layout.tags.begin(),request.layout.tags.end(),[](auto tag) { return tag!=1; }))
+void check_request(const Request& r) {
+  layout::validate(r.layout);
+  if (!r.control_latent.empty() || !r.cond_audio.empty() || !r.mask_video.empty() || !r.mask_audio.empty() ||
+      !std::isfinite(r.cfg_scale) || r.cfg_scale > 1.f || r.cfg_scale < 0.f || r.sampler != Sampler::lcm ||
+      r.shift_video != model::shift_video || r.shift_audio != model::shift_audio ||
+      r.audio_scale != model::shift_video / model::shift_audio || !r.text_uncond.empty() ||
+      r.layout_uncond.rows || !r.extra_layouts.empty() || r.layout_no_kf.rows || r.layout_uncond_no_kf.rows ||
+      !r.dwd_adapter.empty() || r.diff_diffusion || r.keyframe_until != 0.f || r.stop_after_step != 0 ||
+      r.cond_video_no_kf_rows != 0 || r.min_timesteps != 0 || r.min_ranges != 0 || r.force_row_mod || r.force_video_head_t)
     throw std::runtime_error("Volta native: unsupported packed request features");
-  const auto& lay=request.layout;
-  const auto bad=[] { throw std::runtime_error("Volta native: packed request requires contiguous text/audio/video with identity row order and bounded geometry"); };
-  if (request.video_t<=0 || request.video_t>8192 || request.video_h<=0 || request.video_h>8192 ||
-      request.video_w<=0 || request.video_w>8192 || request.video_h%2 || request.video_w%2 ||
-      request.audio_t<=0 || request.audio_t>1000000 || request.text.empty() ||
-      request.text.features()!=model::text_dim || request.sigmas.size()<2 || request.sigmas.size()>1001)
-    bad();
-  const auto nt=request.text.size()/model::text_dim;
-  const auto na=std::int64_t(request.audio_t)*model::audio_streams;
-  const auto nv=std::int64_t(request.video_t)*(request.video_h/2)*(request.video_w/2);
-  const auto rows=nt+na+nv;
-  if (rows>1000000 || lay.rows!=int(rows) || lay.segments.size()!=3 ||
-      lay.engine_row.size()!=rows || lay.positions.size()!=rows*3) bad();
-  const std::array<layout::Kind,3> kinds{layout::Kind::text,layout::Kind::audio,layout::Kind::video};
-  const std::array<int,4> ends{0,int(nt),int(nt+na),int(rows)};
-  for (int i=0;i<3;++i) {
-    const auto& seg=lay.segments[i];
-    if (seg.kind!=kinds[i] || seg.begin!=ends[i] || seg.end!=ends[i+1] || seg.is_sparse) bad();
+  if (r.video_t <= 0 || r.video_t > 8192 || r.video_h <= 0 || r.video_h > 8192 || r.video_w <= 0 ||
+      r.video_w > 8192 || r.video_h % patch || r.video_w % patch || r.audio_t <= 0 || r.audio_t > 1000000 ||
+      r.text.empty() || r.text.dtype() != Dtype::f32 || r.text.features() != text_dim || r.text.rows() > 32768 ||
+      r.sigmas.size() < 2 || r.sigmas.size() > 1001 || r.layout.rows > 1000000 ||
+      !std::isfinite(r.visual_aug) || r.visual_aug < 0.f || r.visual_aug > 1.f ||
+      !std::isfinite(r.audio_aug) || r.audio_aug < 0.f || r.audio_aug > 1.f)
+    throw std::runtime_error("Volta native: invalid request geometry, precision or augmentation");
+  int references = 0, reference_rows = 0;
+  for (const auto& segment : r.layout.segments) {
+    if (segment.is_sparse) throw std::runtime_error("Volta native: sparse reference is unsupported");
+    switch (segment.kind) {
+      case layout::Kind::text:
+        if (segment.end - segment.begin != r.text.rows()) throw std::runtime_error("Volta native: text shape mismatch");
+        break;
+      case layout::Kind::ref_img:
+        if (++references > 1 || segment.t != 1) throw std::runtime_error("Volta native: requires at most one reference image");
+        reference_rows += segment.end - segment.begin;
+        break;
+      case layout::Kind::audio:
+      case layout::Kind::video: break;
+      default: throw std::runtime_error("Volta native: unsupported conditioning segment");
+    }
   }
-  for (int i=0;i<lay.rows;++i) if (lay.engine_row[i]!=i) bad();
+  const auto video = layout::output_segment(r.layout, layout::Kind::video);
+  const auto audio = layout::output_segment(r.layout, layout::Kind::audio);
+  const std::size_t nv = std::size_t(r.video_t) * r.video_h * r.video_w * latent_channels;
+  const std::size_t na = std::size_t(r.audio_t) * audio_streams * audio_in;
+  if (video.t != r.video_t || video.h * patch != r.video_h || video.w * patch != r.video_w ||
+      std::size_t(audio.end - audio.begin) * audio_in != na || r.video.size() != nv || r.audio.size() != na ||
+      r.cond_video.size() != std::size_t(reference_rows) * video_in)
+    throw std::runtime_error("Volta native: latent or conditioning shape mismatch");
+  const auto count = r.sigmas.size() - 2;
+  if (r.step_noise_video.size() != count || r.step_noise_audio.size() != count)
+    throw std::runtime_error("Volta native: step noise count mismatch");
+  for (std::size_t step = 0; step < count; ++step)
+    if (r.step_noise_video[step].size() != nv || r.step_noise_audio[step].size() != na)
+      throw std::runtime_error("Volta native: step noise modality shape mismatch");
+  const auto finite = [](const auto& values) {
+    if (std::any_of(values.begin(), values.end(), [](float value) { return !std::isfinite(value); }))
+      throw std::runtime_error("Volta native: nonfinite latent, conditioning or noise");
+  };
+  finite(r.cond_video); finite(r.video); finite(r.audio);
+  for (const auto& values : r.step_noise_video) finite(values);
+  for (const auto& values : r.step_noise_audio) finite(values);
 }
 
 static TrajectoryResult run_trajectory(const std::filesystem::path& checkpoint_path, const TrajectoryInput& input,
@@ -245,7 +274,7 @@ static TrajectoryResult run_trajectory(const std::filesystem::path& checkpoint_p
   if (vshape[2] * (vshape[3] / patch) * (vshape[4] / patch) + ashape[3] * 2 + tshape[0] > 1000000)
     throw std::runtime_error("trajectory: sequence exceeds bounded plan");
   const int vt = int(vshape[2]), vh = int(vshape[3]), vw = int(vshape[4]), at = int(ashape[3]), text = int(tshape[0]);
-  const int vr = vt * (vh / patch) * (vw / patch), ar = audio_streams * at, rows = text + ar + vr;
+  const int vr = vt * (vh / patch) * (vw / patch), ar = audio_streams * at, rows = canonical ? canonical->layout.rows : text + ar + vr;
   const auto nv = std::size_t(vt) * vh * vw * latent_channels, na = std::size_t(at) * audio_streams * audio_in, floats = nv + na;
   const auto sigmas = input.sigmas;
   if (sigmas.size() < 2 || sigmas.size() > 1001 || sigmas.front() != 1.f || sigmas.back() != 0.f)
@@ -256,7 +285,7 @@ static TrajectoryResult run_trajectory(const std::filesystem::path& checkpoint_p
   if (steps <= 0 || steps > count) throw std::runtime_error("trajectory: invalid step limit");
   if (input.text.size() != std::size_t(text)*text_dim || input.video.size()!=nv || input.audio.size()!=na ||
       input.positions.size()!=std::size_t(rows)*3 || (!canonical && input.row_mod.size()!=std::size_t(count)*rows) ||
-      (!canonical && input.times.size()!=std::size_t(count)*2) || input.step_noise.size()!=std::size_t(count-1)*floats)
+      (!canonical && input.times.size()!=std::size_t(count)*2) || (!canonical && input.step_noise.size()!=std::size_t(count-1)*floats))
     throw std::runtime_error("trajectory: incomplete typed input spans");
   const auto* position_values = input.positions.data();
   for (const auto value : input.positions)
@@ -267,7 +296,13 @@ static TrajectoryResult run_trajectory(const std::filesystem::path& checkpoint_p
   Request legacy;
   if (!canonical) {
     legacy.video_t=vt; legacy.video_h=vh; legacy.video_w=vw; legacy.audio_t=at;
-    legacy.shift_video=shift_video; legacy.shift_audio=shift_audio;
+    legacy.shift_video=shift_video; legacy.shift_audio=shift_audio; legacy.audio_scale=shift_video/shift_audio;
+    legacy.sigmas.assign(sigmas.begin(),sigmas.end());
+    for (int step=0;step<count-1;++step) {
+      const auto first=input.step_noise.begin()+std::size_t(step)*floats;
+      legacy.step_noise_video.emplace_back(first,first+nv);
+      legacy.step_noise_audio.emplace_back(first+nv,first+floats);
+    }
     const std::vector<layout::Segment> segments{{0,text,layout::Kind::text}, {text,text+ar,layout::Kind::audio},
         {text+ar,rows,layout::Kind::video,vt,vh/patch,vw/patch}};
     legacy.layout=layout::regroup(segments,input.positions,std::vector<std::uint8_t>(text,1));
@@ -305,13 +340,16 @@ static TrajectoryResult run_trajectory(const std::filesystem::path& checkpoint_p
     if (name.find("lora_") != std::string::npos || name.find("basis_proj") != std::string::npos)
       throw std::runtime_error("trajectory: extra blocks/LoRA/basis head unavailable");
   }
+  const auto h3_linears=linears_for();
   std::vector<BlockData> blocks;
-  for (int i = 0; i < block_count; ++i) blocks.emplace_back(file, "blocks." + std::to_string(i) + ".");
+  for (int i = 0; i < block_count; ++i)
+    blocks.emplace_back(file, "blocks." + std::to_string(i) + ".",h3_linears.block_gemms().subspan(std::size_t(i)*4,4));
   std::vector<BlockData> refiners;
-  for (int i = 0; i < refiner_block_count; ++i) refiners.emplace_back(file, "token_refiner.blocks." + std::to_string(i) + ".");
+  for (int i = 0; i < refiner_block_count; ++i)
+    refiners.emplace_back(file, "token_refiner.blocks." + std::to_string(i) + ".",h3_linears.refiner_gemms().subspan(std::size_t(i)*4,4));
   Upload fixed(file);
   const auto condition_format = tela::checkpoint::linear_format(file, "condition_proj", hidden, text_dim);
-  auto condition = fixed.linear("condition_proj", hidden, text_dim);
+  auto condition = fixed.linear("condition_proj", h3_linears.condition().rows, h3_linears.condition().cols);
   fixed.add<bf16>("token_refiner.final_norm.weight", {hidden});
   fixed.add<bf16>("video_patch_proj.weight", {hidden, video_in});
   fixed.add<float>("video_patch_proj.bias", {hidden});
@@ -349,6 +387,7 @@ static TrajectoryResult run_trajectory(const std::filesystem::path& checkpoint_p
   Arena weights, arena, ring_arena;
   float *h = nullptr, *refined = nullptr, *modulation = nullptr, *curve = nullptr, *head_mod = nullptr;
   float *x = nullptr, *prediction = nullptr, *noise = nullptr, *vrows = nullptr, *arows = nullptr, *head_rows = nullptr;
+  float* cond_video = nullptr;
   bf16* rope = nullptr;
   std::int32_t* row_mod = nullptr;
   double* positions = nullptr;
@@ -363,6 +402,7 @@ static TrajectoryResult run_trajectory(const std::filesystem::path& checkpoint_p
   slots.add(samples, options.trace ? std::size_t(steps * 3 * 17 * hidden) : 0, 0, 8);
   slots.add(scales, options.trace ? std::size_t(steps * block_count * 9 * heads) : 0, 0, 8);
   slots.add(h, std::size_t(rows) * hidden, 0, 8);
+  slots.add(cond_video, canonical->cond_video.size(), 0, 8);
   slots.add(refined, std::size_t(text) * hidden, 0, 8);
   slots.add(modulation, std::size_t(max_timesteps) * modalities * 6 * hidden, 0, 8);
   slots.add(curve, std::size_t(max_timesteps) * curve_dim, 0, 8);
@@ -377,7 +417,12 @@ static TrajectoryResult run_trajectory(const std::filesystem::path& checkpoint_p
   const auto scratch_bytes = 256 + dense::scratch_bytes(shape, options.policy);
   TrajectoryResult result;
   result.total_steps = count;
+  result.reference_rows = int(canonical->cond_video.size()/video_in); result.max_timesteps = max_timesteps;
   result.rows = rows; result.text_rows = text; result.video_rows = vr; result.audio_rows = ar;
+  result.weight_transfer_bytes=fixed.payload_bytes();
+  for (const auto& refiner:refiners) result.weight_transfer_bytes+=refiner.upload.payload_bytes();
+  for (int i=0;i<block_count;++i)
+    result.weight_transfer_bytes+=blocks[i].upload.payload_bytes()*std::size_t(i<options.resident ? 1 : steps);
   result.weight_bytes = weight_bytes; result.ring_bytes = ring_bytes; result.scratch_bytes = scratch_bytes;
   CUDA_CHECK(cudaMemGetInfo(&result.free_before, &result.total_bytes));
   const auto required = weight_bytes + slots.peak() + scratch_bytes + ring_bytes;
@@ -396,6 +441,25 @@ static TrajectoryResult run_trajectory(const std::filesystem::path& checkpoint_p
   if (ring_bytes) ring_arena.resize(ring_bytes);
   auto workspace = std::make_shared<Workspace>(shape, options.policy, device_id, stream, scratch_bytes);
   gpu::StreamSyncGuard drain(stream);
+  Weights w;
+  w.condition = condition.bind(weights.at(0));
+  w.refiner_norm = fixed.at<bf16>(weights.at(0), "token_refiner.final_norm.weight");
+  w.io.video_patch = fixed.at<bf16>(weights.at(0), "video_patch_proj.weight");
+  w.io.video_patch_bias = fixed.at<float>(weights.at(0), "video_patch_proj.bias");
+  w.io.audio_patch = fixed.at<bf16>(weights.at(0), "audio_patch_proj.weight");
+  w.io.audio_patch_bias = fixed.at<float>(weights.at(0), "audio_patch_proj.bias");
+  w.io.head_adaln = fixed.at<bf16>(weights.at(0), "final_layer.adaln_proj.linear.weight");
+  w.io.head_adaln_bias = fixed.at<float>(weights.at(0), "final_layer.adaln_proj.linear.bias");
+  w.curve_table = fixed.at<float>(weights.at(0), "adaln_t_table");
+  w.inv_freq = fixed.at<float>(weights.at(0), "rope.inv_freq");
+  w.head_norm = fixed.at<bf16>(weights.at(0), "final_layer.norm.weight");
+  w.head.video_w = fixed.at<bf16>(weights.at(0), "final_layer.video_out.weight");
+  w.head.video_b = fixed.at<float>(weights.at(0), "final_layer.video_out.bias");
+  w.head.audio_w = fixed.at<bf16>(weights.at(0), "final_layer.audio_out.weight");
+  w.head.audio_b = fixed.at<float>(weights.at(0), "final_layer.audio_out.bias");
+  if (!canonical->cond_video.empty())
+    CUDA_CHECK(cudaMemcpyAsync(cond_video, canonical->cond_video.data(), canonical->cond_video.size()*sizeof(float),
+                               cudaMemcpyHostToDevice, stream));
   Events upload_events(2), refiner_events(2);
   upload_events.record(0, stream);
   fixed.upload(weights.at(0), stream);
@@ -407,7 +471,7 @@ static TrajectoryResult run_trajectory(const std::filesystem::path& checkpoint_p
   CUDA_CHECK(cudaMemcpyAsync(x, initial_v.data(), nv * sizeof(float), cudaMemcpyHostToDevice, stream));
   CUDA_CHECK(cudaMemcpyAsync(x + nv, initial_a.data(), na * sizeof(float), cudaMemcpyHostToDevice, stream));
   CUDA_CHECK(cudaMemcpyAsync(positions, position_values, std::size_t(rows) * 3 * sizeof(double), cudaMemcpyHostToDevice, stream));
-  embed::build_rope(positions, rows, fixed.at<float>(weights.at(0), "rope.inv_freq"), rope, stream);
+  embed::build_rope(positions, rows, w.inv_freq, rope, stream);
   CUDA_CHECK(cudaMemcpyAsync(ref_table, identity.data(), identity.size() * sizeof(float), cudaMemcpyHostToDevice, stream));
   gpu::sync_setup(stream);
   result.load_ms = milliseconds(load_begin);
@@ -420,7 +484,7 @@ static TrajectoryResult run_trajectory(const std::filesystem::path& checkpoint_p
     CUDA_CHECK(cudaMemcpyAsync(refined, text_input.data(), text_input.size() * sizeof(float), cudaMemcpyHostToDevice, stream));
     const auto status = workspace->status();
     nn::f32::Execution exec{{1, 1, device_id, stream}, options.policy, status, status + 3, status + 4, status + 5};
-    nn::f32::Linear{condition.bind(weights.at(0)), condition_format, options.chunk_rows}.forward(c,
+    nn::f32::Linear{w.condition, condition_format, options.chunk_rows}.forward(c,
         nn::Tensor<const float>{refined, text, text_dim}, {h, text, hidden}, exec);
     for (int i = 0; i < refiner_block_count; ++i) {
       Input in{h, ref_table, {nullptr, nullptr, 0, 1, 6 * hidden}, nullptr, 1, 1, 1};
@@ -428,10 +492,13 @@ static TrajectoryResult run_trajectory(const std::filesystem::path& checkpoint_p
           gpu::pick_block(gpu::read(device_id), gpu::compiled_backends(), {.storage = refiners[i].storage}), options.policy, in, device_id, stream, workspace));
       refiner_bound.back()->run(1, 1, 1);
     }
-    linear::compat::a16::rms_norm(h, fixed.at<bf16>(weights.at(0), "token_refiner.final_norm.weight"), refined, text, hidden, eps, stream);
+    linear::compat::a16::rms_norm(h, w.refiner_norm, refined, text, hidden, eps, stream);
   }
   refiner_events.record(1, stream);
-  if (!workspace->finish().ok()) throw std::runtime_error("trajectory: fatal refiner status");
+  result.refiner_status=workspace->finish();
+  if (!result.refiner_status.ok())
+    throw std::runtime_error("trajectory: fatal refiner status linear="+std::to_string(result.refiner_status.linear)+
+        " attention="+std::to_string(result.refiner_status.attention)+" epilogue="+std::to_string(result.refiner_status.epilogue));
   result.refiner_event_ms = refiner_events.between(0, 1);
   result.refiner_ms = milliseconds(ref_begin);
   if (!output.empty()) std::filesystem::create_directories(output);
@@ -487,10 +554,14 @@ static TrajectoryResult run_trajectory(const std::filesystem::path& checkpoint_p
     adaln_bias[i] = fixed.at<float>(weights.at(0), key + "bias");
   }
   Events events(5), head_events(3), block_events(block_count + 1), copy_begin(steps * tail_blocks), copy_end(steps * tail_blocks);
+  Events layer_events(options.trace ? 5*block_count : 0);
   std::unique_ptr<Ring> ring;
   if (tail_blocks) ring = std::make_unique<Ring>(pieces, options.slots, ring_arena.at(0), stream, uploader.get(),
       Ring::Trace{copy_begin.handles, copy_end.handles});
   result.plan_ms = milliseconds(plan_begin);
+  result.steps.reserve(steps);
+  const InputBuffers input_buffers{h, refined, cond_video, static_cast<const float*>(nullptr), vrows, arows, nv};
+  const Latents latents{.step_noise=noise, .video_floats=nv, .floats=floats};
   const auto begin = Clock::now();
   gpu::PaceWindow pace_window;
   for (int step = 0; step < steps; ++step) {
@@ -502,14 +573,8 @@ static TrajectoryResult run_trajectory(const std::filesystem::path& checkpoint_p
     CUDA_CHECK(cudaMemcpyAsync(row_mod, mod.row_mod.data(),
                                std::size_t(rows) * sizeof(std::int32_t), cudaMemcpyHostToDevice, stream));
     CUDA_CHECK(cudaMemcpyAsync(time_values, mod.timesteps.data(), mod.timesteps.size() * sizeof(float), cudaMemcpyHostToDevice, stream));
-    embed::sample_curve(fixed.at<float>(weights.at(0), "adaln_t_table"), time_values, timestep_count, curve, stream);
-    embed::patchify(x, vt, vh, vw, vrows, stream, false);
-    embed::pack_audio(x + nv, at, sigma_a / sigma, arows, stream, false);
-    embed::project(vrows, vr, video_in, fixed.at<bf16>(weights.at(0), "video_patch_proj.weight"),
-                   fixed.at<float>(weights.at(0), "video_patch_proj.bias"), h + std::size_t(video_begin) * hidden, stream);
-    embed::project(arows, ar, audio_in, fixed.at<bf16>(weights.at(0), "audio_patch_proj.weight"),
-                   fixed.at<float>(weights.at(0), "audio_patch_proj.bias"), h + std::size_t(audio_begin) * hidden, stream);
-    CUDA_CHECK(cudaMemcpyAsync(h, refined, std::size_t(text) * hidden * sizeof(float), cudaMemcpyDeviceToDevice, stream));
+    embed::sample_curve(w.curve_table, time_values, timestep_count, curve, stream);
+    embed_layout_inputs(w.io, input_buffers, *canonical, sigma, x, stream);
     if (options.trace && step == 0)
       for (int modality = 0; modality < 2; ++modality) for (int r = 0; r < 17; ++r) {
         const int first = modality == 0 ? video_begin : audio_begin, count_rows = modality == 0 ? vr : ar;
@@ -524,7 +589,12 @@ static TrajectoryResult run_trajectory(const std::filesystem::path& checkpoint_p
       block_events.record(i, stream);
       norm::project_adaln(curve, timestep_count, adaln_weight[i], adaln_bias[i], modalities * 6 * hidden, modulation, stream);
       Trace trace;
-      if (options.trace) trace.scales = {scales + std::size_t(step * block_count + i) * 9 * heads, std::size_t(9 * heads)};
+      if (options.trace) {
+        trace.scales = {scales + std::size_t(step * block_count + i) * 9 * heads, std::size_t(9 * heads)};
+        trace.normalized=layer_events.handles[5*i]; trace.qkv=layer_events.handles[5*i+1];
+        trace.attention=layer_events.handles[5*i+2]; trace.out=layer_events.handles[5*i+3];
+        trace.mlp=layer_events.handles[5*i+4];
+      }
       if (i < options.resident) bound[i]->run(i + 1, 1, 1, options.graph && step > 0, trace);
       else {
         const int piece = step * tail_blocks + i - options.resident;
@@ -548,27 +618,22 @@ static TrajectoryResult run_trajectory(const std::filesystem::path& checkpoint_p
 
     if (!workspace->finish().ok()) throw std::runtime_error("trajectory: fatal block status at step " + std::to_string(step));
     head_events.record(0, stream);
-    norm::project_adaln(curve, timestep_count, fixed.at<bf16>(weights.at(0), "final_layer.adaln_proj.linear.weight"),
-                        fixed.at<float>(weights.at(0), "final_layer.adaln_proj.linear.bias"), 2 * hidden, head_mod, stream);
+    norm::project_adaln(curve, timestep_count, w.io.head_adaln, w.io.head_adaln_bias, 2 * hidden, head_mod, stream);
     if (options.trace)
       for (int modality = 0; modality < 2; ++modality) for (int r = 0; r < 17; ++r) {
         const int first = modality == 0 ? video_begin : audio_begin, count_rows = modality == 0 ? vr : ar;
         CUDA_CHECK(cudaMemcpyAsync(head_samples + std::size_t((step * 2 + modality) * 17 + r) * hidden,
           h + std::size_t(first + r * (count_rows - 1) / 16) * hidden, std::size_t(hidden) * sizeof(float), cudaMemcpyDeviceToDevice, stream));
       }
-    const auto* vmod = head_mod + std::size_t(mod.video_t) * 2 * hidden;
-    const auto* amod = head_mod + std::size_t(mod.audio_t) * 2 * hidden;
-    embed::run_head(h + std::size_t(video_begin) * hidden, vr, fixed.at<bf16>(weights.at(0), "final_layer.norm.weight"), eps,
-        vmod, vmod + hidden, fixed.at<bf16>(weights.at(0), "final_layer.video_out.weight"),
-        fixed.at<float>(weights.at(0), "final_layer.video_out.bias"), video_in, head_rows, stream);
+    project_output(*canonical, sigma, layout::Kind::video, h, w.head_norm, head_mod, mod.video_t,
+                    {w.head.video_w,w.head.video_b}, head_rows, stream);
     if (options.trace) for (int r = 0; r < 17; ++r)
       CUDA_CHECK(cudaMemcpyAsync(head_values + std::size_t(step * 2 * 17 + r) * video_in,
         head_rows + std::size_t(r * (vr - 1) / 16) * video_in, std::size_t(video_in) * sizeof(float), cudaMemcpyDeviceToDevice, stream));
     embed::denoise(head_rows, vt, vh, vw, x, sigma, prediction, stream, nullptr, false);
     head_events.record(1, stream);
-    embed::run_head(h + std::size_t(audio_begin) * hidden, ar, fixed.at<bf16>(weights.at(0), "final_layer.norm.weight"), eps,
-        amod, amod + hidden, fixed.at<bf16>(weights.at(0), "final_layer.audio_out.weight"),
-        fixed.at<float>(weights.at(0), "final_layer.audio_out.bias"), audio_in, head_rows, stream);
+    project_output(*canonical, sigma, layout::Kind::audio, h, w.head_norm, head_mod, mod.audio_t,
+                    {w.head.audio_w,w.head.audio_b}, head_rows, stream);
     if (options.trace) for (int r = 0; r < 17; ++r) {
       auto* destination = head_values + std::size_t((step * 2 + 1) * 17 + r) * video_in;
       CUDA_CHECK(cudaMemsetAsync(destination, 0, std::size_t(video_in) * sizeof(float), stream));
@@ -581,10 +646,7 @@ static TrajectoryResult run_trajectory(const std::filesystem::path& checkpoint_p
     if (!workspace->finish().ok()) throw std::runtime_error("trajectory: fatal head status at step " + std::to_string(step));
     events.record(3, stream);
     if (options.on_step_x0) options.on_step_x0(step,prediction,milliseconds(step_begin));
-    if (step < count - 1)
-      CUDA_CHECK(cudaMemcpyAsync(noise, input.step_noise.data() + std::size_t(step) * floats,
-                                 floats * sizeof(float), cudaMemcpyHostToDevice, stream));
-    steps::linear(x, prediction, nullptr, nullptr, noise, floats, step_coeffs(Sampler::lcm, sigmas, step), stream);
+    step_sampler(*canonical, latents, step, prediction, nullptr, nullptr, x, stream);
     norm::f32::check_finite(x, floats, workspace->status() + 2, stream);
     events.record(4, stream); events.values.back().sync();
     if (!workspace->finish().ok()) throw std::runtime_error("trajectory: fatal scheduler status at step " + std::to_string(step));
@@ -596,7 +658,15 @@ static TrajectoryResult run_trajectory(const std::filesystem::path& checkpoint_p
       CUDA_CHECK(cudaEventElapsedTime(&transfer, copy_begin.values[step * tail_blocks + i], copy_end.values[step * tail_blocks + i]));
       result.steps.back().h2d_ms += transfer;
     }
-    for (int i = 0; i < block_count; ++i) result.steps.back().block_ms[i] = block_events.between(i, i + 1);
+    for (int i = 0; i < block_count; ++i) {
+      auto& timing=result.steps.back();
+      timing.block_ms[i] = block_events.between(i, i + 1);
+      if (options.trace) {
+        timing.attention_ms+=layer_events.between(5*i+1,5*i+2);
+        timing.linear_ms+=layer_events.between(5*i,5*i+1)+layer_events.between(5*i+2,5*i+3);
+        timing.mlp_ms+=layer_events.between(5*i+3,5*i+4);
+      }
+    }
     result.pinned_bytes = std::max(result.pinned_bytes, Pinned::total_pinned_bytes());
     ++result.forwards;
     CUDA_CHECK(cudaMemGetInfo(&free, &total)); result.free_peak = std::min(result.free_peak, free);
@@ -615,6 +685,9 @@ static TrajectoryResult run_trajectory(const std::filesystem::path& checkpoint_p
   const std::pair<std::string, TensorView> tensor{"latent", {Dtype::f32, ashape, reinterpret_cast<const std::byte*>(audio.data()), na * sizeof(float)}};
   if (!output.empty()) write_safetensors(output / "audio.safetensors", {&tensor, 1});
   if (options.trace) {
+    if (!canonical->cond_video.empty())
+      save_tensor(output / "reference.safetensors", "rows", cond_video,
+                  {std::int64_t(canonical->cond_video.size()/video_in),video_in}, stream);
     save_tensor(output / "head-inputs.safetensors", "hidden", head_samples, {steps, 2, 17, hidden}, stream);
     save_tensor(output / "head-values.safetensors", "values", head_values, {steps, 2, 17, video_in}, stream);
     save_tensor(output / "embed-values.safetensors", "hidden", embed_samples, {2, 17, hidden}, stream);
@@ -639,15 +712,10 @@ TrajectoryResult denoise(const std::filesystem::path& checkpoint, const Trajecto
 TrajectoryResult denoise(const std::filesystem::path& checkpoint, const Request& request,
                          int device, cudaStream_t stream, TrajectoryOptions options, const std::filesystem::path& output) {
   check_request(request);
-  std::vector<float> noise;
-  for (std::size_t step=0;step+2<request.sigmas.size();++step) {
-    const auto& video=request.step_noise_video.at(step);
-    const auto& audio=request.step_noise_audio.at(step);
-    noise.insert(noise.end(),video.begin(),video.end());
-    noise.insert(noise.end(),audio.begin(),audio.end());
-  }
+  if (options.graph && !request.cond_video.empty())
+    throw std::runtime_error("Volta native: reference CUDA Graph is not qualified");
   const TrajectoryInput input{request.video_t,request.video_h,request.video_w,request.audio_t,
-      request.video,request.audio,request.text.fp32(),request.sigmas,{},noise,request.layout.positions,{}};
+      request.video,request.audio,request.text.fp32(),request.sigmas,{},{},request.layout.positions,{}};
   return run_trajectory(checkpoint,input,device,stream,std::move(options),output,&request);
 }
 

@@ -1,0 +1,86 @@
+#include "check.h"
+#include "core/sha256.h"
+#include "models/h3/request.h"
+#include "models/h3/trajectory.h"
+
+#include <iostream>
+
+using namespace tela;
+
+int main(int argc, char** argv) {
+  if (argc!=5) return 2;
+  return check::run("volta_ref2va_request",[&] {
+    auto request=engine::request::read(argv[2]);
+    if (request.text.dtype()==Dtype::bf16) {
+      std::vector<float> values;
+      for (auto value:request.text.bf16()) values.push_back(float(value));
+      request.text=TextStates(std::move(values),request.text.rows(),model::text_dim);
+    }
+    const auto original=request.cond_video;
+    check::require(!original.empty(),"real-model test requires reference conditioning");
+    gpu::DeviceGuard device(0);
+    gpu::Stream stream=gpu::Stream::create(true,true);
+    model::dense::TrajectoryOptions options;
+    const std::string mode=argv[4];
+    check::require(mode=="one" || mode=="eight" || mode=="lifecycle" || mode=="zero-reference" || mode=="strict" || mode=="diagnostic",
+                   "explicit fixed-request validation mode");
+    options.steps=mode=="eight" || mode=="strict" || mode=="diagnostic" ? 0 : 1;
+    if (mode=="strict") options.policy=kernels::numeric::Policy::strict;
+    if (mode=="diagnostic") options.policy=kernels::numeric::Policy::diagnostic;
+    options.trace=mode=="eight" || mode=="one";
+    if (mode=="zero-reference") std::fill(request.cond_video.begin(),request.cond_video.end(),0.f);
+    const auto run=[&](const std::filesystem::path& out) {
+      auto result=model::dense::denoise(argv[1],request,0,stream,options,out);
+      check::require(result.rows==request.layout.rows && result.reference_rows==int(original.size()/model::video_in) &&
+                     result.video.size()==request.video.size() && result.audio.size()==request.audio.size(),
+                     "reference rows and generated latent shapes follow the shared Request");
+      if (options.trace)
+        check::require(read_as<float>(Safetensors(out/"reference.safetensors"),"rows")==request.cond_video,
+                       "device reference conditioning is bit-exact after the executed trajectory");
+      for (const auto* values:{&result.video,&result.audio})
+        check::require(std::all_of(values->begin(),values->end(),[](float v) { return std::isfinite(v); }),"finite real-model output");
+      std::cout<<"rows="<<result.rows<<" text="<<result.text_rows<<" reference="<<result.reference_rows
+          <<" video="<<result.video_rows<<" audio="<<result.audio_rows<<" max_times="<<result.max_timesteps
+          <<" scratch_bytes="<<result.scratch_bytes<<" arena_bytes="<<result.arena_bytes
+          <<" weight_bytes="<<result.weight_bytes<<" weight_transfer_bytes="<<result.weight_transfer_bytes<<" refiner_ms="<<result.refiner_event_ms
+          <<" refiner_linear="<<result.refiner_status.linear<<" refiner_attention="<<result.refiner_status.attention
+          <<" refiner_epilogue="<<result.refiner_status.epilogue<<" refiner_warnings="<<result.refiner_status.warnings<<'\n';
+      for (std::size_t i=0;i<result.steps.size();++i) {
+        const auto& step=result.steps[i];
+        check::require(step.status.ok(),"real-model fatal numeric status is zero");
+        std::cout<<"step="<<i<<" embed_ms="<<step.embed_ms<<" blocks_ms="<<step.blocks_ms
+            <<" attention_ms="<<step.attention_ms<<" qkv_out_ms="<<step.linear_ms<<" mlp_ms="<<step.mlp_ms
+            <<" head_ms="<<step.head_ms<<" sampler_ms="<<step.sampler_ms<<" wall_ms="<<step.wall_ms
+            <<" h2d_ms="<<step.h2d_ms
+            <<" linear_status="<<step.status.linear<<" attention_status="<<step.status.attention
+            <<" epilogue_status="<<step.status.epilogue<<" warnings="<<step.status.warnings<<'\n';
+      }
+      return result;
+    };
+    const std::filesystem::path root=argv[3];
+    const auto baseline=run(root/"result");
+    if (mode!="zero-reference") check::require(request.cond_video==original,"source reference latent is immutable");
+    if (mode=="lifecycle") {
+      std::size_t before=0,after=0,total=0;
+      CUDA_CHECK(cudaMemGetInfo(&before,&total));
+      const auto pins=Pinned::total_pinned_bytes();
+      options.on_block=[](int step,int block) { if (step==0 && block==2) throw std::runtime_error("reference cancellation"); };
+      check::require(check::error_of([&] { run(root/"cancel"); }).find("reference cancellation")!=std::string::npos,
+                     "reference cancel propagates after queued work");
+      options.on_block={};
+      options.graph=true;
+      check::require(check::error_of([&] { run(root/"graph"); }).find("reference CUDA Graph")!=std::string::npos,
+                     "unqualified reference graph is rejected");
+      options.graph=false;
+      const auto retry=run(root/"retry");
+      CUDA_CHECK(cudaMemGetInfo(&after,&total));
+      check::require(before==after && pins==Pinned::total_pinned_bytes(),"reference failure and retry release VRAM and pins");
+      check::require(baseline.video==retry.video && baseline.audio==retry.audio && request.cond_video==original,
+                     "reference retry is bit-exact and preserves original conditioning");
+      std::cout<<"memory_before="<<before<<" memory_after="<<after<<" pins_before="<<pins
+          <<" pins_after="<<Pinned::total_pinned_bytes()<<'\n';
+    }
+    const auto bytes=std::as_bytes(std::span(request.cond_video));
+    std::cout<<"reference_sha256="<<Sha256::hex_of(bytes.data(),bytes.size())<<'\n';
+  });
+}

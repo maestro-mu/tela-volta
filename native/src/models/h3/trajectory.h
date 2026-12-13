@@ -26,12 +26,16 @@ struct StepTime {
   double h2d_ms = 0, lease_wall_ms = 0, video_head_ms = 0, audio_head_ms = 0;
   Status status;
   std::array<double, block_count> block_ms{};
+  double attention_ms = 0, linear_ms = 0, mlp_ms = 0;
 };
 
 struct TrajectoryResult {
   std::vector<float> video, audio;
-  int rows = 0, text_rows = 0, video_rows = 0, audio_rows = 0, forwards = 0, total_steps = 0;
+  int rows = 0, text_rows = 0, video_rows = 0, audio_rows = 0, reference_rows = 0, max_timesteps = 0;
+  int forwards = 0, total_steps = 0;
+  Status refiner_status;
   std::size_t arena_bytes = 0, scratch_bytes = 0, weight_bytes = 0, ring_bytes = 0;
+  std::size_t weight_transfer_bytes = 0;
   std::size_t free_before = 0, free_peak = 0, total_bytes = 0, pinned_bytes = 0;
   double load_ms = 0, weight_upload_ms = 0, refiner_ms = 0, refiner_event_ms = 0, plan_ms = 0, wall_ms = 0, output_ms = 0;
   std::vector<StepTime> steps;

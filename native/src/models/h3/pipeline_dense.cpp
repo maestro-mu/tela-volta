@@ -130,6 +130,12 @@ class DensePipeline final : public engine::Pipeline {
     int progress_steps=int(options_.pack.knots.size())-1, packed_rows=0;
     if (captured) {
       request=engine::request::read(in.request);
+      if (request.text.dtype() == Dtype::bf16) {
+        std::vector<float> values;
+        values.reserve(request.text.size());
+        for (auto value : request.text.bf16()) values.push_back(text_encoder::detail::bf16_to_f32(value));
+        request.text = TextStates(std::move(values), request.text.rows(), model::text_dim);
+      }
       model::dense::check_request(request);
       geometry.width=request.video_w*16; geometry.height=request.video_h*16;
       geometry.video_t=request.video_t; geometry.audio_t=request.audio_t;
@@ -163,12 +169,6 @@ class DensePipeline final : public engine::Pipeline {
     text_encoder::Tokens tokens;
     if (!captured) tokens=model::prompt_format::format_clip(*tokenizer_,{.prompt=in.prompt},encoder_->config(),0,0);
     if (captured) {
-      if (request.text.dtype() == Dtype::bf16) {
-        std::vector<float> values;
-        values.reserve(request.text.size());
-        for (auto value : request.text.bf16()) values.push_back(text_encoder::detail::bf16_to_f32(value));
-        request.text = TextStates(std::move(values), request.text.rows(), model::text_dim);
-      }
       out.encode_ms=elapsed(start);
       start=Clock::now();
     } else {
