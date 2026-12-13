@@ -1,4 +1,21 @@
-# 8A　H3 の実装と統合対象
+# H3 の実装と統合対象
+
+## 8B 統合後の所有関係
+
+[検証結果と差分](phase-3b.3-8b-report.md)に対応する現行の経路を示す。通常入力と保存 Request の双方で CLI と C API が同じ family と H3Pipeline を使う。
+
+| 入口・資源 | 共有箇所 | SM70 で選ぶ処理と残作業 |
+| --- | --- | --- |
+| 登録、probe、export | [registry.cpp](../../../native/src/engine/registry.cpp)、[model_spec](../../../native/src/models/h3/pipeline.h) | `TELA_H3_ONLY` で H3 のみ。裸の2キーを probe して動画と音声を返す。非搭載機能は明示拒否 |
+| configure と render | [H3Pipeline](../../../native/src/models/h3/pipeline.cpp)、[RenderState](../../../native/src/models/h3/pipeline/internal.h) | 設定候補と確定、進捗、復号判定、結果、解放を共有。SM70 は DiT を render 内に限定。標準の設定計画・export は [modern.cpp](../../../native/src/models/h3/pipeline/modern.cpp) |
+| 検査、キャッシュ、packing | [conditioning.cpp](../../../native/src/models/h3/pipeline/conditioning.cpp)、[request.cpp](../../../native/src/models/h3/request.cpp)、既存 Cache と pack | [volta.cpp](../../../native/src/models/h3/pipeline/volta.cpp) で制限を検査。候補 Cache を成功時だけ公開。保存時は読み取り後に sampler と内容を再検査 |
+| Codecs と stage の寿命 | [stages.h](../../../native/src/models/h3/stages.h) の Codecs、Encoders、Decoded | [codecs_fp32.cpp](../../../native/src/models/h3/codecs_fp32.cpp) が FP32 Qwen、FP16 映像、FP32 音声を順次実行。標準は [codecs.cpp](../../../native/src/models/h3/codecs.cpp) で先読み・保持を制御 |
+| DiT と音声 | 同じ Request の後で型別に呼び出す | `dense::denoise` の補正済み音声は直接復号。8C に loader、配置、Block / Step、未補正 Result と復号側の一回補正が残る |
+| ビルド | [VoltaPipeline.cmake](../../../native/cmake/VoltaPipeline.cmake) と [標準構成](../../../native/CMakeLists.txt) で共通ソースを選択 | 8D に早期 return、重複 target と配布構成の統合が残る |
+
+`DensePipeline`、`DenseCodecs`、`pipeline_dense.cpp`、`registry_dense.cpp` は廃止した。以下は 8A の比較時点の記録。表の B は実施済み、C と D は未着手。
+
+## 8A 調査時の構造
 
 比較起点は [fork 6343e85](https://github.com/maestro-mu/tela-volta/tree/6343e85c71520737e4aae600e4b2f82e639328f4)。[初回調査](codebase-survey.md)の 9adff02 と [当時の設計](architecture-design.md)を実装済みの仕様として扱わない。以下の「標準」は起点にある本家由来の Modern 実装。移動済みの関数はこの版の名前で記し、現行本家との差を末尾に示す。パスは原則 `native/src/` 相対で、H3 内は `models/h3/` を省く。
 
@@ -6,7 +23,7 @@
 
 [Engine](../../../native/src/engine/engine.cpp) の前後と中央の Request は既に共有されている。両者の `family()` は同じシンボルを定義し、ビルドが片方を選ぶ。実行中に二つの Pipeline を載せ替えてはいない。
 
-| 時点 | [標準 H3Pipeline](../../../native/src/models/h3/pipeline.cpp) | [SM70 DensePipeline](../../../native/src/models/h3/pipeline_dense.cpp) |
+| 時点 | [標準 H3Pipeline](../../../native/src/models/h3/pipeline.cpp) | [SM70 DensePipeline](https://github.com/maestro-mu/tela-volta/blob/6343e85c71520737e4aae600e4b2f82e639328f4/native/src/models/h3/pipeline_dense.cpp) |
 | --- | --- | --- |
 | set の前半 | `probe_model → validate_control → validate_options`。接頭辞・q_weight・画像専用も判定。環境・既定値、head、adapter、control 等を検査 | 同じ入口から裸の QKV weight と audio patch weight の組のみを判定。`checked` が parser、schedule、VAE、全50ブロックの4投影、文章の実形式を検査 |
 | configure | `resolve_options → pick_profile → plan_configure`。再利用・再分岐・再読込みを分け、`ConfigureStage` から `commit_configure`。同一 GPU の総入替えは先に解放し、失敗時に ready を落とす | `checked` を再実行。新しい Options、DenseCodecs、Cache、GPU 名を局所構築し、成功ごとに世代を進める。DiT の重みは render 時に読む |

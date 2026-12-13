@@ -1,16 +1,16 @@
 # 8B〜8D　移行順と削除条件
 
-8A で [対象と所有者](refactor-inventory.md) と [採用設計](refactor-design.md) を固定した。**8B 以降は依頼者の 8A 成果物レビュー・承認待ち**。順序は B → C → D を保つ。先に CMake の早期 return を消すと、両方の family 定義、標準 kernel と未対応モデルが同じ構成へ入る。一方、Registry と H3 のソース選択だけは B で切替と同時に行う。C では標準 loader に BF16 固定箇所があるため、loader の形式を確定してから実行側を切り替える。
+8A で [対象と所有者](refactor-inventory.md) と [採用設計](refactor-design.md) を固定した。8A は承認済み。[8B の実装と検証](phase-3b.3-8b-report.md)は完了候補。**8C は依頼者の 8B 成果物レビュー・承認待ち**。順序は B → C → D を保つ。先に CMake の早期 return を消すと、両方の family 定義、標準 kernel と未対応モデルが同じ構成へ入る。一方、Registry と H3 のソース選択だけは B で切替と同時に行う。C では標準 loader に BF16 固定箇所があるため、loader の形式を確定してから実行側を切り替える。
 
-## 8B　Pipeline、Codecs、Registry
+## 8B　Pipeline、Codecs、Registry の実施記録
 
 | 順 | 変更単位と依存 | 次へ進む条件 |
 | --- | --- | --- |
 | B1 | 8A の3出力契約に、probe → set → render の受付表を対応させる。現行の `checked/check_input/check_sampler` を H3 内の検査に分離 | 既定 LCM、保存 sampler の優先と明示衝突、直接の参照 LCM8、Graph、非対応 option、未知フィールドの拒否を確認。read 後の検査を落とさない |
-| B2 | B1 後に `registry.cpp` の builtin_families と export のリンク対象を構成別に選択。既存の family インターフェースを使用 | SM70 は H3 のみ。SeedVR2、RelayVSR、quantize、RefMod 構築、Codec gazer を誤公開しない。標準側の登録・probe も維持。両構成で成立後に registry_dense.cpp を削除 |
+| B2 | B1 後に `registry.cpp` の builtin_families と export のリンク対象を構成別に選択。既存の family インターフェースを使用 | SM70 は H3 のみ。SeedVR2、RelayVSR、quantize、RefMod 構築、Codec gazer を誤公開しない。標準側の登録・probe も維持。両構成の確認後、ファイル削除は B5 に集約 |
 | B3 | `Codecs::Impl` の型別所有、`Encoders` への bind、prepare と finish を移す。FP32 prompt、単一画像、既存 VAE、キャンセル処理を順次切替 | LM と Vision の切替、文章単独解放、VAE 失敗、予算超過、復号終了の各点で pin・GPU が戻る。余分な preload、overlap、TF32 化なし。DenseCodecs の参照を全て除去 |
 | B4 | B2・B3 後に `ConfigurePlan`、`RenderState`、`ProgressRelay` に統合。標準の run_dit と SM70 の denoise(Request) を build ごとに結線 | A を cache → B を中断 → free → A hit / B miss、設定失敗後の hit、sampler 切替 miss、旧 BF16 と FP32、最終 X0 中断、audio latent 非公開を確認。両 CLI / API が H3Pipeline に到達 |
-| B5 | 全尺と後述の共通条件を満たしてから pipeline_dense.cpp を削除し再リンク | 既存の観測用 relink、CLI、C API、テストが新 owner を使う。古い証拠は更新せず新しい観測方法を記録 |
+| B5 | 全尺と後述の共通条件を満たしてから registry_dense.cpp と pipeline_dense.cpp を削除し再リンク | 既存の観測用 relink、CLI、C API、テストが新 owner を使う。古い証拠は更新せず新しい観測方法を記録 |
 
 **B の終了**　通常入力と保存入力が一つの H3Pipeline を使う。二重の登録と codec 制御を廃止する。trajectory の内部は C で置換する。旧 owner を参照する製品・テスト・build の確認には `git grep` と両構成のリンクを併用する。移行失敗時は呼出先の切替と削除を逆順で戻し、旧モデルと fixture を保持する。
 
@@ -18,12 +18,14 @@
 
 | 順 | 変更単位と依存 | 次へ進む条件 |
 | --- | --- | --- |
-| C1 | B の Request 境界の内側で `linears_for`、root、shape、保存形式を照合。checked 内の4投影の再定義を解消する | 全50×4＋2×4＋condition の形式、I8 codes、正かつ有限な F32 scale、各 bias の丸めを照合。余分な block、別 schema、混在、不正値を拒否 |
+| C1 | B の Request 境界の内側で `linears_for`、root、shape、保存形式を照合。pipeline/volta.cpp の check_weights 内の4投影の再定義を解消する | 全50×4＋2×4＋condition の形式、I8 codes、正かつ有限な F32 scale、各 bias の丸めを照合。余分な block、別 schema、混在、不正値を拒否 |
 | C2 | C1 の記述から `plan_dit_residency` と `load_linear`、退避 Refiner の見積り・bind を揃え、Model の weight owner を一本化 | condition は対象モデルで BF16、Refiner は I8 を維持。配置と転送量、元ファイルの寿命、予算不足と再試行を実測。旧 Upload と新 Heap は別試行で比較 |
 | C3 | C2 後に `Slots`、`Buffers`、scratch、`prepare_dit_plan` を型別に接続。Ring、PinnedUploader、graph key と invalidation を揃える | 50常駐と既存診断の tail、低予算、再計画、pin 失敗、device/stream 所有を検査。対応済み graph のみ eager と一致。他は明示拒否。payload 同一かつ旧参照ゼロで Upload / BlockData を廃止 |
 | C4 | C3 の実バッファを使い `run_refiner`、embed、block 進行、head の順で標準制御へ。FP32 専用の演算と status を明示的に呼ぶ | 投影、全時刻と行配置、参照の不変性、block、head、生成部を照合。既存 strict 未達を別管理。演算差は別案件に分離 |
-| C5 | C4 後に `run_denoise_loop` へ LCM / res の進行を集約。既存 step 更新と履歴を使う。音声倍率と callback の位置を保つ | 初回・途中・終端、NFE、履歴と noise の組数、全段データ、返却 latent と復号を確認。診断 overload も既存 Request から同じ進行へ接続し、独立した trajectory 制御を削除 |
+| C5 | C4 後に `run_denoise_loop` へ LCM / res の進行を集約。既存 step 更新と履歴を使う。X0 通知は既存の更新前を維持。音声の受け渡しを下記の契約へ統一 | 初回・途中・終端、NFE、履歴と noise の組数、全段データ、返却 latent と復号を確認。診断 overload も既存 Request から同じ進行へ接続し、独立した trajectory 制御を削除 |
 | C6 | B3 と C1〜C3 の配置規則を使い、Qwen の `carve_weights` と埋込行取得を共通 loader へ接続 | 埋込行と RoPE、Vision 特徴、DeepStack 注入、全 LM 層、出力 TextStates、同時常駐量を照合。prefix、saliency、異なる embedding を無断で有効化しない |
+
+**C5 の音声受入条件**　8B では `dense::TrajectoryResult::audio` が補正済みで、SM70 の `Codecs::decode` は直接その値を渡す。8C では共有 `model::Result` が未補正の音声を返し、復号入力を作る共有処理で `Request::audio_scale` に従って一度だけ補正する。trajectory 内の補正と補正済み専用の overload を同時に撤去する。固定値を埋め込まない。旧・新の比較点は補正後のデコーダー入力、圧縮前 PCM、復号 PCM、MP4。未補正の返却値は補正位置の移動を考慮して検査する。SM70 の `tela_get_audio_latent` 非公開契約と標準の公開契約はそれぞれ保持する。
 
 **C の終了**　既存 Model / Weights を中心に同じ計画でロードと実行を行い、専用の step loop、重み管理、層順序を残さない。診断 CLI に必要な fixture 変換は製品の進行と分ける。各単位を直前の固定入力で照合し、違いが出た単位で切替を戻す。ゼロから別の sampler や GPU kernel を作らない。
 

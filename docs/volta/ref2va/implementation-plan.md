@@ -10,7 +10,7 @@ Phase 3B.3-0（`d240ed5`）の案C、-1 の規約と基準、[-2 の共有状態
 
 **2026-12-13 の依頼者判断**　[3B.3-7](phase-3b.3-7-report.md) と [3B.3-7.1](phase-3b.3-7.1-report.md) の機能実装は承認済み。Native Ref2VA、res_multistep、性能・メモリ管理と従来の LCM 回帰を受け入れた。**音声の最終聴感評価は保留**。構造整理の開始条件から外し、[固定した比較基準](evidence/phase-3b.3-8a/baseline.json)を 8A に適用した。
 
-**8A はレビュー待ち**。[現行構造の再調査](refactor-inventory.md)を基に[統合設計](refactor-design.md)をまとめた。[先行実装と回帰結果](phase-3b.3-8a-report.md)の対象は H3 の出力能力の組み立て。依頼者の承認後に[移行計画](refactor-migration-plan.md)に沿って 8B に進む。以下の初期調査時点の課題は履歴として残し、実装結果と残件は各 Phase 報告を優先する。
+**8A は承認済み。8B は依頼者レビュー待ち**。[統合設計](refactor-design.md)に沿って [H3Pipeline、Codecs、Registry を共通化](phase-3b.3-8b-report.md)した。現在の所有関係は[実装一覧](refactor-inventory.md)、次の変更単位と判定条件は[移行計画](refactor-migration-plan.md)を参照。以下の初期調査時点の課題は履歴として残す。
 
 ## 1. 最初の対応範囲
 
@@ -64,9 +64,9 @@ Phase 3B.3-0（`d240ed5`）の案C、-1 の規約と基準、[-2 の共有状態
 | 3B.3-6（承認済み） | Vision と LM の順序を共有、D72、DeepStack、FP32 出力、段階的な重み転送 | -5.1 まで承認済み。単一画像、再利用と Graph は OFF | [証拠](evidence/phase-3b.3-6/README.md)。4 条件で短尺を比較。toy boat の文章、Request、全尺 RGB、PCM、MP4 は bit-exact |
 | [3B.3-7（機能承認済み）](phase-3b.3-7-report.md) | 既存の DensePipeline で T2VA と Ref2VA を選択。画像前処理、Cache、geometry、pack を共有 | -3/-5/-6。画像1枚、INT8、FP16 映像 VAE、LCM8、CFG1、Graph OFF | [実機の証拠](evidence/phase-3b.3-7/README.md)。数値保留と本人による視聴確認を区別。共通 Pipeline への移行は -8 |
 | [3B.3-7.1（機能承認済み）](phase-3b.3-7.1-report.md) | 既定の LCM を維持。T2VA と静止画1枚に共有 res_multistep と FP32 履歴を接続 | -7。INT8、Dense、CFG1、shift 12/3、Graph OFF。比較は同じ8段 | [数値・回帰・試聴手順](evidence/phase-3b.3-7.1/README.md)。本人の聴感評価と機能合格を区別 |
-| [3B.3-8A（完了候補）](phase-3b.3-8a-report.md) | 構造と本家差分を再調査。probe と実行時の ModelSpec を共通化 | -7.1 機能承認済み | SM70 製品同一、短尺4条件、CPU・GPU・ABI、Modern の変更範囲を確認。本人レビュー待ち |
-| 3B.3-8B | H3Pipeline と Codecs に接続、Registry を一本化 | 8A の依頼者承認後 | T2VA / Ref2VA で共有。受付、cache 確定、中断と解放を守り、pipeline_dense と registry_dense を削除 |
-| 3B.3-8C | Model の保存形式・配置から DiT 実行、sampler の進行へ順に接続 | 8B 後。Refiner の INT8 維持と FP32 状態が前提 | 専用の重み管理と trajectory の重複制御を解消。検証済みの演算は明示的な backend に残す |
+| [3B.3-8A（承認済み）](phase-3b.3-8a-report.md) | 構造と本家差分を再調査。probe と実行時の ModelSpec を共通化 | -7.1 機能承認済み | SM70 製品同一、短尺4条件、CPU・GPU・ABI、Modern の変更範囲を確認 |
+| [3B.3-8B（完了候補）](phase-3b.3-8b-report.md) | H3Pipeline と Registry を一本化。精度ごとに Codecs の実装を選択 | 8A 承認済み | 通常・保存入力、cache の成功時確定、中断と解放、短尺・全尺の照合後に旧実装を削除。依頼者レビュー待ち |
+| 3B.3-8C | Model の保存形式・配置から DiT 実行、sampler の進行へ順に接続 | 8B の依頼者承認後。Refiner INT8 と FP32 状態を維持 | 専用の重み管理と trajectory の重複制御を解消。音声は未補正 Result にそろえ、復号入力で一度だけ補正 |
 | 3B.3-8D | ISA 別のソース選択、共通 target、install と最終回帰 | 8B・8C 後 | SM70 早期 return と重複 target の撤去、配布、全尺・性能・メモリと数値の検証 |
 | 後続 | 複数参照/音声/動画、LoRA拡張、residency、W4A16、Spark | 個別の能力・予算・Oracleを追加 | 新Pipeline/新DiTを作らず共有境界へ追加 |
 
@@ -149,7 +149,7 @@ fork規約ではcanonicalを推奨し、全4本の生成は一律必須にしな
 | 問い | 回答 |
 | --- | --- |
 | 本家Engine/Pipelineをどこまで使えるか | CLI/C API/registry facade、入力意味処理を共有できる。Pipeline全体はModel/Codecs型境界を解けば再利用候補。無改変で即実行は不可 |
-| Volta専用実装をどこまで廃止できるか | pipeline_dense/registry_dense、trajectoryのloader/行配置/時刻/sampler制御は段階廃止。検証済みFP32 kernelと必要なf32演算は保持 |
+| Volta専用実装をどこまで廃止できるか | pipeline_dense/registry_dense は 8B で廃止。trajectory の loader/行配置/時刻/sampler 制御は 8C で統合予定。検証済みFP32 kernelと必要なf32演算は保持 |
 | FP32状態を維持した共有化は可能か | 設計上可能。所有文章型、Buffers/NN/evaluate、丸め/保存/cacheの契約を通す必要がある。GPU実証は未実施 |
 | Ref2VAの具体的改修は何か | 本書§4のRequest/時刻/行/head/Conv3D/Vision/deepstack/Codecs/build。kernelのみの対応ではない |
 | 差分とrebaseを局所化できるか | Precision/leafと共有意味処理へ分離し、fork CI/READMEを独立commit化。実際のrebaseは初回停止までで完走未確認 |
@@ -164,4 +164,4 @@ Phase 3B.3-7の機能的完了は、通常CLI/C APIからNative Ref2VAをV10032G
 
 Phase 3B.3-8のアーキテクチャ的完了は、T2VA/Ref2VAが共有Pipelineを使い、不要なpipeline_dense/registry_dense、trajectoryの重複モデル制御/sampler/weight管理、Volta CMake早期分岐・重複targetを解消し、VoltaのFP32/A16/Attentionを明示backendへ配置すること。変更単位と所有境界が将来rebaseを考慮していることも確認する。
 
-**Ref2VAプロジェクト全体の完了には両方を要する。機能的完了だけでは全体完了としない。** 検証済みVolta固有kernelの廃止は要求しない。今回の対象は 8A まで。8B 以降の着手には依頼者による 8A 成果物のレビューと承認を要する。
+**Ref2VAプロジェクト全体の完了には両方を要する。機能的完了だけでは全体完了としない。** 検証済みVolta固有kernelの廃止は要求しない。今回の対象は 8B まで。8C の着手には依頼者による 8B 成果物のレビューと承認を要する。

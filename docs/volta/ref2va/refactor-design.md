@@ -1,6 +1,6 @@
 # 8A　H3 の統合設計
 
-**既存の H3Pipeline に制御を戻す。** 選択はビルドごとに一度、実行可否は実機と checkpoint で確認する。現在の [DensePipeline](../../../native/src/models/h3/pipeline_dense.cpp) は段階移行中の比較対象とし、新機能の追加先にはしない。8A で実装するのは公開能力の組立まで。以下の所有変更は [8B 以降の計画](refactor-migration-plan.md)である。
+**既存の H3Pipeline に制御を戻す。** 選択はビルドごとに一度、実行可否は実機と checkpoint で確認する。[8A 当時の DensePipeline](https://github.com/maestro-mu/tela-volta/blob/21fb3911294cf699e92474e4b6081590ec9f6165/native/src/models/h3/pipeline_dense.cpp) は移行中の比較に使い、[8B](phase-3b.3-8b-report.md) で廃止した。以下は 8A 時点の設計。各段階の実施状況は[移行計画](refactor-migration-plan.md)を参照。
 
 ## 選択の根拠
 
