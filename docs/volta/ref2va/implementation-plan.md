@@ -6,7 +6,9 @@ Phase 3B.3-0（`d240ed5`）の案C、-1 の規約と基準、[-2 の共有状態
 
 [3B.3-4](phase-3b.3-4-report.md) は依頼者承認済み。[本家取り込み台帳](upstream-integration.md)と [Video VAE Encoder 設計](video-vae-encoder-design.md)に従った [3B.3-5](phase-3b.3-5-report.md) は **精度条件未達**。合成入力と実画像の同一入力で全34層の Conv 単体は合格した。RGB24 と FP16 の両方で保存済み latent との相対 L2 は 0.00264715、上限は 0.002。両タイルの中間値も上限を超えた。[事前基準](evidence/phase-3b.3-5/limits.json)と指定の FP32 加算順を維持する。[3B.3-5.1 の原因調査](phase-3b.3-5.1-report.md)を含めて依頼者承認済み。演算を維持し、精度未達を保留する。
 
-[3B.3-6](phase-3b.3-6-report.md) は依頼者承認済み。全 27 層と 4 個の Merger の同一入力 FP64 比較は事前上限内。画像特徴 60 行とタグ 62 行を区別し、初期置換と LM 0–2 層後の加算を全要素照合した。ComfyUI との最終文章状態の相対 L2 は 0.009929。外部互換性の合否は未定。既存の Refiner strict、Video VAE、Block49 の raw / row / LSE 未達と公式 golden 未取得を引き継ぐ。**3B.3-7 の効果音の質感に関する指摘を受け、[3B.3-7.1](phase-3b.3-7.1-report.md) で res_multistep を追加。生成品質の承認は保留中。3B.3-8 は未着手。** 以下の調査時点の課題一覧は履歴として残し、実装結果と残件は各 Phase 報告を優先する。
+[3B.3-6](phase-3b.3-6-report.md) は依頼者承認済み。全 27 層と 4 個の Merger の同一入力 FP64 比較は事前上限内。画像特徴 60 行とタグ 62 行を区別し、初期置換と LM 0–2 層後の加算を全要素照合した。ComfyUI との最終文章状態の相対 L2 は 0.009929。外部互換性の合否は未定。既存の Refiner strict、Video VAE、Block49 の raw / row / LSE 未達と公式 golden 未取得を引き継ぐ。
+
+**2026-12-13 の依頼者判断**　[3B.3-7](phase-3b.3-7-report.md) と [3B.3-7.1](phase-3b.3-7.1-report.md) の機能実装は承認済み。Native Ref2VA、res_multistep、性能・メモリ管理と従来の LCM 回帰を受け入れた。**音声の最終聴感評価は保留**。構造整理の開始条件から外し、[固定した比較基準](evidence/phase-3b.3-8a/baseline.json)で 8A を開始する。 以下の調査時点の課題一覧は履歴として残し、実装結果と残件は各 Phase 報告を優先する。
 
 ## 1. 最初の対応範囲
 
@@ -58,9 +60,9 @@ Phase 3B.3-0（`d240ed5`）の案C、-1 の規約と基準、[-2 の共有状態
 | 3B.3-4（承認済） | 本家 #235 の Conv 部分と #285、共有 Encoder と前処理のビルド検査 | -3.1。固定本家 `86971e1` | SM70 製品バイナリ不変、前処理と短尺回帰を確認。当時は Conv 計算未接続 |
 | 3B.3-5 / -5.1（未達保留で承認済み） | 共有重み準備・Encoder、SM70 Conv、既存 Request への接続 | -4。全34層、両タイル、決定性、解放、短尺と既存回帰を検査 | [判定](evidence/phase-3b.3-5/verdict.json)で対 ComfyUI 比較が FAIL。初層の丸め位置と後段の誤差拡大を調査済み。当時の通常入口は画像を拒否 |
 | 3B.3-6（承認済み） | Vision と LM の順序を共有、D72、DeepStack、FP32 出力、段階的な重み転送 | -5.1 まで承認済み。単一画像、再利用と Graph は OFF | [証拠](evidence/phase-3b.3-6/README.md)。4 条件で短尺を比較。toy boat の文章、Request、全尺 RGB、PCM、MP4 は bit-exact |
-| [3B.3-7（機能的完了候補）](phase-3b.3-7-report.md) | 既存の DensePipeline で T2VA と Ref2VA を選択。画像前処理、Cache、geometry、pack を共有 | -3/-5/-6。画像1枚、INT8、FP16 映像 VAE、LCM8、CFG1、Graph OFF | [実機の証拠](evidence/phase-3b.3-7/README.md)。数値保留と本人による視聴確認を区別。共通 Pipeline への移行は -8 |
-| [3B.3-7.1（機能追加）](phase-3b.3-7.1-report.md) | 既定の LCM を維持。T2VA と静止画1枚に共有 res_multistep と FP32 履歴を接続 | -7。INT8、Dense、CFG1、shift 12/3、Graph OFF。比較は同じ8段 | [数値・回帰・試聴手順](evidence/phase-3b.3-7.1/README.md)。本人の聴感評価と機能合格を区別 |
-| 3B.3-8: アーキテクチャ的完了 | pipeline_dense/registry_dense、trajectoryのloader/control、CMake早期return | -7.1 承認後。M。modern buildとABI回帰に注意 | T2VA/Ref2VA共有Pipeline、独立制御/weight/sampler/build重複解消、明示backend、rebase容易性。数値kernelは保持可 |
+| [3B.3-7（機能承認済み）](phase-3b.3-7-report.md) | 既存の DensePipeline で T2VA と Ref2VA を選択。画像前処理、Cache、geometry、pack を共有 | -3/-5/-6。画像1枚、INT8、FP16 映像 VAE、LCM8、CFG1、Graph OFF | [実機の証拠](evidence/phase-3b.3-7/README.md)。数値保留と本人による視聴確認を区別。共通 Pipeline への移行は -8 |
+| [3B.3-7.1（機能承認済み）](phase-3b.3-7.1-report.md) | 既定の LCM を維持。T2VA と静止画1枚に共有 res_multistep と FP32 履歴を接続 | -7。INT8、Dense、CFG1、shift 12/3、Graph OFF。比較は同じ8段 | [数値・回帰・試聴手順](evidence/phase-3b.3-7.1/README.md)。本人の聴感評価と機能合格を区別 |
+| 3B.3-8: アーキテクチャ的完了 | pipeline_dense/registry_dense、trajectoryのloader/control、CMake早期return | 8A 調査・先行抽出 → 8B Pipeline / Codecs / Registry → 8C DiT / Loader / Residency → 8D build・最終回帰 | T2VA/Ref2VA共有Pipeline、独立制御/weight/sampler/build重複解消、明示backend、rebase容易性。数値kernelは保持可 |
 | 後続 | 複数参照/音声/動画、LoRA拡張、residency、W4A16、Spark | 個別の能力・予算・Oracleを追加 | 新Pipeline/新DiTを作らず共有境界へ追加 |
 
 最短の技術検証経路は-2→-3で参照意味処理を先に試すこと。画像全体を使う生成には-5と-6も必須である。画像圧縮と画像の意味抽出は別経路なので、一方だけでRef2VA完成としない。全体規模はL〜XLで、既存独立エンジンを単純に延長してもVision/Conv/行配置の難所は消えない。
@@ -157,4 +159,4 @@ Phase 3B.3-7の機能的完了は、通常CLI/C APIからNative Ref2VAをV10032G
 
 Phase 3B.3-8のアーキテクチャ的完了は、T2VA/Ref2VAが共有Pipelineを使い、不要なpipeline_dense/registry_dense、trajectoryの重複モデル制御/sampler/weight管理、Volta CMake早期分岐・重複targetを解消し、VoltaのFP32/A16/Attentionを明示backendへ配置すること。変更単位と所有境界が将来rebaseを考慮していることも確認する。
 
-**Ref2VAプロジェクト全体の完了には両方を要する。機能的完了だけでは全体完了としない。** 検証済みVolta固有kernelの廃止は要求しない。Phase 3B.3-8 は依頼者が Phase 3B.3-7 と 3B.3-7.1 の成果物をレビューし、映像と音声を確認して承認した後に開始する。
+**Ref2VAプロジェクト全体の完了には両方を要する。機能的完了だけでは全体完了としない。** 検証済みVolta固有kernelの廃止は要求しない。今回の対象は 8A まで。8B 以降の着手には依頼者による 8A 成果物のレビューと承認を要する。

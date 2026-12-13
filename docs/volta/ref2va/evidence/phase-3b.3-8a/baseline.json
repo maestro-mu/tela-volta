@@ -1,0 +1,39 @@
+{
+  "start": "6343e85c71520737e4aae600e4b2f82e639328f4",
+  "product_7_1": "177e1428a0a024c8b49a8c7a4d045983be3a8b4c",
+  "source_hashes": "../phase-3b.3-7.1/source.sha256",
+  "inputs": "../phase-3b.3-7/inputs.log",
+  "arguments": "../phase-3b.3-7/env.sh",
+  "full": {
+    "size": [640, 1152], "frames": 141, "fps": 24,
+    "checkpoint": "10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+    "cfg": 1, "shift": [12, 3], "attention": "dense", "steps": 8, "graph": "off", "lora": "none",
+    "ref2va": {
+      "seed": 703033, "encode_cache": "off",
+      "lcm": {
+        "wall_seconds_mean_2": 452.846, "process_peak_MiB": 27496,
+        "timing_phase": "3B.3-7",
+        "mp4_sha256": "bc26ec757260eb7af37b651c5598ad7ebc7782d156fd71160ca6d37c02af03af"
+      },
+      "res_multistep": {
+        "wall_seconds_mean_2": 452.438, "process_peak_MiB": 27496,
+        "timing_phase": "3B.3-7.1",
+        "mp4_sha256": "3a55915ddf684cb4fa51c72f798f55fc0e7b605700442c4e0f2bc25c07c9f744"
+      }
+    },
+    "t2va": {
+      "seed": 702026, "fixture": "native/tests/fixtures/volta_t2va.txt", "encode_cache": "default",
+      "lcm": {"mp4_sha256": "616809fb4f50028897688a4bbef116862402276e7c1415b4e20119fff2e7db92"},
+      "res_multistep": null
+    }
+  },
+  "short": {
+    "size": [320, 192], "frames": 22, "encode_cache": "off",
+    "archive": "sweet:~/tela-phase3b3-7.1/run",
+    "mp4_sha256": {
+      "ref2va_lcm": "e60092db71d5b92160b7b56f49738c7cbf7fc859480284dc9fd4f0467f50504f",
+      "ref2va_res_multistep": "bd8ef05e1b95c0dde38a9e32f60699a09801a9c51bf70bace32189c97658fc56",
+      "t2va_res_multistep": "f619ee02c57042cd51607e07c4c54de5b7712c6f2f2eb7452176607243d5250f"
+    }
+  }
+}
