@@ -3,6 +3,7 @@
 #include "core/sha256.h"
 #include "engine/media.h"
 #include "tela/engine.h"
+#include "models/qwen3vl/qwen3vl.h"
 
 #include <algorithm>
 #include <array>
@@ -117,13 +118,18 @@ std::string render(Monitor& m, const tela_inputs& in, bool hit, int rows = 0, co
           spec.latent_t == (in.frames == 22 ? 7 : 42) && spec.latent_h == in.height / 16 &&
           spec.latent_w == in.width / 16 && out.latent_floats == std::size_t(24) * spec.latent_t * spec.latent_h * spec.latent_w,
           "output spec");
+  constexpr auto cfg = tela::text_encoder::Config::qwen3vl_32b();
+  constexpr auto lm_bytes = std::size_t(cfg.layers) * cfg.hidden * (cfg.qkv_rows() + cfg.q_dim() + 3 * cfg.ffn);
+  if (!hit)
+    require(out.peak_bytes >= lm_bytes, "reported peak below resident INT8 LM projections: " +
+            std::to_string(out.peak_bytes) + " < " + std::to_string(lm_bytes));
   const auto rgb = tela::Sha256().update(out.frames, std::size_t(in.frames) * in.width * in.height * 3).hex();
   const auto pcm = tela::Sha256().update(out.audio, std::size_t(out.audio_samples) * 2 * sizeof(float)).hex();
   const auto video = tela::Sha256().update(out.latent, out.latent_floats * sizeof(float)).hex();
   std::cout << "render frames=" << in.frames << " size=" << in.width << "x" << in.height << " fps=" << spec.fps
             << " samples=" << out.audio_samples << " rate=" << out.audio_rate << " hit=" << hit
             << " blocks=" << m.blocks << " previews=" << m.previews << " stages=" << m.events
-            << " rgb=" << rgb << " pcm=" << pcm << " video=" << video << std::endl;
+            << " peak_bytes=" << out.peak_bytes << " rgb=" << rgb << " pcm=" << pcm << " video=" << video << std::endl;
   if (!mp4.empty()) tela::engine::write_clip(out, mp4);
   return rgb + pcm + video;
 }
@@ -133,7 +139,7 @@ void lifecycle(Monitor& m, tela_inputs in, tela::engine::Picture& picture, const
   invalid(engine, in);
   require(!m.events, "invalid input reached GPU stages");
   for (const char* opt : {"quant=vae-video-enc=int8", "ref-mask=missing.png", "ref-tokens=codec", "cfg=2",
-                          "first-frame=missing.png", "pins=0", "spark=on", "reuse=10", "quant=text=bf16"}) {
+                          "first-frame=missing.png", "pins=0", "spark=on", "reuse=on", "quant=text=bf16"}) {
     require(tela_set(engine, &opt, 1) != 0, std::string("unsupported option accepted: ") + opt);
     std::cout << "refused " << opt << " " << tela_error(engine) << '\n';
   }

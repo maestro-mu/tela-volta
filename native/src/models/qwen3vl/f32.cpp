@@ -274,12 +274,13 @@ void Fp32Encoder::release_gpu() {
   impl_->resident.clear();
 }
 
-TextStates Fp32Encoder::encode(const Tokens& tokens, cudaStream_t stream, const std::atomic<bool>* cancel) {
+TextStates Fp32Encoder::encode(const Tokens& tokens, cudaStream_t stream, const std::atomic<bool>* cancel,
+                               const Fp32Trace& trace) {
   check_clip(tokens, 0);
   Stack stack;
   MappedEmbeds embeds(impl_->cfg, impl_->file);
   append_token_rows(stack, tokens, impl_->cfg, embeds, {});
-  return impl_->run(stack, stream, cancel, {});
+  return impl_->run(stack, stream, cancel, trace);
 }
 
 Prompt Fp32Encoder::encode(const Tokens& head, const Picture& sheet, const Tokens& clip, cudaStream_t stream,
@@ -357,6 +358,7 @@ TextStates Fp32Encoder::Impl::run(const Stack& stack, cudaStream_t stream, const
     vision::run(ring, cfg, vision_pieces, stack.spans, stage.at(slot_bytes), features, 0, stream, backend);
     finish_stage(execution);
     sync.dismiss();
+    if (trace.on_stage_done) trace.on_stage_done();
     observe("vision_done");
   }
   check_cancel();
@@ -403,6 +405,7 @@ TextStates Fp32Encoder::Impl::run(const Stack& stack, cudaStream_t stream, const
   CUDA_CHECK(cudaMemcpyAsync(states.data(), b.hidden.data, b.hidden.bytes(), cudaMemcpyDeviceToHost, stream));
   finish_stage(execution);
   sync.dismiss();
+  if (trace.on_stage_done) trace.on_stage_done();
   observe("readback");
   check_cancel();
   TextStates result(std::move(states), stack.rows, cfg.hidden);

@@ -129,12 +129,12 @@ struct DenseCodecs {
         tokenizer(o.tokenizer, model::prompt_format::added_tokens()) {}
 
   engine::Prompt encode_prompt(const tela_inputs& in, const engine::Geometry& g, cudaStream_t stream,
-                               const std::atomic<bool>* cancel) {
+                               const std::atomic<bool>* cancel, const text_encoder::Fp32Trace& trace) {
     const auto& cfg = encoder.config();
     const text_encoder::Clip clip{.prompt = in.prompt};
     if (g.sheets.empty()) {
       auto tokens = model::prompt_format::format_clip(tokenizer, clip, cfg, 0, 0);
-      auto states = encoder.encode(tokens, stream, cancel);
+      auto states = encoder.encode(tokens, stream, cancel, trace);
       encoder.release_gpu();
       return {std::move(states), std::move(tokens.tags), std::vector<std::uint8_t>(tokens.ids.size(), 1)};
     }
@@ -142,17 +142,17 @@ struct DenseCodecs {
     const text_encoder::Picture sheet{fitted.rgb.data(), fitted.height, fitted.width, {}, fitted.label_index};
     const auto head = model::prompt_format::format_sheets(tokenizer, sheet, cfg);
     const auto tail = model::prompt_format::format_clip(tokenizer, clip, cfg, int(head.ids.size()), head.next);
-    auto prompt = encoder.encode(head, sheet, tail, stream, cancel);
+    auto prompt = encoder.encode(head, sheet, tail, stream, cancel, trace);
     return {.states = std::move(prompt.states), .tags = std::move(prompt.tags), .keep = std::move(prompt.keep),
             .vision_rows = std::move(prompt.vision_rows), .sheet_vision_count = prompt.sheet_vision_count};
   }
 
   engine::Cache::Result condition(engine::Cache& staged, const tela_inputs& in, const engine::Geometry& g,
                                   const model::Options& o, std::uint64_t generation, cudaStream_t stream,
-                                  const std::atomic<bool>* cancel) {
+                                  const std::atomic<bool>* cancel, const std::function<void()>& capture_peak) {
     engine::Encoders enc;
     enc.prompt = [&](const tela_inputs& input, const engine::Geometry& shape) {
-      return encode_prompt(input, shape, stream, cancel);
+      return encode_prompt(input, shape, stream, cancel, {.on_stage_done = capture_peak});
     };
     enc.sheets = [&](const tela_inputs& input, const engine::Geometry& shape) {
       throw_if_cancelled(cancel);
@@ -160,7 +160,9 @@ struct DenseCodecs {
       const auto budget = vram::usable_bytes(o.device, 0, o.vram_budget_bytes);
       video->set_vram_budget(budget);
       Arena arena;
-      return engine::encode_sheets(engine::input_sheets(input), shape.sheets, *video, arena, stream, cancel, budget);
+      auto sheets = engine::encode_sheets(engine::input_sheets(input), shape.sheets, *video, arena, stream, cancel, budget);
+      capture_peak();
+      return sheets;
     };
     const engine::PromptEncoding encoding{Dtype::f32, model::text_dim, "volta-a16/vae-fp16/lanczos", generation};
     return staged.refresh(in, g, !o.is_cache, nullptr, {.encoding = encoding}, &enc);
@@ -245,9 +247,9 @@ class DensePipeline final : public engine::Pipeline {
       emit(TELA_STAGE_ENCODE_START);
       throw_if_cancelled(cancel_);
       if (options_.is_cache) staged = cache_;
-      const auto encoded = codecs_->condition(staged, in, geometry, options_, weight_generation_, stream, cancel_);
+      const auto encoded = codecs_->condition(staged, in, geometry, options_, weight_generation_, stream, cancel_,
+                                              capture_peak);
       out.is_cache_hit = encoded.is_hit;
-      capture_peak();
       out.encode_ms = elapsed(start);
       log("[tela:perf]", std::format("prompt_ms={:.3f} sheet_ms={:.3f}", encoded.prompt_ms, encoded.sheet_ms));
       emit(TELA_STAGE_ENCODE_DONE, out.encode_ms);
