@@ -24,6 +24,7 @@ struct EncodeTap {
   std::string name;
   int c = 0, t = 0, h = 0, w = 0;
   std::vector<__half> values;
+  int tile = 0;
 };
 
 class Encoder {
@@ -40,11 +41,11 @@ class Encoder {
 
   std::vector<float> encode(const std::uint8_t* frames, int count, int height, int width,
                             void* scratch, std::size_t scratch_bytes, cudaStream_t stream,
-                            std::vector<EncodeTap>* taps = nullptr) const;
+                            std::vector<EncodeTap>* taps = nullptr, const std::atomic<bool>* cancel = nullptr) const;
 
   std::vector<float> encode(const __half* model_in, int count, int height, int width,
                             void* scratch, std::size_t scratch_bytes, cudaStream_t stream,
-                            std::vector<EncodeTap>* taps = nullptr) const;
+                            std::vector<EncodeTap>* taps = nullptr, const std::atomic<bool>* cancel = nullptr) const;
 
  private:
   struct Impl;

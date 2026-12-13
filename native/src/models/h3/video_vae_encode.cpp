@@ -20,6 +20,8 @@
 #include <array>
 #include <cstring>
 #include <initializer_list>
+#include <limits>
+#include <cmath>
 #include <stdexcept>
 #include <string>
 #include <string_view>
@@ -27,6 +29,12 @@
 
 namespace tela::vae {
 namespace {
+
+#ifdef TELA_VOLTA_DENSE
+constexpr bool k_still_only = true;
+#else
+constexpr bool k_still_only = false;
+#endif
 
 constexpr int k_levels = 6;
 constexpr int k_blocks = 2;
@@ -76,6 +84,7 @@ struct EncodeAct {
   __half* short_buf = nullptr;
   void* prep = nullptr;
   float* stats = nullptr;
+  conv::Workspace workspace{};
   nn::Tensor<__half> tile_in{};
   std::byte* chunk_in = nullptr;
   TileCoord* coords = nullptr;
@@ -92,6 +101,11 @@ void load_float(const Safetensors& st, std::string_view name, std::initializer_l
 EncodePlan make_encode_plan(int count, int height, int width, int batch_limit = 0) {
   if (count <= 0 || height <= 0 || width <= 0 || height % k_vae_ratio != 0 || width % k_vae_ratio != 0)
     throw std::invalid_argument("vae encoder: invalid frame count or dimensions (must be multiples of 16)");
+  if constexpr (k_still_only) {
+    if (count != 1 || height < 2 * k_vae_ratio || width < 2 * k_vae_ratio ||
+        height > std::numeric_limits<int>::max() / width)
+      throw std::invalid_argument("vae encoder: SM70 requires one image with reflectable dimensions");
+  }
   EncodePlan p;
   p.count = count;
   p.height = height;
@@ -109,7 +123,7 @@ EncodePlan make_encode_plan(int count, int height, int width, int batch_limit = 
   return p;
 }
 
-EncodeAct carve_act(nn::Ctx& c, const EncodePlan& p, conv::Format f0) {
+EncodeAct carve_act(nn::Ctx& c, const EncodePlan& p, conv::Format f0, std::size_t workspace_bytes) {
   EncodeAct s;
   const int ab_rows = p.batch_max * p.d_chunk * p.th * p.tw;
   s.a = c.alloc<__half>(ab_rows, 128);
@@ -147,6 +161,10 @@ EncodeAct carve_act(nn::Ctx& c, const EncodePlan& p, conv::Format f0) {
   const int d_lat_c = p.single ? 1 : 5;
   const int per_tile_rows = d_lat_c * (p.th / k_vae_ratio) * (p.tw / k_vae_ratio);
   s.chunk_out = c.alloc<__half>(p.ny * p.nx * per_tile_rows, 48);
+  if constexpr (k_still_only) {
+    auto ws = c.alloc_ws(workspace_bytes);
+    if (!c.is_measuring()) s.workspace = conv::bind_workspace(ws.data, ws.bytes, c.stream);
+  }
   return s;
 }
 
@@ -213,6 +231,7 @@ void run_conv(const DevConv& dc, const __half* x, conv::Shape shape, const DevNo
                        norm ? act.stats : nullptr, norm ? norm->gamma : nullptr, norm ? norm->beta : nullptr,
                        k_groups, pad, dc.w.c, act.prep, stream);
   }
+  in.workspace = act.workspace;
   conv::convolve(use_fast_conv_path ? conv::Path::fast : conv::Path::base, dc.format, in, dc.w, stride_t, stride_hw,
                  residual, y, stream);
 }
@@ -255,6 +274,7 @@ void stitch_chunk(const std::vector<std::vector<__half>>& raw_tiles, const Encod
 }
 
 struct Encoder::Impl {
+  int device = -1;
   EncodePrecision precision = EncodePrecision::fp16;
   std::size_t vram_budget_bytes = 0;
   std::vector<ConvSpec> convs;
@@ -272,8 +292,6 @@ struct Encoder::Impl {
 
   __half* ensure_pinned_out(std::size_t bytes) const {
     if (!pinned_out || pinned_out_bytes < bytes) {
-      pinned_out.reset();
-      pinned_out_bytes = 0;
       pinned_out = try_pin(bytes, os::host_pin_headroom_bytes());
       pinned_out_bytes = bytes;
     }
@@ -300,6 +318,20 @@ struct Encoder::Impl {
     return total;
   }
 
+  EncodeAct activations(nn::Ctx& c, const EncodePlan& p) const {
+    std::size_t peak = 0;
+    if constexpr (k_still_only) {
+      int rows = p.th * p.tw;
+      for (int i = 0; i < int(convs.size()); ++i) {
+        const auto& s = convs[i];
+        if (s.level >= 0 && s.level < k_levels && down_conv[s.level] == i)
+          rows /= k_space_down[s.level] * k_space_down[s.level];
+        peak = std::max(peak, conv::workspace_bytes(rows, s.r * s.s * padded_c(s), s.k, s.is_1x1));
+      }
+    }
+    return carve_act(c, p, format_of(convs[block_conv1[0][0]]), peak);
+  }
+
   std::size_t measure_plan(const EncodePlan& p) const {
     nn::Ctx c = nn::Ctx::measure();
     c.alloc_ws(prepared_weights_bytes(p.single));
@@ -309,7 +341,7 @@ struct Encoder::Impl {
     }
     {
       auto act = c.scope();
-      carve_act(c, p, format_of(convs[block_conv1[0][0]]));
+      activations(c, p);
     }
     return c.total_bytes();
   }
@@ -362,31 +394,43 @@ struct Encoder::Impl {
 
   conv::Shape forward_batch(const std::vector<DevConv>& dc, const std::vector<DevNorm>& dn, const __half* x_in,
                             conv::Shape cur, const EncodeAct& act, cudaStream_t stream,
-                            std::vector<EncodeTap>* taps) const {
+                            std::vector<EncodeTap>* taps, int first_tile, const std::atomic<bool>* cancel) const {
+    const auto capture = [&](const std::string& name, const __half* data, conv::Shape shape) {
+      const auto size = std::size_t(shape.d) * shape.h * shape.w * shape.c;
+      for (int i = 0; i < (k_still_only ? shape.n : 1); ++i) {
+        auto tap = capture_tap(name, data + i * size, shape, stream);
+        tap.tile = first_tile + i;
+        taps->push_back(std::move(tap));
+      }
+    };
+    if (taps && k_still_only) capture("input", x_in, cur);
     const int front = cur.d == 1 ? 0 : 2;
     const conv::Pad pad_same{front, 1, 1, 1, 1}, pad_down{front, 0, 1, 0, 1}, pad_zero{};
     const bool use_int8_path = (precision == EncodePrecision::int8_levels01);
 
     run_conv(dc[conv_in_idx], x_in, cur, nullptr, pad_same, 1, 1, nullptr, act.a.data, act, stream, use_int8_path);
     cur.c = 128;
-    if (taps) taps->push_back(capture_tap("conv_in", act.a.data, cur, stream));
+    if (taps) capture("conv_in", act.a.data, cur);
 
     __half *x = act.a.data, *h = act.b.data;
     for (int lvl = 0; lvl < k_levels; ++lvl) {
       for (int blk = 0; blk < k_blocks; ++blk) {
+        throw_if_cancelled(cancel);
         const int c1 = block_conv1[lvl][blk], c2 = block_conv2[lvl][blk], sc = block_short[lvl][blk];
         run_conv(dc[c1], x, cur, &dn[block_norm1[lvl][blk]], pad_same, 1, 1, nullptr, h, act, stream, use_int8_path);
         conv::Shape mid = cur;
         mid.c = dc[c1].w.k;
+        if (taps && k_still_only) capture(convs[c1].name, h, mid);
         const __half* residual = x;
         if (sc >= 0) {
           run_conv(dc[sc], x, cur, nullptr, pad_zero, 1, 1, nullptr, act.short_buf, act, stream, use_int8_path);
           residual = act.short_buf;
+          if (taps && k_still_only) capture(convs[sc].name, residual, mid);
         }
         run_conv(dc[c2], h, mid, &dn[block_norm2[lvl][blk]], pad_same, 1, 1, residual, x, act, stream, use_int8_path);
         cur = mid;
         if (taps)
-          taps->push_back(capture_tap("down" + std::to_string(lvl) + ".block" + std::to_string(blk), x, cur, stream));
+          capture("down" + std::to_string(lvl) + ".block" + std::to_string(blk), x, cur);
       }
       if (down_conv[lvl] >= 0) {
         const int ds = down_conv[lvl], st = k_time_down[lvl], shw = k_space_down[lvl];
@@ -396,25 +440,36 @@ struct Encoder::Impl {
         cur.h = (cur.h + (shw == 2 ? 1 : 0) - dc[ds].w.r) / shw + 1;
         cur.w = (cur.w + (shw == 2 ? 1 : 0) - dc[ds].w.s) / shw + 1;
         std::swap(x, h);
-        if (taps) taps->push_back(capture_tap("down" + std::to_string(lvl) + ".downsample", x, cur, stream));
+        if (taps) capture("down" + std::to_string(lvl) + ".downsample", x, cur);
       }
     }
 
     run_conv(dc[conv_out_idx], x, cur, &dn[norm_out_idx], pad_same, 1, 1, nullptr, h, act, stream);
     cur.c = 48;
-    if (taps) taps->push_back(capture_tap("conv_out", h, cur, stream));
+    if (taps) capture("conv_out", h, cur);
     run_conv(dc[quant_conv_idx], h, cur, nullptr, pad_zero, 1, 1, nullptr, act.a.data, act, stream);
-    if (taps) taps->push_back(capture_tap("quant_conv", act.a.data, cur, stream));
+    if (taps) capture("quant_conv", act.a.data, cur);
     return cur;
   }
 
   template <bool IsModelIn>
   std::vector<float> encode_impl(const void* src, int count, int height, int width, void* scratch,
                                  std::size_t scratch_bytes, cudaStream_t stream,
-                                 std::vector<EncodeTap>* taps) const {
+                                 std::vector<EncodeTap>* taps, const std::atomic<bool>* cancel) const {
+    throw_if_cancelled(cancel);
+    gpu::DeviceGuard guard(device);
+    if constexpr (k_still_only) {
+      conv::validate_stream(stream, device);
+      TELA_CHECK(src && scratch && scratch_bytes && reinterpret_cast<std::uintptr_t>(scratch) % 256 == 0,
+                 "vae encoder: missing input or invalid scratch");
+      gpu::require_device_pointer(scratch, device);
+    }
     const std::size_t limit_bytes =
         vram_budget_bytes > 0 ? std::min(vram_budget_bytes, scratch_bytes) : scratch_bytes;
     const EncodePlan p = select_plan(count, height, width, limit_bytes);
+    if (k_still_only && measure_plan(p) > limit_bytes)
+      throw std::runtime_error("vae encoder: insufficient scratch or VRAM budget");
+    PinnedUploader::DrainGuard drain(uploader);
     gpu::StreamSyncGuard stream_guard{stream};
     nn::Ctx c = nn::Ctx::over(scratch, scratch_bytes, stream);
 
@@ -429,7 +484,7 @@ struct Encoder::Impl {
     }
 
     auto act_scope = c.scope();
-    const EncodeAct act = carve_act(c, p, format_of(convs[block_conv1[0][0]]));
+    const EncodeAct act = activations(c, p);
 
     const int num_chunks = p.single ? 1 : div_up(count, k_clip_length), d_lat_chunk = p.single ? 1 : 5;
     const int total_lat_t = p.single ? 1 : (num_chunks * d_lat_chunk - k_token_drop);
@@ -445,7 +500,8 @@ struct Encoder::Impl {
     const int per_tile_rows = d_lat_chunk * (p.th / k_vae_ratio) * (p.tw / k_vae_ratio);
     const std::size_t per_tile_lat = std::size_t(per_tile_rows) * 48;
     const std::size_t chunk_lat_elems = std::size_t(total_tiles) * per_tile_lat;
-    __half* host_chunk_out = ensure_pinned_out(chunk_lat_elems * sizeof(__half));
+    const auto output_bytes = chunk_lat_elems * sizeof(__half);
+    __half* host_chunk_out = ensure_pinned_out(output_bytes + (k_still_only ? sizeof(unsigned) : 0));
     uploader.upload(act.coords, all_coords.data(), all_coords.size() * sizeof(TileCoord), stream);
     std::vector<std::vector<__half>> raw_tiles(static_cast<std::size_t>(total_tiles));
 
@@ -474,25 +530,39 @@ struct Encoder::Impl {
         launch_extract_tiles(act.chunk_in, IsModelIn, valid_t, height, width, act.coords + t0, n, p.d_chunk, p.th,
                              p.tw, act.tile_in.data, stream);
         out_s = forward_batch(dev_convs, dev_norms, act.tile_in.data, {n, p.d_chunk, p.th, p.tw, k_rgb_channels}, act,
-                              stream, (taps && ch == 0 && t0 == 0) ? taps : nullptr);
+                              stream, (ch == 0 && (k_still_only || t0 == 0)) ? taps : nullptr, t0, cancel);
         CUDA_CHECK(cudaMemcpyAsync(act.chunk_out.row(t0 * per_tile_rows), act.a.data,
                                    std::size_t(n) * per_tile_lat * sizeof(__half), cudaMemcpyDeviceToDevice, stream));
       }
       CUDA_CHECK(cudaMemcpyAsync(host_chunk_out, act.chunk_out.data, chunk_lat_elems * sizeof(__half),
                                  cudaMemcpyDeviceToHost, stream));
+      if (act.workspace.status)
+        CUDA_CHECK(cudaMemcpyAsync(host_chunk_out + chunk_lat_elems, act.workspace.status, sizeof(unsigned),
+                                   cudaMemcpyDeviceToHost, stream));
       gpu::sync_download(stream);
+      if (act.workspace.status) {
+        unsigned status = 0;
+        std::memcpy(&status, host_chunk_out + chunk_lat_elems, sizeof(status));
+        TELA_CHECK(!status, "vae encoder: non-finite or overflowing convolution, status " + std::to_string(status));
+      }
+      throw_if_cancelled(cancel);
       for (int ti = 0; ti < total_tiles; ++ti)
         raw_tiles[std::size_t(ti)] =
             ndhwc_to_cdhw(host_chunk_out + std::size_t(ti) * per_tile_lat, out_s.d, out_s.h, out_s.w, 48);
       stitch_chunk(raw_tiles, p, ch, d_lat_chunk, total_lat_t, latents_mean, latents_std, latent);
     }
-    uploader.drain();
+    if constexpr (k_still_only)
+      for (float value : latent) TELA_CHECK(std::isfinite(value), "vae encoder: non-finite latent");
     stream_guard.dismiss();
     return latent;
   }
 };
 
 Encoder::Encoder(const std::filesystem::path& checkpoint, EncodePrecision precision) : impl_(std::make_unique<Impl>()) {
+  if constexpr (k_still_only) {
+    TELA_CHECK(precision == EncodePrecision::fp16, "vae encoder: SM70 requires FP16");
+    CUDA_CHECK(cudaGetDevice(&impl_->device));
+  }
   impl_->precision = precision;
   const Safetensors st(checkpoint);
   load_float(st, "latents_mean", {k_latent_channels}, impl_->latents_mean.data(), k_latent_channels);
@@ -565,7 +635,10 @@ std::unique_ptr<Encoder> Encoder::load(const std::filesystem::path& checkpoint, 
   return std::unique_ptr<Encoder>(new Encoder(checkpoint, precision));
 }
 
-Encoder::~Encoder() = default;
+Encoder::~Encoder() {
+  gpu::NothrowDeviceGuard guard(impl_->device);
+  impl_.reset();
+}
 
 void Encoder::set_vram_budget(std::size_t bytes) { impl_->vram_budget_bytes = bytes; }
 
@@ -579,13 +652,15 @@ std::size_t Encoder::scratch_bytes(int frames, int height, int width) const {
 }
 
 std::vector<float> Encoder::encode(const std::uint8_t* frames, int count, int height, int width, void* scratch,
-                                   std::size_t scratch_bytes, cudaStream_t stream, std::vector<EncodeTap>* taps) const {
-  return impl_->encode_impl<false>(frames, count, height, width, scratch, scratch_bytes, stream, taps);
+                                   std::size_t scratch_bytes, cudaStream_t stream, std::vector<EncodeTap>* taps,
+                                   const std::atomic<bool>* cancel) const {
+  return impl_->encode_impl<false>(frames, count, height, width, scratch, scratch_bytes, stream, taps, cancel);
 }
 
 std::vector<float> Encoder::encode(const __half* model_in, int count, int height, int width, void* scratch,
-                                   std::size_t scratch_bytes, cudaStream_t stream, std::vector<EncodeTap>* taps) const {
-  return impl_->encode_impl<true>(model_in, count, height, width, scratch, scratch_bytes, stream, taps);
+                                   std::size_t scratch_bytes, cudaStream_t stream, std::vector<EncodeTap>* taps,
+                                   const std::atomic<bool>* cancel) const {
+  return impl_->encode_impl<true>(model_in, count, height, width, scratch, scratch_bytes, stream, taps, cancel);
 }
 
 }
