@@ -194,7 +194,7 @@ std::unique_ptr<DitModel<float>> load(const std::filesystem::path& path, const T
   if (b.refiner_stage) stage_refiner(*model, l, linears, b.refiner_stage, refiner_bytes);
   else load_refiner(l, w, linears);
   if (model->heap.used() != w.non_block_bytes) throw std::logic_error("H3 fixed layout mismatch");
-  // A host tail needs the mapped boundary during placement. Resident views can wait until upload.
+
   const bool tail = options.resident < block_count;
   if (tail) model->heap.grow(result.weight_bytes);
   place_blocks(*model, l, linears, blocks, options.source, steps);

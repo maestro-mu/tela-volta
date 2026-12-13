@@ -75,10 +75,10 @@ struct Load {
               std::size_t file_offset = 0) const {
     if (layout) return layout->alloc(bytes, align);
     if (!block_stage && !block_host_direct) {
-      // Queued conversions only need stable destinations until the upload batch starts.
       if (conversions) return heap.reserve_slice(bytes, align);
       return heap.alloc(bytes, align);
     }
+
     void* va = heap.alloc_unmapped(bytes, align, std::move(mapping), file_offset, block_spill && !block_host_direct);
     const std::size_t intra = reinterpret_cast<std::uintptr_t>(va) - (heap.base_address() + block_base_offset);
     if (intra + bytes > block_stage_bytes)
