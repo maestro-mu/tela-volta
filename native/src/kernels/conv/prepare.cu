@@ -326,8 +326,6 @@ Shape padded(Shape x, Pad pad, int channels) {
   return {x.n, x.d + pad.front, x.h + pad.top + pad.bottom, x.w + pad.left + pad.right, channels};
 }
 
-constexpr bool is_int8_format(Format format) { return format == Format::int8 || format == Format::int8_rot; }
-
 std::size_t codes_bytes(Format format, Shape x, Pad pad, int channels) {
   const Shape y = padded(x, pad, channels);
   return round_up(std::size_t(y.n) * y.d * y.h * y.w * y.c * (format == Format::fp16 ? sizeof(__half) : sizeof(std::int8_t)), alignment);
