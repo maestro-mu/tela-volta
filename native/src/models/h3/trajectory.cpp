@@ -1,164 +1,28 @@
-#include "models/common/checkpoint.h"
 #include "models/h3/trajectory.h"
 #include "models/h3/dit_sampler_internal.h"
 #include "models/h3/dit_io.h"
 #include "models/h3/dit_fp32.h"
 
-#include "core/bump.h"
 #include "core/duty.h"
 #include "core/pinned_uploader.h"
 #include "core/safetensors.h"
-#include "models/h3/checkpoint.h"
 #include "models/h3/kernels/dit_embed.h"
-#include "models/common/vram.h"
 #include "models/common/sampler.h"
 #include "nn/f32/norm.h"
 
 #include <algorithm>
 #include <chrono>
-#include <cstring>
 #include <cmath>
 #include <numeric>
-#include <optional>
-#include <unordered_map>
 
 namespace tela::model::dense {
 namespace {
 
 using Clock = std::chrono::steady_clock;
-using bf16 = __nv_bfloat16;
-using Format = linear::Format;
 
 double milliseconds(Clock::time_point begin) {
   return std::chrono::duration<double, std::milli>(Clock::now() - begin).count();
 }
-
-struct TensorData {
-  std::vector<std::byte> bytes;
-  std::size_t offset = 0;
-  const std::byte* source = nullptr;
-  std::size_t size = 0;
-};
-
-struct WeightOffset {
-  std::size_t codes = 0;
-  std::optional<std::size_t> scale, bias;
-  int rows = 0, cols = 0;
-  linear::Weight bind(std::byte* base) const {
-    return {base + codes, scale ? reinterpret_cast<float*>(base + *scale) : nullptr,
-            bias ? reinterpret_cast<bf16*>(base + *bias) : nullptr, rows, cols};
-  }
-};
-
-class Upload {
- public:
-  explicit Upload(const Safetensors& file) : file_(file) {}
-  template<class T>
-  std::size_t add(const std::string& key, std::initializer_list<std::int64_t> shape, bool bias = false) {
-    expect_float(file_, key, shape);
-    const auto found = offsets_.find(key);
-    if (found != offsets_.end()) return found->second;
-    const auto& tensor = file_.at(key);
-    std::size_t count = 1;
-    for (const auto dim : tensor.shape) count *= std::size_t(dim);
-    const auto host = os::host_mem_info();
-    const auto available = vram::sat_sub(std::min(host.available_bytes, host.commit_available_bytes), os::host_pin_headroom_bytes());
-    if (count > available / (2 * sizeof(T))) throw std::runtime_error("trajectory: host conversion budget exceeded");
-    auto values = read_as<T>(file_, key);
-    if constexpr (std::is_same_v<T, float>) {
-      if (bias) values = checkpoint::adaln_bias(file_, key, std::int64_t(values.size()));
-    }
-    for (const auto value : values)
-      if (!std::isfinite(float(value))) throw std::runtime_error("nonfinite checkpoint tensor: " + key);
-    const auto offset = round_up(measure_.offset, std::size_t(256));
-    measure_.alloc<std::byte>(values.size() * sizeof(T));
-    TensorData data{{}, offset};
-    data.bytes.resize(values.size() * sizeof(T));
-    std::memcpy(data.bytes.data(), values.data(), data.bytes.size());
-    values_.push_back(std::move(data));
-    offsets_.emplace(key, offset);
-    return offset;
-  }
-  std::size_t raw(const std::string& key, Dtype dtype, std::initializer_list<std::int64_t> shape) {
-    const auto& tensor = expect_tensor(file_, key, dtype, shape);
-    const auto offset = round_up(measure_.offset, std::size_t(256));
-    measure_.alloc<std::byte>(tensor.bytes);
-    TensorData data{{}, offset};
-    data.source = tensor.data;
-    data.size = tensor.bytes;
-    if (dtype == Dtype::f32) {
-      const auto* values = reinterpret_cast<const float*>(tensor.data);
-      for (std::size_t i = 0; i < tensor.bytes / sizeof(float); ++i)
-        if (!(values[i] > 0.f) || !std::isfinite(values[i])) throw std::runtime_error("invalid scale: " + key);
-    }
-    values_.push_back(std::move(data));
-    offsets_[key] = offset;
-    return offset;
-  }
-  std::size_t bytes() const { return round_up(measure_.bytes(), std::size_t(256)); }
-  std::size_t payload_bytes() const {
-    std::size_t result=0;
-    for (const auto& value:values_) result+=value.source ? value.size : value.bytes.size();
-    return result;
-  }
-  void upload(std::byte* target, cudaStream_t stream) const {
-    for (const auto& copy : copies())
-      CUDA_CHECK(cudaMemcpyAsync(target + copy.offset, copy.host, copy.bytes, cudaMemcpyHostToDevice, stream));
-  }
-  std::vector<Copy> copies() const {
-    std::vector<Copy> result;
-    for (const auto& value : values_)
-      result.push_back({value.source ? value.source : value.bytes.data(), value.offset,
-                        value.source ? value.size : value.bytes.size()});
-    return result;
-  }
-  template<class T> const T* at(std::byte* target, const std::string& key) const {
-    return reinterpret_cast<const T*>(target + offsets_.at(key));
-  }
-  WeightOffset linear(const std::string& key, int rows, int cols) {
-    const auto format = tela::checkpoint::linear_format(file_, key, rows, cols);
-    const auto codes = format == Format::int8 ? raw(key + ".weight", Dtype::i8, {rows, cols}) : add<bf16>(key + ".weight", {rows, cols});
-    const auto scale = format == Format::int8 ? raw(key + ".weight_scale", Dtype::f32, {rows, 1}) : 0;
-    const auto bias = file_.has(key + ".bias") ? add<bf16>(key + ".bias", {rows}) : 0;
-    return {codes, format == Format::int8 ? std::optional<std::size_t>(scale) : std::nullopt,
-             file_.has(key + ".bias") ? std::optional<std::size_t>(bias) : std::nullopt, rows, cols};
-  }
- private:
-  const Safetensors& file_;
-  Bump measure_ = Bump::measure();
-  std::vector<TensorData> values_;
-  std::unordered_map<std::string, std::size_t> offsets_;
-};
-
-struct BlockData {
-  Upload upload;
-  std::array<WeightOffset, 4> linears;
-  std::array<std::size_t, 4> norms{};
-  Format storage;
-  BlockData(const Safetensors& file, const std::string& prefix, std::span<const lora::Linear> projections) : upload(file) {
-    if (projections.size()!=linears.size()) throw std::runtime_error("trajectory: invalid block descriptor count");
-    for (std::size_t i=0;i<projections.size();++i) {
-      const auto& desc=projections[i];
-      const auto key=desc.key.substr(std::string_view("diffusion_model.").size());
-      const auto format=tela::checkpoint::linear_format(file,key,desc.rows,desc.cols);
-      if (i==0) storage=format;
-      if (format!=storage) throw std::runtime_error("mixed block projection formats unavailable");
-      linears[i]=upload.linear(key,desc.rows,desc.cols);
-    }
-    norms[0] = upload.add<bf16>(prefix + "norm1.weight", {hidden});
-    norms[1] = upload.add<bf16>(prefix + "norm2.weight", {hidden});
-    norms[2] = upload.add<bf16>(prefix + "attn.q_norm.weight", {head_dim});
-    norms[3] = upload.add<bf16>(prefix + "attn.k_norm.weight", {head_dim});
-  }
-  model::Block bind(std::byte* base) const {
-    model::Block w;
-    w.qkv = linears[0].bind(base); w.out = linears[1].bind(base);
-    w.fc1 = linears[2].bind(base); w.fc2 = linears[3].bind(base);
-    w.norm1 = reinterpret_cast<bf16*>(base + norms[0]); w.norm2 = reinterpret_cast<bf16*>(base + norms[1]);
-    w.q_norm = reinterpret_cast<bf16*>(base + norms[2]); w.k_norm = reinterpret_cast<bf16*>(base + norms[3]);
-    return w;
-  }
-};
 
 struct Events {
   std::vector<gpu::Event> values;
