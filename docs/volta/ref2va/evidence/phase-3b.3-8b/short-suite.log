@@ -1,0 +1,63 @@
+lcm
+mp4_ms=124.219379
+clip i=1/1 guide=none out=run/lcm.mp4 hit=0 encode_ms=3074.049179 sample_ms=7767.813749 decode_ms=1824.128437 s=12.816860
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+lcm-cli
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+clip i=1/1 guide=none out=run/lcm-cli.mp4 hit=0 encode_ms=3032.096567 sample_ms=7698.293421 decode_ms=1831.852601 s=12.699791
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+byte match lcm: 26 diagnostic files, raw hashes and MP4
+e60092db71d5b92160b7b56f49738c7cbf7fc859480284dc9fd4f0467f50504f  run/lcm-cli.mp4
+res1
+mp4_ms=126.081635
+clip i=1/1 guide=none out=run/res1.mp4 hit=0 encode_ms=3066.203884 sample_ms=7800.346296 decode_ms=1819.109972 s=12.834414
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+res1-cli
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+clip i=1/1 guide=none out=run/res1-cli.mp4 hit=0 encode_ms=3052.141092 sample_ms=7695.184682 decode_ms=1825.366149 s=12.714512
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+byte match res1: 42 diagnostic files, raw hashes and MP4
+bd8ef05e1b95c0dde38a9e32f60699a09801a9c51bf70bace32189c97658fc56  run/res1-cli.mp4
+base-toy-lcm
+mp4_ms=162.838134
+clip i=1/1 guide=none out=run/base-toy-lcm.mp4 hit=0 encode_ms=2636.170226 sample_ms=7073.857575 decode_ms=1808.096130 s=11.704923
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+toy-lcm
+mp4_ms=156.273788
+clip i=1/1 guide=none out=run/toy-lcm.mp4 hit=0 encode_ms=2639.720685 sample_ms=7092.810118 decode_ms=1804.769271 s=11.717665
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+toy-lcm-cli
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+clip i=1/1 guide=none out=run/toy-lcm-cli.mp4 hit=0 encode_ms=2628.083878 sample_ms=6974.273777 decode_ms=1808.016568 s=11.604237
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+byte match toy-lcm: 25 diagnostic files, raw hashes and MP4
+f97b7f3ced4a50563c93bc1fd0b4fa6373a9c4b81597c3f9533be41556c53d9e  run/toy-lcm-cli.mp4
+base-toy-res
+mp4_ms=169.746773
+clip i=1/1 guide=none out=run/base-toy-res.mp4 hit=0 encode_ms=2636.519443 sample_ms=7062.992687 decode_ms=1811.959637 s=11.701540
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+toy-res
+mp4_ms=176.765949
+clip i=1/1 guide=none out=run/toy-res.mp4 hit=0 encode_ms=2637.361566 sample_ms=7062.740329 decode_ms=1807.114287 s=11.704367
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+toy-res-cli
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+clip i=1/1 guide=none out=run/toy-res-cli.mp4 hit=0 encode_ms=2632.352668 sample_ms=7000.448495 decode_ms=1819.789132 s=11.628553
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+byte match toy-res: 33 diagnostic files, raw hashes and MP4
+f619ee02c57042cd51607e07c4c54de5b7712c6f2f2eb7452176607243d5250f  run/toy-res-cli.mp4
+short-api
+render frames=22 size=320x192 fps=24 samples=29600 rate=32000 hit=0 blocks=400 previews=8 stages=6 peak_bytes=26046496768 rgb=0ea83845286434bef4e42080cacdd9bb82f760c600d1da25638a721aa2b21aa5 pcm=c8d7df7f559b91c45e6809a36d7003e147282cb5744355ddb690cd4b22ef1196 video=7cd9531e05299482d1fec4b0ab57598091ec642d8d22d8d010cd104f0402d1fa
+volta_ref2va_api ok
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

@@ -1,0 +1,9 @@
+-- Configuring done (0.3s)
+-- Generating done (0.2s)
+-- Build files have been written to: /home/mune/tela-phase3b3-8b/modern-debug
+[0/2] Re-checking globbed directories...
+[1/2] Linking CXX shared library libtela.so
+272dc13b2f8a580b8ee00808c98652989fef9089216c476055d6551876c82751  modern-debug/libtela.so
+95772bf613130b243bbd5a6c7b7effa266af3be82c3213af79dfe2159556777f  modern-debug/tela
+350f8bcecda93655b8837a2131da7f7650d3b44f0be2bd274e0467bf64072b15  modern-debug/libtela_engine.a
+100% tests passed, 0 tests failed out of 8

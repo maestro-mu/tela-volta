@@ -1,0 +1,15 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock ctest --test-dir build-sm70 -R ^volta_encoder_shapes$ --no-tests=error --output-on-failure
+Test project /home/mune/tela-phase3b3-8b/build-sm70
+    Start 9: volta_encoder_shapes
+1/1 Test #9: volta_encoder_shapes .............   Passed    8.97 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Label Time Summary:
+l1       =   8.97 sec*proc (1 test)
+volta    =   8.97 sec*proc (1 test)
+
+Total Test time (real) =   8.97 sec
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

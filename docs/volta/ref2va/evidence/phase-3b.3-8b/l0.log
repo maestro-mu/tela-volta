@@ -1,0 +1,33 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock ctest --test-dir build-sm70 --output-on-failure -L l0 --no-tests=error
+Test project /home/mune/tela-phase3b3-8b/build-sm70
+      Start  2: volta_a16
+ 1/10 Test  #2: volta_a16 ........................   Passed    0.38 sec
+      Start  4: volta_vision
+ 2/10 Test  #4: volta_vision .....................   Passed    0.34 sec
+      Start  5: volta_text
+ 3/10 Test  #5: volta_text .......................   Passed    0.44 sec
+      Start  6: volta_video_ops
+ 4/10 Test  #6: volta_video_ops ..................   Passed    0.17 sec
+      Start  7: kernels_conv_prepare
+ 5/10 Test  #7: kernels_conv_prepare .............   Passed    8.38 sec
+      Start  8: volta_encoder_conv
+ 6/10 Test  #8: volta_encoder_conv ...............   Passed    0.26 sec
+      Start 11: volta_component
+ 7/10 Test #11: volta_component ..................   Passed    4.88 sec
+      Start 12: volta_ref2va
+ 8/10 Test #12: volta_ref2va .....................   Passed    0.31 sec
+      Start 13: volta_trajectory
+ 9/10 Test #13: volta_trajectory .................   Passed    0.75 sec
+      Start 14: volta_integration
+10/10 Test #14: volta_integration ................   Passed    0.95 sec
+
+100% tests passed, 0 tests failed out of 10
+
+Label Time Summary:
+l0       =  16.86 sec*proc (10 tests)
+volta    =  16.86 sec*proc (10 tests)
+
+Total Test time (real) =  16.87 sec
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

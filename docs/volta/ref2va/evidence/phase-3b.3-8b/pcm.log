@@ -1,0 +1,8 @@
+eb0e977def9c5046f512cfa158267c382128a3938d9591768bbd984b4a9e65da  /home/mune/tela-phase3b3-2/baseline-latents/audio.safetensors
+52ba92e1680a9b24c3ba524563fd448f47cfb19b1f8f55c5232c5856fab12226  build-sm70/tela-volta-codecs
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock build-sm70/tela-volta-codecs audio /home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors /home/mune/tela-phase3b3-2/baseline-latents/audio.safetensors latent run/pcm.safetensors
+decode_ms=734.981051 output_floats=376000
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+audio=65c6ae9d26405e5a47a5e7727cec06dace74f3fa6f2eeef953fd84e0dd2c5404 pcm=cde21199ca5a4c718aec0dc186704be5bc07eee8c16330b42a00335952c16af9

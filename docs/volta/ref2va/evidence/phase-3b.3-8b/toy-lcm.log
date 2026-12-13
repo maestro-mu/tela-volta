@@ -1,0 +1,36 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock env OBSERVE=short TRACE_DIR=run/toy-lcm observed/tela render --checkpoint /home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors --models /home/mune/ComfyUI/models --sampler lcm --knots 1,0.9882352948188782,0.9729729890823364,0.9523809552192688,0.9230769276618958,0.8780487775802612,0.800000011920929,0.6315789222717285,0 --cfg 1 --shift 12/3 --spark off --reuse off --audio generate --lora none --quant dit=int8 --quant text=int8 --quant vae-video-dec=fp16 --cuda-graph off --encode-cache off --prompt @/home/mune/tela-phase3b3-8b/source/native/tests/fixtures/volta_t2va.txt --seed 702026 --size 320x192 --frames 22 -o run/toy-lcm.mp4
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+open_ms=282.526
+boundary render ms=287.475480 device_bytes=1012793344 h2d=0 d2h=0 pinned_bytes=0
+cache prompt=miss sheet=miss guide=miss sound=miss
+boundary conditioned ms=2919.216153 device_bytes=1014890496 h2d=24395776876 d2h=1863684 pinned_bytes=0
+prompt rows=91 features=5120 fp32=1 vision=0 tags=0 kept=91 sha256=8992710926bb2ad87c0ce7028633a1c129c2e02f8fe70b14816f0c9d12da7770
+conditioning tags=614e82506390a4208d4ca6b669f24f04b681d67c646e7010c06f0cfa764ab3e0 keep=614e82506390a4208d4ca6b669f24f04b681d67c646e7010c06f0cfa764ab3e0 vision_rows=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+[tela:perf] prompt_ms=2631.606 sheet_ms=0.000
+boundary dit ms=2932.467920 device_bytes=1014890496 h2d=24395776876 d2h=1863684 pinned_bytes=0
+layout rows=585 ref_begin=585 ref_end=585 engine_180=180 timesteps=12222222
+boundary dit_return ms=10024.450429 device_bytes=1014890496 h2d=44606168064 d2h=23149844 pinned_bytes=0
+trajectory ref_unchanged=1 pinned_bytes=0 vram_bytes=21732655104 rows=585 video=08a91f71fb601f107ad1e59390fc1f566850b6fdb8c9dbac4e8e4485da7cea4d audio=852a906fd5111b51c81ea9eb833a56591505121a230d1a4acb9199956b8285ea
+dit nfe=8 weight_transfer_bytes=20206999648 audio_scale=4.000000 reference=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+boundary video ms=10025.631954 device_bytes=1014890496 h2d=44606168064 d2h=23149844 pinned_bytes=0
+boundary video_return ms=11214.476191 device_bytes=6192758784 h2d=49454115976 d2h=27205032 pinned_bytes=67125248
+boundary audio ms=11754.911415 device_bytes=1325268992 h2d=49454115976 d2h=27205032 pinned_bytes=0
+decoder_audio=852a906fd5111b51c81ea9eb833a56591505121a230d1a4acb9199956b8285ea
+boundary audio_return ms=11823.883962 device_bytes=1325268992 h2d=49713881224 d2h=27441832 pinned_bytes=67125248
+[tela:perf] pack_ms=5.202 dit_load_ms=2405.409 dit_upload_ms=1702.753 denoise_ms=4435.369 video_decode_ms=1195.743 audio_decode_ms=609.027
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+raw rgb=98f198fba4319d7f20f070ac1235154d75de53fd418e07fff9809e382f335098 pcm=2bc1f7a4765b5a880a809be800d8b1972461742fc6bd92a26ad908cc2108d5ac
+step_ms 550.288111 552.962006 554.652645 554.812412 553.403037 554.441395 553.992274 553.588155
+boundary return ms=11848.628133 device_bytes=1016987648 h2d=49713881224 d2h=27441832 pinned_bytes=0
+mp4_ms=156.273788
+clip i=1/1 guide=none out=run/toy-lcm.mp4 hit=0 encode_ms=2639.720685 sample_ms=7092.810118 decode_ms=1804.769271 s=11.717665
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

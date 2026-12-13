@@ -1,0 +1,123 @@
+45c4d00a2f473bb449a02b61c1ebde6f7c6073ee1a2eab8e2bbb9bb24a40dbad  build-sm70/tela
+c754368c5d4c121fc2b7f6a34e14e691dda7773c5a1fd0e1bc2496a38e349d14  build-sm70/libtela.so
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock build-sm70/test_volta_pipeline /home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors /home/mune/ComfyUI/models source/native/tests/fixtures/volta_t2va.txt run/b1/pipeline /home/mune/tela-phase3b3-2/fresh-fixture/inputs.safetensors --request-only
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+schedule source=default steps=6 shift=12/3 s0=(1.0000,1.0000) s1=(0.9730,0.9000)
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors [path]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors [path]
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [path]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [path]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [path]
+model tokenizer=/home/mune/tela-phase3b3-8b/run/b1/pipeline/tokenizer-root/text_encoders/local-tokenizer [explicit]
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [path]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [path]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [path]
+model tokenizer=/home/mune/tela-phase3b3-8b/run/b1/pipeline/tokenizer-root/text_encoders/local-tokenizer [explicit]
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+volta_pipeline ok
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+e60092db71d5b92160b7b56f49738c7cbf7fc859480284dc9fd4f0467f50504f  run/b1/lcm.mp4
+bd8ef05e1b95c0dde38a9e32f60699a09801a9c51bf70bace32189c97658fc56  run/b1/res1.mp4
+f97b7f3ced4a50563c93bc1fd0b4fa6373a9c4b81597c3f9533be41556c53d9e  run/b1/toy-lcm.mp4
+f619ee02c57042cd51607e07c4c54de5b7712c6f2f2eb7452176607243d5250f  run/b1/toy-res.mp4

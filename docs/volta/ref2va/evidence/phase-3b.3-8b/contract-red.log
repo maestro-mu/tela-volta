@@ -1,0 +1,11 @@
+-- Configuring done (0.3s)
+-- Generating done (0.2s)
+-- Build files have been written to: /home/mune/tela-phase3b3-8b/modern-debug
+/home/mune/tela-phase3b3-8b/modern-debug/../base/contract.cpp:24:(.text+0x844e): undefined reference to `tela::models::h3::family()'
+/home/mune/tela-phase3b3-8b/modern-debug/../base/contract.cpp:69:(.text+0x8c37): undefined reference to `tela::model::dense::check_request(tela::model::Request const&)'
+/home/mune/tela-phase3b3-8b/modern-debug/../base/contract.cpp:116:(.text+0x8d65): undefined reference to `tela::model::dense::check_request(tela::model::Request const&)'
+/home/mune/tela-phase3b3-8b/modern-debug/../base/contract.cpp:156:(.text+0x8d83): undefined reference to `tela::model::dense::check_request(tela::model::Request const&)'
+/home/mune/tela-phase3b3-8b/source/native/tests/volta/contract.cpp:34:(.text+0x80ab): undefined reference to `tela::engine::build_refmod(tela::engine::RefModBuild const&)
+/home/mune/tela-phase3b3-8b/source/native/tests/volta/contract.cpp:35:(.text+0x851e): undefined reference to `tela::engine::detail::try_quantize_encoder(tela::engine::Opt
+/home/mune/tela-phase3b3-8b/source/native/tests/volta/contract.cpp:25:(.text+0x9390): undefined reference to `tela::engine::families()'
+/usr/bin/x86_64-linux-gnu-ld.bfd: /home/mune/tela-phase3b3-8b/source/native/tests/volta/contract.cpp:27:(.text+0x9450): undefined reference to `tela::engine::codec_gazer_

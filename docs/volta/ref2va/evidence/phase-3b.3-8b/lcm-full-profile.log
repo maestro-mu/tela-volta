@@ -1,0 +1,71 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock python3 source/scripts/profile_mem.py --repeat 2 --ram-cap 50G --max-swap-mb 0 --max-vram-leak-mb 0 --warm-max-write-mb 10 --forbid-nonzero --forbid-oom --forbid-orphans --timeout-s 1200 --json logs/lcm-full-memory.json -- /home/mune/tela-phase3b3-8b/build-sm70/tela render --checkpoint /home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors --models /home/mune/ComfyUI/models --sampler lcm --knots 1,0.9882352948188782,0.9729729890823364,0.9523809552192688,0.9230769276618958,0.8780487775802612,0.800000011920929,0.6315789222717285,0 --cfg 1 --shift 12/3 --spark off --reuse off --audio generate --lora none --quant dit=int8 --quant text=int8 --quant vae-video-dec=fp16 --cuda-graph off --encode-cache off --prompt subject_definitions: A red ceramic mug with a round handle on a wooden table, matching Picture 1.
+summary: The mug stays on the table while thin steam rises slowly.
+retention_analysis: Keep the same red mug, handle, table and background throughout the shot.
+detailed_description: A fixed camera shows the whole mug in soft daylight with deep focus. Thin curls of steam rise above the dark drink. No people appear.
+overall_soundscape: Quiet room ambience and soft distant rain. No speech or singing.
+non_diegetic_music: None.
+ --ref /home/mune/tela-phase3b3-3/fixture/reference.png:320x192 --seed 703033 --size 640x1152 --frames 141 -o /home/mune/tela-phase3b3-8b/run/lcm-full.mp4
+Referenced but unset environment variable evaluates to an empty string: rel
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+cache prompt=miss sheet=miss guide=miss sound=miss
+[tela:perf] prompt_ms=2844.943 sheet_ms=240.038
+[tela:perf] pack_ms=339.346 dit_load_ms=2068.112 dit_upload_ms=1686.126 denoise_ms=411551.088 video_decode_ms=31388.838 audio_decode_ms=674.667
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+clip i=1/1 guide=none out=/home/mune/tela-phase3b3-8b/run/lcm-full.mp4 hit=0 encode_ms=3085.040977 sample_ms=414267.817106 decode_ms=32063.505442 s=450.800736
+Referenced but unset environment variable evaluates to an empty string: rel
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+cache prompt=miss sheet=miss guide=miss sound=miss
+[tela:perf] prompt_ms=2837.459 sheet_ms=233.892
+[tela:perf] pack_ms=336.270 dit_load_ms=2126.927 dit_upload_ms=1707.747 denoise_ms=412021.091 video_decode_ms=31125.015 audio_decode_ms=696.096
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+clip i=1/1 guide=none out=/home/mune/tela-phase3b3-8b/run/lcm-full_00001.mp4 hit=0 encode_ms=3071.416348 sample_ms=414864.502903 decode_ms=31821.110560 s=451.131379
+
+=== profile_mem scorecard [ram-cap=50G] ===
+Command: /home/mune/tela-phase3b3-8b/build-sm70/tela render --checkpoint /home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors --models /home/mune/ComfyUI/models --sampler lcm --knots 1,0.9882352948188782,0.9729729890823364,0.9523809552192688,0.9230769276618958,0.8780487775802612,0.800000011920929,0.6315789222717285,0 --cfg 1 --shift 12/3 --spark off --reuse off --audio generate --lora none --quant dit=int8 --quant text=int8 --quant vae-video-dec=fp16 --cuda-graph off --encode-cache off --prompt subject_definitions: A red ceramic mug with a round handle on a wooden table, matching Picture 1.
+summary: The mug stays on the table while thin steam rises slowly.
+retention_analysis: Keep the same red mug, handle, table and background throughout the shot.
+detailed_description: A fixed camera shows the whole mug in soft daylight with deep focus. Thin curls of steam rise above the dark drink. No people appear.
+overall_soundscape: Quiet room ambience and soft distant rain. No speech or singing.
+non_diegetic_music: None.
+ --ref /home/mune/tela-phase3b3-3/fixture/reference.png:320x192 --seed 703033 --size 640x1152 --frames 141 -o /home/mune/tela-phase3b3-8b/run/lcm-full.mp4
+
+--- Run 1 (cold) : PASS [OK, exit=0] ---
+  Wall / CPU (user + sys)                          : 451.466 s  (user 207.014 s, sys 257.961 s)
+  Host RAM (Peak RSS / PSS / PrivDirty)            : 19942.17 MB  /  19895.34 MB  /  1289.87 MB
+  Swap / Virtual / Cgroup Peak                     : 0.00 MB  /  79054.14 MB  /  1297.84 MB
+  Page Faults (Major [disk] / Minor)               : 0  /  482802
+  Disk I/O (Read / Write / Cancelled)              : 0.00 MB  /  5.69 MB  /  2.88 MB
+  Syscall I/O (rchar / wchar / syscr / syscw)      : 59152.97 MB / 602.86 MB / 34328 / 142
+  Process Hygiene (FDs / VMAs / Threads / Orphans) : 53 / 1573 / 105 / 0
+  GPU[0] VRAM (Base / Peak PID / Delta / Leak)     : 931.80 MiB / 27496.00 MiB / 27496.00 MiB / 0.00 MiB
+
+--- Run 2 (warm-1) : PASS [OK, exit=0] ---
+  Wall / CPU (user + sys)                          : 451.827 s  (user 206.426 s, sys 259.166 s)
+  Host RAM (Peak RSS / PSS / PrivDirty)            : 19942.64 MB  /  19895.29 MB  /  1270.87 MB
+  Swap / Virtual / Cgroup Peak                     : 0.00 MB  /  78990.14 MB  /  1280.50 MB
+  Page Faults (Major [disk] / Minor)               : 0  /  481211
+  Disk I/O (Read / Write / Cancelled)              : 0.00 MB  /  5.70 MB  /  2.88 MB
+  Syscall I/O (rchar / wchar / syscr / syscw)      : 59152.97 MB / 602.86 MB / 34247 / 129
+  Process Hygiene (FDs / VMAs / Threads / Orphans) : 53 / 1575 / 105 / 0
+  GPU[0] VRAM (Base / Peak PID / Delta / Leak)     : 931.80 MiB / 27496.00 MiB / 27496.00 MiB / 0.00 MiB
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+bc26ec757260eb7af37b651c5598ad7ebc7782d156fd71160ca6d37c02af03af  run/lcm-full.mp4
+bc26ec757260eb7af37b651c5598ad7ebc7782d156fd71160ca6d37c02af03af  run/lcm-full_00001.mp4
+lcm-full all 141 frames and all PCM bytes match 4e27314cf20ed12e3c308ded938eae955a0dcea180ba03126b1f142a4a51e0d5
+lcm-full_00001 all 141 frames and all PCM bytes match 4e27314cf20ed12e3c308ded938eae955a0dcea180ba03126b1f142a4a51e0d5

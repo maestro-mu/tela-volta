@@ -1,0 +1,30 @@
+-- Configuring done (0.3s)
+-- Generating done (0.2s)
+-- Build files have been written to: /home/mune/tela-phase3b3-8b/modern
+CMakeFiles/tela_h3_pipeline.dir/src/models/h3/pipeline.cpp.o -O3 -Werror
+427104293df33b0b2a84fffd82af2c4558f3b9d5b8897f1473d4ac0542ea7d0d  CMakeFiles/tela_h3_pipeline.dir/src/models/h3/pipeline.cpp.o
+CMakeFiles/tela_h3_pipeline.dir/src/models/h3/pipeline/conditioning.cpp.o -O3 -Werror
+106df2eca815203aa06b0fb8193b343b73ca69ddb1f0641dad6d43d41aaa101e  CMakeFiles/tela_h3_pipeline.dir/src/models/h3/pipeline/conditioning.cpp.o
+CMakeFiles/tela_h3_pipeline.dir/src/models/h3/pipeline/modern.cpp.o -O3 -Werror
+e2d8d58608ff92db9f86e3e5f12b5872da809e40e2f37d969a7b57b6ecbc50d2  CMakeFiles/tela_h3_pipeline.dir/src/models/h3/pipeline/modern.cpp.o
+CMakeFiles/tela_h3_pipeline.dir/src/models/h3/pipeline/encode.cpp.o -O3 -Werror
+272819c8e0a4d1b54b411f24e2067c08b23c4c2065df73af98e6ef8e832aa28a  CMakeFiles/tela_h3_pipeline.dir/src/models/h3/pipeline/encode.cpp.o
+CMakeFiles/tela_h3_pipeline.dir/src/models/h3/request.cpp.o -O3 -Werror
+ea12ac8e5431fdf31d7892202c216912339d85fe163bfdfa55ca1e425f9ac9eb  CMakeFiles/tela_h3_pipeline.dir/src/models/h3/request.cpp.o
+CMakeFiles/tela_h3_pipeline.dir/src/models/h3/codecs.cpp.o -O3 -Werror
+4ca9afe2da7b42c65a6e603e4e8940856954d806c32d47db5abfcd8fb6c416de  CMakeFiles/tela_h3_pipeline.dir/src/models/h3/codecs.cpp.o
+CMakeFiles/tela_engine.dir/src/engine/registry.cpp.o -O3 -Werror
+ff4b9cdb0c4c429adf92198121b88ab5da2e2385ac2d82a937099c0e863798b7  CMakeFiles/tela_engine.dir/src/engine/registry.cpp.o
+CMakeFiles/tela.dir/src/engine/registry.cpp.o -O3 -Werror
+ff4b9cdb0c4c429adf92198121b88ab5da2e2385ac2d82a937099c0e863798b7  CMakeFiles/tela.dir/src/engine/registry.cpp.o
+CMakeFiles/test_engine_registry.dir/tests/cpu/engine_registry.cpp.o -O3 -Werror
+a0e1175ed8f56690d602bbe97c01427b7787bf0470d36384962431c43abb4050  CMakeFiles/test_engine_registry.dir/tests/cpu/engine_registry.cpp.o
+CMakeFiles/test_engine_request.dir/tests/cpu/engine_request.cpp.o -O3 -Werror
+d335e0a65c81e20a5fd50b56d78b78196d3777af3596f8b88b806fae70355c76  CMakeFiles/test_engine_request.dir/tests/cpu/engine_request.cpp.o
+CMakeFiles/test_volta_contract.dir/tests/volta/contract.cpp.o -O3 -Werror
+6a95b79113c21ac1b62e3401586c5e6011789b64e3db5ba5a0eb06815a910941  CMakeFiles/test_volta_contract.dir/tests/volta/contract.cpp.o
+CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_sampler.cpp.o -O3 -Werror
+    inlined from ‘tela::model::{anonymous}::build_h3_modes(const tela::model::Model&, int, const tela::plan::Settings&, bool, bool)::<lambda(int, int, bool, bool, tela::model::RingMode)>’ at /home/mune/tela-phase3b3-8b/source/native/src/models/h3/dit_sampler.cpp:533:20,
+/usr/include/c++/14/bits/stl_construct.h:97:14: error: writing 2 bytes into a region of size 0 [-Werror=stringop-overflow=]
+/usr/include/c++/14/bits/stl_construct.h:97:14: error: writing 1 byte into a region of size 0 [-Werror=stringop-overflow=]
+dit_sampler.cpp FAILED (GCC 14.3), excluded from compile passes

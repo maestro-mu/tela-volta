@@ -1,0 +1,59 @@
+--- phase-7/observe.cpp
++++ observe.cpp
+@@ -34 +34,2 @@
+-bool fired = false;
++bool fired = false;
++std::atomic_size_t h2d{}, d2h{};
+@@ -40,4 +41,5 @@
+   CUDA_CHECK(cudaMemGetInfo(&avail, &total));
+   std::cerr << "boundary " << name << " ms=" << std::fixed << ms(start) << " device_bytes=" << total - avail
++            << " h2d=" << h2d.load() << " d2h=" << d2h.load()
+             << " pinned_bytes=" << os::currently_pinned_bytes() << '\n';
+ }
+@@ -73,5 +75,5 @@
+               << hash(std::span(in.sheets->rgb, std::size_t(in.sheets->width) * in.sheets->height * 3)) << '\n';
+   real_render(e, in, out);
+-  if (mode == "short" || mode == "switch") {
++  if (mode == "short" || mode == "switch" || mode == "full") {
+     std::cerr << "raw rgb=" << hash(std::span(out.frames, std::size_t(out.frame_count) * out.width * out.height * 3))
+               << " pcm=" << hash(std::span(out.audio, std::size_t(out.audio_samples) * 2)) << '\n';
+@@ -91,4 +93,6 @@
+             << std::count(p.tags.begin(), p.tags.end(), 0) << " kept=" << std::count(p.keep.begin(), p.keep.end(), 1)
+             << " sha256=" << hash(p.states.bytes()) << '\n';
++  std::cerr << "conditioning tags=" << hash(p.tags) << " keep=" << hash(p.keep)
++            << " vision_rows=" << hash(p.vision_rows) << '\n';
+   for (const auto& s : result.encoded.sheets)
+     std::cerr << "sheet h=" << s.h << " w=" << s.w << " sha256=" << hash(s.latent) << '\n';
+@@ -145,4 +149,6 @@
+             << result.total_bytes - result.free_peak << " rows=" << result.rows << " video=" << hash(result.video)
+             << " audio=" << hash(result.audio) << '\n';
++  std::cerr << "dit nfe=" << result.forwards << " weight_transfer_bytes=" << result.weight_transfer_bytes
++            << " audio_scale=" << request.audio_scale << " reference=" << before << '\n';
+   if (save && mode == "switch") {
+     const auto write = [](const char* name, const Floats& data) {
+@@ -168,4 +174,6 @@
+           cudaStream_t stream)) {
+   enter("audio");
++  const std::size_t count = std::size_t(steps) * tela::model::audio_in * tela::model::audio_streams;
++  std::cerr << "decoder_audio=" << hash(std::span(latent, count)) << '\n';
+   auto result = real_audio(model, latent, steps, scratch, stream);
+   enter("audio_return");
+@@ -179,6 +187,18 @@
+   return code;
+ }
++#endif
++#if defined(INTERRUPTS) || defined(CLI)
++void count_copy(std::size_t bytes, cudaMemcpyKind kind) {
++  if (kind == cudaMemcpyHostToDevice) h2d.fetch_add(bytes, std::memory_order_relaxed);
++  if (kind == cudaMemcpyDeviceToHost) d2h.fetch_add(bytes, std::memory_order_relaxed);
++}
++INTERCEPT(cudaError_t, sync_copy, (void* dst, const void* src, std::size_t bytes, cudaMemcpyKind kind)) {
++  const auto code = real_sync_copy(dst, src, bytes, kind);
++  if (code == cudaSuccess) count_copy(bytes, kind);
++  return code;
++}
+ INTERCEPT(cudaError_t, copy, (void* dst, const void* src, std::size_t bytes, cudaMemcpyKind kind, cudaStream_t stream)) {
+   const auto code = real_copy(dst, src, bytes, kind, stream);
++  if (code == cudaSuccess) count_copy(bytes, kind);
+   if (code == cudaSuccess && stage == "upload" && kind == cudaMemcpyHostToDevice && ++launches == 3) interrupt(stage);
+   return code;

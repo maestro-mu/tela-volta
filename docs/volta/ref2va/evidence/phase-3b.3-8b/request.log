@@ -1,0 +1,25 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock build-sm70/test_volta_ref2va_request /home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors run/res1/request.safetensors run/lifecycle lifecycle
+rows=734 text=180 reference=60 video=420 audio=74 max_times=3 scratch_bytes=508032256 arena_bytes=22082828 weight_bytes=20207000320 weight_transfer_bytes=20206999648 refiner_ms=42.4788 refiner_linear=0 refiner_attention=0 refiner_epilogue=0 refiner_warnings=0
+step=0 embed_ms=0.280832 blocks_ms=662.164 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=2.78762 sampler_ms=0.173792 wall_ms=665.441 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=1 embed_ms=0.204864 blocks_ms=663.002 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=2.61792 sampler_ms=0.037312 wall_ms=665.886 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=2 embed_ms=0.204 blocks_ms=662.068 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=2.64947 sampler_ms=0.014976 wall_ms=664.961 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=3 embed_ms=0.20128 blocks_ms=663.237 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=2.61811 sampler_ms=0.019712 wall_ms=666.099 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=4 embed_ms=0.200032 blocks_ms=665.812 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=2.66154 sampler_ms=0.024416 wall_ms=668.724 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=5 embed_ms=0.212576 blocks_ms=666.327 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=2.67309 sampler_ms=0.01696 wall_ms=669.254 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=6 embed_ms=0.200224 blocks_ms=663.969 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=2.62227 sampler_ms=0.015552 wall_ms=666.829 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=7 embed_ms=0.201504 blocks_ms=663.37 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=2.65059 sampler_ms=0.011808 wall_ms=666.258 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+rows=734 text=180 reference=60 video=420 audio=74 max_times=3 scratch_bytes=508032256 arena_bytes=22082828 weight_bytes=20207000320 weight_transfer_bytes=20206999648 refiner_ms=13.3288 refiner_linear=0 refiner_attention=0 refiner_epilogue=0 refiner_warnings=0
+step=0 embed_ms=0.209504 blocks_ms=658.634 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=2.60051 sampler_ms=0.017856 wall_ms=661.492 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=1 embed_ms=0.196384 blocks_ms=661.957 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=2.62701 sampler_ms=0.01696 wall_ms=664.826 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=2 embed_ms=0.19664 blocks_ms=661.865 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=2.60339 sampler_ms=0.016 wall_ms=664.71 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=3 embed_ms=0.193472 blocks_ms=664.376 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=2.6312 sampler_ms=0.013792 wall_ms=667.245 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=4 embed_ms=0.202496 blocks_ms=665.513 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=2.6009 sampler_ms=0.0144 wall_ms=668.36 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=5 embed_ms=0.19536 blocks_ms=665.611 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=2.60144 sampler_ms=0.01488 wall_ms=668.452 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=6 embed_ms=0.197568 blocks_ms=664.569 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=2.62947 sampler_ms=0.014496 wall_ms=667.439 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=7 embed_ms=0.20496 blocks_ms=665.083 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=2.63344 sampler_ms=0.011552 wall_ms=667.962 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+memory_before=33057669120 memory_after=33057669120 pins_before=0 pins_after=0
+reference_sha256=792712e17f9326f91863e721a2b47b611fb3667bd1d79bdf03517b25d6e6beaf
+volta_ref2va_request ok
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

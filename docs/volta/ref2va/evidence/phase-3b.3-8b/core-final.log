@@ -1,0 +1,21 @@
+l0
+
+Total Test time (real) =  16.87 sec
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+100% tests passed, 0 tests failed out of 10
+shapes
+
+Total Test time (real) =   8.97 sec
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+vae
+pinned_after_bytes=0
+volta_video_encoder ok
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+pipeline
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+volta_pipeline ok
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

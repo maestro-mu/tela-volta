@@ -1,0 +1,102 @@
+{
+  "lcm-full": {
+    "baseline": "phase-3b.3-7/release-memory.json",
+    "baseline_mean_s": 452.84605,
+    "mean_s": 451.64615000000003,
+    "delta_pct": -0.265,
+    "baseline_peak_MiB": 27496.0,
+    "observed_peak_MiB": 27496.0,
+    "processes": [
+      {
+        "wall_s": 451.4655,
+        "encode_ms": 3085.040977,
+        "sample_ms": 414267.817106,
+        "decode_ms": 32063.505442,
+        "prompt_ms": 2844.943,
+        "sheet_ms": 240.038,
+        "pack_ms": 339.346,
+        "dit_load_ms": 2068.112,
+        "dit_upload_ms": 1686.126,
+        "denoise_ms": 411551.088,
+        "video_decode_ms": 31388.838,
+        "audio_decode_ms": 674.667
+      },
+      {
+        "wall_s": 451.8268,
+        "encode_ms": 3071.416348,
+        "sample_ms": 414864.502903,
+        "decode_ms": 31821.11056,
+        "prompt_ms": 2837.459,
+        "sheet_ms": 233.892,
+        "pack_ms": 336.27,
+        "dit_load_ms": 2126.927,
+        "dit_upload_ms": 1707.747,
+        "denoise_ms": 412021.091,
+        "video_decode_ms": 31125.015,
+        "audio_decode_ms": 696.096
+      }
+    ]
+  },
+  "res": {
+    "baseline": "phase-3b.3-7.1/res-memory.json",
+    "baseline_mean_s": 452.43785,
+    "mean_s": 451.96025,
+    "delta_pct": -0.1056,
+    "baseline_peak_MiB": 27496.0,
+    "observed_peak_MiB": 27496.0,
+    "processes": [
+      {
+        "wall_s": 451.866,
+        "encode_ms": 3081.889486,
+        "sample_ms": 415056.16779,
+        "decode_ms": 31823.655102,
+        "prompt_ms": 2848.064,
+        "sheet_ms": 233.757,
+        "pack_ms": 57.729,
+        "dit_load_ms": 2132.293,
+        "dit_upload_ms": 1690.838,
+        "denoise_ms": 412077.143,
+        "video_decode_ms": 31128.927,
+        "audio_decode_ms": 694.728
+      },
+      {
+        "wall_s": 452.0545,
+        "encode_ms": 3066.182573,
+        "sample_ms": 415073.281933,
+        "decode_ms": 32082.76192,
+        "prompt_ms": 2824.685,
+        "sheet_ms": 241.434,
+        "pack_ms": 59.498,
+        "dit_load_ms": 2172.634,
+        "dit_upload_ms": 1723.797,
+        "denoise_ms": 412303.725,
+        "video_decode_ms": 31400.962,
+        "audio_decode_ms": 681.8
+      }
+    ]
+  },
+  "toy": {
+    "baseline": "phase-3b.3-7.1/toy-memory.json",
+    "baseline_mean_s": 449.9597,
+    "mean_s": 448.9726,
+    "delta_pct": -0.2194,
+    "baseline_peak_MiB": 27454.0,
+    "observed_peak_MiB": 27454.0,
+    "processes": [
+      {
+        "wall_s": 448.9726,
+        "encode_ms": 2632.251871,
+        "sample_ms": 412049.628614,
+        "decode_ms": 32114.89832,
+        "prompt_ms": 2632.171,
+        "sheet_ms": 0.0,
+        "pack_ms": 331.44,
+        "dit_load_ms": 2101.31,
+        "dit_upload_ms": 1696.229,
+        "denoise_ms": 409678.439,
+        "video_decode_ms": 31398.087,
+        "audio_decode_ms": 716.811
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors: OK
+/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors: OK
+/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors: OK
+/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors: OK
+/home/mune/tela-phase3b3-3/fixture/prompt.txt: OK
+/home/mune/tela-phase3b3-3/fixture/reference.png: OK
+/home/mune/tela-phase3b3-3/fixture/full-request.safetensors: OK
+/home/mune/tela-phase3b3-3/fixture/short-request.safetensors: OK
+source/native/assets/qwen2-tokenizer/MANIFEST.json: OK
+source/native/assets/qwen2-tokenizer/merges.txt: OK
+source/native/assets/qwen2-tokenizer/tokenizer_config.json: OK
+source/native/assets/qwen2-tokenizer/vocab.json: OK
+source/native/tests/fixtures/volta_t2va.txt: OK

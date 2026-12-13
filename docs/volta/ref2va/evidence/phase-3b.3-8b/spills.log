@@ -1,0 +1,8 @@
+## Law 4 Zero-Spill Audit (`cuobjdump`) — 15 target(s), 223 kernel-arch entries (sm_70)
+
+| Status | Arch | Kernel | File | REGS | SMEM (B) | STACK (B) | LOCAL (B) | STL | LDL |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| ALLOWLIST(cold) | `sm_70` | `tela::text_encoder::build_rope_kernel` | `CMakeFiles/tela_volta_text.dir/src/models/qwen3vl/kernels/vision.cu.o` | 32 | 0 | **40** | **0** | **2** | **3** |
+| ALLOWLIST(cold) | `sm_70` | `tela::vae::build_rope_kernel` | `CMakeFiles/tela_volta_codecs.dir/src/models/h3/kernels/video_vae_patch.cu.o` | 30 | 0 | **32** | **0** | **48** | **72** |
+
+Summary: **0** hot spill(s), **2** allowlisted cold spill(s), **223** total kernel-arch entries checked.
