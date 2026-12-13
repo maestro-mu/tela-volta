@@ -16,6 +16,8 @@ enum class Format : std::uint8_t {
   int8_rot,
 };
 
+constexpr bool is_int8_format(Format format) { return format == Format::int8 || format == Format::int8_rot; }
+
 struct Shape {
   int n = 0, d = 0, h = 0, w = 0, c = 0;
 };
