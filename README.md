@@ -5,8 +5,8 @@
 [日本語](README.ja.md) · [Build and run on V100](docs/SM70.md) · [Upstream README](README.upstream.md)
 
 Tela Volta is an independent fork of [sfumato-ai/tela](https://github.com/sfumato-ai/tela).
-The V100 build takes a text prompt and produces an MP4 with stereo audio.
-The text encoder, denoiser and both decoders run in C++20 and CUDA without a Python or PyTorch runtime.
+The V100 build takes a text prompt and an optional still image and produces an MP4 with stereo audio.
+The text, vision and video encoders, denoiser and both decoders run in C++20 and CUDA without a Python or PyTorch runtime.
 
 ## Run your first clip
 
@@ -20,7 +20,8 @@ The text encoder, denoiser and both decoders run in C++20 and CUDA without a Pyt
 | --- | --- |
 | Text to video and audio (T2VA) | Tested with Eros INT8, dense attention, LCM and CFG 1 |
 | CLI and C API | `tela render` and `libtela` with the `tela_*` API |
-| Reference inputs (Ref2VA) | Next development target on `feature/volta-ref2va` |
+| [Single-image Ref2VA](docs/SM70.md#single-image-ref2va) | CLI and C ABI v5 on `feature/volta-ref2va`. Eros INT8, LCM8, CFG1, CUDA Graph off. [Quality review pending](docs/volta/ref2va/phase-3b.3-7-report.md) |
+| Multiple images, video or audio references, first/last-frame conditioning | Unsupported on SM70 |
 | I2V, FL2VA, LoRA, Spark, INT4 and partial residency | Unsupported in the SM70 build |
 
 Use `--spark off --reuse off`. All 50 DiT blocks stay resident during denoising. See the [complete limits](docs/SM70.md#supported-operation) before using examples from the upstream project.

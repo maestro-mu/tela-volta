@@ -4,7 +4,7 @@
 
 [English](README.md) · [V100 ビルド手順](docs/SM70.md) · [本家の README](README.upstream.md)
 
-テキストからステレオ音声付きの MP4 を生成できます。テキストエンコーダー、DiT、映像・音声のデコーダーはすべて C++20 と CUDA で動作し、推論時に Python や PyTorch は不要です。
+テキストに静止画を1枚添えて、ステレオ音声付きの MP4 を生成できます。文章だけの生成にも対応します。文章・画像のエンコーダー、DiT、映像・音声のデコーダーはすべて C++20 と CUDA で動作し、推論時に Python や PyTorch は不要です。
 
 ## 最初の動画を生成する
 
@@ -18,7 +18,8 @@
 | --- | --- |
 | T2VA（テキストから映像・音声を生成） | Eros INT8、Dense Attention、LCM、CFG 1 で動作確認済み |
 | CLI と C API | `tela render`、`libtela`、`tela_*` を継続使用 |
-| Ref2VA（参照入力を使った生成） | 次の開発対象。作業ブランチは `feature/volta-ref2va` |
+| [静止画1枚の Ref2VA](docs/SM70.md#single-image-ref2va) | `feature/volta-ref2va` の CLI と C ABI v5 で利用可能。Eros INT8、LCM8、CFG1、CUDA Graph OFF。[生成品質は本人確認待ち](docs/volta/ref2va/phase-3b.3-7-report.md) |
+| 複数画像、参照動画・音声、先頭・末尾フレーム固定 | SM70 版では未対応 |
 | I2V、FL2VA、LoRA、Spark、INT4、モデルの部分常駐 | SM70 版では未対応 |
 
 `--spark off --reuse off` を指定してください。デノイズ中は DiT の全 50 ブロックが GPU に常駐します。本家の実行例を試す前に [SM70 版の制約](docs/SM70.md#supported-operation)を確認してください。

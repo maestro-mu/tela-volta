@@ -1,5 +1,13 @@
 # `tela` CLI, Server & Context-Window Reference
 
+> **Volta / SM70** — Use the [V100 build and single-image command](SM70.md#single-image-ref2va)
+> for `tela render --ref reference.png:320x192`. Use one still plus a prompt,
+> INT8 DiT and text, FP16 video VAE, Dense LCM8, CFG1, generated audio,
+> `--lora none --spark off --reuse off --cuda-graph off`. Set `--encode-cache off`
+> for a fresh comparison. Omit the picture for T2VA. The general recipes below
+> describe the modern build. See [SM70 limits](SM70.md#supported-operation).
+> Across builds, `--request` cannot be combined with raw references.
+
 This document covers one-line installation, model layout, CLI recipes across every modality, all 9 flow-matching samplers, multi-window long-video scripting, upfront incompatible-flag guards, persistent HTTP server usage, every CLI flag and environment variable, and the `scripts/plots/` benchmark suite.
 
 ---

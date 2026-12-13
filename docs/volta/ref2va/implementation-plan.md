@@ -1,12 +1,12 @@
 # Phase 3B.3以降 実装・検証計画
 
-2026-12-13 JST 更新。sweet の V100 32 GiB で赤いマグの画像と文章から FP32 文章状態を計算した。Native Video VAE Encoder の参照 latent と共有 Request にまとめ、320×192、22 フレームの 1 / 8-step と映像・音声復号を確認した。通常 CLI / C API からの画像入力と全尺の Native Ref2VA 検証が残る。固定 Request の時間には Encoder の生成時間を含めない。
+2026-12-13 JST 更新。sweet の V100 32 GiB で、通常 CLI / C ABI v5 から文章と静止画1枚を受け取れるようにした。Native Qwen3-VL と Video VAE の結果を共有 Request にまとめ、既存の DiT と映像・音声の復号に渡す。[3B.3-7 の報告](phase-3b.3-7-report.md)に短尺・全尺の比較条件と確認手順を記載した。固定 Request の過去の時間には Encoder の生成時間を含めない。
 
 Phase 3B.3-0（`d240ed5`）の案C、-1 の規約と基準、[-2 の共有状態](phase-3b.3-2-report.md)、[-3 の固定 Request](phase-3b.3-3-report.md)、[-3.1 の数値調査](phase-3b.3-3.1-report.md)は依頼者承認済み。**Refiner strict は両入力で FAIL のまま承認済み保留**。演算、normal/diagnostic/strict の意味、閾値は維持する。独立 FP64 による局所精度の合格は測定した2入力に限る。W4A16・Spark-H3 では保存した比較手法を再利用し、新しい演算・入力分布を再検証する。
 
 [3B.3-4](phase-3b.3-4-report.md) は依頼者承認済み。[本家取り込み台帳](upstream-integration.md)と [Video VAE Encoder 設計](video-vae-encoder-design.md)に従った [3B.3-5](phase-3b.3-5-report.md) は **精度条件未達**。合成入力と実画像の同一入力で全34層の Conv 単体は合格した。RGB24 と FP16 の両方で保存済み latent との相対 L2 は 0.00264715、上限は 0.002。両タイルの中間値も上限を超えた。[事前基準](evidence/phase-3b.3-5/limits.json)と指定の FP32 加算順を維持する。[3B.3-5.1 の原因調査](phase-3b.3-5.1-report.md)を含めて依頼者承認済み。演算を維持し、精度未達を保留する。
 
-[3B.3-6](phase-3b.3-6-report.md) はレビュー待ち。全 27 層と 4 個の Merger の同一入力 FP64 比較は事前上限内。画像特徴 60 行とタグ 62 行を区別し、初期置換と LM 0–2 層後の加算を全要素照合した。ComfyUI との最終文章状態の相対 L2 は 0.009929。外部互換性の合否は未定。既存の Refiner strict、Video VAE、Block49 の raw / row / LSE 未達と公式 golden 未取得を引き継ぐ。**3B.3-7 は依頼者が -6 の成果物をレビュー・承認した後に開始する。** 以下の調査時点の課題一覧は履歴として残し、実装結果と残件は各 Phase 報告を優先する。
+[3B.3-6](phase-3b.3-6-report.md) は依頼者承認済み。全 27 層と 4 個の Merger の同一入力 FP64 比較は事前上限内。画像特徴 60 行とタグ 62 行を区別し、初期置換と LM 0–2 層後の加算を全要素照合した。ComfyUI との最終文章状態の相対 L2 は 0.009929。外部互換性の合否は未定。既存の Refiner strict、Video VAE、Block49 の raw / row / LSE 未達と公式 golden 未取得を引き継ぐ。**3B.3-7 は依頼者のレビューと映像・音声の品質判断待ち。3B.3-8 は未着手。** 以下の調査時点の課題一覧は履歴として残し、実装結果と残件は各 Phase 報告を優先する。
 
 ## 1. 最初の対応範囲
 
@@ -56,9 +56,9 @@ Phase 3B.3-0（`d240ed5`）の案C、-1 の規約と基準、[-2 の共有状態
 | 3B.3-3（承認済） | 固定 Request の FP32 DiT、複数時刻・行配置、IO・sampler・descriptor 共有 | -2。固定画像の短尺・全尺を生成 | normal で参照不変・反復一致、T2VA bit-exact。strict は -3.1 へ |
 | 3B.3-3.1（承認済） | Refiner の最初の拒否、独立 FP64 比較 | -3。文章投影と V 変換を分離 | 局所基準内。strict FAIL を保留し数値変更なし |
 | 3B.3-4（承認済） | 本家 #235 の Conv 部分と #285、共有 Encoder と前処理のビルド検査 | -3.1。固定本家 `86971e1` | SM70 製品バイナリ不変、前処理と短尺回帰を確認。当時は Conv 計算未接続 |
-| 3B.3-5 / -5.1（未達保留で承認済み） | 共有重み準備・Encoder、SM70 Conv、既存 Request への接続 | -4。全34層、両タイル、決定性、解放、短尺と既存回帰を検査 | [判定](evidence/phase-3b.3-5/verdict.json)で対 ComfyUI 比較が FAIL。初層の丸め位置と後段の誤差拡大を調査済み。通常の画像入力は引き続き拒否 |
-| 3B.3-6（レビュー待ち） | Vision と LM の順序を共有、D72、DeepStack、FP32 出力、段階的な重み転送 | -5.1 まで承認済み。単一画像、再利用と Graph は OFF | [証拠](evidence/phase-3b.3-6/README.md)。4 条件で短尺を比較。toy boat の文章、Request、全尺 RGB、PCM、MP4 は bit-exact |
-| 3B.3-7: 機能的完了 | Codecs typed owner、conditioning/cache、共有Pipeline→FP32 DiT→Native decode | -3/-5/-6。M〜L。全体memory・所有権が不確定 | 通常CLI/C APIで画像1枚のNative E2E、V10032GiB、数値/生成品質/速度/memory/T2VA検証。全体完了とはしない |
+| 3B.3-5 / -5.1（未達保留で承認済み） | 共有重み準備・Encoder、SM70 Conv、既存 Request への接続 | -4。全34層、両タイル、決定性、解放、短尺と既存回帰を検査 | [判定](evidence/phase-3b.3-5/verdict.json)で対 ComfyUI 比較が FAIL。初層の丸め位置と後段の誤差拡大を調査済み。当時の通常入口は画像を拒否 |
+| 3B.3-6（承認済み） | Vision と LM の順序を共有、D72、DeepStack、FP32 出力、段階的な重み転送 | -5.1 まで承認済み。単一画像、再利用と Graph は OFF | [証拠](evidence/phase-3b.3-6/README.md)。4 条件で短尺を比較。toy boat の文章、Request、全尺 RGB、PCM、MP4 は bit-exact |
+| [3B.3-7（機能的完了候補）](phase-3b.3-7-report.md) | 既存の DensePipeline で T2VA と Ref2VA を選択。画像前処理、Cache、geometry、pack を共有 | -3/-5/-6。画像1枚、INT8、FP16 映像 VAE、LCM8、CFG1、Graph OFF | [実機の証拠](evidence/phase-3b.3-7/README.md)。数値保留と本人による視聴確認を区別。共通 Pipeline への移行は -8 |
 | 3B.3-8: アーキテクチャ的完了 | pipeline_dense/registry_dense、trajectoryのloader/control、CMake早期return | -7。M。modern buildとABI回帰に注意 | T2VA/Ref2VA共有Pipeline、独立制御/weight/sampler/build重複解消、明示backend、rebase容易性。数値kernelは保持可 |
 | 後続 | 複数参照/音声/動画、LoRA拡張、residency、W4A16、Spark | 個別の能力・予算・Oracleを追加 | 新Pipeline/新DiTを作らず共有境界へ追加 |
 
@@ -148,7 +148,7 @@ fork規約ではcanonicalを推奨し、全4本の生成は一律必須にしな
 | T2VAを守る移行順序は何か | 基準固定→共有host/型→固定Request DiT→Encoder→共有Pipeline→重複廃止。段階ごとに同条件回帰とrollbackを持つ |
 | W4A16/Sparkの負担を減らせるか | 共通Weight/Planを消費する境界を保てる。どちらも後続の型・SM70演算実装が必要で、無料で追加できるとはしない |
 
-残る主要不確実性は、SM70 Conv/Visionの全モデル精度と速度、画像追加時の32 GiB適合、将来モデル変更時の要件、統合後の意味整合である。これらを測定する順序と受入条件を先に固定することが、本設計の次の作業である。
+初期計画で挙げた Conv/Vision、32 GiB 適合、統合後の意味整合については上記の実測結果を参照する。新しいモデル、複数参照や大きい解像度への適用には別途検証が要る。
 
 ## 10. プロジェクト全体の完了条件
 
@@ -156,4 +156,4 @@ Phase 3B.3-7の機能的完了は、通常CLI/C APIからNative Ref2VAをV10032G
 
 Phase 3B.3-8のアーキテクチャ的完了は、T2VA/Ref2VAが共有Pipelineを使い、不要なpipeline_dense/registry_dense、trajectoryの重複モデル制御/sampler/weight管理、Volta CMake早期分岐・重複targetを解消し、VoltaのFP32/A16/Attentionを明示backendへ配置すること。変更単位と所有境界が将来rebaseを考慮していることも確認する。
 
-**Ref2VAプロジェクト全体の完了には両方を要する。機能的完了だけでは全体完了としない。** 検証済みVolta固有kernelの廃止は要求しない。次の承認境界は Phase 3B.3-6 のレビューから 3B.3-7 への移行である。
+**Ref2VAプロジェクト全体の完了には両方を要する。機能的完了だけでは全体完了としない。** 検証済みVolta固有kernelの廃止は要求しない。Phase 3B.3-8 は依頼者が Phase 3B.3-7 の成果物をレビューし、映像と音声を確認して承認した後に開始する。
