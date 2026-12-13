@@ -6,7 +6,7 @@
 
 namespace tela::engine::request {
 
-model::Request read(const std::filesystem::path& file);
+model::Request read(const std::filesystem::path& file, bool reject_unknown = false);
 void write(const model::Request& request, const std::filesystem::path& file);
 
 }

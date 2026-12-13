@@ -185,6 +185,16 @@ int main() {
                      "a control_latent that does not match the video latent is rejected");
 
       const Safetensors original(base_file);
+      check::require(same(engine::request::read(base_file, true), syn_req), "strict reader accepts complete old request");
+      for (const char* extra : {"unknown_feature", "control_schedule", "segments_no_kf", "positions_uncond_no_kf"}) {
+        std::vector<std::pair<std::string, TensorView>> tensors;
+        for (const auto& key : original.names()) tensors.emplace_back(key, original.at(key));
+        tensors.emplace_back(extra, original.at("visual_aug"));
+        write_safetensors(written_file, tensors);
+        check::require(same(engine::request::read(written_file), syn_req), "default reader retains extension compatibility");
+        const auto error = check::error_of([&] { engine::request::read(written_file, true); });
+        check::require(error.find(extra) != std::string::npos, "strict reader identifies unconsumed field");
+      }
       for (const std::string& name : original.names()) {
         if (name == "mask_video" || name == "mask_audio") continue;
         write_variant(original, written_file, name);

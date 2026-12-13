@@ -124,6 +124,23 @@ void diagnostic(tela_engine* engine,const tela::Safetensors& source,const std::f
       "packed ControlNet is refused before sampling or publication");
   r.control_latent.clear();
   tela::engine::request::write(r,path);
+  {
+    const Safetensors original(path);
+    const auto invalid = directory / "unsupported.safetensors";
+    const auto file = invalid.string();
+    auto bad = input;
+    bad.request = file.c_str();
+    std::vector<std::pair<std::string, TensorView>> tensors;
+    for (const auto& key : original.names()) tensors.emplace_back(key, original.at(key));
+    for (const char* extra : {"unknown_feature", "control_schedule", "keyframe_until", "segments_uncond_no_kf"}) {
+      tensors.emplace_back(extra, original.at("shift_video"));
+      write_safetensors(invalid, tensors);
+      tensors.pop_back();
+      check::require(tela_render(engine, &bad, &out) != 0 && !out.latent && !out.frames && !monitor.blocks &&
+                     !monitor.previews && !monitor.done && std::string_view(tela_error(engine)).find(extra) != std::string_view::npos,
+                     std::string("unconsumed request field must be refused before sampling: ") + extra);
+    }
+  }
   monitor=RequestProgress{engine,true};
   check::require(tela_render(engine,&input,&out)!=0 && !out.latent && !out.frames && monitor.previews==2 && monitor.done==0,
                  "final diagnostic X0 cancellation prevents latent publication");

@@ -20,6 +20,8 @@ add_library(tela_volta_pipeline STATIC
   src/models/common/quantize_cache.cpp
   src/models/h3/refmod.cpp
   src/models/h3/codecopsd.cpp
+  src/models/h3/pipeline/inputs.cpp
+  src/models/h3/pipeline/volta.cpp
   src/models/h3/pipeline_dense.cpp
 )
 target_include_directories(tela_volta_pipeline SYSTEM PRIVATE third_party)

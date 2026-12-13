@@ -434,6 +434,7 @@ add_library(tela_h3_pipeline STATIC
   src/models/h3/prompt_encode.cpp
   src/models/h3/refmod_build.cpp
   src/models/h3/pipeline.cpp
+  src/models/h3/pipeline/inputs.cpp
   src/models/h3/pipeline/encode.cpp
   src/models/h3/pipeline/inpaint.cpp
   src/models/h3/pipeline/upscale.cpp

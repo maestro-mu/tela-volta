@@ -111,10 +111,20 @@ void validate(const Request& r) {
 
 class Reader {
  public:
-  explicit Reader(const std::filesystem::path& file) : file_(file), tensors_(file) {}
+  Reader(const std::filesystem::path& file, bool reject_unknown) : file_(file), tensors_(file) {
+    if (reject_unknown) {
+      const auto& names = tensors_.names();
+      remaining_.assign(names.begin(), names.end());
+    }
+  }
+
+  void check_consumed() const {
+    if (!remaining_.empty()) fail(remaining_.front().data(), "is an unknown or incomplete request field");
+  }
 
   template <class T>
-  std::vector<T> take(const char* name, Dtype dtype, const Shape& expected, bool is_empty_ok = false) const {
+  std::vector<T> take(const char* name, Dtype dtype, const Shape& expected, bool is_empty_ok = false) {
+    std::erase(remaining_, name);
     const TensorView& view = tensors_.at(name);
     if (view.dtype != dtype) fail(name, "has another dtype than the request format's");
     if (is_empty_ok && view.shape == Shape{0}) return {};
@@ -127,9 +137,9 @@ class Reader {
   }
 
   template <class T>
-  T scalar(const char* name, Dtype dtype) const { return take<T>(name, dtype, {})[0]; }
+  T scalar(const char* name, Dtype dtype) { return take<T>(name, dtype, {})[0]; }
 
-  TextStates text(const char* name, int rows) const {
+  TextStates text(const char* name, int rows) {
     const auto dtype = tensors_.at(name).dtype;
     if (dtype == Dtype::bf16) return TextStates(take<__nv_bfloat16>(name, dtype, {rows, model::text_dim}), rows, model::text_dim);
     if (dtype == Dtype::f32) return TextStates(take<float>(name, dtype, {rows, model::text_dim}), rows, model::text_dim);
@@ -150,9 +160,10 @@ class Reader {
  private:
   std::filesystem::path file_;
   Safetensors tensors_;
+  std::vector<std::string_view> remaining_;
 };
 
-std::vector<layout::Segment> read_segments(const Reader& in, const char* name = "segments") {
+std::vector<layout::Segment> read_segments(Reader& in, const char* name = "segments") {
   const auto table = in.take<std::int32_t>(name, Dtype::i32, {k_any, 6});
   if (table.empty()) in.fail(name, "is empty");
   std::vector<layout::Segment> segments;
@@ -163,7 +174,7 @@ std::vector<layout::Segment> read_segments(const Reader& in, const char* name = 
   return segments;
 }
 
-std::vector<std::vector<float>> read_step_noise(const Reader& in, const char* name, const Shape& latent) {
+std::vector<std::vector<float>> read_step_noise(Reader& in, const char* name, const Shape& latent) {
   Shape expected = latent;
   expected.insert(expected.begin(), k_any);
   const auto stacked = in.take<float>(name, Dtype::f32, expected);
@@ -192,8 +203,8 @@ std::vector<float> stack(const std::vector<std::vector<float>>& noises) {
 
 namespace request {
 
-model::Request read(const std::filesystem::path& file) {
-  const Reader in(file);
+model::Request read(const std::filesystem::path& file, bool reject_unknown) {
+  Reader in(file, reject_unknown);
   Request r;
 
   const auto segments = read_segments(in);
@@ -261,6 +272,7 @@ model::Request read(const std::filesystem::path& file) {
     r.text_uncond = in.text("text_uncond", r.layout_uncond.segments.front().end);
     r.cfg_scale = in.scalar<float>("cfg_scale", Dtype::f32);
   }
+  in.check_consumed();
   validate(r);
   return r;
 }
