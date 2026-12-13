@@ -96,14 +96,13 @@ nn::Tensor<float> project(nn::Ctx& c, nn::Tensor<const float> x, const linear::W
 template<class Backend>
 void run_vision_block(nn::Ctx& c, const Config& cfg, const VisionBlock& blk, nn::Tensor<float> x, const float2* rope,
                       const std::int32_t* segs, int span_count, Backend& backend) {
-  const int vh = cfg.vision_hidden;
   {
     auto sc = c.scope();
-    auto attended = c.alloc<float>(x.rows, vh);
+    // QKV consumes the normalized input before attention overwrites it on the same stream.
+    auto attended = nn::LayerNorm<float, __nv_bfloat16>{blk.norm1_w, blk.norm1_b, k_vision_eps}(c, x);
     {
       auto qkv_sc = c.scope();
-      auto normed = nn::LayerNorm<float, __nv_bfloat16>{blk.norm1_w, blk.norm1_b, k_vision_eps}(c, x);
-      auto qkv = project(c, normed, blk.qkv, backend);
+      auto qkv = project(c, attended, blk.qkv, backend);
       backend.attention(c, cfg, qkv, attended, rope, segs, span_count);
     }
     auto proj = project(c, attended, blk.proj, backend);
