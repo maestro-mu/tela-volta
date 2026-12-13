@@ -366,7 +366,7 @@ static TrajectoryResult run_trajectory(const std::filesystem::path& checkpoint_p
   result.total_steps = count;
   result.reference_rows = int(canonical->cond_video.size()/video_in); result.max_timesteps = max_timesteps;
   result.rows = rows; result.text_rows = text; result.video_rows = vr; result.audio_rows = ar;
-  auto model = dense::load(checkpoint_path, options, slots, steps, result, stream, dims);
+  auto model = dense::load(checkpoint_path, options, std::move(slots), steps, result, stream, dims);
   const auto& b = model->buffers;
   detail::StepHistory history{b.res_prev, b.res_prev2};
   const auto& latents = b.latents;

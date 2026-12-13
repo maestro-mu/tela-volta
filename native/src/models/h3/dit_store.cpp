@@ -24,6 +24,7 @@ void upload_linear_stored(const Load& l, const lora::Linear& linear, Format stor
   if (l.conversions && stored == Format::bf16) {
     const auto& values = convert<__nv_bfloat16>(l, res, std::size_t(linear.rows) * linear.cols);
     upload(l, dst.codes, values.data(), values.size() * sizeof(__nv_bfloat16));
+    if (l.block_host_direct || l.layout) l.conversions->bf16.pop_back();
   } else if (stored == Format::bf16 && codes.dtype != Dtype::bf16) {
     const std::size_t count = std::size_t(linear.rows) * linear.cols;
     std::vector<__nv_bfloat16> converted(count);
@@ -226,7 +227,7 @@ void save_stage_range(WeightStorage& model, const Load& l, std::size_t heap_off,
   download_stage_range(l, model.heap.host_mut_at(heap_off), stage_src, bytes);
 }
 
-void stream_pieces(WeightStorage& model) {
+void stream_pieces(WeightStorage& model, bool staged) {
   const auto& w = model.weights;
   const int resident = model.resident_blocks;
   model.stream_pieces = {};
@@ -235,8 +236,17 @@ void stream_pieces(WeightStorage& model) {
     for (int i = 0; i < block_count; ++i) max_blk = std::max(max_blk, w.block_bytes[i]);
     model.stream_pieces.slot_bytes = round_up(max_blk, std::size_t(256));
     model.stream_pieces.copies.reserve(block_count - resident);
-    for (int i = resident; i < block_count; ++i)
-      model.stream_pieces.copies.push_back(model.heap.host_copies(w.block_offset[i], w.block_bytes[i]));
+    for (int i = resident; i < block_count; ++i) {
+      auto batch = model.heap.host_copies(w.block_offset[i], w.block_bytes[i]);
+      if (staged && batch.size() == 1 && !batch.front().file) {
+        const auto header = w.block_span[i].header_bytes;
+        if (!header || header >= batch.front().bytes) throw std::logic_error("invalid streamed block header");
+        const auto payload = batch.front().bytes - header;
+        batch.front().bytes = header;
+        batch.push_back({batch.front().host + header, header, payload});
+      }
+      model.stream_pieces.copies.push_back(std::move(batch));
+    }
   }
 }
 

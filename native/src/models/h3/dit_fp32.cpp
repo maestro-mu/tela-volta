@@ -1,6 +1,7 @@
 #include "models/h3/dit_fp32.h"
 #include "models/h3/dit_weights_internal.h"
 
+#include <chrono>
 #include <numeric>
 
 namespace tela::model::detail {
@@ -33,7 +34,6 @@ void load_fixed(const Load& l, Weights& w, const H3Linears& linears) {
   };
   detail::load_non_block_weights(l, w, linears, pair);
   w.refiner_norm = detail::upload<bf16>(l, "token_refiner.final_norm.weight", {hidden});
-  // The FP32 loop projects AdaLN before acquiring a streamed block.
   for (int i = 0; i < block_count; ++i)
     pair(linears.block_adalns()[i], w.blocks[i].base_adaln, w.blocks[i].base_adaln_bias, true);
 }
@@ -77,7 +77,7 @@ void place_blocks(WeightStorage& model, Load& l, const H3Linears& linears,
   const int resident = model.resident_blocks;
   const int tail = block_count - resident;
   const auto end = plan.aligned_bytes.end();
-  const auto tail_bytes = std::accumulate(end - tail, end, std::size_t(0));
+  const auto tail_bytes = round_up(std::accumulate(end - tail, end, std::size_t(0)), model.heap.granularity());
   if (tail && source == WeightSource::pinned) require_pin_budget(tail_bytes);
   const detail::BlockPlacement placement{.resident = resident, .stage_bytes = plan.max_block_raw,
       .total_logical = model.heap.mapped() + tail_bytes, .host_direct_non_resident = true,
@@ -96,7 +96,7 @@ void place_blocks(WeightStorage& model, Load& l, const H3Linears& linears,
     model.heap.pin_host_tail(model.heap.mapped());
     if (!model.heap.host_is_pinned()) throw std::runtime_error("model::load: pinned tail unavailable");
   }
-  detail::stream_pieces(model);
+  detail::stream_pieces(model, source == WeightSource::staged);
   auto& copies = model.stream_pieces.copies;
   if (source == WeightSource::pageable)
     for (auto& batch : copies)
@@ -150,13 +150,17 @@ void plan_dit_residency(WeightStorage& model, const TrajectoryOptions& options, 
 }
 
 std::unique_ptr<DitModel<float>> load(const std::filesystem::path& path, const TrajectoryOptions& options,
-                                    Slots& slots, int steps, TrajectoryResult& result, cudaStream_t stream,
+                                    Slots slots, int steps, TrajectoryResult& result, cudaStream_t stream,
                                        const detail::DitShape& shape) {
   if (options.resident < 0 || options.resident > block_count || steps < 1 || steps > k_max_steps ||
       options.slots < 1 || options.slots > 2 || (options.stage_refiner && options.graph))
     throw std::invalid_argument("model::load: invalid fixed residency");
   auto model = std::make_unique<DitModel<float>>();
+  using Clock = std::chrono::steady_clock;
+  const auto begin = Clock::now();
   auto file = std::make_shared<Safetensors>(path);
+  const auto setup = Clock::now();
+  result.checkpoint_ms = std::chrono::duration<double, std::milli>(setup - begin).count();
   const auto linears = linears_for();
   auto& w = model->weights;
   w.formats = checkpoint::stored_formats(*file, linears);
@@ -197,6 +201,7 @@ std::unique_ptr<DitModel<float>> load(const std::filesystem::path& path, const T
   for (const auto& copy : staging.copies) result.weight_transfer_bytes += copy.src.bytes;
   for (const auto& batch : model->stream_pieces.copies)
     for (const auto& copy : batch) result.weight_transfer_bytes += copy.bytes;
+  result.prepare_ms = std::chrono::duration<double, std::milli>(Clock::now() - setup).count();
   gpu::Event start(cudaEventDefault), finish(cudaEventDefault);
   gpu::StreamSyncGuard drain(stream);
   start.record(stream);

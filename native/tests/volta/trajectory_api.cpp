@@ -1,5 +1,6 @@
 #include "check.h"
 #include "models/h3/trajectory.h"
+#include "models/h3/dit_weights_internal.h"
 #include "core/safetensors.h"
 
 #include <iostream>
@@ -7,10 +8,31 @@
 using namespace tela;
 namespace dense = model::dense;
 
+static void check_staged_host_block() {
+  model::WeightStorage owner;
+  owner.resident_blocks = model::block_count - 1;
+  const auto index = owner.resident_blocks;
+  auto& heap = owner.heap;
+  heap.alloc(256);
+  heap.align_granularity();
+  const auto offset = heap.used();
+  heap.reserve_host(offset + heap.granularity());
+  heap.alloc_unmapped(1024);
+  owner.weights.block_offset[index] = offset;
+  owner.weights.block_bytes[index] = 1024;
+  owner.weights.block_span[index].header_bytes = 256;
+  model::detail::stream_pieces(owner, true);
+  const auto& batch = owner.stream_pieces.copies.at(0);
+  check::require(batch.size() == 2 && batch[0].bytes == 256 && batch[1].offset == 256 &&
+                 batch[1].bytes == 768 && batch[1].host == batch[0].host + 256,
+                 "contiguous host block bypasses requested Ring staging");
+}
+
 int main(int argc, char** argv) {
   if (argc != 4 && argc != 5) return 2;
   return check::run("volta_trajectory_api", [&] {
     const std::filesystem::path checkpoint = argv[1], fixture = argv[2], root = argv[3];
+    check_staged_host_block();
     dense::TrajectoryOptions options;
     options.margin_bytes = std::size_t(1) << 30;
     const auto run = [&](const std::string& name) {

@@ -37,6 +37,7 @@ struct TrajectoryResult {
   std::size_t arena_bytes = 0, scratch_bytes = 0, weight_bytes = 0, ring_bytes = 0;
   std::size_t weight_transfer_bytes = 0;
   std::size_t free_before = 0, free_peak = 0, total_bytes = 0, pinned_bytes = 0;
+  double checkpoint_ms = 0, prepare_ms = 0;
   double load_ms = 0, weight_upload_ms = 0, refiner_ms = 0, refiner_event_ms = 0, plan_ms = 0, wall_ms = 0, output_ms = 0;
   std::vector<StepTime> steps;
 };

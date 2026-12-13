@@ -127,10 +127,11 @@ std::vector<T>& convert(const Load& l, const ResolvedTensor& res, std::size_t co
     if constexpr (std::is_same_v<T, float>) return l.conversions->fp32.emplace_back();
     else return l.conversions->bf16.emplace_back();
   }();
-  values = read_as<T>(*res.file, res.name);
-  for (auto& v : values) {
-    if constexpr (std::is_same_v<T, float>)
-      if (round_bias) v = __bfloat162float(__float2bfloat16_rn(v));
+  if constexpr (std::is_same_v<T, float>)
+    values = round_bias ? checkpoint::adaln_bias(*res.file, res.name, std::int64_t(count)) : read_as<T>(*res.file, res.name);
+  else
+    values = read_as<T>(*res.file, res.name);
+  for (const auto& v : values) {
     if (!std::isfinite(float(v))) throw std::runtime_error("nonfinite checkpoint tensor: " + res.name);
   }
   return values;
@@ -149,6 +150,10 @@ const T* upload(const Load& l, const std::string& name, const std::vector<std::i
   if (l.conversions) {
     const auto& converted = convert<T>(l, res, count, round_bias);
     upload(l, to, converted.data(), bytes);
+    if (l.block_host_direct || l.layout) {
+      if constexpr (std::is_same_v<T, float>) l.conversions->fp32.pop_back();
+      else l.conversions->bf16.pop_back();
+    }
   } else if (view.dtype == target_dtype) {
     upload(l, to, res.file->slice(view));
   } else {
@@ -217,7 +222,7 @@ void load_non_block_weights(const Load& l, Weights& w, const H3Linears& linears,
 }
 
 void load_norms(const Load& l, int i, Block& block);
-void stream_pieces(WeightStorage& model);
+void stream_pieces(WeightStorage& model, bool staged = false);
 std::size_t block_header_bytes(bool with_adaln = true);
 void load_block_header(const Load& l, int i, Block& block);
 void download_stage_range(const Load& l, std::byte* host_dst, const std::byte* stage_src, std::size_t bytes);
