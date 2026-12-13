@@ -13,7 +13,7 @@ enum class WeightSource { pageable, pinned, staged };
 struct TrajectoryOptions {
   int resident = block_count, steps = 0, chunk_rows = mlp_rows, slots = 2;
   std::size_t margin_bytes = std::size_t(1) << 30, cap_bytes = 0;
-  bool graph = false, trace = false;
+  bool graph = false, trace = false, stage_refiner = false;
   WeightSource source = WeightSource::staged;
   std::function<void(int, int)> on_block;
   std::function<void(int, int)> on_block_done;

@@ -79,6 +79,10 @@ void upload(const Load& l, void* to, const ByteSource& src) {
     else os::copy_stream(to, src.ptr(), src.bytes);
     return;
   }
+  if (l.conversions) {
+    l.conversions->copies.push_back({to, src});
+    return;
+  }
   if (l.block_dev_copies && src.file) {
     l.block_dev_copies->push_back({to, src});
     return;

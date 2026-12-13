@@ -230,6 +230,7 @@ struct Progress {
 
 struct WeightStorage {
   Heap heap;
+  Arena arena;
   Weights weights;
   std::size_t vram_budget = 0;
   int resident_blocks = block_count;
@@ -240,7 +241,6 @@ struct WeightStorage {
 struct Model : WeightStorage {
   gpu::Profile profile;
   Heap branch_heap;
-  Arena arena;
   Buffers buffers;
   plan::Resources plan;
   int branch_resident_blocks = block_count;

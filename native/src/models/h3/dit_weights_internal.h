@@ -32,6 +32,7 @@ namespace tela::model::detail {
 struct Conversions {
   std::vector<std::vector<__nv_bfloat16>> bf16;
   std::vector<std::vector<float>> fp32;
+  std::vector<DevCopy> copies;
 };
 
 struct Load {
