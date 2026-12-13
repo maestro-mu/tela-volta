@@ -1,0 +1,905 @@
+{
+  "unmodified_42_taps_match": true,
+  "fp16_conv3d_control": [
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        128,
+        3,
+        3,
+        3,
+        3
+      ],
+      "elements": 6291456,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        128,
+        128,
+        3,
+        3,
+        3
+      ],
+      "elements": 6291456,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        128,
+        128,
+        3,
+        3,
+        3
+      ],
+      "elements": 6291456,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        128,
+        128,
+        3,
+        3,
+        3
+      ],
+      "elements": 6291456,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        128,
+        128,
+        3,
+        3,
+        3
+      ],
+      "elements": 6291456,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        128,
+        128,
+        3,
+        3,
+        3
+      ],
+      "elements": 1572864,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        256,
+        128,
+        3,
+        3,
+        3
+      ],
+      "elements": 3145728,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "F.conv3d",
+      "shape": [
+        256,
+        128,
+        1,
+        1,
+        1
+      ],
+      "elements": 3145728,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        256,
+        256,
+        3,
+        3,
+        3
+      ],
+      "elements": 3145728,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        256,
+        256,
+        3,
+        3,
+        3
+      ],
+      "elements": 3145728,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        256,
+        256,
+        3,
+        3,
+        3
+      ],
+      "elements": 3145728,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        256,
+        256,
+        3,
+        3,
+        3
+      ],
+      "elements": 786432,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        256,
+        256,
+        3,
+        3,
+        3
+      ],
+      "elements": 786432,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        256,
+        256,
+        3,
+        3,
+        3
+      ],
+      "elements": 786432,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        256,
+        256,
+        3,
+        3,
+        3
+      ],
+      "elements": 786432,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        256,
+        256,
+        3,
+        3,
+        3
+      ],
+      "elements": 786432,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        256,
+        256,
+        3,
+        3,
+        3
+      ],
+      "elements": 196608,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        512,
+        256,
+        3,
+        3,
+        3
+      ],
+      "elements": 393216,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "F.conv3d",
+      "shape": [
+        512,
+        256,
+        1,
+        1,
+        1
+      ],
+      "elements": 393216,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        512,
+        512,
+        3,
+        3,
+        3
+      ],
+      "elements": 393216,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        512,
+        512,
+        3,
+        3,
+        3
+      ],
+      "elements": 393216,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        512,
+        512,
+        3,
+        3,
+        3
+      ],
+      "elements": 393216,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        512,
+        512,
+        3,
+        3,
+        3
+      ],
+      "elements": 98304,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        512,
+        512,
+        3,
+        3,
+        3
+      ],
+      "elements": 98304,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        512,
+        512,
+        3,
+        3,
+        3
+      ],
+      "elements": 98304,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        512,
+        512,
+        3,
+        3,
+        3
+      ],
+      "elements": 98304,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        512,
+        512,
+        3,
+        3,
+        3
+      ],
+      "elements": 98304,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        1024,
+        512,
+        3,
+        3,
+        3
+      ],
+      "elements": 196608,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "F.conv3d",
+      "shape": [
+        1024,
+        512,
+        1,
+        1,
+        1
+      ],
+      "elements": 196608,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        1024,
+        1024,
+        3,
+        3,
+        3
+      ],
+      "elements": 196608,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        1024,
+        1024,
+        3,
+        3,
+        3
+      ],
+      "elements": 196608,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        1024,
+        1024,
+        3,
+        3,
+        3
+      ],
+      "elements": 196608,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        48,
+        1024,
+        3,
+        3,
+        3
+      ],
+      "elements": 9216,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        48,
+        48,
+        1,
+        1,
+        1
+      ],
+      "elements": 9216,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        128,
+        3,
+        3,
+        3,
+        3
+      ],
+      "elements": 6291456,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        128,
+        128,
+        3,
+        3,
+        3
+      ],
+      "elements": 6291456,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        128,
+        128,
+        3,
+        3,
+        3
+      ],
+      "elements": 6291456,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        128,
+        128,
+        3,
+        3,
+        3
+      ],
+      "elements": 6291456,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        128,
+        128,
+        3,
+        3,
+        3
+      ],
+      "elements": 6291456,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        128,
+        128,
+        3,
+        3,
+        3
+      ],
+      "elements": 1572864,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        256,
+        128,
+        3,
+        3,
+        3
+      ],
+      "elements": 3145728,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "F.conv3d",
+      "shape": [
+        256,
+        128,
+        1,
+        1,
+        1
+      ],
+      "elements": 3145728,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        256,
+        256,
+        3,
+        3,
+        3
+      ],
+      "elements": 3145728,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        256,
+        256,
+        3,
+        3,
+        3
+      ],
+      "elements": 3145728,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        256,
+        256,
+        3,
+        3,
+        3
+      ],
+      "elements": 3145728,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        256,
+        256,
+        3,
+        3,
+        3
+      ],
+      "elements": 786432,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        256,
+        256,
+        3,
+        3,
+        3
+      ],
+      "elements": 786432,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        256,
+        256,
+        3,
+        3,
+        3
+      ],
+      "elements": 786432,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        256,
+        256,
+        3,
+        3,
+        3
+      ],
+      "elements": 786432,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        256,
+        256,
+        3,
+        3,
+        3
+      ],
+      "elements": 786432,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        256,
+        256,
+        3,
+        3,
+        3
+      ],
+      "elements": 196608,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        512,
+        256,
+        3,
+        3,
+        3
+      ],
+      "elements": 393216,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "F.conv3d",
+      "shape": [
+        512,
+        256,
+        1,
+        1,
+        1
+      ],
+      "elements": 393216,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        512,
+        512,
+        3,
+        3,
+        3
+      ],
+      "elements": 393216,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        512,
+        512,
+        3,
+        3,
+        3
+      ],
+      "elements": 393216,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        512,
+        512,
+        3,
+        3,
+        3
+      ],
+      "elements": 393216,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        512,
+        512,
+        3,
+        3,
+        3
+      ],
+      "elements": 98304,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        512,
+        512,
+        3,
+        3,
+        3
+      ],
+      "elements": 98304,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        512,
+        512,
+        3,
+        3,
+        3
+      ],
+      "elements": 98304,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        512,
+        512,
+        3,
+        3,
+        3
+      ],
+      "elements": 98304,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        512,
+        512,
+        3,
+        3,
+        3
+      ],
+      "elements": 98304,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        1024,
+        512,
+        3,
+        3,
+        3
+      ],
+      "elements": 196608,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "F.conv3d",
+      "shape": [
+        1024,
+        512,
+        1,
+        1,
+        1
+      ],
+      "elements": 196608,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        1024,
+        1024,
+        3,
+        3,
+        3
+      ],
+      "elements": 196608,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        1024,
+        1024,
+        3,
+        3,
+        3
+      ],
+      "elements": 196608,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        1024,
+        1024,
+        3,
+        3,
+        3
+      ],
+      "elements": 196608,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        48,
+        1024,
+        3,
+        3,
+        3
+      ],
+      "elements": 9216,
+      "dtype": "torch.float16",
+      "different": 0
+    },
+    {
+      "op": "comfy.ops.Conv3d",
+      "shape": [
+        48,
+        48,
+        1,
+        1,
+        1
+      ],
+      "elements": 9216,
+      "dtype": "torch.float16",
+      "different": 0
+    }
+  ],
+  "assumption": "FP32 accumulation absolute error <= gamma * (sum of absolute products + abs(bias)). Diagnostic, not a universal hardware guarantee or a runtime test.",
+  "gamma": 8.702353867510834e-06,
+  "bounds": {
+    "tile0.conv_in": {
+      "limit": 0.00029169011797809354,
+      "native_outside": 0,
+      "comfy_outside": 795348,
+      "min_relative_l2": 0.0003169945758672972
+    },
+    "tile1.conv_in": {
+      "limit": 0.00029169011797809354,
+      "native_outside": 0,
+      "comfy_outside": 795348,
+      "min_relative_l2": 0.0003169945758672972
+    }
+  }
+}

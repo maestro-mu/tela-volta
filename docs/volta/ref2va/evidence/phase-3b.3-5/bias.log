@@ -1,0 +1,9 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock /home/mune/venvs/comfy-v100/bin/python -B bias-probe.py
+WARNING:root:WARNING: You need pytorch with cu130 or higher to use optimized CUDA operations.
+WARNING WARNING WARNING
+If you are on nvidia 20 series and above it is required that you update your pytorch to cu130 or higher.
+
+calls 68 different 0 bounds {'tile0.conv_in': {'limit': 0.00029169011797809354, 'native_outside': 0, 'comfy_outside': 795348, 'min_relative_l2': 0.0003169945758672972}, 'tile1.conv_in': {'limit': 0.00029169011797809354, 'native_outside': 0, 'comfy_outside': 795348, 'min_relative_l2': 0.0003169945758672972}}
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
