@@ -299,8 +299,8 @@ int main(int argc, char** argv) {
       full.frames = 141;
       render(monitor, full, false, 30950, argv[7]);
       require(render(monitor, in, false, 734) == baseline, "short/full/short");
-    } else if (mode == "cancel") {
-      refuse(handle.get(), in, "cancel");
+    } else if (mode == "cancel" || mode == "transfer") {
+      refuse(handle.get(), in, mode == "transfer" ? "invalid argument" : "cancel");
       require(!tela_free_vram(handle.get()), "cancel free");
       render(monitor, in, false, 734);
       render(monitor, in, true, 734);
