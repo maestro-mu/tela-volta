@@ -1,6 +1,8 @@
 #pragma once
 
 #include "core/math.h"
+#include "core/bump.h"
+#include <cmath>
 #include "core/pinned_uploader.h"
 #include "core/safetensors.h"
 #include "kernels/linear/calibrate_int4.h"
@@ -27,10 +29,17 @@
 
 namespace tela::model::detail {
 
+struct Conversions {
+  std::vector<std::vector<__nv_bfloat16>> bf16;
+  std::vector<std::vector<float>> fp32;
+};
+
 struct Load {
   const std::filesystem::path& path;
   const Safetensors& file;
+#if !defined(TELA_VOLTA_DENSE)
   const lora::Stack& stack;
+#endif
   Heap& heap;
   cudaStream_t stream;
   ::tela::PinnedUploader* uploader = nullptr;
@@ -56,9 +65,14 @@ struct Load {
   std::size_t block_stage_bytes = 0;
   bool block_borrow = false;
   bool block_spill = false;
+  Bump* layout = nullptr;
+  Conversions* conversions = nullptr;
+
+  bool measuring() const noexcept { return layout && !layout->base; }
 
   void* alloc(std::size_t bytes, std::size_t align = 256, std::shared_ptr<const os::MappedFile> mapping = {},
               std::size_t file_offset = 0) const {
+    if (layout) return layout->alloc(bytes, align);
     if (!block_stage && !block_host_direct) return heap.alloc(bytes, align);
     void* va = heap.alloc_unmapped(bytes, align, std::move(mapping), file_offset, block_spill && !block_host_direct);
     const std::size_t intra = reinterpret_cast<std::uintptr_t>(va) - (heap.base_address() + block_base_offset);
@@ -102,8 +116,27 @@ void upload_batch(const Load& l, std::span<const DevCopy> copies);
 void read_host_batch(const Load& l, std::span<const HostCopy> copies);
 void drain_uploader(const Load& l);
 
+template<class T>
+std::vector<T>& convert(const Load& l, const ResolvedTensor& res, std::size_t count, bool round_bias = false) {
+  const auto host = os::host_mem_info();
+  const auto available = vram::sat_sub(std::min(host.available_bytes, host.commit_available_bytes),
+                                       os::host_pin_headroom_bytes());
+  if (count > available / (2 * sizeof(T))) throw std::runtime_error("model::load: host conversion budget exceeded");
+  auto& values = [&]() -> std::vector<T>& {
+    if constexpr (std::is_same_v<T, float>) return l.conversions->fp32.emplace_back();
+    else return l.conversions->bf16.emplace_back();
+  }();
+  values = read_as<T>(*res.file, res.name);
+  for (auto& v : values) {
+    if constexpr (std::is_same_v<T, float>)
+      if (round_bias) v = __bfloat162float(__float2bfloat16_rn(v));
+    if (!std::isfinite(float(v))) throw std::runtime_error("nonfinite checkpoint tensor: " + res.name);
+  }
+  return values;
+}
+
 template <class T>
-const T* upload(const Load& l, const std::string& name, const std::vector<std::int64_t>& shape) {
+const T* upload(const Load& l, const std::string& name, const std::vector<std::int64_t>& shape, bool round_bias = false) {
   constexpr Dtype target_dtype = std::is_same_v<T, float> ? Dtype::f32 : Dtype::bf16;
   const ResolvedTensor res = resolve_tensor(l, name);
   const TensorView& view = ::tela::expect_float(*res.file, res.name, shape);
@@ -111,7 +144,11 @@ const T* upload(const Load& l, const std::string& name, const std::vector<std::i
   for (std::int64_t d : shape) count *= static_cast<std::size_t>(d);
   const std::size_t bytes = count * sizeof(T);
   void* to = l.alloc(bytes);
-  if (view.dtype == target_dtype) {
+  if (l.measuring()) return nullptr;
+  if (l.conversions) {
+    const auto& converted = convert<T>(l, res, count, round_bias);
+    upload(l, to, converted.data(), bytes);
+  } else if (view.dtype == target_dtype) {
     upload(l, to, res.file->slice(view));
   } else {
     std::vector<T> converted(count);
@@ -124,6 +161,8 @@ const T* upload(const Load& l, const std::string& name, const std::vector<std::i
 const float* upload_adaln_bias(const Load& l, const std::string& name, std::int64_t count, std::string_view lora_key = {});
 linear::Weight wrap_weight(void* memory, linear::Format format, int rows, int cols);
 linear::Format check_linear(const Load& l, const lora::Linear& linear);
+void upload_linear_stored(const Load& l, const lora::Linear& lin, linear::Format stored, linear::Weight& dst);
+linear::Weight load_stored_linear(const Load& l, const lora::Linear& lin, linear::Format stored);
 linear::Weight load_linear(const Load& l, const lora::Linear& linear, linear::Format target);
 const __nv_bfloat16* load_bf16_weight(const Load& l, const lora::Linear& linear);
 const float* upload_bias_with_fold(const Load& l, const std::string& rel_name, std::int64_t count,
@@ -156,12 +195,34 @@ void load_refiner(Weights& w, const H3Linears& linears, NormFn&& norm, LinearFn&
   w.condition = projection(linears.condition(), w.formats.condition);
 }
 
-std::size_t block_header_bytes();
+template<class PairFn>
+void load_non_block_weights(const Load& l, Weights& w, const H3Linears& linears, PairFn&& pair) {
+  using bf16 = __nv_bfloat16;
+  w.curve_table = upload<float>(l, "adaln_t_table", {curve_rows, curve_dim});
+  w.inv_freq = upload<float>(l, "rope.inv_freq", {rope_freqs});
+  auto io = linears.head_io();
+  std::size_t i = 0;
+  pair(io[i++], w.io.video_patch, w.io.video_patch_bias, false);
+  if (w.has_audio) pair(io[i++], w.io.audio_patch, w.io.audio_patch_bias, false);
+  w.head_norm = upload<bf16>(l, "final_layer.norm.weight", {hidden});
+  pair(io[i++], w.io.head_adaln, w.io.head_adaln_bias, true);
+  w.base_io = w.io;
+  pair(io[i++], w.head.video_w, w.head.video_b, false);
+  if (w.has_audio) pair(io[i++], w.head.audio_w, w.head.audio_b, false);
+  w.head.base_video_w = w.head.video_w;
+  w.head.base_video_b = w.head.video_b;
+  w.head.base_audio_w = w.head.audio_w;
+  w.head.base_audio_b = w.head.audio_b;
+}
+
+void load_norms(const Load& l, int i, Block& block);
+void stream_pieces(WeightStorage& model);
+std::size_t block_header_bytes(bool with_adaln = true);
 void load_block_header(const Load& l, int i, Block& block);
 void download_stage_range(const Load& l, std::byte* host_dst, const std::byte* stage_src, std::size_t bytes);
-void save_stage_range(Model& model, const Load& l, std::size_t heap_off, const std::byte* stage_src,
+void save_stage_range(WeightStorage& model, const Load& l, std::size_t heap_off, const std::byte* stage_src,
                       std::size_t bytes);
-void finish_block(Model& model, Load& l, int i, std::byte* stage_buf);
+void finish_block(WeightStorage& model, Load& l, int i, std::byte* stage_buf);
 std::size_t load_arena_floor_bytes(const Model& model);
 
 template <class LinearBytesFn, class OnPlanFn, class LoadLinearFn, class OnBlockFn>

@@ -228,22 +228,25 @@ struct Progress {
                      int video_t, int video_h, int video_w, double step_ms, cudaStream_t stream) = nullptr;
 };
 
-struct Model {
-  gpu::Profile profile;
+struct WeightStorage {
   Heap heap;
+  Weights weights;
+  std::size_t vram_budget = 0;
+  int resident_blocks = block_count;
+  Pieces stream_pieces;
+  std::unique_ptr<Pinned> refiner_pinned;
+};
+
+struct Model : WeightStorage {
+  gpu::Profile profile;
   Heap branch_heap;
   Arena arena;
   Buffers buffers;
   plan::Resources plan;
-  Weights weights;
-  std::size_t vram_budget = 0;
-  int resident_blocks = block_count;
   int branch_resident_blocks = block_count;
   std::vector<lora::Factors> branch_rebase_buf;
   Progress* progress = nullptr;
   hessian::Capture* hessian_capture = nullptr;
-  Pieces stream_pieces;
-  std::unique_ptr<Pinned> refiner_pinned;
   std::unique_ptr<RefLora> ref_lora;
   std::unique_ptr<DitGraphCache> graph_cache;
   std::atomic<std::uint64_t> heap_parks{0};

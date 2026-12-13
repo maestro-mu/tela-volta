@@ -36,38 +36,6 @@ using linear::Format;
 
 constexpr std::int64_t k_adaln_rows = 6 * modalities * hidden;
 
-void upload_linear_stored(const Load& l, const lora::Linear& linear, Format stored, linear::Weight& dst) {
-  const std::string rel = strip_diffusion_prefix(linear.key);
-  const ResolvedTensor res = resolve_tensor(l, rel + ".weight");
-  const TensorView& codes = res.file->at(res.name);
-  auto upload_raw = [&](void* to, const TensorView& view) {
-    if (!res.swap_row_halves) {
-      upload(l, to, res.file->slice(view));
-      return;
-    }
-    if (linear.rows <= 0 || view.bytes % std::size_t(linear.rows) != 0)
-      throw std::runtime_error("swap_row_halves: byte size not divisible by rows for " + res.name);
-    std::vector<std::byte> swapped(view.bytes);
-    std::memcpy(swapped.data(), view.data, view.bytes);
-    swap_row_halves(swapped.data(), linear.rows, view.bytes / std::size_t(linear.rows));
-    upload(l, to, swapped.data(), swapped.size());
-  };
-  if (stored == Format::bf16 && codes.dtype != Dtype::bf16) {
-    const std::size_t count = std::size_t(linear.rows) * linear.cols;
-    std::vector<__nv_bfloat16> converted(count);
-    read_into(*res.file, res.name, converted.data(), count);
-    if (res.swap_row_halves) swap_row_halves(converted.data(), linear.rows, std::size_t(linear.cols));
-    upload(l, dst.codes, converted.data(), count * sizeof(__nv_bfloat16));
-  } else if (!res.swap_row_halves && dst.scale && !l.block_host_direct && !l.block_dev_copies && l.uploader) {
-    const TensorView& sc = res.file->at(res.name + "_scale");
-    const DevCopy pair[2] = {{dst.codes, res.file->slice(codes)}, {dst.scale, res.file->slice(sc)}};
-    l.uploader->upload_batch(pair, l.stream);
-    return;
-  } else {
-    upload_raw(dst.codes, codes);
-  }
-  if (dst.scale) upload_raw(dst.scale, res.file->at(res.name + "_scale"));
-}
 
 }
 
@@ -75,33 +43,9 @@ linear::Weight load_linear(const Load& l, const lora::Linear& linear, Format tar
   const Format stored = check_linear(l, linear);
   const bool is_patched = lora::factor_bytes(l.stack, lora::Apply::fold, linear.key) > 0;
   const bool is_copy = !is_patched && stored == target;
-  if (l.block_host_direct && l.block_borrow && is_copy && (target == Format::bf16 || target == Format::int8) &&
-      l.checkpoint_owner) {
-    const ResolvedTensor res = resolve_tensor(l, strip_diffusion_prefix(linear.key) + ".weight", false);
-    const TensorView& codes = res.file->at(res.name);
-    if (res.file == l.checkpoint_owner.get() && !res.swap_row_halves) {
-      if (target == Format::bf16 && codes.dtype == Dtype::bf16) {
-        const ByteSource src = res.file->slice(codes);
-        if (src.file) {
-          void* va = l.alloc(codes.bytes, 256, {l.checkpoint_owner, src.file}, src.offset_bytes);
-          return wrap_weight(va, target, linear.rows, linear.cols);
-        }
-      } else if (target == Format::int8 && codes.dtype == Dtype::i8) {
-        const TensorView& sc = res.file->at(res.name + "_scale");
-        const ByteSource c_src = res.file->slice(codes);
-        const ByteSource s_src = res.file->slice(sc);
-        if (c_src.file && s_src.file && sc.dtype == Dtype::f32) {
-          void* c_va = l.alloc(codes.bytes, 256, {l.checkpoint_owner, c_src.file}, c_src.offset_bytes);
-          void* s_va = l.alloc(sc.bytes, 256, {l.checkpoint_owner, s_src.file}, s_src.offset_bytes);
-          return {.codes = c_va, .scale = static_cast<float*>(s_va), .rows = linear.rows, .cols = linear.cols};
-        }
-      }
-    }
-  }
-  linear::Weight in = wrap_weight(is_copy ? l.alloc(linear::weight_bytes(stored, linear.rows, linear.cols)) : l.stage,
-                                  stored, linear.rows, linear.cols);
+  if (is_copy) return load_stored_linear(l, linear, stored);
+  linear::Weight in = wrap_weight(l.stage, stored, linear.rows, linear.cols);
   upload_linear_stored(l, linear, stored, in);
-  if (is_copy) return in;
   linear::dequantize_weight(stored, in, l.values, l.stream);
   const std::vector<lora::Factors> factors =
       lora::read_factors(l.stack, lora::Apply::fold, linear.key, l.factors, l.stream, l.uploader);
@@ -239,60 +183,12 @@ bool has_tensor(const Load& l, std::string_view rel_name) {
   return l.file.has(std::string(l.root) + std::string(rel_name));
 }
 
-void upload(const Load& l, void* to, const ByteSource& src) {
-  if (src.bytes == 0) return;
-  if (l.block_host_direct) {
-    if (src.file && l.block_host_copies) l.block_host_copies->push_back({to, src});
-    else os::copy_stream(to, src.ptr(), src.bytes);
-    return;
-  }
-  if (l.block_dev_copies && src.file) {
-    l.block_dev_copies->push_back({to, src});
-    return;
-  }
-  if (l.uploader) l.uploader->upload(to, src, l.stream);
-  else CUDA_CHECK(cudaMemcpyAsync(to, src.ptr(), src.bytes, cudaMemcpyHostToDevice, l.stream));
-}
-
-void read_host_batch(const Load& l, std::span<const HostCopy> copies) {
-  if (copies.empty()) return;
-  if (l.uploader) {
-    l.uploader->read_host_batch(copies);
-    return;
-  }
-  for (const HostCopy& c : copies) {
-    if (c.src.bytes > 0) os::copy_stream(c.dst_host, c.src.ptr(), c.src.bytes);
-  }
-}
-
-void upload(const Load& l, void* to, const void* from, std::size_t bytes) {
-  upload(l, to, ByteSource{static_cast<const std::byte*>(from), bytes, nullptr, 0});
-}
-
-void upload_batch(const Load& l, std::span<const DevCopy> copies) {
-  if (copies.empty()) return;
-  if (l.uploader) {
-    l.uploader->upload_batch(copies, l.stream);
-    return;
-  }
-  for (const DevCopy& c : copies) {
-    if (c.src.bytes > 0) CUDA_CHECK(cudaMemcpyAsync(c.dst_dev, c.src.ptr(), c.src.bytes, cudaMemcpyHostToDevice, l.stream));
-  }
-}
-
 void drain_uploader(const Load& l) {
   if (l.uploader) l.uploader->drain();
 }
 
 const float* upload_adaln_bias(const Load& l, const std::string& name, std::int64_t count, std::string_view lora_key) {
   return upload_bias_with_fold(l, name, count, lora_key, true, false);
-}
-
-linear::Weight wrap_weight(void* memory, Format format, int rows, int cols) {
-  const std::size_t scales = linear::weight_bytes(format, rows, 0);
-  const std::size_t codes = linear::weight_bytes(format, rows, cols) - scales;
-  auto* bytes = static_cast<std::byte*>(memory);
-  return {.codes = bytes, .scale = scales ? reinterpret_cast<float*>(bytes + codes) : nullptr, .rows = rows, .cols = cols};
 }
 
 Format check_linear(const Load& l, const lora::Linear& linear) {
@@ -353,108 +249,13 @@ Bf16Materialized materialize_bf16_linear(const Load& l, const lora::Linear& lin,
   return {Bf16Source::dev_stage, {}, dev_out.codes, bytes};
 }
 
-std::size_t block_header_bytes() {
-  std::size_t off = 0;
-  auto add = [&](std::size_t b) { off = round_up(off, std::size_t(256)) + b; };
-  add(std::size_t(hidden) * sizeof(__nv_bfloat16));
-  add(std::size_t(hidden) * sizeof(__nv_bfloat16));
-  add(std::size_t(head_dim) * sizeof(__nv_bfloat16));
-  add(std::size_t(head_dim) * sizeof(__nv_bfloat16));
-  add(std::size_t(k_adaln_rows) * curve_dim * sizeof(__nv_bfloat16));
-  add(std::size_t(k_adaln_rows) * sizeof(float));
-  return off;
-}
-
 void load_block_header(const Load& l, int i, Block& block) {
-  using bf16 = __nv_bfloat16;
   const std::string at = "blocks." + std::to_string(i) + ".";
   const std::string adaln_key = "diffusion_model." + at + "adaln_proj.linear";
   const lora::Linear adaln_lin{adaln_key, int(k_adaln_rows), curve_dim, 0, lora::BranchKind::shadow_fold, true};
-  block.norm1 = upload<bf16>(l, at + "norm1.weight", {hidden});
-  block.norm2 = upload<bf16>(l, at + "norm2.weight", {hidden});
-  block.q_norm = upload<bf16>(l, at + "attn.q_norm.weight", {head_dim});
-  block.k_norm = upload<bf16>(l, at + "attn.k_norm.weight", {head_dim});
+  load_norms(l, i, block);
   block.adaln = load_bf16_weight(l, adaln_lin);
   block.adaln_bias = upload_adaln_bias(l, at + "adaln_proj.linear.bias", k_adaln_rows, adaln_key);
-}
-
-void finish_block(Model& model, Load& l, int i, std::byte* stage_buf) {
-  Weights& w = model.weights;
-  w.block_bytes[i] = model.heap.used() - w.block_offset[i];
-  if (l.block_dev_copies && !l.block_dev_copies->empty()) {
-    upload_batch(l, *l.block_dev_copies);
-    l.block_dev_copies->clear();
-    l.block_dev_copies = nullptr;
-  }
-  if (l.block_host_direct) {
-    if (l.block_host_copies && !l.block_host_copies->empty()) {
-      read_host_batch(l, *l.block_host_copies);
-      l.block_host_copies->clear();
-    }
-    std::byte* host_blk = model.heap.host_mut_at(w.block_offset[i]);
-    w.blocks[i] = rebase_block(w.blocks[i], reinterpret_cast<std::uintptr_t>(host_blk),
-                               model.heap.base_address() + w.block_offset[i]);
-    l.block_host_direct = false;
-    l.block_host_copies = nullptr;
-  } else if (l.block_stage) {
-    if (l.block_spill && (!l.block_host_copies || l.block_host_copies->empty())) {
-      if (l.block_d2h_ranges) {
-        for (const auto& [off, len] : *l.block_d2h_ranges) {
-          if (len > 0)
-            model.heap.spill_device_range(w.block_offset[i] + off, len, stage_buf + off, l.stream);
-        }
-        l.block_d2h_ranges->clear();
-      } else {
-        model.heap.spill_device_range(w.block_offset[i], w.block_bytes[i], stage_buf, l.stream);
-      }
-    } else {
-      std::byte* host_blk = model.heap.host_mut_at(w.block_offset[i]);
-      if (l.block_d2h_ranges) {
-        for (const auto& [off, len] : *l.block_d2h_ranges) {
-          if (len == 0) continue;
-          if (l.uploader && len >= (std::size_t(4) << 20)) l.uploader->download(host_blk + off, stage_buf + off, len, l.stream);
-          else CUDA_CHECK(cudaMemcpyAsync(host_blk + off, stage_buf + off, len, cudaMemcpyDeviceToHost, l.stream));
-        }
-        l.block_d2h_ranges->clear();
-        if (l.block_host_copies && !l.block_host_copies->empty()) {
-          try {
-            read_host_batch(l, *l.block_host_copies);
-          } catch (...) {
-            gpu::drain_teardown(l.stream);
-            throw;
-          }
-          l.block_host_copies->clear();
-        }
-      } else if (l.uploader && w.block_bytes[i] >= (std::size_t(4) << 20)) {
-        l.uploader->download(host_blk, stage_buf, w.block_bytes[i], l.stream);
-      } else {
-        CUDA_CHECK(cudaMemcpyAsync(host_blk, stage_buf, w.block_bytes[i], cudaMemcpyDeviceToHost, l.stream));
-      }
-      gpu::sync_download(l.stream);
-    }
-    w.blocks[i] = rebase_block(w.blocks[i], reinterpret_cast<std::uintptr_t>(stage_buf),
-                               model.heap.base_address() + w.block_offset[i]);
-    l.block_stage = nullptr;
-    l.block_d2h_ranges = nullptr;
-    l.block_host_copies = nullptr;
-  }
-}
-
-void download_stage_range(const Load& l, std::byte* host_dst, const std::byte* stage_src, std::size_t bytes) {
-  if (bytes == 0) return;
-  if (l.uploader && bytes >= (std::size_t(4) << 20)) l.uploader->download(host_dst, stage_src, bytes, l.stream);
-  else CUDA_CHECK(cudaMemcpyAsync(host_dst, stage_src, bytes, cudaMemcpyDeviceToHost, l.stream));
-  gpu::sync_download(l.stream);
-}
-
-void save_stage_range(Model& model, const Load& l, std::size_t heap_off, const std::byte* stage_src,
-                      std::size_t bytes) {
-  if (bytes == 0) return;
-  if (l.block_spill) {
-    model.heap.spill_device_range(heap_off, bytes, stage_src, l.stream);
-    return;
-  }
-  download_stage_range(l, model.heap.host_mut_at(heap_off), stage_src, bytes);
 }
 
 std::size_t load_arena_floor_bytes(const Model& model) {
@@ -570,38 +371,24 @@ void load_output_head(const detail::Load& l, std::string_view prefix, int out_di
   bias = static_cast<const float*>(dev_b);
 }
 
-void load_non_block_weights(const Safetensors& file, const detail::Load& l, Weights& w) {
+void load_non_block_weights(const Safetensors& file, const detail::Load& l, Weights& w, const H3Linears& linears) {
   using bf16 = __nv_bfloat16;
-  w.curve_table = detail::upload<float>(l, "adaln_t_table", {curve_rows, curve_dim});
-  w.inv_freq = detail::upload<float>(l, "rope.inv_freq", {rope_freqs});
   w.has_audio = detail::has_tensor(l, "audio_patch_proj.weight");
   const PddConfig pdd = detail::detect_pdd_config(file, l);
   w.head.pdd_steps = pdd.steps;
   w.head.pdd_audio_steps = w.has_audio ? pdd.audio_steps : 1;
   w.head.pdd_sigmas = pdd.sigmas;
 
-  const lora::Linear vp{"diffusion_model.video_patch_proj", hidden, video_in, 0, lora::BranchKind::shadow_fold, true};
-  w.io.video_patch = detail::load_bf16_weight(l, vp);
-  w.io.video_patch_bias = detail::upload_bias_with_fold(l, "video_patch_proj.bias", hidden, vp.key);
-  if (w.has_audio) {
-    const lora::Linear ap{"diffusion_model.audio_patch_proj", hidden, audio_in, 0, lora::BranchKind::shadow_fold, true};
-    w.io.audio_patch = detail::load_bf16_weight(l, ap);
-    w.io.audio_patch_bias = detail::upload_bias_with_fold(l, "audio_patch_proj.bias", hidden, ap.key);
-  }
-  w.head_norm = detail::upload<bf16>(l, "final_layer.norm.weight", {hidden});
-  const lora::Linear ha{"diffusion_model.final_layer.adaln_proj.linear", 2 * hidden, curve_dim, 0,
-                        lora::BranchKind::shadow_fold, true};
-  w.io.head_adaln = detail::load_bf16_weight(l, ha);
-  w.io.head_adaln_bias = detail::upload_adaln_bias(l, "final_layer.adaln_proj.linear.bias", 2 * hidden, ha.key);
-  w.base_io = w.io;
-
-  load_output_head(l, "final_layer.video_out", video_in, w.head.pdd_steps, w.head.video_w, w.head.video_b);
-  if (w.has_audio)
-    load_output_head(l, "final_layer.audio_out", audio_in, w.head.pdd_audio_steps, w.head.audio_w, w.head.audio_b, true);
-  w.head.base_video_w = w.head.video_w;
-  w.head.base_video_b = w.head.video_b;
-  w.head.base_audio_w = w.head.audio_w;
-  w.head.base_audio_b = w.head.audio_b;
+  detail::load_non_block_weights(l, w, linears, [&](const lora::Linear& lin, const bf16*& weight,
+                                                    const float*& bias, bool round_bias) {
+    const auto key = detail::strip_diffusion_prefix(lin.key);
+    if (lin.base_rows > 0) {
+      load_output_head(l, key, lin.base_rows, lin.rows / lin.base_rows, weight, bias, key == "final_layer.audio_out");
+    } else {
+      weight = detail::load_bf16_weight(l, lin);
+      bias = detail::upload_bias_with_fold(l, key + ".bias", lin.rows, lin.key, round_bias);
+    }
+  });
   if (w.head.pdd_steps > 1) {
     w.head.kind = HeadKind::pdd;
     log("pdd", std::format("loaded PDD head bank: video_steps={} audio_steps={} sigmas={} has_audio={}",
@@ -703,7 +490,6 @@ void stream_dit_blocks(Model& model, detail::Load& l, Heap& scratch, const std::
                        const H3Linears& h3_lin, const ResidencyPlan& plan,
                        std::chrono::steady_clock::time_point t_load_start) {
   using linear::Format;
-  Weights& w = model.weights;
   const auto blk_gemms = h3_lin.block_gemms();
   int resident = block_count;
   if (model.profile.precision.weights == Format::int4 || model.profile.precision.weights == Format::nvfp4) {
@@ -751,15 +537,7 @@ void stream_dit_blocks(Model& model, detail::Load& l, Heap& scratch, const std::
   }
 
   model.resident_blocks = resident;
-  model.stream_pieces = {};
-  if (resident < block_count) {
-    std::size_t max_blk = 0;
-    for (int i = 0; i < block_count; ++i) max_blk = std::max(max_blk, w.block_bytes[i]);
-    model.stream_pieces.slot_bytes = round_up(max_blk, std::size_t(256));
-    model.stream_pieces.copies.reserve(block_count - resident);
-    for (int i = resident; i < block_count; ++i)
-      model.stream_pieces.copies.push_back(model.heap.host_copies(w.block_offset[i], w.block_bytes[i]));
-  }
+  detail::stream_pieces(model);
   if (plan.offload_refiner || resident < block_count) {
     log("dit_load",
         std::format("budget_mib={:.0f} refiner={} resident={}/{} heap_mapped_mib={:.1f} heap_used_mib={:.1f} checkpoint_tail_bytes={}",
@@ -827,7 +605,7 @@ void load(Model& model, const std::filesystem::path& checkpoint, const lora::Sta
     if (plan.offload_refiner && plan.ref_out_bytes > 0) ref_out_stage = scratch.alloc(plan.ref_out_bytes);
   }
 
-  load_non_block_weights(file, l, w);
+  load_non_block_weights(file, l, w, h3_lin);
 
   if (plan.offload_refiner) {
     detail::load_refiner_pinned(model, l, h3_lin, ref_out_stage);

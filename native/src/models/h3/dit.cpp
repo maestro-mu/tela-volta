@@ -113,11 +113,6 @@ void post_ref_fc2(void* raw, int row_begin, nn::Tensor<__nv_bfloat16> out, const
                          stream, in_kind);
 }
 
-template <class T>
-T* shift_ptr(T* ptr, std::intptr_t delta) noexcept {
-  return ptr ? reinterpret_cast<T*>(reinterpret_cast<std::uintptr_t>(ptr) + delta) : nullptr;
-}
-
 std::span<const lora::Factors> rebase_branch_span(std::span<const lora::Factors> src, std::uintptr_t old_base,
                                                   std::uintptr_t new_base, std::vector<lora::Factors>& dst) {
   if (src.empty()) return {};
@@ -614,34 +609,6 @@ std::vector<hessian::LayerSpec> default_dit_layers(int blocks) {
     for (const auto& [suf, dim] : k_kinds)
       out.push_back(hessian::LayerSpec{.name = "blocks." + std::to_string(b) + "." + suf, .block = b, .dim = dim});
   return out;
-}
-
-linear::Weight rebase_linear(linear::Weight w, std::uintptr_t old_base, std::uintptr_t new_base) {
-  const std::intptr_t d = std::intptr_t(new_base) - std::intptr_t(old_base);
-  w.codes = shift_ptr(w.codes, d); w.scale = shift_ptr(w.scale, d); w.bias = shift_ptr(w.bias, d);
-  w.w_scale = shift_ptr(w.w_scale, d); w.block_scale = shift_ptr(w.block_scale, d);
-  w.lora_up = shift_ptr(w.lora_up, d); w.lora_down = shift_ptr(w.lora_down, d);
-  w.smooth_scale = shift_ptr(w.smooth_scale, d);
-  return w;
-}
-
-Block rebase_block_header(const Block& src, std::uintptr_t old_base, std::uintptr_t new_base) {
-  const std::intptr_t d = std::intptr_t(new_base) - std::intptr_t(old_base);
-  Block dst = src;
-  dst.norm1 = shift_ptr(src.norm1, d); dst.norm2 = shift_ptr(src.norm2, d);
-  dst.q_norm = shift_ptr(src.q_norm, d); dst.k_norm = shift_ptr(src.k_norm, d);
-  if (src.base_adaln == nullptr || src.adaln == src.base_adaln) dst.adaln = shift_ptr(src.adaln, d);
-  if (src.base_adaln_bias == nullptr || src.adaln_bias == src.base_adaln_bias) dst.adaln_bias = shift_ptr(src.adaln_bias, d);
-  return dst;
-}
-
-Block rebase_block(const Block& src, std::uintptr_t old_base, std::uintptr_t new_base) {
-  Block dst = rebase_block_header(src, old_base, new_base);
-  dst.qkv = rebase_linear(src.qkv, old_base, new_base);
-  dst.out = rebase_linear(src.out, old_base, new_base);
-  dst.fc1 = rebase_linear(src.fc1, old_base, new_base);
-  dst.fc2 = rebase_linear(src.fc2, old_base, new_base);
-  return dst;
 }
 
 namespace {
