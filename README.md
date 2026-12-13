@@ -18,11 +18,13 @@ The text, vision and video encoders, denoiser and both decoders run in C++20 and
 
 | Feature | Status |
 | --- | --- |
-| Text to video and audio (T2VA) | Tested with Eros INT8, dense attention, LCM and CFG 1 |
+| Text to video and audio (T2VA) | Tested with Eros INT8, dense attention, CFG 1 and both LCM and `res_multistep` |
 | CLI and C API | `tela render` and `libtela` with the `tela_*` API |
-| [Single-image Ref2VA](docs/SM70.md#single-image-ref2va) | CLI and C ABI v5 on `feature/volta-ref2va`. Eros INT8, LCM8, CFG1, CUDA Graph off. [Quality review pending](docs/volta/ref2va/phase-3b.3-7-report.md) |
+| [Single-image Ref2VA](docs/SM70.md#single-image-ref2va) | CLI and C ABI v5 on `feature/volta-ref2va`. Eros INT8, LCM8 or `res_multistep`, CFG1, CUDA Graph off. [Quality review pending](docs/volta/ref2va/phase-3b.3-7.1-report.md) |
 | Multiple images, video or audio references, first/last-frame conditioning | Unsupported on SM70 |
 | I2V, FL2VA, LoRA, Spark, INT4 and partial residency | Unsupported in the SM70 build |
+
+LCM remains the default. To try `res_multistep`, change the [eight-step command](docs/SM70.md#single-image-ref2va) to `--sampler res_multistep` and keep the same knots and `--cuda-graph off`. The sampler reuses the previous video and audio prediction and draws no extra step noise. [Sampler options and C API](docs/SM70.md#samplers).
 
 Use `--spark off --reuse off`. All 50 DiT blocks stay resident during denoising. See the [complete limits](docs/SM70.md#supported-operation) before using examples from the upstream project.
 

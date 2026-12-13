@@ -2,11 +2,15 @@
 
 > **Volta / SM70** — Use the [V100 build and single-image command](SM70.md#single-image-ref2va)
 > for `tela render --ref reference.png:320x192`. Use one still plus a prompt,
-> INT8 DiT and text, FP16 video VAE, Dense LCM8, CFG1, generated audio,
+> INT8 DiT and text, FP16 video VAE, Dense CFG1, generated audio,
+> `--sampler lcm` (default, 8 steps for raw Ref2VA) or `--sampler res_multistep`
+> (1–1000 steps), `--shift 12/3`, a complete 1-to-0 sigma sequence and
 > `--lora none --spark off --reuse off --cuda-graph off`. Set `--encode-cache off`
 > for a fresh comparison. Omit the picture for T2VA. The general recipes below
 > describe the modern build. See [SM70 limits](SM70.md#supported-operation).
-> Across builds, `--request` cannot be combined with raw references.
+> SM70 replay uses the saved sampler and rejects an explicit mismatch.
+> See [sampler options and C ABI v5](SM70.md#samplers). Across builds,
+> `--request` cannot be combined with raw references.
 
 This document covers one-line installation, model layout, CLI recipes across every modality, all 9 flow-matching samplers, multi-window long-video scripting, upfront incompatible-flag guards, persistent HTTP server usage, every CLI flag and environment variable, and the `scripts/plots/` benchmark suite.
 

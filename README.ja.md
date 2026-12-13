@@ -16,11 +16,13 @@
 
 | 機能 | 状況 |
 | --- | --- |
-| T2VA（テキストから映像・音声を生成） | Eros INT8、Dense Attention、LCM、CFG 1 で動作確認済み |
+| T2VA（テキストから映像・音声を生成） | Eros INT8、Dense Attention、LCM と `res_multistep`、CFG 1 で動作確認済み |
 | CLI と C API | `tela render`、`libtela`、`tela_*` を継続使用 |
-| [静止画1枚の Ref2VA](docs/SM70.md#single-image-ref2va) | `feature/volta-ref2va` の CLI と C ABI v5 で利用可能。Eros INT8、LCM8、CFG1、CUDA Graph OFF。[生成品質は本人確認待ち](docs/volta/ref2va/phase-3b.3-7-report.md) |
+| [静止画1枚の Ref2VA](docs/SM70.md#single-image-ref2va) | `feature/volta-ref2va` の CLI と C ABI v5 で利用可能。Eros INT8、LCM8 または `res_multistep`、CFG1、CUDA Graph OFF。[生成品質は本人確認待ち](docs/volta/ref2va/phase-3b.3-7.1-report.md) |
 | 複数画像、参照動画・音声、先頭・末尾フレーム固定 | SM70 版では未対応 |
 | I2V、FL2VA、LoRA、Spark、INT4、モデルの部分常駐 | SM70 版では未対応 |
+
+既定値は LCM です。[8ステップの例](docs/SM70.md#single-image-ref2va)で `--sampler res_multistep` に変更し、同じ `--knots` と `--cuda-graph off` を使うと比較できます。映像と音声の直前の予測を使い、途中の Noise を追加しません。[指定方法と C API](docs/SM70.md#samplers)を参照してください。
 
 `--spark off --reuse off` を指定してください。デノイズ中は DiT の全 50 ブロックが GPU に常駐します。本家の実行例を試す前に [SM70 版の制約](docs/SM70.md#supported-operation)を確認してください。
 
