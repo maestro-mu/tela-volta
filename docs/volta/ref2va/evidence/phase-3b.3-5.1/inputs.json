@@ -1,0 +1,23 @@
+{
+  "sha256": {
+    "/home/mune/tela-phase3b3-3/fixture/reference.png": "fedc5b65b2987e09797a979c5f04020c2bb309cc8a3a96d33583025b16b486fa",
+    "/home/mune/tela-phase3b3-3/fixture/conditioning.safetensors": "a17cbc8a7e9e4672049374b328579e7ef92a2452c586bcfdb702e97f134fd5b6",
+    "/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors": "7c1f131492e7eddacaac9069a61b81bdd39de5cc96561e677c5eab1cdce5e522",
+    "/home/mune/ComfyUI/comfy/ldm/minimax/vae.py": "fd32db0e1fd277fac561c6232323afc53957ed6eb48cc50eca18730a0a6bb0d1",
+    "/home/mune/ComfyUI/comfy/sd.py": "8e35b01c6466ccd9f32d952367fa3f0a94a26bebdc70f383166fd1d6a31ffa8b",
+    "/home/mune/ComfyUI/comfy/ops.py": "fea8afe85306f4e6d5332ad85854c71a5ac9fd74de1aee3195da8ea176de6e5d",
+    "reference/comfy.safetensors": "370e9c500f24d78812bacc2202089233c723ff3e277a8fa437d7b3e07b2d9d6c",
+    "reference/fp32.safetensors": "30c43114aef21372bffe3684fba43bbd8eea9e6c5e161723134ff8e5b3d4e337",
+    "reference/fp64.safetensors": "bf55c8e1e33f0030cab9086a65660b782bcb391fe1bdd0b65e0393f858bddb66",
+    "reference/model.f16": "b66797664f987903d0703bb091adc29e22423a4fc578b776976a048cf651b0d6",
+    "reference/rgb.u8": "98075bd4b8fe4c5786a883e829a54aa65fdd9ae329c9cc52efa1e4ad26433f75",
+    "reference/limits.json": "c35f94151f79b4fe9926bcd86c8b7e8f93314ed7c15df1fa015fa6c5998fba79",
+    "/home/mune/tela-phase3b3-5.1/reproduce/source/native/tools/capture/vae_references.py": "0b12fe285082828adf72c1692f7e779c116737bd3baae2a9c956437881d27b82",
+    "build-sm70/libtela_volta_codecs.a": "ef6a3d104ea54f78a555bfee03eb4e0d546c0aecb81f4581455897ce1f5ffc26",
+    "build-sm70/test_volta_video_encoder": "c362cc59e6d1f40daa675eb728f783addb8a95eb6c1f721f23b5b1a2b469d3b2"
+  },
+  "revision": "9e7bef501473f86a55fa6a2a6b8eb651e0f1ceac",
+  "matching_points_per_path": 42,
+  "native": "035f33611d7c39e6c240ea5f464d5575335212deedf431ca0d41f9e786cf61ea",
+  "reference": "95511bfbee971ace950391a51c192fd9eb70f05842e0210c254e7a4609efbf32"
+}

@@ -1,0 +1,20 @@
+byte identical A.json
+byte identical B.json
+byte identical C.json
+byte identical D.json
+byte identical H.json
+byte identical S.json
+byte identical T.json
+byte identical E.json
+byte identical local.json
+byte identical points.json
+byte identical propagation.json
+byte identical replay.json
+byte identical stitch.json
+equal JSON values after accounting for printed differences dispatch.json
+probe SHA-256 4e504d71a16b90d89a53baba9637267cd854e6f73be2f0c91ebbd99d98ffdf24
+probe SHA-256 403f1dc25e06a260e192dc2841a8d35ed09d39cefa8cbdaf18da61a976c8693e
+equal JSON values after accounting for printed differences summary.json
+oracle location /home/mune/tela-phase3b3-5.1/source/native/tools/capture/vae_references.py
+oracle location /home/mune/tela-phase3b3-5.1/reproduce/source/native/tools/capture/vae_references.py
+equal JSON values after accounting for printed differences inputs.json

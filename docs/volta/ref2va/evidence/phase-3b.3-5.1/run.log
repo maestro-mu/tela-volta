@@ -1,0 +1,82 @@
+native/CMakeLists.txt: OK
+native/cmake/Volta.cmake: OK
+native/src/kernels/conv/compat/leaf.cu: OK
+native/src/kernels/conv/conv.h: OK
+native/src/kernels/conv/convolve.cu: OK
+native/src/kernels/conv/packing.cu: OK
+native/src/kernels/conv/prepare.cu: OK
+native/src/models/h3/video_vae.h: OK
+native/src/models/h3/video_vae_encode.cpp: OK
+native/tests/volta/encoder_conv.cpp: OK
+native/tests/volta/encoder_conv_oracle.h: OK
+native/tests/volta/video_encoder.cpp: OK
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock tmp/probe /home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors reference profile
+load_ms=86.237205 weights_pin_bytes=360677376 scratch_bytes=211083776
+run=0 encode_ms=324.233806 pinned_bytes=427843584
+run=1 encode_ms=60.834883 pinned_bytes=427843584
+pinned_after_bytes=0
+volta_video_encoder ok
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock /home/mune/venvs/comfy-v100/bin/python -B docs/volta/ref2va/evidence/phase-3b.3-5.1/observe.py
+WARNING:root:WARNING: You need pytorch with cu130 or higher to use optimized CUDA operations.
+WARNING WARNING WARNING
+If you are on nvidia 20 series and above it is required that you update your pytorch to cu130 or higher.
+
+{'kitchen': '0.2.42', 'disabled': {'triton': True, 'cuda': True, 'eager': False}, 'calls': Counter({'F.group_norm': 50, 'F.silu': 50, 'kitchen_norm': 50}), 'layouts': Counter({'NHWC': 50}), 'matching_taps': 42, 'workaround': True, 'quant_ops_sha256': 'b88fbe113c7ce0abacae56008b3df341f996ee8088dd45a51ef7727f8df6835e', 'eager_sha256': '210659469714edd68603425df5c98d7c49b45a026e7da3bd5db431b9b4e5eced'}
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock /home/mune/venvs/comfy-v100/bin/python -B docs/volta/ref2va/evidence/phase-3b.3-5.1/replay.py
+{'elements': 83951616, 'stats_diff': 0, 'activation_diff': 0, 'host_activation_diff': 340, 'external_diff': 0}
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock /home/mune/venvs/comfy-v100/bin/python -B docs/volta/ref2va/evidence/phase-3b.3-5.1/local.py
+encoder.conv_in 1.0 0.00024045170020353597
+encoder.down.5.block.0.conv1 1.0000006545690494 0.0003114300808240849
+encoder.down.5.block.0.nin_shortcut 1.0000045942421119 0.0003556070946549985
+encoder.down.5.block.0.conv2 1.0000003163188926 0.00023859144224950776
+encoder.down.5.block.1.conv1 1.0000037007609217 0.0003441005219484679
+encoder.down.5.block.1.conv2 1.0000017421066028 0.0002610677924014098
+encoder.conv_out 1.0000003301877338 0.0003398443406568123
+quant_conv 1.000000002289475 0.00035793965212359714
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+cpuA start
+cpuA {'sha256': '529e508d9a0743bac875c3d49cd11a6f9d16453b2121b118e0a044a1e57b646e', 'vs_comfy': {'nonfinite': 0, 'rel_l2': 0.0021394299439487533, 'max_abs': 0.10837447643280029, 'rms': np.float64(0.002285192737710344), 'cosine': 0.9999977150113105}, 'vs_native': {'nonfinite': 0, 'rel_l2': 0.0007507322897979021, 'max_abs': 0.02985072135925293, 'rms': np.float64(0.0008019250831738509), 'cosine': 0.9999997185830309}}
+cpuB start
+cpuB {'sha256': 'df4ce4aa987e25b105c79d82041d5dbdc7ffc7faa2bdda3012476ddcdbf433a5', 'vs_comfy': {'nonfinite': 0, 'rel_l2': 0.0010501035397663795, 'max_abs': 0.04222381114959717, 'rms': np.float64(0.0011216487783137882), 'cosine': 0.9999994488714887}, 'vs_native': {'nonfinite': 0, 'rel_l2': 0.0018822415095607102, 'max_abs': 0.0963364839553833, 'rms': np.float64(0.002010592457018312), 'cosine': 0.9999982291078026}}
+cpuC start
+cpuC {'sha256': 'cd2d3a0e116a27e4ba8147fa2a33bc882e6ce7741b4f49863242c24c16712c5a', 'vs_comfy': {'nonfinite': 0, 'rel_l2': 0.001926039972345517, 'max_abs': 0.09430122375488281, 'rms': np.float64(0.0020572641650608), 'cosine': 0.9999981502940606}, 'vs_native': {'nonfinite': 0, 'rel_l2': 0.0009738733254728375, 'max_abs': 0.0434192419052124, 'rms': np.float64(0.001040282212639127), 'cosine': 0.9999995267800345}}
+cpuD start
+cpuD {'sha256': '15e14906838a5fecd6785afd8bd36ba38027eec56f2fdb46f8137adea7924648', 'vs_comfy': {'nonfinite': 0, 'rel_l2': 0.0008584922753269797, 'max_abs': 0.029556632041931152, 'rms': np.float64(0.0009169827310805533), 'cosine': 0.9999996318569305}, 'vs_native': {'nonfinite': 0, 'rel_l2': 0.002117632672161856, 'max_abs': 0.10922658443450928, 'rms': np.float64(0.0022620350554153107), 'cosine': 0.9999977581607036}}
+cpuH start
+cpuH {'sha256': 'ba41403884ca7c61479e7f9c7a097c2c8a3bd1bac9f1b343f74cc3f4dae3eff7', 'vs_comfy': {'nonfinite': 0, 'rel_l2': 0.0032799690784215975, 'max_abs': 0.1731175184249878, 'rms': np.float64(0.0035034386328581103), 'cosine': 0.9999946213371139}, 'vs_native': {'nonfinite': 0, 'rel_l2': 0.0009380183864619279, 'max_abs': 0.03659391403198242, 'rms': np.float64(0.0010019823082134665), 'cosine': 0.9999995641161751}}
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock /home/mune/venvs/comfy-v100/bin/python -B docs/volta/ref2va/evidence/phase-3b.3-5.1/experiment.py A B C D H S T E
+A start
+A {'sha256': '90741d431515af4ac88fae384e767adc9f3c54e97124c583a46d5b28ba387fb7', 'vs_comfy': {'nonfinite': 0, 'rel_l2': 0.0026330068979256525, 'max_abs': 0.13652360439300537, 'rms': np.float64(0.002812397881267136), 'cosine': 0.9999965359644687}, 'vs_native': {'nonfinite': 0, 'rel_l2': 0.0005284952359737868, 'max_abs': 0.004046440124511719, 'rms': np.float64(0.0005645335785135257), 'cosine': 0.99999986039506}}
+B start
+B {'sha256': '8d54cc8d5c5c4812a8bc25863dbecf4bdca124569734f8213696724feb371175', 'vs_comfy': {'nonfinite': 0, 'rel_l2': 0.0007916216250482143, 'max_abs': 0.02111196517944336, 'rms': np.float64(0.000845556076136687), 'cosine': 0.9999996872586396}, 'vs_native': {'nonfinite': 0, 'rel_l2': 0.0022738134803126915, 'max_abs': 0.11872458457946777, 'rms': np.float64(0.002428865907462762), 'cosine': 0.9999974150532127}}
+C start
+C {'sha256': '9ab4731c71b522b60fba0af6914f0c52747be0783f7c30ed761fac7889c40d70', 'vs_comfy': {'nonfinite': 0, 'rel_l2': 0.002400858488535858, 'max_abs': 0.12244904041290283, 'rms': np.float64(0.0025644328283757974), 'cosine': 0.999997125488467}, 'vs_native': {'nonfinite': 0, 'rel_l2': 0.000642299668346768, 'max_abs': 0.016960620880126953, 'rms': np.float64(0.0006860983894807268), 'cosine': 0.9999997958456608}}
+D start
+D {'sha256': '47aa91c6b9036211c6d070b542dd5c1bae344cf760a1f3cfc1e2ac9264c29b58', 'vs_comfy': {'nonfinite': 0, 'rel_l2': 0.0007647741056986741, 'max_abs': 0.02111196517944336, 'rms': np.float64(0.0008168793922300057), 'cosine': 0.9999997081066541}, 'vs_native': {'nonfinite': 0, 'rel_l2': 0.002282432994312532, 'max_abs': 0.11940300464630127, 'rms': np.float64(0.002438073190238758), 'cosine': 0.9999973954413828}}
+H start
+H {'sha256': 'ba41403884ca7c61479e7f9c7a097c2c8a3bd1bac9f1b343f74cc3f4dae3eff7', 'vs_comfy': {'nonfinite': 0, 'rel_l2': 0.0032799690784215975, 'max_abs': 0.1731175184249878, 'rms': np.float64(0.0035034386328581103), 'cosine': 0.9999946213371139}, 'vs_native': {'nonfinite': 0, 'rel_l2': 0.0009380183864619279, 'max_abs': 0.03659391403198242, 'rms': np.float64(0.0010019823082134665), 'cosine': 0.9999995641161751}}
+S start
+S {'sha256': 'ba41403884ca7c61479e7f9c7a097c2c8a3bd1bac9f1b343f74cc3f4dae3eff7', 'vs_comfy': {'nonfinite': 0, 'rel_l2': 0.0032799690784215975, 'max_abs': 0.1731175184249878, 'rms': np.float64(0.0035034386328581103), 'cosine': 0.9999946213371139}, 'vs_native': {'nonfinite': 0, 'rel_l2': 0.0009380183864619279, 'max_abs': 0.03659391403198242, 'rms': np.float64(0.0010019823082134665), 'cosine': 0.9999995641161751}}
+T start
+T {'sha256': 'ae421c6fd705c05d1577589d44b9b4d2a639f319cdbac7d466cdc058b0792723', 'vs_comfy': {'nonfinite': 0, 'rel_l2': 0.0009316148585573635, 'max_abs': 0.038001418113708496, 'rms': np.float64(0.0009950872731962338), 'cosine': 0.9999995668862189}, 'vs_native': {'nonfinite': 0, 'rel_l2': 0.0019796468775752597, 'max_abs': 0.10176396369934082, 'rms': np.float64(0.0021146399435966164), 'cosine': 0.9999980405767964}}
+E start
+E {'sha256': 'cd9d622c852be9dbeea48699cee0bb1a3f46ac0f7e45ab7efde53c1d152e8591', 'vs_comfy': {'nonfinite': 0, 'rel_l2': 0.0011605472245097262, 'max_abs': 0.05066859722137451, 'rms': np.float64(0.0012396171684521625), 'cosine': 0.9999993273612154}, 'vs_native': {'nonfinite': 0, 'rel_l2': 0.00178373582010725, 'max_abs': 0.08751702308654785, 'rms': np.float64(0.0019053696175566855), 'cosine': 0.9999984135701983}}
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock /home/mune/venvs/comfy-v100/bin/python -B docs/volta/ref2va/evidence/phase-3b.3-5.1/spatial.py
+right five norm replays, both join and normalization reconstructions exact
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
