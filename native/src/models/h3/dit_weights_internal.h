@@ -225,49 +225,45 @@ void save_stage_range(WeightStorage& model, const Load& l, std::size_t heap_off,
 void finish_block(WeightStorage& model, Load& l, int i, std::byte* stage_buf);
 std::size_t load_arena_floor_bytes(const Model& model);
 
-template <class LinearBytesFn, class OnPlanFn, class LoadLinearFn, class OnBlockFn>
-int load_dit_blocks(Model& model, Load& l, Heap& scratch, std::size_t effective_budget_bytes, std::size_t scratch_full,
-                    LinearBytesFn&& linear_bytes_fn, OnPlanFn&& on_plan_fn, LoadLinearFn&& load_linear_fn,
-                    OnBlockFn&& on_block_fn, bool host_direct_non_resident = false,
-                    bool single_linear_stage = false, std::size_t expected_branch_bytes = 0,
-                    std::size_t branch_non_block_bytes = 0) {
-  Weights& w = model.weights;
-  const std::size_t gran = model.heap.ensure_granularity();
-  if (gran == 0) throw std::runtime_error("model::load: heap granularity is zero");
-  const std::size_t hdr_bytes = block_header_bytes();
+struct BlockLayout {
   std::array<std::size_t, block_count> aligned_bytes{};
-  std::size_t max_block_raw = 0, max_linear_out = 0, total_blocks = 0, total_logical = w.non_block_bytes;
+  std::size_t max_block_raw = 0, max_linear_out = 0, total_blocks = 0;
+};
+
+template<class LinearBytesFn>
+BlockLayout plan_blocks(std::size_t hdr_bytes, std::size_t gran, LinearBytesFn&& linear_bytes_fn) {
+  BlockLayout plan;
   for (int i = 0; i < block_count; ++i) {
     std::size_t raw = hdr_bytes;
     for (int j = 0; j < 4; ++j) {
       const std::size_t lb = linear_bytes_fn(i, j);
-      max_linear_out = std::max(max_linear_out, lb);
+      plan.max_linear_out = std::max(plan.max_linear_out, lb);
       raw = round_up(raw, std::size_t(256)) + lb;
     }
-    max_block_raw = std::max(max_block_raw, raw);
-    aligned_bytes[i] = round_up(raw, gran);
-    total_blocks += aligned_bytes[i];
-    total_logical += aligned_bytes[i];
+    plan.max_block_raw = std::max(plan.max_block_raw, raw);
+    plan.aligned_bytes[i] = round_up(raw, gran);
+    plan.total_blocks += plan.aligned_bytes[i];
   }
-  const std::size_t stage_bytes = single_linear_stage ? std::max(hdr_bytes, max_linear_out) : max_block_raw;
-  const std::size_t stream_scratch = host_direct_non_resident ? scratch_full : (scratch_full + round_up(stage_bytes, gran));
-  const std::size_t arena_floor = load_arena_floor_bytes(model);
-  const std::size_t reserve =
-      std::max(arena_floor + 2 * round_up(max_linear_out, std::size_t(256)), stream_scratch) + branch_non_block_bytes;
-  const int resident =
-      (w.non_block_bytes + total_blocks + expected_branch_bytes + std::max(arena_floor, scratch_full) <= effective_budget_bytes)
-          ? block_count
-          : vram::fit_resident(vram::sat_sub(effective_budget_bytes, w.non_block_bytes + reserve), aligned_bytes);
-  std::size_t non_res_bytes = 0;
-  for (int i = resident; i < block_count; ++i) non_res_bytes += aligned_bytes[i];
-  const bool borrow_non_resident =
-      (resident < block_count) && os::MappedFile::prefers_file_backed_tail(non_res_bytes);
-  const bool spill_non_resident = (non_res_bytes > 0 && os::prefers_nvme_spill(non_res_bytes));
-  if (spill_non_resident) {
-    if (!l.spill_dir.empty()) model.heap.set_spill_dir(l.spill_dir);
-    if (!host_direct_non_resident) (void)model.heap.ensure_spill_session(non_res_bytes);
-  }
-  on_plan_fn(resident);
+  return plan;
+}
+
+struct BlockPlacement {
+  int resident;
+  std::size_t stage_bytes;
+  std::size_t total_logical;
+  bool host_direct_non_resident;
+  bool single_linear_stage;
+  bool borrow_non_resident;
+  bool spill_non_resident;
+  bool per_block_mapping;
+};
+
+template<class HeaderFn, class LoadLinearFn, class OnBlockFn>
+int place_dit_blocks(WeightStorage& model, Load& l, Heap& scratch, BlockPlacement placement,
+                     HeaderFn&& header, LoadLinearFn&& load_linear_fn, OnBlockFn&& on_block_fn) {
+  Weights& w = model.weights;
+  const auto [resident, stage_bytes, total_logical, host_direct_non_resident, single_linear_stage,
+              borrow_non_resident, spill_non_resident, per_block_mapping] = placement;
   std::byte* stage_buf = nullptr;
   std::vector<HostCopy> host_copies;
   std::vector<DevCopy> dev_copies;
@@ -288,7 +284,7 @@ int load_dit_blocks(Model& model, Load& l, Heap& scratch, std::size_t effective_
   };
   for (int i = 0; i < block_count; ++i) {
     BlockStateGuard block_guard{l};
-    model.heap.align_granularity();
+    if (per_block_mapping || i == resident) model.heap.align_granularity();
     w.block_offset[i] = model.heap.used();
     w.block_span[i] = {};
     if (i == resident) model.heap.reserve_host(total_logical);
@@ -313,7 +309,7 @@ int load_dit_blocks(Model& model, Load& l, Heap& scratch, std::size_t effective_
     if (!l.block_host_direct) {
       dev_copies.clear();
       l.block_dev_copies = &dev_copies;
-      load_block_header(l, i, block);
+      header(l, i, block);
       if (!(host_direct_non_resident && i < resident)) {
         if (!dev_copies.empty()) {
           upload_batch(l, dev_copies);
@@ -322,7 +318,7 @@ int load_dit_blocks(Model& model, Load& l, Heap& scratch, std::size_t effective_
         l.block_dev_copies = nullptr;
       }
     } else {
-      load_block_header(l, i, block);
+      header(l, i, block);
     }
     w.block_span[i].header_bytes = model.heap.used() - w.block_offset[i];
     if (streamed_single_lin) {
@@ -354,6 +350,42 @@ int load_dit_blocks(Model& model, Load& l, Heap& scratch, std::size_t effective_
   }
   model.heap.align_granularity();
   return resident;
+}
+
+template <class LinearBytesFn, class OnPlanFn, class LoadLinearFn, class OnBlockFn>
+int load_dit_blocks(Model& model, Load& l, Heap& scratch, std::size_t effective_budget_bytes, std::size_t scratch_full,
+                    LinearBytesFn&& linear_bytes_fn, OnPlanFn&& on_plan_fn, LoadLinearFn&& load_linear_fn,
+                    OnBlockFn&& on_block_fn, bool host_direct_non_resident = false,
+                    bool single_linear_stage = false, std::size_t expected_branch_bytes = 0,
+                    std::size_t branch_non_block_bytes = 0) {
+  Weights& w = model.weights;
+  const std::size_t gran = model.heap.ensure_granularity();
+  if (gran == 0) throw std::runtime_error("model::load: heap granularity is zero");
+  const std::size_t hdr_bytes = block_header_bytes();
+  const auto [aligned_bytes, max_block_raw, max_linear_out, total_blocks] = plan_blocks(hdr_bytes, gran, linear_bytes_fn);
+  const std::size_t stage_bytes = single_linear_stage ? std::max(hdr_bytes, max_linear_out) : max_block_raw;
+  const std::size_t stream_scratch = host_direct_non_resident ? scratch_full : (scratch_full + round_up(stage_bytes, gran));
+  const std::size_t arena_floor = load_arena_floor_bytes(model);
+  const std::size_t reserve =
+      std::max(arena_floor + 2 * round_up(max_linear_out, std::size_t(256)), stream_scratch) + branch_non_block_bytes;
+  const int resident =
+      (w.non_block_bytes + total_blocks + expected_branch_bytes + std::max(arena_floor, scratch_full) <= effective_budget_bytes)
+          ? block_count
+          : vram::fit_resident(vram::sat_sub(effective_budget_bytes, w.non_block_bytes + reserve), aligned_bytes);
+  std::size_t non_res_bytes = 0;
+  for (int i = resident; i < block_count; ++i) non_res_bytes += aligned_bytes[i];
+  const bool borrow_non_resident =
+      (resident < block_count) && os::MappedFile::prefers_file_backed_tail(non_res_bytes);
+  const bool spill_non_resident = (non_res_bytes > 0 && os::prefers_nvme_spill(non_res_bytes));
+  if (spill_non_resident) {
+    if (!l.spill_dir.empty()) model.heap.set_spill_dir(l.spill_dir);
+    if (!host_direct_non_resident) (void)model.heap.ensure_spill_session(non_res_bytes);
+  }
+  on_plan_fn(resident);
+  return place_dit_blocks(model, l, scratch,
+      {resident, stage_bytes, w.non_block_bytes + total_blocks, host_direct_non_resident,
+       single_linear_stage, borrow_non_resident, spill_non_resident, true},
+      load_block_header, load_linear_fn, on_block_fn);
 }
 
 inline bool has_non_block_tensors(const Safetensors& file) {
