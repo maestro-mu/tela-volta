@@ -930,6 +930,9 @@ int main() {
                 help.output.find("--sheet-megapixels") == std::string::npos && help.output.find("--guide-megapixels") == std::string::npos,
             "usage omits legacy and internal flags: " + help.output);
 
+    for (const char* ref : {"image.png", "guide.mp4", "sound.wav"})
+      expect_cli(h3_bin, {"render", "--request", "missing.safetensors", "--ref", ref, "-o", "out.safetensors"},
+                 {"--request cannot be combined with raw references"});
     expect_cli(h3_bin, {"render", "--ref", "notes.txt", "-o", "out.mp4"}, {"unsupported --ref extension", ".png", ".mp4", ".wav"});
     expect_cli(h3_bin, {"render", "--ref", "noext", "-o", "out.mp4"}, {"unsupported --ref extension"});
     expect_cli(h3_bin, {"render", "--ref", "a.png", "--ref", "b.jpg", "--ref", "g.mp4", "--prompt", "hi", "-o", "out.mp4"},
