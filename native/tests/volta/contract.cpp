@@ -4,6 +4,7 @@
 #include "engine/engine_internal.h"
 #include "kernels/norm/f32.h"
 #include "models/h3/dit.h"
+#include "models/common/checkpoint.h"
 #include "models/h3/pipeline.h"
 #include "models/h3/trajectory.h"
 #endif
@@ -15,6 +16,29 @@ using namespace tela;
 
 #if defined(TELA_VOLTA_DENSE)
 namespace {
+
+void check_int8() {
+  check::ScratchDir tmp("h3-int8");
+  const auto path = tmp.dir / "linear.safetensors";
+  constexpr std::string_view schema = R"({"format": "int8_tensorwise", "convrot": true, "convrot_groupsize": 256})";
+  const auto load = [&](float last, std::string_view json, Dtype type = Dtype::u8, int rows = 2) {
+    const std::array<std::byte, 512> codes{};
+    const std::array<float, 2> scales{1.f, last};
+    const std::pair<std::string, TensorView> tensors[] = {
+        {"proj.weight", {Dtype::i8, {2, 256}, codes.data(), codes.size()}},
+        {"proj.weight_scale", {Dtype::f32, {2, 1}, reinterpret_cast<const std::byte*>(scales.data()), sizeof(scales)}},
+        {"proj.comfy_quant", {type, {std::int64_t(json.size())}, reinterpret_cast<const std::byte*>(json.data()), json.size()}}};
+    write_safetensors(path, tensors);
+    return checkpoint::linear_format(Safetensors(path), "proj", rows, 256);
+  };
+  check::require(load(2.f, schema) == linear::Format::int8, "valid H3 ConvRot");
+  for (float last : {0.f, -1.f, std::numeric_limits<float>::infinity(), std::numeric_limits<float>::quiet_NaN()})
+    check::require(!check::error_of([&] { load(last, schema); }).empty(), "invalid final INT8 scale accepted");
+  check::require(!check::error_of([&] { load(2.f, schema, Dtype::i8); }).empty(), "metadata requires U8");
+  check::require(!check::error_of([&] { load(2.f, schema, Dtype::u8, 1); }).empty(), "wrong projection shape");
+  for (const auto& invalid : {std::string(schema) + " ", std::string(schema).replace(schema.find("256"), 3, "128")})
+    check::require(!check::error_of([&] { load(2.f, invalid); }).empty(), "unsupported metadata accepted");
+}
 
 void check_h3_specs() {
   using models::h3::ModelVariant;
@@ -68,6 +92,7 @@ int main() {
   return check::run("volta_contract", [] {
 #if defined(TELA_VOLTA_DENSE)
     check_h3_specs();
+    check_int8();
     {
       model::Request r;
       r.video_t=1; r.video_h=2; r.video_w=2; r.audio_t=1;

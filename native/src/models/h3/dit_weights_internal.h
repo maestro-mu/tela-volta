@@ -7,7 +7,7 @@
 #include "models/common/hessian.h"
 #include "models/common/quantize.h"
 #include "models/common/vram.h"
-#include "models/h3/dit.h"
+#include "models/h3/checkpoint.h"
 
 #include <algorithm>
 #include <array>
@@ -26,8 +26,6 @@
 #include <vector>
 
 namespace tela::model::detail {
-
-inline constexpr std::string_view root = "model.diffusion_model.";
 
 struct Load {
   const std::filesystem::path& path;
@@ -89,11 +87,9 @@ void swap_row_halves(T* data, int rows, std::size_t row_elems) {
   std::rotate(data, data + half, data + 2 * half);
 }
 
-std::string_view detect_root(const Safetensors& file);
 std::string_view detect_overlay_root(const Safetensors& file);
 std::optional<OverlayMatch> resolve_overlay_name(const Safetensors& overlay, std::string_view overlay_root,
                                                  std::string_view rel_name);
-std::string strip_diffusion_prefix(std::string_view key);
 Load make_load(const std::filesystem::path& checkpoint, const Safetensors& file, const lora::Stack& stack,
                Heap& heap, cudaStream_t stream, const std::filesystem::path& adapter_overlay,
                std::optional<Safetensors>& overlay_owner, ::tela::PinnedUploader* uploader = nullptr);

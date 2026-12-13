@@ -4,5 +4,7 @@
 #include "kernels/linear/linear.h"
 
 namespace tela::checkpoint {
-linear::Format linear_format(const Safetensors& file, const std::string& stem, int rows, int cols);
+enum class Schema { exact, convrot };
+linear::Format linear_format(const Safetensors& file, const std::string& stem, int rows, int cols,
+                             Schema schema = Schema::exact);
 }

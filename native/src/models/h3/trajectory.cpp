@@ -341,17 +341,8 @@ static TrajectoryResult run_trajectory(const std::filesystem::path& checkpoint_p
   const auto video_segment=layout::output_segment(canonical->layout,layout::Kind::video);
   const auto audio_segment=layout::output_segment(canonical->layout,layout::Kind::audio);
   const int video_begin=video_segment.begin, audio_begin=audio_segment.begin;
-  for (const auto& name : file.names()) {
-    for (const auto& [prefix, limit] : std::array<std::pair<std::string_view, int>, 2>{{{"blocks.", block_count}, {"token_refiner.blocks.", refiner_block_count}}}) {
-      if (!name.starts_with(prefix)) continue;
-      const auto end = name.find('.', prefix.size());
-      const auto index = std::stoi(name.substr(prefix.size(), end - prefix.size()));
-      if (index < 0 || index >= limit) throw std::runtime_error("trajectory: extra checkpoint block");
-    }
-    if (name.find("lora_") != std::string::npos || name.find("basis_proj") != std::string::npos)
-      throw std::runtime_error("trajectory: extra blocks/LoRA/basis head unavailable");
-  }
-  const auto h3_linears=linears_for();
+  const auto h3_linears = linears_for();
+  const auto formats = checkpoint::stored_formats(file, h3_linears);
   std::vector<BlockData> blocks;
   for (int i = 0; i < block_count; ++i)
     blocks.emplace_back(file, "blocks." + std::to_string(i) + ".",h3_linears.block_gemms().subspan(std::size_t(i)*4,4));
@@ -359,7 +350,7 @@ static TrajectoryResult run_trajectory(const std::filesystem::path& checkpoint_p
   for (int i = 0; i < refiner_block_count; ++i)
     refiners.emplace_back(file, "token_refiner.blocks." + std::to_string(i) + ".",h3_linears.refiner_gemms().subspan(std::size_t(i)*4,4));
   Upload fixed(file);
-  const auto condition_format = tela::checkpoint::linear_format(file, "condition_proj", hidden, text_dim);
+  const auto condition_format = formats.condition;
   auto condition = fixed.linear("condition_proj", h3_linears.condition().rows, h3_linears.condition().cols);
   fixed.add<bf16>("token_refiner.final_norm.weight", {hidden});
   fixed.add<bf16>("video_patch_proj.weight", {hidden, video_in});

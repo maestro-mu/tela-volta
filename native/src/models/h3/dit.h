@@ -128,6 +128,14 @@ struct RefinerBlock {
   const __nv_bfloat16 *norm1 = nullptr, *norm2 = nullptr, *q_norm = nullptr, *k_norm = nullptr;
 };
 
+struct ProjectionFormats {
+  linear::Format blocks = linear::Format::bf16;
+  std::array<linear::Format, refiner_block_count> refiner;
+  linear::Format condition = linear::Format::bf16;
+
+  ProjectionFormats() { refiner.fill(linear::Format::bf16); }
+};
+
 struct Weights {
   std::array<Block, block_count> blocks;
   std::array<RefinerBlock, refiner_block_count> refiner;

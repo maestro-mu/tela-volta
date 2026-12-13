@@ -3,6 +3,7 @@
 #include "models/h3/dit_sampler_internal.h"
 #include "models/h3/lora_policy.h"
 #include "models/common/quantize.h"
+#include "models/common/checkpoint.h"
 
 #include "core/bump.h"
 #include "core/check.h"
@@ -201,10 +202,6 @@ void load_refiner_pinned(Model& model, const Load& l, const H3Linears& h3_lin, v
 
 }
 
-std::string_view detect_root(const Safetensors& file) {
-  return file.has("adaln_t_table") ? std::string_view("") : detail::root;
-}
-
 std::string_view detect_overlay_root(const Safetensors& file) {
   for (const std::string& name : file.names()) {
     if (name.starts_with(detail::root)) return detail::root;
@@ -219,11 +216,6 @@ std::optional<OverlayMatch> resolve_overlay_name(const Safetensors& overlay, std
   auto hit = resolve_h3_overlay_name(overlay, overlay_root, rel_name);
   if (!hit) return std::nullopt;
   return OverlayMatch{std::move(hit->name), hit->swap_row_halves};
-}
-
-std::string strip_diffusion_prefix(std::string_view key) {
-  constexpr std::string_view pfx = "diffusion_model.";
-  return std::string(key.starts_with(pfx) ? key.substr(pfx.size()) : key);
 }
 
 Load make_load(const std::filesystem::path& checkpoint, const Safetensors& file, const lora::Stack& stack,
@@ -321,16 +313,7 @@ Format check_linear(const Load& l, const lora::Linear& linear) {
   const std::string rel = strip_diffusion_prefix(linear.key);
   const ResolvedTensor res = resolve_tensor(l, rel + ".weight", false);
   const std::string stem = res.name.substr(0, res.name.size() - std::string_view(".weight").size());
-  const std::int64_t shape[2] = {linear.rows, linear.cols};
-  const Dtype dtype = res.file->at(res.name).dtype;
-  if (dtype == Dtype::bf16 || dtype == Dtype::f16 || dtype == Dtype::f32) {
-    ::tela::expect_float(*res.file, res.name, shape);
-    return Format::bf16;
-  }
-  ::tela::expect_tensor(*res.file, res.name, Dtype::i8, shape);
-  ::tela::expect_tensor(*res.file, stem + ".weight_scale", Dtype::f32, {linear.rows, 1});
-  quant::verify_convrot_256(*res.file, stem, linear.cols);
-  return Format::int8;
+  return tela::checkpoint::linear_format(*res.file, stem, linear.rows, linear.cols, tela::checkpoint::Schema::convrot);
 }
 
 void check_counts(const Load& l) {

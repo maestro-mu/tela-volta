@@ -1,6 +1,7 @@
 #include "models/h3/pipeline/volta.h"
 
 #include "models/common/checkpoint.h"
+#include "models/h3/checkpoint.h"
 #include "models/h3/audio_vae.h"
 #include "core/log.h"
 #include "models/h3/video_vae_plan.h"
@@ -61,19 +62,10 @@ void check_options(model::Options& o) {
 
 void check_weights(model::Options& o) {
   const Safetensors checkpoint(o.checkpoint);
-  const auto stored = checkpoint::linear_format(checkpoint, "blocks.0.attn.qkv_proj", 3 * model::heads * model::head_dim, model::hidden);
+  const auto stored = model::checkpoint::stored_formats(checkpoint, model::linears_for()).blocks;
   if (o.overrides.weights && *o.overrides.weights != stored)
     throw std::runtime_error("Volta native: requested DiT storage does not match checkpoint");
   o.overrides.weights = stored;
-  for (int block = 0; block < model::block_count; ++block) {
-    const auto prefix = "blocks."+std::to_string(block)+".";
-    const std::array<const char*, 4> names{"attn.qkv_proj", "attn.out_proj", "mlp.fc1", "mlp.fc2"};
-    const std::array<int, 4> rows{3 * model::heads * model::head_dim, model::hidden, 2 * model::ffn, model::hidden};
-    const std::array<int, 4> cols{model::hidden, model::heads * model::head_dim, model::hidden, model::ffn};
-    for (int n = 0; n < 4; ++n)
-      if (checkpoint::linear_format(checkpoint, prefix+names[n], rows[n], cols[n]) != stored)
-        throw std::runtime_error("Volta native: mixed DiT block formats are not supported");
-  }
   const Safetensors text(o.text_encoder);
   const auto config = text_encoder::Config::load(text);
   if (config.hidden != model::text_dim) throw std::runtime_error("Volta native: text encoder hidden dimension mismatch");

@@ -9,6 +9,7 @@ add_library(tela_volta STATIC
   src/models/common/vram.cpp
   src/models/common/checkpoint.cpp
 )
+target_include_directories(tela_volta SYSTEM PRIVATE third_party)
 target_compile_definitions(tela_volta PRIVATE TELA_VOLTA_FOUNDATION=1)
 target_link_libraries(tela_volta PUBLIC tela_core CUDA::cublasLt)
 if(NOT MSVC)

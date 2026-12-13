@@ -1,8 +1,22 @@
 #include "models/h3/dit.h"
+#include "models/h3/checkpoint.h"
 
 #include <algorithm>
 
 namespace tela::model {
+namespace detail {
+
+std::string strip_diffusion_prefix(std::string_view key) {
+  constexpr std::string_view pfx = "diffusion_model.";
+  return std::string(key.starts_with(pfx) ? key.substr(pfx.size()) : key);
+}
+
+std::string_view detect_root(const Safetensors& file) {
+  return file.has("adaln_t_table") ? std::string_view("") : detail::root;
+}
+
+}
+
 namespace {
 
 void add_block_linears(std::vector<lora::Linear>& out, const std::string& prefix) {
