@@ -1,0 +1,38 @@
+{
+  "dit_block": {
+    "weight_counts": {
+      "I8 21504x5376": 50,
+      "I8 5376x7168": 50,
+      "I8 28672x5376": 50,
+      "I8 5376x14336": 50
+    },
+    "elements": 19267584000
+  },
+  "dit_refiner": {
+    "weight_counts": {
+      "I8 21504x5376": 2,
+      "I8 5376x7168": 2,
+      "I8 28672x5376": 2,
+      "I8 5376x14336": 2
+    },
+    "elements": 770703360
+  },
+  "condition": {
+    "weight_counts": {
+      "BF16 5376x5120": 1
+    },
+    "elements": 27525120
+  },
+  "lm_q": {
+    "weight_counts": {
+      "I8 8192x5120": 50
+    },
+    "elements": 2097152000
+  },
+  "embedding": {
+    "weight_counts": {
+      "BF16 151936x5120": 1
+    },
+    "elements": 777912320
+  }
+}

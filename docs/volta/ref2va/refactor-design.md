@@ -1,0 +1,79 @@
+# 8A　H3 の統合設計
+
+**既存の H3Pipeline に制御を戻す。** 選択はビルドごとに一度、実行可否は実機と checkpoint で確認する。現在の [DensePipeline](../../../native/src/models/h3/pipeline_dense.cpp) は段階移行中の比較対象とし、新機能の追加先にはしない。8A で実装するのは公開能力の組立まで。以下の所有変更は [8B 以降の計画](refactor-migration-plan.md)である。
+
+## 選択の根拠
+
+[調査表](refactor-inventory.md)で、Engine の `Family` と `Pipeline` のインターフェース、Request と sampler 更新が既に両方で使われていることを確認した。差が大きいのは `H3Pipeline` が `model::Model` を値で保持し、configure 時の weight load、prefetch、decode scratch、heap 解放まで直接参照する点である。現在の SM70 は encode と denoise の間で所有を切り替える。単に factory を差し替えると未リンクの関数を参照し、同時常駐量も変わる。
+
+| 案 | コード上の根拠 | 移行コストと性能リスク | 判断 |
+| --- | --- | --- | --- |
+| 1　既存 H3Pipeline へ型別に直接接続 | `pipeline.cpp::run_dit` は `prepare` と `render_windowed`、`decode_outputs` は Model の heap と Codecs の具体型へ依存 | 一括切替の範囲が大きい。誤った BF16 upload、LM と DiT の同時常駐、未対応の prefetch が起き得る | 最終形として採用。一括置換は見送る |
+| 2　上位制御を段階抽出 | `pipeline/encode.cpp` の自由関数、`RenderState`、`Encoders`、`ConfigurePlan` に合わせて共通部分を戻せる | 各段階で両 caller と試験を更新する。比較期間は二つの入口が残る。実行中の二重所有を避けられる | **移行方法に採用**。既存 H3Pipeline を残し、移した側を同じ段階で消す |
+| 3　Model / Codecs に overload を追加 | `dit_io.cpp` に実在する2型の実体化、`Fp32Encoder::encode` に入力別 overload がある | 局所変更は小さいが、型だけ足しても lifecycle と step loop は残る。全 Buffers の二重化は容量増 | 投影・入出力・型付き所有の境界だけに限定 |
+
+## 移行後の呼出しと所有
+
+```mermaid
+flowchart TD
+  E["CLI / C ABI v5 → Engine → registry"] --> P["H3Pipeline · configure / render / free / release"]
+  P --> C["Conditioning · Codecs · Cache"]
+  C --> R["Geometry → pack → Request"]
+  P --> S["保存 Request の read と検査"]
+  S --> R
+  R --> L["Model · 重みの解釈 / 配置 / residency"]
+  L --> D["prepare → render → evaluate → step_sampler"]
+  D --> O["Codecs · 映像と音声の復号 / 結果の公開"]
+  C --> T["型付きの Encoder / Decoder"]
+  O --> T
+  D --> M["Modern · BF16 hidden と既存 plan"]
+  D --> V["Volta · FP32 hidden / A16 / compat Attention"]
+```
+
+順序は依存関係を表す。Modern の configure 時の先行 load、保存 Request の復号省略、SM70 の stage 順を維持する。
+
+1. **入口**　`engine/registry.cpp` に family 登録を集約する。非搭載の family と export 本体への参照を登録単位で外し、既存の拒否理由を残す。SM70-only か Modern かは target の選択で決まる。H3 の能力表、`gpu::require_model`、`gpu::pick_block` はそれぞれモデルの出力契約、バイナリと GPU の適合、演算の受付を担当する。probe に CUDA 初期化を持ち込まない。
+2. **実体の選択**　`pipeline.cpp` の private な H3Pipeline と `pipeline/internal.h` の値型を利用する。共通の設定・入力判定・段階遷移・成功時の確定は一つの呼出順に置く。両 build で必要な引数だけを `Options`、`RenderState`、`Request`、stream、cancel の型で受ける。具体的な重み準備・実行・解放は選択したソースに配置し、8B の SM70 では既存 `dense::denoise(Request)` を呼ぶ。標準だけの window、control、二段処理は標準の実行部に残す。両実装を常に参照する runtime 分岐は SM70 のリンクを壊すため避ける。
+3. **設定**　`plan_configure` の action から必要な差分のみを構築する。SM70 では model 解析結果・世代・cache と codec owner を成功時に一緒に確定する。現行は sampler だけの変更でも世代が進む。Modern の keep/rebranch/reload と再設定失敗時の ready 状態を維持する。総入替えで二組の重みを持てない場合は旧 device で先に drain、失敗後は再設定まで render を拒否する。
+4. **符号化**　`Codecs::Impl` の内側で build に合う具体的な Encoder / Decoder を所有する。既存の `Encoders` へ借用させ、`fit_vision_sheet`、`encode_sheets`、`Cache::refresh`、`engine::pack` を通す。SM70 は Vision → LM → Video Encoder → DiT → Video Decoder → Audio Decoder の順。文章だけなら Vision と Video Encoder を省く。Vision 特徴は LM の注入まで保持し、Vision の大きな作業域を LM に持ち越さない。LM 単独成功時は明示 release、画像・例外時は既存 guard で片付ける。
+5. **確定と失敗**　`Cache::Result::encoded` は借用。SM70 は staged の寿命内で pack し、失敗・cancel なら破棄、成功時だけ公開する。既存の staged copy を増やさない。Modern の piece 単位の更新・任意の overlap は維持する。prompt の key は identity、blob 版、dtype、幅、backend、世代、行数指定、入力と各参照の digest を含む。別 backend の結果を hit にしない。pending future と uploader を先に drain し、stream 完了前に view の元や pin を捨てない。
+6. **解放**　`free_vram` は再試行可能な状態を保ち、`release_vram` は device 切替と破棄用に分ける。後者は noexcept。graph と plan の無効化を pointer の変更より前に行う。callback の借用は呼出期間だけ。C API の error と cancel の解除は Engine に残す。
+
+## 8A で固定する公開能力
+
+内部の [pipeline.h](../../../native/src/models/h3/pipeline.h) の `ModelVariant` は出力契約の3通りを表す。動画には音声がある。静止画の**入力**可否は `supports_image` の意味に含めない。
+
+| variant | 選択元 | 画像出力 | 動画 / 音声 | ControlNet | fps |
+| --- | --- | --- | --- | --- | ---: |
+| image_only | 標準の audio 無し | 可 | 不可 | 不可 | 0 |
+| image_and_video | 標準の audio 有り | 可 | 可 | 可 | 24 |
+| video_only | SM70 の対象 checkpoint | 不可 | 可 | 不可 | 24 |
+
+`family().probe` と `Pipeline::spec` が同じ `model_spec` を使う。全種で H3、50 blocks、32画素単位、latent 24 channels。標準は `has_any_key` と実際の `weights.has_audio`、SM70 は裸の2キーを維持する。`check_control_options` の仮の検査用 spec は用途が異なり対象外。profile の `fp32_state` と実測した保存形式を優先し、SM70 の `precision.dense/sparse` に入る列挙値だけから演算を選ばない。
+
+## 重みと状態を取り違えないための契約
+
+[承認済みモデルのヘッダー集計](evidence/phase-3b.3-8a/metadata.json)は [入力ハッシュ](evidence/phase-3b.3-7/inputs.log) の Eros-Max と Qwen を対象に、値を読まず形式と寸法を分類した。
+
+| 群 | 固定モデルの保存形式 | [標準 loader](../../../native/src/models/h3/dit_weights.cpp) にそのまま渡す場合 | 8C の契約 |
+| --- | --- | --- | --- |
+| 主50層の4投影 | 200本 I8、各行 F32 scale | `plan_dit_residency → stream_dit_blocks → load_linear`。保存と target が一致し fold がなければ copy、条件付きで borrow 可能。異形式や fold では変換があり得る | 保存バイトと scale をそのまま使用。全ブロックの形式一致を検査 |
+| Refiner 2層の4投影 | 8本 I8、計770,703,360要素 | 見積りは BF16。常駐時 `load_linear(..., Format::bf16)`、退避時 `load_refiner_pinned → materialize_bf16_linear` で BF16 化 | 各ブロックの `storage` と scale を保持。codes だけで 735 MiB → 1,470 MiB となる変換を回避。差は配置・scale・scratch を除く算術値 |
+| condition_proj | BF16 5376×5120 | 同じ BF16 固定。今回の重みに I8→BF16 変換はない。別の I8 入力では変換対象 | `condition_format` を独立して渡し、FP32 文章を W16A16 へ。状態型は維持 |
+| LM と embedding | Q 投影50本 I8、埋込は BF16 151936×5120 | 標準の `load_host_layers` と `run_pass` は prefix、tap、readback の寿命も持つ | `MappedEmbeds` はファイルを借りて必要行を読む。投影群の codes、scale、融合順を `carve_weights` と照合。全埋込の FP32 複製を作らない |
+
+`linear::Weight` はポインタと形状の view。保存形式を一つのグローバルな INT8 指定で代用できない。既存 `H3Linears` を列挙の正本にし、主ブロック・Refiner・condition ごとの検査結果から保存形式、実行形式、サイズ、配置先を決める。同じ結果を見積り・bind・scratch・forward に使う。SM70 の `linear_format` は comfy_quant バイト列を照合し、`Upload::raw` は scale の正値と有限性も要求する。標準の `check_linear` は別の root 解決と `verify_convrot_256` を使う。どちらの受付集合も無断で拡大しない。
+
+[trajectory.cpp](../../../native/src/models/h3/trajectory.cpp) の `Upload` は I8 / scale を mmap から借り、変換分を host に所有する。AdaLN bias は `checkpoint::adaln_bias` で BF16 丸め後の float、Norm と patch/head 重みは BF16、patch/head の出力 bias は float。転送は固定部、Refiner、常駐ブロックの順。通常50常駐、診断の tail は各段で Ring の1〜2 slot を使う。必要量は weight bytes ＋ Slots peak ＋ Workspace scratch ＋ ring bytes。free、外部利用を差し引いた cap、既定1 GiB の余白を適用し、希望常駐数を満たさなければ拒否する。標準 Heap へ移す際は同じ payload と計画値を記録し、ファイル・変換配列・pin の生存を最終転送まで保証する。
+
+## DiT・Sampler の合流点
+
+- [dit.h](../../../native/src/models/h3/dit.h) の `Buffers::text_states` と `h`、`run_refiner` は BF16 前提。[dit_sampler.cpp](../../../native/src/models/h3/dit_sampler.cpp) の `upload_request_inputs` は `text.bf16()` 固定。旧 BF16 Request を SM70 で一度広げる入口を保ち、FP32 の Request はそのまま `float` view で扱う。state を二重に持たず、既存 `InputBuffers<State>` と同様に実際の2型だけを扱う。
+- `prepare_dit_plan` の前に型・最大行数・時刻数・生成要素数を確定し、`Slots` と `nn::Ctx::measure` で必要量を得る。Refiner、`assign_modulation`、`embed_layout_inputs`、50層の進行、`project_output`、`step_sampler` の順を統合する。参照行は block に参加するが生成 latent と履歴に含めない。SM70 の A16 動的スケーリング、FP32 accumulation、Attention と有限性・strict 検査を残す。
+- LCM と res_multistep は stage_count=1。両方8段で NFE=8。生成部全尺2,918,080要素の1組は11,672,320 B。LCM は途中 noise が host 7組、device 1組、履歴0。res は途中 noise 0、前回予測1組。初回 d1 は null、更新後のみ push、終端コピーなし。初期 noise は両方に要る。追加転送・同期・確保を loop へ入れない。
+- SM70 の `on_step_x0` は更新前、標準の progress は更新後。現在の通知順と借用期間を保持する。音声は SM70 の `run_trajectory` が返却前に4で割る。標準は未補正の Result を復号用と公開用にそれぞれ補正する。8B は既存の補正位置を保ち、8C で共通 Result を使う時に未補正へ揃え、復号入力で1回だけ補正する。SM70 で audio latent は引き続き非公開。PCM 不一致なら切替を戻す。
+- `WarmShapeKey` と `GraphKey` に実状態型・演算形式・shape・device・chunk を反映する。後者は stream、実アドレス、重み世代、row mapping と plan の変化も追う。未対応の参照・res Graph は拒否し、既存の対応構成でのみ再計画と eager 一致を調べる。
+
+## 設計監査
+
+規約の3観点を並行に確認した。Simplicity は3値の型と共通関数1個に絞り、個別キー検査を維持する。Maintainability は cache の確定点、再設定時の世代、旧 device での解放、音声倍率を移行条件にした。Extensibility は追加 family を自動登録せず、保存形式の群別計画と graph 無効化を条件にした。いずれも設計への判断であり、8B 以降の実装や検証の承認は含まない。
