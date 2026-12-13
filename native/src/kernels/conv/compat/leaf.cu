@@ -43,13 +43,13 @@ std::size_t workspace_bytes(int rows, int inner, int channels, bool direct) {
 void validate_stream(cudaStream_t stream, int device) {
   int current = -1;
   CUDA_CHECK(cudaGetDevice(&current));
+  cudaStreamCaptureStatus capture{};
+  CUDA_CHECK(cudaStreamIsCapturing(stream, &capture));
+  TELA_CHECK(capture == cudaStreamCaptureStatusNone, "convolve: graph capture is unsupported");
   int owner = current;
   if (stream) CUDA_CHECK(cudaStreamGetDevice(stream, &owner));
   TELA_CHECK(device == current && owner == device && kernels::device_cc(device) == 70,
              "convolve: expected an SM70 stream on the current device");
-  cudaStreamCaptureStatus capture{};
-  CUDA_CHECK(cudaStreamIsCapturing(stream, &capture));
-  TELA_CHECK(capture == cudaStreamCaptureStatusNone, "convolve: graph capture is unsupported");
 }
 
 Workspace bind_workspace(void* data, std::size_t bytes, cudaStream_t stream) {

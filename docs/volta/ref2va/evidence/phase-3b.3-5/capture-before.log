@@ -1,0 +1,6 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock build-sm70/test_volta_video_encoder /home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors reference lifecycle
+volta_video_encoder FAILED: /home/mune/tela-phase3b3-5/source/native/tests/volta/video_encoder.cpp:134: cudaStreamEndCapture(stream, &graph): operation failed due to a previous error during capture
+capture probe: /home/mune/tela-phase3b3-5/source/native/src/kernels/conv/compat/leaf.cu:47: cudaStreamGetDevice(stream, &owner): operation not permitted when stream is capturing
+exit 1
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

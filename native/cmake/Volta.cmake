@@ -135,6 +135,11 @@ if(TELA_TESTS)
     add_test(NAME volta_encoder_shapes COMMAND test_volta_encoder_conv)
     set_tests_properties(volta_encoder_shapes PROPERTIES LABELS "l1;volta" RESOURCE_LOCK gpu SKIP_RETURN_CODE 77)
 
+    add_executable(test_volta_video_encoder tests/volta/video_encoder.cpp)
+    target_include_directories(test_volta_video_encoder PRIVATE tests)
+    target_link_libraries(test_volta_video_encoder PRIVATE tela_volta_codecs)
+    tela_apply_warnings(test_volta_video_encoder)
+
     add_executable(test_volta_video_plan tests/volta/video_plan.cpp)
     target_include_directories(test_volta_video_plan PRIVATE tests)
     target_link_libraries(test_volta_video_plan PRIVATE tela_volta_codecs)
