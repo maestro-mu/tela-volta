@@ -1,0 +1,9 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock /home/mune/venvs/comfy-v100/bin/python -B source/docs/volta/ref2va/evidence/phase-3b.3-7.1/compare_steps.py
+WARNING:root:WARNING: You need pytorch with cu130 or higher to use optimized CUDA operations.
+WARNING WARNING WARNING
+If you are on nvidia 20 series and above it is required that you update your pytorch to cu130 or higher.
+
+8 predictions, states, history and reference rows verified in both modalities
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

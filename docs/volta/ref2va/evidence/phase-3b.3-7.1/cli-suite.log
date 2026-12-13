@@ -1,0 +1,32 @@
+reject
+sigma
+tela: trajectory: explicit full sigma schedule required
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+steps-1
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+clip i=1/1 guide=none out=run/steps-1.mp4 hit=0 encode_ms=3052.816377 sample_ms=3040.613900 decode_ms=1813.140447 s=8.032824
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+steps-2
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+clip i=1/1 guide=none out=run/steps-2.mp4 hit=0 encode_ms=3051.710761 sample_ms=3677.895866 decode_ms=1818.016875 s=8.679807
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+t2va
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+clip i=1/1 guide=none out=run/t2va.mp4 hit=0 encode_ms=2632.212131 sample_ms=6989.644161 decode_ms=1807.762354 s=11.595928
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+res-read
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+lcm-read
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+res saved request video bit-exact
+lcm saved request video bit-exact

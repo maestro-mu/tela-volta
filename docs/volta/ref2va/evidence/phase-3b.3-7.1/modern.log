@@ -1,0 +1,11 @@
+-- Configuring done (0.3s)
+-- Generating done (0.2s)
+-- Build files have been written to: /home/mune/tela-phase3b3-7.1/modern
+7c3910c340e3cbb3ae82ea3a621d164a7bac4f840dc9f638d4c5e9bf70823db3  CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_step.cpp.o
+/usr/include/c++/14/bits/stl_construct.h:97:14: error: writing 2 bytes into a region of size 0 [-Werror=stringop-overflow=]
+/usr/include/c++/14/bits/stl_construct.h:97:14: error: writing 1 byte into a region of size 0 [-Werror=stringop-overflow=]
+same -O3 diagnostic as 876c4d7, testing -O2 -Werror
+same diagnostic at -O2, compiling at -O1 -Werror
+17673dbcb2c11f434579dea16f3ba1d99412dfc642ba4bd51c137c5ab1f6bf96  CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_sampler.cpp.o
+47e529acd1976c554dfdaf9bb3e0227862fb0aaef822b5a7903c5d8bf8ee6cee  CMakeFiles/test_sampler_oracle.dir/tests/cpu/sampler_oracle.cpp.o
+718652575980e625852bbcf4a6feb48fd7dc706cb3204a6a2a3d5d08a350fc4d  CMakeFiles/test_engine_request.dir/tests/cpu/engine_request.cpp.o

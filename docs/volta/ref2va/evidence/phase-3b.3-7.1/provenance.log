@@ -1,0 +1,68 @@
+d02a050666497ba88c9c048f656f46ae544fc170
+clean /home/mune/tela-phase2c-1cat
+da5e086dab31d63815acafdac9a9c5893b1c69e2
+clean /home/mune/tela-phase2c-cutlass
+g++-14 (Ubuntu 14.3.0-14ubuntu1.1) 14.3.0
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Tue_May_27_02:21:03_PDT_2025
+Cuda compilation tools, release 12.9, V12.9.86
+Build cuda_12.9.r12.9/compiler.36037853_0
+cmake version 4.2.3
+ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
+CMAKE_BUILD_TYPE:STRING=Release
+CMAKE_CUDA_ARCHITECTURES:UNINITIALIZED=70
+CMAKE_CUDA_COMPILER_LAUNCHER:UNINITIALIZED=ccache
+CMAKE_CUDA_HOST_COMPILER:UNINITIALIZED=/usr/bin/g++-14
+CMAKE_CXX_COMPILER_LAUNCHER:UNINITIALIZED=ccache
+TELA_TESTS:BOOL=ON
+TELA_VOLTA_CUTLASS_ROOT:PATH=/home/mune/tela-phase2c-cutlass
+TELA_VOLTA_FMHA_ROOT:PATH=/home/mune/tela-phase2c-1cat
+TELA_WARNINGS_AS_ERRORS:BOOL=OFF
+native/src/models/h3/trajectory.cpp: OK
+native/src/models/h3/trajectory.h: OK
+native/src/models/h3/pipeline_dense.cpp: OK
+native/src/models/h3/dit_step.cpp: OK
+native/src/models/h3/dit_sampler.cpp: OK
+native/src/models/h3/dit_sampler_internal.h: OK
+native/src/models/h3/pack.cpp: OK
+native/src/models/h3/request.cpp: OK
+native/src/models/h3/dit_io.cpp: OK
+native/src/models/h3/kernels/dit_embed.cu: OK
+native/src/models/common/sampler.cu: OK
+native/src/models/common/sampler.h: OK
+native/cmake/VoltaPipeline.cmake: OK
+native/tests/cpu/engine_request.cpp: OK
+native/tests/cpu/sampler_oracle.cpp: OK
+native/tests/volta/contract.cpp: OK
+native/tests/volta/trajectory.cpp: OK
+native/tests/volta/ref2va_api.cpp: OK
+native/tests/volta/ref2va_request.cpp: OK
+native/include/tela/engine.h: OK
+3fb533b0b843896dea8a1eb4b4426adcb62c786802ccde24d84efff7a3aa8c83  locked.py
+d964de7c4c32d1e90474f8b42b7533848d79ac95052e7f819c5b3ede98a88c22  /home/mune/tela-mug-sampler-20261213/signals.py
+8336b763ff14c9bd51a28040c2ff817aa4bb04b4253d37d14e75b1f1f1995a5a  /home/mune/tela-mug-sampler-20261213/charts.py
+645b0b9256fa430bd73511d38e2eae0db61edddd4953816a1f096fafc14b0294  /home/mune/tela-mug-sampler-20261213/listen-template.html
+784531c50fb8181babd36cf9011ad6c2f85e1bbd8efb031f082c137cca05347e  /home/mune/tela-mug-sampler-20261213/comparison.json
+71a53c3bd331871a9d45bb56889f8d475edb77e14dcfb91fcf07a39d9284895f  /home/mune/tela-mug-sampler-20261213/comfy-initial.safetensors
+9e7bef501473f86a55fa6a2a6b8eb651e0f1ceac
+torch 2.10.0+cu126
+numpy 2.5.4
+scipy 1.18.1
+safetensors 0.8.0
+Pillow 13.0.0
+soundfile 0.14.0
+verified comfy/samplers.py
+verified comfy/sample.py
+verified comfy/model_sampling.py
+verified comfy/k_diffusion/sampling.py
+verified comfy/ldm/minimax/model.py
+verified comfy/ldm/minimax/audio_vae.py
+verified comfy/utils.py
+verified comfy/model_base.py
+verified comfy/text_encoders/qwen35.py
+verified comfy_extras/nodes_minimax_h3.py
+verified comfy_extras/nodes_audio.py
+B a63fec5c8ff5f349c8624f6799d89d02effedb368152e2e2d52028a9c57d7d38
+C a63fec5c8ff5f349c8624f6799d89d02effedb368152e2e2d52028a9c57d7d38
+N bc26ec757260eb7af37b651c5598ad7ebc7782d156fd71160ca6d37c02af03af

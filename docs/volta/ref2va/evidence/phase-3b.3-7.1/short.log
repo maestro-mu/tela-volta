@@ -1,0 +1,15 @@
+boundary return ms=12968.192780 device_bytes=1016987648 pinned_bytes=0
+mp4_ms=141.770788
+clip i=1/1 guide=none out=run/res1.mp4 hit=0 encode_ms=3055.518297 sample_ms=7782.409402 decode_ms=1818.729596 s=12.820880
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+boundary return ms=12974.381570 device_bytes=1016987648 pinned_bytes=0
+mp4_ms=138.656227
+clip i=1/1 guide=none out=run/res2.mp4 hit=0 encode_ms=3048.814857 sample_ms=7798.535504 decode_ms=1820.297849 s=12.829017
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+bd8ef05e1b95c0dde38a9e32f60699a09801a9c51bf70bace32189c97658fc56  run/short.mp4
+bd8ef05e1b95c0dde38a9e32f60699a09801a9c51bf70bace32189c97658fc56  run/res1.mp4
+bd8ef05e1b95c0dde38a9e32f60699a09801a9c51bf70bace32189c97658fc56  run/res2.mp4
+e60092db71d5b92160b7b56f49738c7cbf7fc859480284dc9fd4f0467f50504f  run/lcm.mp4
+e60092db71d5b92160b7b56f49738c7cbf7fc859480284dc9fd4f0467f50504f  /home/mune/tela-phase3b3-7/run/final-cli.mp4

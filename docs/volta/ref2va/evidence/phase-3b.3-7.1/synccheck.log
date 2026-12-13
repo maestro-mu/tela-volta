@@ -1,0 +1,11 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock compute-sanitizer --error-exitcode 90 --tool synccheck build-sm70/test_volta_trajectory
+========= COMPUTE-SANITIZER
+res_multistep steps=1 video=193 audio=66 peak_scaled_error=0
+res_multistep steps=2 video=193 audio=66 peak_scaled_error=5.58793545e-08
+res_multistep steps=8 video=193 audio=66 peak_scaled_error=1.35079635e-07
+res_multistep steps=8 video=2903040 audio=15040 peak_scaled_error=1.81795471e-07
+volta_trajectory ok
+========= ERROR SUMMARY: 0 errors
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

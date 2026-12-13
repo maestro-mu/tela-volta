@@ -1,0 +1,52 @@
+In file included from /usr/include/c++/14/bits/char_traits.h:57,
+                 from /usr/include/c++/14/string:42,
+                 from /usr/include/c++/14/stdexcept:39,
+                 from /home/mune/tela-phase3b3-7.1/source/native/src/core/check.h:7,
+                 from /home/mune/tela-phase3b3-7.1/source/native/src/models/h3/dit_sampler_internal.h:3,
+                 from /home/mune/tela-phase3b3-7.1/source/native/src/models/h3/dit_sampler.cpp:1:
+In function ‘constexpr decltype (::new(void*(0)) _Tp) std::construct_at(_Tp*, _Args&& ...) [with _Tp = tela::model::H3Mode; _Args = {tela::model::H3Mode}]’,
+    inlined from ‘static constexpr void std::allocator_traits<std::allocator<_CharT> >::construct(allocator_type&, _Up*, _Args&& ...) [with _Up = tela::model::H3Mode; _Args = {tela::model::H3Mode}; _Tp = tela::model::H3Mode]’ at /usr/include/c++/14/bits/alloc_traits.h:577:21,
+    inlined from ‘constexpr std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::emplace_back(_Args&& ...) [with _Args = {tela::model::H3Mode}; _Tp = tela::model::H3Mode; _Alloc = std::allocator<tela::model::H3Mode>]’ at /usr/include/c++/14/bits/vector.tcc:117:30,
+    inlined from ‘constexpr void std::vector<_Tp, _Alloc>::push_back(value_type&&) [with _Tp = tela::model::H3Mode; _Alloc = std::allocator<tela::model::H3Mode>]’ at /usr/include/c++/14/bits/stl_vector.h:1314:21,
+    inlined from ‘tela::model::{anonymous}::build_h3_modes(const tela::model::Model&, int, const tela::plan::Settings&, bool, bool)::<lambda(int, int, bool, bool, tela::model::RingMode)>’ at /home/mune/tela-phase3b3-7.1/source/native/src/models/h3/dit_sampler.cpp:533:20,
+    inlined from ‘std::vector<tela::model::H3Mode> tela::model::{anonymous}::build_h3_modes(const tela::model::Model&, int, const tela::plan::Settings&, bool, bool)’ at /home/mune/tela-phase3b3-7.1/source/native/src/models/h3/dit_sampler.cpp:540:28:
+/usr/include/c++/14/bits/stl_construct.h:97:14: error: writing 2 bytes into a region of size 0 [-Werror=stringop-overflow=]
+   97 |     { return ::new((void*)__location) _Tp(std::forward<_Args>(__args)...); }
+      |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/c++/14/bits/c++allocator.h:33,
+                 from /usr/include/c++/14/bits/allocator.h:46,
+                 from /usr/include/c++/14/string:43:
+In member function ‘_Tp* std::__new_allocator<_Tp>::allocate(size_type, const void*) [with _Tp = tela::model::H3Mode]’,
+    inlined from ‘constexpr _Tp* std::allocator< <template-parameter-1-1> >::allocate(std::size_t) [with _Tp = tela::model::H3Mode]’ at /usr/include/c++/14/bits/allocator.h:196:40,
+    inlined from ‘static constexpr _Tp* std::allocator_traits<std::allocator<_CharT> >::allocate(allocator_type&, size_type) [with _Tp = tela::model::H3Mode]’ at /usr/include/c++/14/bits/alloc_traits.h:515:28,
+    inlined from ‘constexpr std::_Vector_base<_Tp, _Alloc>::pointer std::_Vector_base<_Tp, _Alloc>::_M_allocate(std::size_t) [with _Tp = tela::model::H3Mode; _Alloc = std::allocator<tela::model::H3Mode>]’ at /usr/include/c++/14/bits/stl_vector.h:383:33,
+    inlined from ‘constexpr void std::vector<_Tp, _Alloc>::_M_realloc_append(_Args&& ...) [with _Args = {tela::model::H3Mode}; _Tp = tela::model::H3Mode; _Alloc = std::allocator<tela::model::H3Mode>]’ at /usr/include/c++/14/bits/vector.tcc:596:44,
+    inlined from ‘constexpr std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::emplace_back(_Args&& ...) [with _Args = {tela::model::H3Mode}; _Tp = tela::model::H3Mode; _Alloc = std::allocator<tela::model::H3Mode>]’ at /usr/include/c++/14/bits/vector.tcc:123:21,
+    inlined from ‘constexpr void std::vector<_Tp, _Alloc>::push_back(value_type&&) [with _Tp = tela::model::H3Mode; _Alloc = std::allocator<tela::model::H3Mode>]’ at /usr/include/c++/14/bits/stl_vector.h:1314:21,
+    inlined from ‘tela::model::{anonymous}::build_h3_modes(const tela::model::Model&, int, const tela::plan::Settings&, bool, bool)::<lambda(int, int, bool, bool, tela::model::RingMode)>’ at /home/mune/tela-phase3b3-7.1/source/native/src/models/h3/dit_sampler.cpp:533:20,
+    inlined from ‘std::vector<tela::model::H3Mode> tela::model::{anonymous}::build_h3_modes(const tela::model::Model&, int, const tela::plan::Settings&, bool, bool)’ at /home/mune/tela-phase3b3-7.1/source/native/src/models/h3/dit_sampler.cpp:539:67:
+/usr/include/c++/14/bits/new_allocator.h:151:55: note: at offset 32 into destination object of size 24 allocated by ‘operator new’
+  151 |         return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+      |                                                       ^
+In function ‘constexpr decltype (::new(void*(0)) _Tp) std::construct_at(_Tp*, _Args&& ...) [with _Tp = tela::model::H3Mode; _Args = {tela::model::H3Mode}]’,
+    inlined from ‘static constexpr void std::allocator_traits<std::allocator<_CharT> >::construct(allocator_type&, _Up*, _Args&& ...) [with _Up = tela::model::H3Mode; _Args = {tela::model::H3Mode}; _Tp = tela::model::H3Mode]’ at /usr/include/c++/14/bits/alloc_traits.h:577:21,
+    inlined from ‘constexpr std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::emplace_back(_Args&& ...) [with _Args = {tela::model::H3Mode}; _Tp = tela::model::H3Mode; _Alloc = std::allocator<tela::model::H3Mode>]’ at /usr/include/c++/14/bits/vector.tcc:117:30,
+    inlined from ‘constexpr void std::vector<_Tp, _Alloc>::push_back(value_type&&) [with _Tp = tela::model::H3Mode; _Alloc = std::allocator<tela::model::H3Mode>]’ at /usr/include/c++/14/bits/stl_vector.h:1314:21,
+    inlined from ‘tela::model::{anonymous}::build_h3_modes(const tela::model::Model&, int, const tela::plan::Settings&, bool, bool)::<lambda(int, int, bool, bool, tela::model::RingMode)>’ at /home/mune/tela-phase3b3-7.1/source/native/src/models/h3/dit_sampler.cpp:533:20,
+    inlined from ‘std::vector<tela::model::H3Mode> tela::model::{anonymous}::build_h3_modes(const tela::model::Model&, int, const tela::plan::Settings&, bool, bool)’ at /home/mune/tela-phase3b3-7.1/source/native/src/models/h3/dit_sampler.cpp:540:28:
+/usr/include/c++/14/bits/stl_construct.h:97:14: error: writing 1 byte into a region of size 0 [-Werror=stringop-overflow=]
+   97 |     { return ::new((void*)__location) _Tp(std::forward<_Args>(__args)...); }
+      |              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In member function ‘_Tp* std::__new_allocator<_Tp>::allocate(size_type, const void*) [with _Tp = tela::model::H3Mode]’,
+    inlined from ‘constexpr _Tp* std::allocator< <template-parameter-1-1> >::allocate(std::size_t) [with _Tp = tela::model::H3Mode]’ at /usr/include/c++/14/bits/allocator.h:196:40,
+    inlined from ‘static constexpr _Tp* std::allocator_traits<std::allocator<_CharT> >::allocate(allocator_type&, size_type) [with _Tp = tela::model::H3Mode]’ at /usr/include/c++/14/bits/alloc_traits.h:515:28,
+    inlined from ‘constexpr std::_Vector_base<_Tp, _Alloc>::pointer std::_Vector_base<_Tp, _Alloc>::_M_allocate(std::size_t) [with _Tp = tela::model::H3Mode; _Alloc = std::allocator<tela::model::H3Mode>]’ at /usr/include/c++/14/bits/stl_vector.h:383:33,
+    inlined from ‘constexpr void std::vector<_Tp, _Alloc>::_M_realloc_append(_Args&& ...) [with _Args = {tela::model::H3Mode}; _Tp = tela::model::H3Mode; _Alloc = std::allocator<tela::model::H3Mode>]’ at /usr/include/c++/14/bits/vector.tcc:596:44,
+    inlined from ‘constexpr std::vector<_Tp, _Alloc>::reference std::vector<_Tp, _Alloc>::emplace_back(_Args&& ...) [with _Args = {tela::model::H3Mode}; _Tp = tela::model::H3Mode; _Alloc = std::allocator<tela::model::H3Mode>]’ at /usr/include/c++/14/bits/vector.tcc:123:21,
+    inlined from ‘constexpr void std::vector<_Tp, _Alloc>::push_back(value_type&&) [with _Tp = tela::model::H3Mode; _Alloc = std::allocator<tela::model::H3Mode>]’ at /usr/include/c++/14/bits/stl_vector.h:1314:21,
+    inlined from ‘tela::model::{anonymous}::build_h3_modes(const tela::model::Model&, int, const tela::plan::Settings&, bool, bool)::<lambda(int, int, bool, bool, tela::model::RingMode)>’ at /home/mune/tela-phase3b3-7.1/source/native/src/models/h3/dit_sampler.cpp:533:20,
+    inlined from ‘std::vector<tela::model::H3Mode> tela::model::{anonymous}::build_h3_modes(const tela::model::Model&, int, const tela::plan::Settings&, bool, bool)’ at /home/mune/tela-phase3b3-7.1/source/native/src/models/h3/dit_sampler.cpp:539:67:
+/usr/include/c++/14/bits/new_allocator.h:151:55: note: at offset 34 into destination object of size 24 allocated by ‘operator new’
+  151 |         return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+      |                                                       ^
+cc1plus: all warnings being treated as errors
