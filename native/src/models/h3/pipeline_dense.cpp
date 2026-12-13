@@ -3,6 +3,7 @@
 #include "models/h3/pack.h"
 #include "models/h3/request.h"
 #include "models/h3/cache.h"
+#include "models/h3/sheets.h"
 #include "models/h3/trajectory.h"
 #include "models/h3/prompt_format.h"
 #include "models/h3/video_vae_fp16.h"
@@ -17,7 +18,7 @@
 #include "models/common/tokenizer.h"
 
 #include <chrono>
-#include <numeric>
+#include <format>
 
 namespace tela::models::h3 {
 namespace {
@@ -29,11 +30,20 @@ model::Options checked(const engine::Options& common) {
   auto o = model::parse(common);
   if (o.latent_upscaler.active() || o.stop_after_step || o.pack.resume_step || !o.is_decode)
     throw std::runtime_error("Volta native: latent upscaler, stop-after-step, resume-step and decode=off are not supported");
+  if (o.has_explicit_vae_encode_precision && o.is_vae_encode_int8)
+    throw std::runtime_error("Volta native: video encoder requires --quant vae-video-enc=fp16");
+  o.is_vae_encode_int8 = false;
   if (o.has_explicit_vae_decode_precision && o.vae_decode_precision!=vae::DecodePrecision::fp16)
     throw std::runtime_error("Volta native: video decoder requires --quant vae-video-dec=fp16");
   if (o.has_explicit_image_vae && !o.image_vae.empty() && o.image_vae!="auto")
     throw std::runtime_error("Volta native: image VAE is not supported");
   o.vae_decode_precision=vae::DecodePrecision::fp16;
+  if (!o.codec_opsd.ref_mask.empty() || !o.codec_opsd.lora.empty() || o.codec_opsd.video_drop ||
+      !o.codec_opsd.is_vlm_drop || o.codec_opsd.mode != engine::RefTokensMode::full ||
+      o.pack.keyframe_until != 0 || o.pack.has_audio_window() || o.pack.has_explicit_guide_megapixels ||
+      o.window_overlap || o.is_window_rope_global || o.window_blend != engine::WindowBlend{} ||
+      !o.prompt_neg.empty() || o.pack.diff_diffusion != engine::DiffDiffusion::auto_)
+    throw std::runtime_error("Volta native: reference edits, negative prompts and windowing are unavailable");
   if (o.attention.variant!=plan::Variant::dense || o.attention.step_cache!=plan::StepCache::off ||
       o.attention.reuse_blocks || o.attention.qkv_chunk>0 || !o.attention.swiglu_quant || o.attention.ref_cache!=plan::RefCache::off || !o.loras.empty() ||
       !o.refmods.empty() || !o.dwd_adapter.empty() || !o.plato_key.empty() || !o.first_frame.empty() ||
@@ -45,7 +55,7 @@ model::Options checked(const engine::Options& common) {
       !o.mask.empty() || !o.capture_hessians.empty() || o.is_preload_codecs ||
       (o.has_explicit_text_precision && o.text_precision!=text_encoder::WeightPrecision::int8 &&
        o.text_precision!=text_encoder::WeightPrecision::bf16))
-    throw std::runtime_error("Volta native currently supports Dense CFG1 LCM text-to-video/audio only; disable Spark/reuse and use generated audio; refs/LoRA/vision/window/inpaint/DWD/INT4 unavailable");
+    throw std::runtime_error("Volta native: use Dense CFG1 LCM with generated audio, no Spark/reuse/LoRA/windows/pins/inpaint/DWD");
   o.pack.audio_mode=engine::AudioMode::generate;
   model::build_default_knots(o);
   const auto roots=parse::model_search_roots(o.has_explicit_models ? o.models : std::filesystem::path{});
@@ -85,17 +95,76 @@ model::Options checked(const engine::Options& common) {
   return o;
 }
 
-void check_input(const tela_inputs& in) {
-  if (!in.prompt && !(in.request && *in.request)) throw std::runtime_error("Volta native: prompt is required");
-  if (in.sheet || in.sheet_count || in.sheet_width || in.sheet_height || in.guide || in.guide_count ||
-      in.guide_frames || in.guide_width || in.guide_height || in.audio_ref_count || in.audio || in.audio_samples || in.frames==1 || !std::isfinite(in.cfg_scale) || in.cfg_scale>1.f)
-    throw std::runtime_error("Volta native: refs/vision/audio inputs/CFG2/H3-Image are not implemented");
+void check_input(const tela_inputs& in, const model::Options& options) {
+  const bool captured = in.request && *in.request;
+  if (!captured && (!in.prompt || !*in.prompt)) throw std::runtime_error("Volta native: prompt is required");
+  if (in.guide || in.guides || in.guide_count || in.guide_frames || in.guide_width || in.guide_height ||
+      in.guide_fps != 0 || in.audio_refs || in.audio_ref_count || in.audio || in.audio_samples ||
+      in.audio_rate || in.audio_channels)
+    throw std::runtime_error("Volta native: reference video and audio are unsupported");
+  if (in.frames == 1 || !std::isfinite(in.cfg_scale) || in.cfg_scale < 0 || in.cfg_scale > 1 ||
+      (in.prompt_neg && *in.prompt_neg))
+    throw std::runtime_error("Volta native: video with CFG disabled and no negative prompt is required");
+  if (in.sheet_count < 0 || in.sheet_count > 1 || (in.sheets != nullptr) != (in.sheet_count == 1))
+    throw std::runtime_error("Volta native: expected at most one sheet with matching pointer and count");
+  const bool legacy = in.sheet || in.sheet_width || in.sheet_height;
+  if (!legacy && !in.sheets) return;
+  if (captured) throw std::runtime_error("Volta native: request conflicts with raw references");
+  const auto pic = engine::input_sheets(in).front();
+  if (legacy && (in.sheet != pic.rgb || in.sheet_width != pic.width || in.sheet_height != pic.height))
+    throw std::runtime_error("Volta native: conflicting sheet inputs");
+  if (!pic.rgb || pic.width <= 0 || pic.height <= 0 || pic.width > 32768 || pic.height > 32768 || pic.window_mask)
+    throw std::runtime_error("Volta native: expected one unscoped RGB24 image with each dimension in [1,32768]");
+  if (options.attention.cuda_graph != plan::CudaGraph::off || options.pack.knots.size() != 9 ||
+      options.overrides.weights != linear::Format::int8 || options.text_precision != text_encoder::WeightPrecision::int8)
+    throw std::runtime_error("Volta Ref2VA requires INT8 DiT and text, LCM 8 steps and --cuda-graph off");
 }
 
+struct DenseCodecs {
+  text_encoder::Fp32Encoder encoder;
+  text_encoder::Tokenizer tokenizer;
 
-struct PromptCache {
-  std::string prompt;
-  TextStates states;
+  explicit DenseCodecs(const model::Options& o)
+      : encoder(o.text_encoder, o.device, o.vram_budget_bytes),
+        tokenizer(o.tokenizer, model::prompt_format::added_tokens()) {}
+
+  engine::Prompt encode_prompt(const tela_inputs& in, const engine::Geometry& g, cudaStream_t stream,
+                               const std::atomic<bool>* cancel) {
+    const auto& cfg = encoder.config();
+    const text_encoder::Clip clip{.prompt = in.prompt};
+    if (g.sheets.empty()) {
+      auto tokens = model::prompt_format::format_clip(tokenizer, clip, cfg, 0, 0);
+      auto states = encoder.encode(tokens, stream, cancel);
+      encoder.release_gpu();
+      return {std::move(states), std::move(tokens.tags), std::vector<std::uint8_t>(tokens.ids.size(), 1)};
+    }
+    const auto fitted = engine::fit_vision_sheet(engine::input_sheets(in).front(), g.sheets.front(), 1);
+    const text_encoder::Picture sheet{fitted.rgb.data(), fitted.height, fitted.width, {}, fitted.label_index};
+    const auto head = model::prompt_format::format_sheets(tokenizer, sheet, cfg);
+    const auto tail = model::prompt_format::format_clip(tokenizer, clip, cfg, int(head.ids.size()), head.next);
+    auto prompt = encoder.encode(head, sheet, tail, stream, cancel);
+    return {.states = std::move(prompt.states), .tags = std::move(prompt.tags), .keep = std::move(prompt.keep),
+            .vision_rows = std::move(prompt.vision_rows), .sheet_vision_count = prompt.sheet_vision_count};
+  }
+
+  engine::Cache::Result condition(engine::Cache& staged, const tela_inputs& in, const engine::Geometry& g,
+                                  const model::Options& o, std::uint64_t generation, cudaStream_t stream,
+                                  const std::atomic<bool>* cancel) {
+    engine::Encoders enc;
+    enc.prompt = [&](const tela_inputs& input, const engine::Geometry& shape) {
+      return encode_prompt(input, shape, stream, cancel);
+    };
+    enc.sheets = [&](const tela_inputs& input, const engine::Geometry& shape) {
+      throw_if_cancelled(cancel);
+      auto video = vae::Encoder::load(o.video_vae, vae::EncodePrecision::fp16);
+      const auto budget = vram::usable_bytes(o.device, 0, o.vram_budget_bytes);
+      video->set_vram_budget(budget);
+      Arena arena;
+      return engine::encode_sheets(engine::input_sheets(input), shape.sheets, *video, arena, stream, cancel, budget);
+    };
+    const engine::PromptEncoding encoding{Dtype::f32, model::text_dim, "volta-a16/vae-fp16/lanczos", generation};
+    return staged.refresh(in, g, !o.is_cache, nullptr, {.encoding = encoding}, &enc);
+  }
 };
 
 class DensePipeline final : public engine::Pipeline {
@@ -106,19 +175,18 @@ class DensePipeline final : public engine::Pipeline {
   void configure(const engine::Options& common,const gpu::Profile&,cudaStream_t,
                   tela_progress_fn,void*) override {
     auto next=checked(common);
-    auto encoder=std::make_unique<text_encoder::Fp32Encoder>(next.text_encoder,next.device,next.vram_budget_bytes);
-    auto tokenizer=std::make_unique<text_encoder::Tokenizer>(next.tokenizer,model::prompt_format::added_tokens());
+    auto codecs = std::make_unique<DenseCodecs>(next);
+    engine::Cache cache(model::conditioning_identity(next));
     auto gpu_name=gpu::device_name(next.device);
     gpu_name_=std::move(gpu_name);
     options_=std::move(next);
-    encoder_=std::move(encoder);
-    tokenizer_=std::move(tokenizer);
-    cache_={};
+    codecs_ = std::move(codecs);
+    cache_ = std::move(cache);
     ++weight_generation_;
   }
-  void free_vram(cudaStream_t) override { if (encoder_) encoder_->release_gpu(); }
+  void free_vram(cudaStream_t) override { if (codecs_) codecs_->encoder.release_gpu(); }
   engine::RenderResult render(const tela_inputs& in,cudaStream_t stream,tela_progress_fn fn,void* ctx) override {
-    check_input(in);
+    check_input(in, options_);
     gpu::DeviceGuard guard(options_.device);
     engine::RenderResult out;
     out.encode_ms=out.sample_ms=out.decode_ms=-1;
@@ -144,8 +212,12 @@ class DensePipeline final : public engine::Pipeline {
       packed_rows=request.layout.rows;
     } else {
       geometry=engine::geometry(in,options_.pack);
-      const auto rows=std::int64_t(geometry.video_t)*(geometry.width/32)*(geometry.height/32)+std::int64_t(geometry.audio_t)*model::audio_streams;
-      if (geometry.video_t>8192 || geometry.width/16>8192 || geometry.height/16>8192 || rows>1000000-32768)
+      if (geometry.video_t > 8192 || geometry.width / 16 > 8192 || geometry.height / 16 > 8192)
+        throw std::runtime_error("Volta native: requested geometry exceeds bounded plan");
+      const auto rows = std::int64_t(geometry.video_t) * (geometry.width / 32) * (geometry.height / 32) +
+                        std::int64_t(geometry.audio_t) * model::audio_streams +
+                        (geometry.sheet_width / 32) * (geometry.sheet_height / 32);
+      if (rows > 1000000 - 32768)
         throw std::runtime_error("Volta native: requested geometry exceeds bounded plan");
       vae::check_fp16_decode_shape(geometry.video_t,geometry.height/16,geometry.width/16);
     }
@@ -165,32 +237,23 @@ class DensePipeline final : public engine::Pipeline {
           .denoised=denoised,.is_device=denoised ? 1 : 0,.cuda_stream=stream,.latent_channels=model::latent_channels};
       fn(ctx,&event);
     };
-    if (!captured) emit(TELA_STAGE_ENCODE_START);
-    text_encoder::Tokens tokens;
-    if (!captured) tokens=model::prompt_format::format_clip(*tokenizer_,{.prompt=in.prompt},encoder_->config(),0,0);
+    engine::Cache staged;
     if (captured) {
-      out.encode_ms=elapsed(start);
-      start=Clock::now();
+      out.encode_ms = elapsed(start);
+      start = Clock::now();
     } else {
-      const text_encoder::Clip clip{.prompt=in.prompt};
-      const auto key=engine::prompt_blob_key({.text_encoder=options_.text_encoder, .tokenizer_dir=options_.tokenizer,
-          .text_precision=options_.text_precision, .clip=&clip,
-          .encoding={Dtype::f32, model::text_dim, "volta-a16", weight_generation_, int(tokens.ids.size())}});
-      engine::Encoded encoded;
-      if (options_.is_cache && key==cache_.prompt && !cache_.states.empty()) {
-        encoded.prompt.states=cache_.states; out.is_cache_hit=1;
-      } else {
-        encoded.prompt.states=encoder_->encode(tokens,stream,cancel_);
-        if (options_.is_cache) { PromptCache staged{key,encoded.prompt.states}; cache_=std::move(staged); }
-      }
+      emit(TELA_STAGE_ENCODE_START);
+      throw_if_cancelled(cancel_);
+      if (options_.is_cache) staged = cache_;
+      const auto encoded = codecs_->condition(staged, in, geometry, options_, weight_generation_, stream, cancel_);
+      out.is_cache_hit = encoded.is_hit;
       capture_peak();
-      out.encode_ms=elapsed(start);
-      emit(TELA_STAGE_ENCODE_DONE,out.encode_ms);
-      encoder_->release_gpu();
-      start=Clock::now();
-      encoded.prompt.tags=tokens.tags;
-      encoded.prompt.keep.assign(tokens.ids.size(),1);
-      request=engine::pack(std::move(encoded),in,options_.pack);
+      out.encode_ms = elapsed(start);
+      log("[tela:perf]", std::format("prompt_ms={:.3f} sheet_ms={:.3f}", encoded.prompt_ms, encoded.sheet_ms));
+      emit(TELA_STAGE_ENCODE_DONE, out.encode_ms);
+      throw_if_cancelled(cancel_);
+      start = Clock::now();
+      request = engine::pack(encoded.encoded, in, options_.pack);
     }
     model::dense::check_request(request);
     const int rows=request.layout.rows;
@@ -205,6 +268,7 @@ class DensePipeline final : public engine::Pipeline {
     run.on_block_done=[&](int step,int block) { emit(TELA_STAGE_BLOCK,0,step,block+1); };
     run.on_step_x0=[&](int step,const float* values,double ms) { emit(TELA_STAGE_STEP_X0,ms,step,0,values); };
     emit(TELA_STAGE_SAMPLE_START);
+    throw_if_cancelled(cancel_);
     start=Clock::now();
     auto latent=model::dense::denoise(options_.checkpoint,request,options_.device,stream,run);
     out.sample_ms=elapsed(start);
@@ -212,12 +276,15 @@ class DensePipeline final : public engine::Pipeline {
     for (const auto& step:latent.steps) out.step_ms.push_back(step.wall_ms);
     if (!captured) {
       emit(TELA_STAGE_DECODE_START);
+      throw_if_cancelled(cancel_);
       start=Clock::now();
       {
         vae::Fp16Decoder decoder(options_.video_vae,options_.device,options_.vram_budget_bytes);
         out.frames=decoder.decode(latent.video.data(),request.video_t,request.video_h,request.video_w,stream,nullptr,cancel_);
         capture_peak();
       }
+      const auto video_ms = elapsed(start);
+      throw_if_cancelled(cancel_);
       {
         const auto decoder=audio_vae::DecoderHostModel::load(options_.audio_vae,audio_vae::Math::fp32,0,cancel_);
         if (!decoder) throw std::runtime_error("audio load cancelled");
@@ -233,6 +300,10 @@ class DensePipeline final : public engine::Pipeline {
       }
       if (cancel_ && cancel_->load(std::memory_order_acquire)) throw std::runtime_error("render cancelled");
       out.decode_ms=elapsed(start);
+      log("[tela:perf]", std::format("pack_ms={:.3f} dit_load_ms={:.3f} dit_upload_ms={:.3f} "
+                                     "denoise_ms={:.3f} video_decode_ms={:.3f} audio_decode_ms={:.3f}",
+                                     out.pack_ms, latent.load_ms, latent.weight_upload_ms, latent.wall_ms,
+                                     video_ms, out.decode_ms - video_ms));
       emit(TELA_STAGE_DECODE_DONE,out.decode_ms);
       out.frame_count=geometry.frames; out.width=geometry.width; out.height=geometry.height; out.fps=24.f;
       out.audio_rate=audio_vae::k_sample_rate;
@@ -243,18 +314,18 @@ class DensePipeline final : public engine::Pipeline {
         (options_.text_precision==text_encoder::WeightPrecision::int8 ? "W8A16" : "W16A16")+
         " state=fp32 video_vae=fp16 audio_vae=fp32");
     if (cancel_ && cancel_->load(std::memory_order_acquire)) throw std::runtime_error("render cancelled");
+    if (!captured && options_.is_cache) cache_ = std::move(staged);
     emit(TELA_STAGE_DONE,elapsed(render_start));
     return out;
   }
  private:
   model::Options options_;
-  std::unique_ptr<text_encoder::Fp32Encoder> encoder_;
-  std::unique_ptr<text_encoder::Tokenizer> tokenizer_;
+  std::unique_ptr<DenseCodecs> codecs_;
   const char* quant() const noexcept {
     return options_.overrides.weights.value_or(linear::Format::int8)==linear::Format::int8 ? "W8A16" : "W16A16";
   }
   std::string gpu_name_;
-  PromptCache cache_;
+  engine::Cache cache_;
   std::uint64_t weight_generation_=0;
   const std::atomic<bool>* cancel_=nullptr;
 };
