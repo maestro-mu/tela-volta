@@ -303,7 +303,7 @@ Prompt Fp32Encoder::encode(const Tokens& head, const Picture& sheet, const Token
 TextStates Fp32Encoder::Impl::run(const Stack& stack, cudaStream_t stream, const std::atomic<bool>* cancel,
                                   const Fp32Trace& trace) {
   gpu::DeviceGuard guard(device);
-  // cudaStreamGetDevice invalidates an active capture on CUDA 12.9.
+
   cudaStreamCaptureStatus capture{};
   CUDA_CHECK(cudaStreamIsCapturing(stream, &capture));
   if (capture != cudaStreamCaptureStatusNone)

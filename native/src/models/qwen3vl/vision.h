@@ -98,8 +98,8 @@ void run_vision_block(nn::Ctx& c, const Config& cfg, const VisionBlock& blk, nn:
                       const std::int32_t* segs, int span_count, Backend& backend) {
   {
     auto sc = c.scope();
-    // QKV consumes the normalized input before attention overwrites it on the same stream.
-    auto attended = nn::LayerNorm<float, __nv_bfloat16>{blk.norm1_w, blk.norm1_b, k_vision_eps}(c, x);
+    auto attended =
+        nn::LayerNorm<float, __nv_bfloat16>{blk.norm1_w, blk.norm1_b, k_vision_eps}(c, x);
     {
       auto qkv_sc = c.scope();
       auto qkv = project(c, attended, blk.qkv, backend);
