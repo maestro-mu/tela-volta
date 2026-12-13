@@ -63,4 +63,106 @@ Workspace bind_workspace(void* data, std::size_t bytes, cudaStream_t stream) {
   return {data, bytes, static_cast<unsigned*>(data), stream, device};
 }
 
+namespace {
+
+__global__ void im2col_kernel(const uint4* __restrict__ src, uint4* __restrict__ dst, int width, int channels,
+                              int filter, int stride, int out_width, int first) {
+  const int row = first + int(blockIdx.x);
+  const int top = (row / out_width) * stride;
+  const int left = (row % out_width) * stride;
+  const int vectors = filter * filter * channels;
+  for (int i = threadIdx.x; i < vectors; i += blockDim.x) {
+    const int tap = i / channels;
+    const int index = (top + tap / filter) * width + left + tap % filter;
+    dst[blockIdx.x * vectors + i] = src[index * channels + i % channels];
+  }
+}
+
+__global__ void epilogue_kernel(const float* __restrict__ sums, const float* __restrict__ bias,
+                                const __half* residual, __half* out, int channels, int count,
+                                unsigned* __restrict__ status) {
+  const int i = blockIdx.x * blockDim.x + threadIdx.x;
+  if (i >= count) return;
+  float value = sums[i] + bias[i % channels];
+  if (residual) value += __half2float(residual[i]);
+  const __half rounded = __float2half_rn(value);
+  if (!isfinite(value)) atomicOr(status, 1u);
+  else if (__hisinf(rounded)) atomicOr(status, 2u);
+  out[i] = rounded;
+}
+
+int product(int a, int b) {
+  TELA_CHECK(a > 0 && b > 0 && a <= std::numeric_limits<int>::max() / b, "convolve: invalid tensor extent");
+  return a * b;
+}
+
+struct Region {
+  const void* data;
+  std::size_t bytes;
+};
+
+void validate_buffers(const Input& x, const Weight& w, int rows, int inner, const __half* residual, __half* y) {
+  const auto& ws = x.workspace;
+  const auto s = x.shape;
+  const auto input = product(product(s.n, s.h), product(s.w, s.c)) * sizeof(__half);
+  const auto output = product(product(s.n, rows), w.k) * sizeof(__half);
+  const Region regions[] = {{x.codes, input}, {w.codes, product(w.k, inner) * sizeof(__half)},
+                            {w.bias, std::size_t(w.k) * sizeof(float)}, {ws.data, ws.bytes},
+                            {y, output}, {residual, output}};
+  const int count = residual && residual != y ? 6 : 5;
+  for (int i = 0; i < count; ++i) {
+    const Region a = regions[i];
+    TELA_CHECK(a.data && kernels::is_aligned16(a.data) &&
+               a.bytes <= std::numeric_limits<std::uintptr_t>::max() - reinterpret_cast<std::uintptr_t>(a.data),
+               "convolve: invalid or unaligned buffer");
+    for (int j = 0; j < i; ++j)
+      TELA_CHECK(!overlaps(a.data, a.bytes, regions[j].data, regions[j].bytes), "convolve: overlapping buffers");
+    gpu::require_device_pointer(a.data, ws.device);
+  }
+}
+
+}
+
+void convolve(Path path, Format format, const Input& x, const Weight& w, int stride_t, int stride_hw,
+              const __half* residual, __half* y, cudaStream_t stream) {
+  const Shape s = x.shape;
+  const auto& ws = x.workspace;
+  TELA_CHECK(path == Path::base && format == Format::fp16 && !x.scale && !w.scale && s.d == 1 && w.t == 1,
+             "convolve: SM70 requires one frame, base path and FP16");
+  TELA_CHECK((w.r == 1 || w.r == 3) && w.r == w.s && s.h >= w.r && s.w >= w.s &&
+             s.c == w.c && (stride_t == 1 || stride_t == 2) && (stride_hw == 1 || stride_hw == 2),
+             "convolve: unsupported filter, stride or input shape");
+  const int width = (s.w - w.s) / stride_hw + 1;
+  const int rows = product((s.h - w.r) / stride_hw + 1, width);
+  const int inner = product(w.r * w.s, w.c);
+  const bool direct = w.r == 1 && stride_hw == 1;
+  TELA_CHECK(ws.data && ws.data == ws.status && reinterpret_cast<std::uintptr_t>(ws.data) % 256 == 0 &&
+             ws.stream == stream && ws.bytes >= workspace_bytes(rows, inner, w.k, direct),
+             "convolve: missing, insufficient or mismatched workspace");
+  validate_stream(stream, ws.device);
+  validate_buffers(x, w, rows, inner, residual, y);
+  auto b = Bump::over(ws.data, ws.bytes);
+  const auto buffers = carve(b, rows, inner, w.k, direct);
+  const int pixels = s.h * s.w;
+  for (int batch = 0; batch < s.n; ++batch) {
+    const auto* src = static_cast<const __half*>(x.codes) + std::size_t(batch) * pixels * s.c;
+    for (int first = 0; first < rows; first += k_chunk_rows) {
+      const int m = std::min(k_chunk_rows, rows - first);
+      if (!direct) {
+        im2col_kernel<<<m, 128, 0, stream>>>(reinterpret_cast<const uint4*>(src), reinterpret_cast<uint4*>(buffers.columns),
+                                             s.w, s.c / 8, w.r, stride_hw, width, first);
+        CUDA_CHECK(cudaGetLastError());
+      }
+      linear::dense_gemm({.w = w.codes, .x = direct ? src + first * s.c : buffers.columns, .y = buffers.sums,
+                          .m = m, .n = w.k, .k = inner, .ab_type = CUDA_R_16F, .cd_type = CUDA_R_32F,
+                          .compute = CUBLAS_COMPUTE_32F, .min_align = 16, .workspace = buffers.blas,
+                          .workspace_bytes = k_blas_bytes}, stream);
+      const auto offset = std::size_t(batch * rows + first) * w.k;
+      epilogue_kernel<<<blocks_for(m * w.k, 256), 256, 0, stream>>>(
+          buffers.sums, w.bias, residual ? residual + offset : nullptr, y + offset, w.k, m * w.k, buffers.status);
+      CUDA_CHECK(cudaGetLastError());
+    }
+  }
+}
+
 }
