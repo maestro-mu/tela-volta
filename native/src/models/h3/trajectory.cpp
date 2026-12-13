@@ -443,7 +443,7 @@ static TrajectoryResult run_trajectory(const std::filesystem::path& checkpoint_p
     streamed.push_back(std::make_unique<Block>(shape, weights,
         gpu::pick_block(gpu::read(device_id), gpu::compiled_backends(), {.storage = w.formats.blocks}), options.policy, in, device_id, stream, workspace));
   }
-  result.pinned_bytes = Pinned::total_pinned_bytes();
+  result.pinned_bytes = std::max(result.pinned_bytes, Pinned::total_pinned_bytes());
   result.arena_bytes = model->arena.capacity();
   std::size_t free = 0, total = 0;
   CUDA_CHECK(cudaMemGetInfo(&free, &total)); result.free_peak = free;

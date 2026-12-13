@@ -150,7 +150,7 @@ void plan_dit_residency(WeightStorage& model, const TrajectoryOptions& options, 
 }
 
 std::unique_ptr<DitModel<float>> load(const std::filesystem::path& path, const TrajectoryOptions& options,
-                                    Slots slots, int steps, TrajectoryResult& result, cudaStream_t stream,
+                                       Slots slots, int steps, TrajectoryResult& result, cudaStream_t stream,
                                        const detail::DitShape& shape) {
   if (options.resident < 0 || options.resident > block_count || steps < 1 || steps > k_max_steps ||
       options.slots < 1 || options.slots > 2 || (options.stage_refiner && options.graph))
@@ -209,6 +209,8 @@ std::unique_ptr<DitModel<float>> load(const std::filesystem::path& path, const T
   finish.record(stream);
   finish.sync();
   drain.dismiss();
+  result.pinned_bytes = Pinned::total_pinned_bytes();
+  model->refiner_pinned.reset();
   float elapsed = 0;
   CUDA_CHECK(cudaEventElapsedTime(&elapsed, start, finish));
   result.weight_upload_ms = elapsed;

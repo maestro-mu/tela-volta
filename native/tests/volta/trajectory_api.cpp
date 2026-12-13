@@ -97,9 +97,15 @@ int main(int argc, char** argv) {
                    pinned.weight_transfer_bytes == single.weight_transfer_bytes, "slot count and transfer budget");
     options.resident = model::block_count;
     options.stage_refiner = true;
+    options.on_block = [pins](int step, int block) {
+      if (!step && !block)
+        check::require(Pinned::total_pinned_bytes() == pins, "release temporary Refiner pins before the main blocks");
+    };
     const auto staged = run("refiner"); compare("refiner");
+    options.on_block = {};
     check::require(staged.weight_transfer_bytes == baseline.weight_transfer_bytes &&
-                   staged.weight_bytes < baseline.weight_bytes, "staged refiner format and size");
+                   staged.weight_bytes < baseline.weight_bytes && staged.pinned_bytes > pins,
+                   "staged refiner format, size and peak pin accounting");
     options.stage_refiner = false;
     options.graph = true;
     options.chunk_rows /= 2;
