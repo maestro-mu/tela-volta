@@ -303,17 +303,15 @@ Prompt Fp32Encoder::encode(const Tokens& head, const Picture& sheet, const Token
 TextStates Fp32Encoder::Impl::run(const Stack& stack, cudaStream_t stream, const std::atomic<bool>* cancel,
                                   const Fp32Trace& trace) {
   gpu::DeviceGuard guard(device);
-  int owner = device;
-  if (stream) CUDA_CHECK(cudaStreamGetDevice(stream, &owner));
+  // cudaStreamGetDevice invalidates an active capture on CUDA 12.9.
   cudaStreamCaptureStatus capture{};
-  if (owner != device) throw std::invalid_argument("Qwen FP32: wrong stream device");
   CUDA_CHECK(cudaStreamIsCapturing(stream, &capture));
   if (capture != cudaStreamCaptureStatusNone)
     throw std::invalid_argument("Qwen FP32: expected an eager stream on the encoder device");
-  struct Release {
-    Resident* stage;
-    ~Release() { if (stage) stage->clear(); }
-  } release{&resident};
+  int owner = device;
+  if (stream) CUDA_CHECK(cudaStreamGetDevice(stream, &owner));
+  if (owner != device) throw std::invalid_argument("Qwen FP32: wrong stream device");
+  ScopeGuard release{[&] { resident.clear(); }};
   const auto check_cancel = [&] {
     if (cancel && cancel->load(std::memory_order_acquire)) throw std::runtime_error("text encode cancelled");
   };
@@ -408,7 +406,7 @@ TextStates Fp32Encoder::Impl::run(const Stack& stack, cudaStream_t stream, const
   observe("readback");
   check_cancel();
   TextStates result(std::move(states), stack.rows, cfg.hidden);
-  if (!image) release.stage = nullptr;
+  if (!image) release.dismiss();
   return result;
 }
 

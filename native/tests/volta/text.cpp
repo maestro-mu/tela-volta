@@ -125,6 +125,12 @@ void run(bool coded) {
   gpu::Stream stream=gpu::Stream::create(false,true);
   text_encoder::Fp32Encoder encoder(path,0);
   const auto pinned=Pinned::total_pinned_bytes();
+  CUDA_CHECK(cudaStreamBeginCapture(stream,cudaStreamCaptureModeThreadLocal));
+  const auto capture=check::error_of([&]{encoder.encode(tokens,stream);});
+  cudaGraph_t graph=nullptr;
+  CUDA_CHECK(cudaStreamEndCapture(stream,&graph));
+  if (graph) CUDA_CHECK(cudaGraphDestroy(graph));
+  check::require(capture.find("eager stream")!=std::string::npos,"TE must refuse capture without invalidating it");
   const auto actual=encoder.encode(tokens,stream);
   double error=0,square=0,maximum=0;
   for (std::size_t i=0;i<state.size();++i) { const double diff=actual.fp32()[i]-state[i]; error+=diff*diff;square+=state[i]*state[i];maximum=std::max(maximum,std::abs(diff)); }
