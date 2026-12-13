@@ -1,0 +1,5 @@
+"fixed-request.safetensors" cond_video_sha256=7cd4fcb5b3d2adeaf041d0d48dd06c00f344acb2f0d6af294e99ae3ab7598ba7
+"native-request.safetensors" cond_video_sha256=792712e17f9326f91863e721a2b47b611fb3667bd1d79bdf03517b25d6e6beaf
+fixed_request_bit_exact=1 non_reference_fields_bit_exact=1 first_element_probe=1 native_latent_sha256=035f33611d7c39e6c240ea5f464d5575335212deedf431ca0d41f9e786cf61ea native_request_sha256=b5c713816e0fc0ae2c8e80912d67e60ec879dcb8ad224fefd51d0fb287d90a7e
+text=180 vision=62 sheet=60 audio=74 video=420 engine_sheet=[674,734) unique_times=2,3,3,3,3,3,3,3
+request-pack ok

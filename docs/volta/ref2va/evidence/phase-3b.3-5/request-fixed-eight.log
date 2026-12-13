@@ -1,0 +1,15 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock /home/mune/tela-phase3b3-5/build-sm70/test_volta_ref2va_request /home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors /home/mune/tela-phase3b3-5/connection/run/fixed-request.safetensors /home/mune/tela-phase3b3-5/connection/run/fixed-eight eight
+rows=734 text=180 reference=60 video=420 audio=74 max_times=3 scratch_bytes=508032256 arena_bytes=38347532 weight_bytes=20207000320 weight_transfer_bytes=20206999648 refiner_ms=42.2379 refiner_linear=0 refiner_attention=0 refiner_epilogue=0 refiner_warnings=0
+step=0 embed_ms=0.35824 blocks_ms=661.606 attention_ms=87.7036 qkv_out_ms=223.827 mlp_ms=339.811 head_ms=2.9991 sampler_ms=0.154816 wall_ms=665.14 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=1 embed_ms=0.197696 blocks_ms=661.812 attention_ms=88.0445 qkv_out_ms=224.799 mlp_ms=340.872 head_ms=2.83123 sampler_ms=0.046208 wall_ms=664.908 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=2 embed_ms=0.195264 blocks_ms=662.051 attention_ms=88.1183 qkv_out_ms=224.877 mlp_ms=340.949 head_ms=2.8456 sampler_ms=0.044128 wall_ms=665.16 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=3 embed_ms=0.195296 blocks_ms=664.427 attention_ms=88.4664 qkv_out_ms=225.655 mlp_ms=342.202 head_ms=2.80714 sampler_ms=0.0488 wall_ms=667.5 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=4 embed_ms=0.191008 blocks_ms=662.194 attention_ms=88.0599 qkv_out_ms=225.069 mlp_ms=340.961 head_ms=2.81466 sampler_ms=0.044352 wall_ms=665.264 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=5 embed_ms=0.196032 blocks_ms=663.157 attention_ms=88.1541 qkv_out_ms=225.235 mlp_ms=341.645 head_ms=2.87882 sampler_ms=0.050848 wall_ms=666.305 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=6 embed_ms=0.2056 blocks_ms=662.822 attention_ms=88.1275 qkv_out_ms=225.213 mlp_ms=341.377 head_ms=2.85686 sampler_ms=0.0472 wall_ms=665.953 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=7 embed_ms=0.205472 blocks_ms=663.838 attention_ms=88.2043 qkv_out_ms=225.477 mlp_ms=342.053 head_ms=2.82611 sampler_ms=0.010368 wall_ms=666.898 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+reference_sha256=7cd4fcb5b3d2adeaf041d0d48dd06c00f344acb2f0d6af294e99ae3ab7598ba7
+volta_ref2va_request ok
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
