@@ -1,4 +1,5 @@
 #include "core/ring.h"
+#include "models/common/fit.h"
 #include "models/h3/video_vae.h"
 #include "test_gpu_utils.h"
 
@@ -8,6 +9,7 @@
 #include <cstring>
 #include <fstream>
 #include <limits>
+#include <random>
 #include <thread>
 #include <tuple>
 
@@ -166,6 +168,32 @@ void lifecycle(const fs::path& checkpoint, std::vector<__half> input, cudaStream
   std::puts("invalid shapes, video, int8, graph, budget, numerical failure and in-flight cancellation checked, retry exact");
 }
 
+void tile_boundaries(const fs::path& checkpoint, cudaStream_t stream) {
+  const auto enc = Encoder::load(checkpoint);
+  std::mt19937 rng(703035);
+  const int sizes[][3] = {{272, 192, 2}, {272, 272, 4}, {656, 848, 20}, {48, 80, 1}};
+  for (const auto& [h, w, count] : sizes) {
+    const auto tiles = vae::split_tiles(h, 64).start.size() * vae::split_tiles(w, 64).start.size();
+    require(tiles == std::size_t(count), "tile count");
+    std::vector<std::uint8_t> rgb(3 * h * w);
+    for (auto& value : rgb) value = std::uint8_t(rng() >> 24);
+    enc->set_vram_budget(0);
+    const auto full = enc->scratch_bytes(1, h, w);
+    const auto run = [&](std::size_t bytes) {
+      Scratch scratch(bytes);
+      return enc->encode(rgb.data(), 1, h, w, scratch.ptr, bytes, stream);
+    };
+    const auto first = run(full);
+    require(first.size() == std::size_t(24 * (h / 16) * (w / 16)), "tile canvas shape");
+    enc->set_vram_budget(1);
+    const auto single = enc->scratch_bytes(1, h, w);
+    require(count == 1 || single < full, "expected smaller tile plan");
+    enc->set_vram_budget(single);
+    same(first, run(single), "tile batch changed latent");
+    std::printf("%dx%d tiles=%d full=%zu single=%zu exact\n", h, w, count, full, single);
+  }
+}
+
 void bench(const fs::path& checkpoint, const std::vector<std::uint8_t>& rgb, cudaStream_t stream, int iterations) {
   const auto start = Clock::now();
   const auto enc = Encoder::load(checkpoint);
@@ -188,7 +216,7 @@ void bench(const fs::path& checkpoint, const std::vector<std::uint8_t>& rgb, cud
 
 int main(int argc, char** argv) {
   return test_gpu::run("volta_video_encoder", [&] {
-    require(argc == 4, "expected CHECKPOINT FIXTURE OUTPUT_DIR|bench|profile|lifecycle");
+    require(argc == 4, "expected CHECKPOINT FIXTURE OUTPUT_DIR|bench|profile|lifecycle|tiles");
     const fs::path checkpoint = argv[1], fixture = argv[2], output = argv[3];
     gpu::Stream stream(true, true);
     const auto rgb = read_pixels<std::uint8_t>(fixture / "rgb.u8");
@@ -198,6 +226,8 @@ int main(int argc, char** argv) {
       bench(checkpoint, rgb, stream, output == "bench" ? 11 : 2);
     } else if (output == "lifecycle") {
       lifecycle(checkpoint, model, stream);
+    } else if (output == "tiles") {
+      tile_boundaries(checkpoint, stream);
     } else {
       repeat(checkpoint, rgb, output / "rgb", stream);
       repeat(checkpoint, model, output / "model", stream);
