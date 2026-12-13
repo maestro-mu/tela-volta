@@ -1,28 +1,28 @@
 idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
 locked /tmp/tela-volta-phase2a.lock tmp/clocked /home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors reference bench
-load_ms=86.202797 weights_pin_bytes=360677376 scratch_bytes=211083776
-stitch_excluding_norm_us=91.514 norm_us=11.601
-run=0 encode_ms=106.578297 pinned_bytes=427843584
-stitch_excluding_norm_us=91.173 norm_us=11.231
-run=1 encode_ms=61.159282 pinned_bytes=427843584
-stitch_excluding_norm_us=80.833 norm_us=11.281
-run=2 encode_ms=59.131421 pinned_bytes=427843584
-stitch_excluding_norm_us=80.674 norm_us=11.210
-run=3 encode_ms=59.134241 pinned_bytes=427843584
-stitch_excluding_norm_us=79.443 norm_us=11.170
-run=4 encode_ms=58.908503 pinned_bytes=427843584
-stitch_excluding_norm_us=79.073 norm_us=11.190
-run=5 encode_ms=58.799538 pinned_bytes=427843584
-stitch_excluding_norm_us=78.773 norm_us=11.221
-run=6 encode_ms=58.664052 pinned_bytes=427843584
-stitch_excluding_norm_us=78.383 norm_us=11.181
-run=7 encode_ms=58.659202 pinned_bytes=427843584
-stitch_excluding_norm_us=78.114 norm_us=11.170
-run=8 encode_ms=58.674333 pinned_bytes=427843584
-stitch_excluding_norm_us=78.143 norm_us=11.200
-run=9 encode_ms=58.657632 pinned_bytes=427843584
-stitch_excluding_norm_us=79.393 norm_us=11.210
-run=10 encode_ms=58.631342 pinned_bytes=427843584
+load_ms=86.330430 weights_pin_bytes=360677376 scratch_bytes=211083776
+stitch_excluding_norm_us=91.604 norm_us=11.790
+run=0 encode_ms=107.354331 pinned_bytes=427843584
+stitch_excluding_norm_us=88.223 norm_us=11.251
+run=1 encode_ms=60.292846 pinned_bytes=427843584
+stitch_excluding_norm_us=79.713 norm_us=11.261
+run=2 encode_ms=60.235433 pinned_bytes=427843584
+stitch_excluding_norm_us=79.274 norm_us=11.170
+run=3 encode_ms=60.208822 pinned_bytes=427843584
+stitch_excluding_norm_us=78.553 norm_us=11.170
+run=4 encode_ms=58.795303 pinned_bytes=427843584
+stitch_excluding_norm_us=86.753 norm_us=14.122
+run=5 encode_ms=58.672237 pinned_bytes=427843584
+stitch_excluding_norm_us=77.843 norm_us=11.171
+run=6 encode_ms=58.679248 pinned_bytes=427843584
+stitch_excluding_norm_us=77.343 norm_us=11.180
+run=7 encode_ms=58.674397 pinned_bytes=427843584
+stitch_excluding_norm_us=78.054 norm_us=11.150
+run=8 encode_ms=58.657146 pinned_bytes=427843584
+stitch_excluding_norm_us=77.773 norm_us=11.150
+run=9 encode_ms=58.653657 pinned_bytes=427843584
+stitch_excluding_norm_us=77.763 norm_us=11.161
+run=10 encode_ms=58.650936 pinned_bytes=427843584
 pinned_after_bytes=0
 volta_video_encoder ok
 exit 0

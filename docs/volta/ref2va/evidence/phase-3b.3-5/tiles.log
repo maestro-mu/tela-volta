@@ -1,0 +1,10 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock build-sm70/test_volta_video_encoder /home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors reference tiles
+272x192 tiles=2 full=211028480 single=177858048 exact
+272x272 tiles=4 full=341592576 single=188526336 exact
+656x848 tiles=20 full=957144576 single=191813376 exact
+48x80 tiles=1 full=177858048 single=177858048 exact
+pinned_after_bytes=0
+volta_video_encoder ok
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

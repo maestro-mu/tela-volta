@@ -1,6 +1,6 @@
 idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
 locked /tmp/tela-volta-phase2a.lock tmp/local-check /home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors reference profile
-load_ms=85.946031 weights_pin_bytes=360677376 scratch_bytes=211083776
+load_ms=85.780017 weights_pin_bytes=360677376 scratch_bytes=211083776
 {"accepted":true,"checked":6144,"floor":0.00023118220770403238,"fp32_half":0.0,"fp64":0.00023118220770403238,"layer":"encoder.conv_in","max_abs":0.000415802001953125,"status":0,"upstream_floor":0.00023118220770403238}
 {"accepted":true,"checked":6144,"floor":0.00020182849052086878,"fp32_half":9.024799871519882e-05,"fp64":0.00020195460058420816,"layer":"encoder.down.0.block.0.conv1","max_abs":0.0004541501177754981,"status":0,"upstream_floor":0.00020182849052086878}
 {"accepted":true,"checked":6144,"floor":0.0002085391040186184,"fp32_half":1.0773376142082518e-06,"fp64":0.00020853925273648608,"layer":"encoder.down.0.block.0.conv2","max_abs":0.0004871402238677547,"status":0,"upstream_floor":0.0002085391040186184}
@@ -35,8 +35,8 @@ load_ms=85.946031 weights_pin_bytes=360677376 scratch_bytes=211083776
 {"accepted":true,"checked":28672,"floor":0.0002097037284880218,"fp32_half":1.0889905626121551e-05,"fp64":0.00020970394047358803,"layer":"encoder.down.5.block.1.conv2","max_abs":0.015192778580512822,"status":0,"upstream_floor":0.00020970372870036296}
 {"accepted":true,"checked":2304,"floor":0.00019973859639701945,"fp32_half":1.8994372153094025e-05,"fp64":0.00019973890680122458,"layer":"encoder.conv_out","max_abs":0.0029657799468623125,"status":0,"upstream_floor":0.00019973859639701945}
 {"accepted":true,"checked":2304,"floor":0.00021326129591371325,"fp32_half":0.0,"fp64":0.00021326129591371325,"layer":"quant_conv","max_abs":0.003897249698638916,"status":0,"upstream_floor":0.00021326129591371325}
-run=0 encode_ms=3344.802144 pinned_bytes=427843584
-run=1 encode_ms=61.556139 pinned_bytes=427843584
+run=0 encode_ms=3372.204042 pinned_bytes=427843584
+run=1 encode_ms=61.532860 pinned_bytes=427843584
 pinned_after_bytes=0
 volta_video_encoder ok
 exit 0

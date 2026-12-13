@@ -51,8 +51,8 @@ for name in ("rgb","model"):
         assert sha(Path("rechecked")/name/file)==h
     repeat[name] = hashlib.sha256(json.dumps(items,sort_keys=True).encode()).hexdigest()
 assert repeat["rgb"] == repeat["model"]
-report = dict(base="cb5415ec6e0c1a85f01128ae2ab96a272dcde162", implementation="70ee7049ce7640c1eb7f07c55378424f108ab4e6",
-              native_git_tree="474e8461ee1830007dee494607eb858c4071e7ae", source_manifest=sha(Path("source.sha256")),
+report = dict(base="cb5415ec6e0c1a85f01128ae2ab96a272dcde162", implementation="7a03534794d676cfcbc51132689d3392dba4df78",
+              native_git_tree="2c9174ffa2ab55371169a37ab3dbad4ad9056fa7", source_manifest=sha(Path("source.sha256")),
               clean_dependencies=deps, toolchain=[run("g++-14","--version").splitlines()[0],
                   run("nvcc","--version").splitlines()[-2],run("cmake","--version").splitlines()[0]],
               matching_objects=len(a), matching_object_set_sha256=common_hash, added_production_objects=added,

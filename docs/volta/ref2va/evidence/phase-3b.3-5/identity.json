@@ -1,8 +1,8 @@
 {
   "base": "cb5415ec6e0c1a85f01128ae2ab96a272dcde162",
-  "implementation": "70ee7049ce7640c1eb7f07c55378424f108ab4e6",
-  "native_git_tree": "474e8461ee1830007dee494607eb858c4071e7ae",
-  "source_manifest": "7a396c102e10b571ab9885d1440ddccfc13f07826dda099293c9aaad0ac0632f",
+  "implementation": "7a03534794d676cfcbc51132689d3392dba4df78",
+  "native_git_tree": "2c9174ffa2ab55371169a37ab3dbad4ad9056fa7",
+  "source_manifest": "4e9c3ef5938b4e3e0511d21aab2446acb57123b95cf5d9be14bf8da4ad86ab44",
   "clean_dependencies": {
     "1cat": "d02a050666497ba88c9c048f656f46ae544fc170",
     "cutlass": "da5e086dab31d63815acafdac9a9c5893b1c69e2"
@@ -29,20 +29,20 @@
   "history_identical_sha256": "9ce859bb78a06cb5899fdb1fb46c9b0f6769a3d5c4d89b057fbb5d69434b3800",
   "candidate": {
     "libtela_volta_codecs.a": "ef6a3d104ea54f78a555bfee03eb4e0d546c0aecb81f4581455897ce1f5ffc26",
-    "test_volta_video_encoder": "770f61a2166f1826940f9752444d5ea794188486cb449129751eec43ae00a7ac",
+    "test_volta_video_encoder": "c362cc59e6d1f40daa675eb728f783addb8a95eb6c1f721f23b5b1a2b469d3b2",
     "test_volta_encoder_conv": "12d449e6df7952c4cd0637b66826fdae48c88f4935f29e3189081c42128c9f25",
     "test_kernels_conv_prepare": "25bb765d135e496c9a00587ab76346841339bb7c911902e3ab607b7a8a0ff038"
   },
   "diagnostics": {
-    "clocked": "4841cbbd069b521c8c3695d2093b36811dc008792f7285d1a4b68cc8cb0c6745",
-    "sanitized": "c81a5dde480d561cd62d78083206fa78171f0686b8846b58051a012817c25617",
-    "local-check": "56b559131bdeb648e797bfc8a1e51e6b8b9b5128855873ad4fd6625d6ec5329d"
+    "clocked": "6ad8ec0c93edc3b060dd55d88f57658b0a9d12a31e5de33d9a26d7cd9007ec17",
+    "sanitized": "d96c82a3067146838949fc777efdeedf3d729ecb7a190580100cf93a43b2cc96",
+    "local-check": "21d7911e5ff90b721c78e3f73f6f8a76e2e9c91e01e5ba2b0ab4c52fdb1e8253"
   },
   "modern_75_86_objects": {
     "CMakeFiles/tela_kernels.dir/src/kernels/conv/convolve.cu.o": "3b4163c52fb1a53f66bd25ad4acdcf42ac2489c496c045693930ae11c7cb7782",
     "CMakeFiles/tela_kernels.dir/src/kernels/conv/packing.cu.o": "39d0858320d5c1e33f2a5c341b88c487d88d827a56f764774dad2d0fc5792f51",
     "CMakeFiles/tela_kernels.dir/src/kernels/conv/prepare.cu.o": "b92ee85e6ebf121231bf873cc6c96130d442c5c0b2803ec1e1a8058538ff0f68",
-    "CMakeFiles/tela_h3_video_vae.dir/src/models/h3/video_vae_encode.cpp.o": "dd91a3654ab283656a8b29e5cad15be079c5cca3e3a1b820daccc6072e04fa69",
+    "CMakeFiles/tela_h3_video_vae.dir/src/models/h3/video_vae_encode.cpp.o": "9c1b0efe4b91d3e5f595c6175a22e616ff4342f3907908ea733c3d161794a9d8",
     "CMakeFiles/tela_h3_pipeline.dir/src/models/h3/codecs.cpp.o": "f1ca07aea1b6573f7afebb3a97107151a72597225cd4299693a2f3783ac67a74",
     "CMakeFiles/test_kernels_conv_convolve.dir/tests/l0/kernels_conv_convolve.cpp.o": "60c4a83c9498f5e2f9d84bfb68aa5c510448132ed105c1102038b8654e5b1065",
     "CMakeFiles/test_kernels_conv_prepare.dir/tests/l0/kernels_conv_prepare.cpp.o": "705dac95a6a122160fe2e0e95c1e14cdf31b3c5ee0c9f11f1f771bdfd1b7b865",

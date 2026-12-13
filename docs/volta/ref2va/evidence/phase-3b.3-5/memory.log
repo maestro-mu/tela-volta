@@ -1,33 +1,33 @@
 idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
 locked /tmp/tela-volta-phase2a.lock python3 source/scripts/profile_mem.py --ram-cap 8G --repeat 2 --warm-max-write-mb 0 --max-swap-mb 0 --max-vram-leak-mb 0 --forbid-orphans --forbid-nonzero --poll-ms 10 --json logs/memory.json -- build-sm70/test_volta_video_encoder /home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors reference bench
 Referenced but unset environment variable evaluates to an empty string: rel
-load_ms=96.564643 weights_pin_bytes=360677376 scratch_bytes=211083776
-run=0 encode_ms=121.571657 pinned_bytes=427843584
-run=1 encode_ms=58.742300 pinned_bytes=427843584
-run=2 encode_ms=58.700508 pinned_bytes=427843584
-run=3 encode_ms=58.696229 pinned_bytes=427843584
-run=4 encode_ms=58.678038 pinned_bytes=427843584
-run=5 encode_ms=58.727720 pinned_bytes=427843584
-run=6 encode_ms=58.693879 pinned_bytes=427843584
-run=7 encode_ms=58.717249 pinned_bytes=427843584
-run=8 encode_ms=58.715510 pinned_bytes=427843584
-run=9 encode_ms=58.662807 pinned_bytes=427843584
-run=10 encode_ms=58.672438 pinned_bytes=427843584
+load_ms=95.371578 weights_pin_bytes=360677376 scratch_bytes=211083776
+run=0 encode_ms=120.378102 pinned_bytes=427843584
+run=1 encode_ms=58.715829 pinned_bytes=427843584
+run=2 encode_ms=58.722989 pinned_bytes=427843584
+run=3 encode_ms=58.690407 pinned_bytes=427843584
+run=4 encode_ms=58.666766 pinned_bytes=427843584
+run=5 encode_ms=58.693808 pinned_bytes=427843584
+run=6 encode_ms=58.699238 pinned_bytes=427843584
+run=7 encode_ms=58.703369 pinned_bytes=427843584
+run=8 encode_ms=58.667106 pinned_bytes=427843584
+run=9 encode_ms=58.677107 pinned_bytes=427843584
+run=10 encode_ms=58.707578 pinned_bytes=427843584
 pinned_after_bytes=0
 volta_video_encoder ok
 Referenced but unset environment variable evaluates to an empty string: rel
-load_ms=97.919299 weights_pin_bytes=360677376 scratch_bytes=211083776
-run=0 encode_ms=121.494524 pinned_bytes=427843584
-run=1 encode_ms=58.764701 pinned_bytes=427843584
-run=2 encode_ms=58.687589 pinned_bytes=427843584
-run=3 encode_ms=58.679389 pinned_bytes=427843584
-run=4 encode_ms=58.717290 pinned_bytes=427843584
-run=5 encode_ms=58.679128 pinned_bytes=427843584
-run=6 encode_ms=58.675288 pinned_bytes=427843584
-run=7 encode_ms=58.705210 pinned_bytes=427843584
-run=8 encode_ms=58.693439 pinned_bytes=427843584
-run=9 encode_ms=58.654907 pinned_bytes=427843584
-run=10 encode_ms=58.716110 pinned_bytes=427843584
+load_ms=96.591941 weights_pin_bytes=360677376 scratch_bytes=211083776
+run=0 encode_ms=123.850261 pinned_bytes=427843584
+run=1 encode_ms=58.711438 pinned_bytes=427843584
+run=2 encode_ms=58.724279 pinned_bytes=427843584
+run=3 encode_ms=58.721989 pinned_bytes=427843584
+run=4 encode_ms=58.695038 pinned_bytes=427843584
+run=5 encode_ms=58.691198 pinned_bytes=427843584
+run=6 encode_ms=58.715369 pinned_bytes=427843584
+run=7 encode_ms=58.709748 pinned_bytes=427843584
+run=8 encode_ms=58.708089 pinned_bytes=427843584
+run=9 encode_ms=58.717519 pinned_bytes=427843584
+run=10 encode_ms=58.719460 pinned_bytes=427843584
 pinned_after_bytes=0
 volta_video_encoder ok
 
@@ -35,23 +35,23 @@ volta_video_encoder ok
 Command: build-sm70/test_volta_video_encoder /home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors reference bench
 
 --- Run 1 (cold) : PASS [OK, exit=0] ---
-  Wall / CPU (user + sys)                          : 1.182 s  (user 0.501 s, sys 0.576 s)
-  Host RAM (Peak RSS / PSS / PrivDirty)            : 975.14 MB  /  935.84 MB  /  578.49 MB
-  Swap / Virtual / Cgroup Peak                     : 0.00 MB  /  11036.80 MB  /  576.92 MB
-  Page Faults (Major [disk] / Minor)               : 0  /  51309
-  Disk I/O (Read / Write / Cancelled)              : 0.00 MB  /  0.00 MB  /  0.00 MB
-  Syscall I/O (rchar / wchar / syscr / syscw)      : 0.61 MB / 0.00 MB / 199 / 19
-  Process Hygiene (FDs / VMAs / Threads / Orphans) : 45 / 193 / 7 / 0
-  GPU[0] VRAM (Base / Peak PID / Delta / Leak)     : 931.80 MiB / 512.00 MiB / 512.00 MiB / 0.00 MiB
-
---- Run 2 (warm-1) : PASS [OK, exit=0] ---
-  Wall / CPU (user + sys)                          : 1.208 s  (user 0.499 s, sys 0.606 s)
-  Host RAM (Peak RSS / PSS / PrivDirty)            : 975.64 MB  /  935.87 MB  /  578.49 MB
-  Swap / Virtual / Cgroup Peak                     : 0.00 MB  /  11036.80 MB  /  576.92 MB
+  Wall / CPU (user + sys)                          : 1.178 s  (user 0.500 s, sys 0.593 s)
+  Host RAM (Peak RSS / PSS / PrivDirty)            : 975.50 MB  /  935.79 MB  /  578.50 MB
+  Swap / Virtual / Cgroup Peak                     : 0.00 MB  /  11036.80 MB  /  577.13 MB
   Page Faults (Major [disk] / Minor)               : 0  /  51322
   Disk I/O (Read / Write / Cancelled)              : 0.00 MB  /  0.00 MB  /  0.00 MB
   Syscall I/O (rchar / wchar / syscr / syscw)      : 0.61 MB / 0.00 MB / 199 / 19
-  Process Hygiene (FDs / VMAs / Threads / Orphans) : 45 / 188 / 7 / 0
+  Process Hygiene (FDs / VMAs / Threads / Orphans) : 45 / 192 / 7 / 0
+  GPU[0] VRAM (Base / Peak PID / Delta / Leak)     : 931.80 MiB / 512.00 MiB / 512.00 MiB / 0.00 MiB
+
+--- Run 2 (warm-1) : PASS [OK, exit=0] ---
+  Wall / CPU (user + sys)                          : 1.176 s  (user 0.496 s, sys 0.586 s)
+  Host RAM (Peak RSS / PSS / PrivDirty)            : 975.38 MB  /  935.77 MB  /  578.50 MB
+  Swap / Virtual / Cgroup Peak                     : 0.00 MB  /  11036.80 MB  /  577.16 MB
+  Page Faults (Major [disk] / Minor)               : 0  /  51310
+  Disk I/O (Read / Write / Cancelled)              : 0.00 MB  /  0.00 MB  /  0.00 MB
+  Syscall I/O (rchar / wchar / syscr / syscw)      : 0.61 MB / 0.00 MB / 199 / 19
+  Process Hygiene (FDs / VMAs / Threads / Orphans) : 45 / 190 / 7 / 0
   GPU[0] VRAM (Base / Peak PID / Delta / Leak)     : 931.80 MiB / 512.00 MiB / 512.00 MiB / 0.00 MiB
 exit 0
 idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

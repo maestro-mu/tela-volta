@@ -1,0 +1,11 @@
+[ 29%] Built target tela_core
+[ 54%] Built target tela_volta
+[ 67%] Built target tela_volta_nn
+[ 70%] Building CXX object CMakeFiles/tela_volta_codecs.dir/src/models/h3/video_vae_encode.cpp.o
+[ 74%] Linking CXX static library libtela_volta_codecs.a
+[ 96%] Built target tela_volta_codecs
+[ 96%] Building CXX object CMakeFiles/test_volta_video_encoder.dir/tests/volta/video_encoder.cpp.o
+[100%] Linking CXX executable test_volta_video_encoder
+[100%] Built target test_volta_video_encoder
+[0/2] Re-checking globbed directories...
+[1/2] Building CXX object CMakeFiles/tela_h3_video_vae.dir/src/models/h3/video_vae_encode.cpp.o
