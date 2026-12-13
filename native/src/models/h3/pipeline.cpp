@@ -115,28 +115,6 @@ plan::Settings effective_attention(const model::Options& options) {
   return s;
 }
 
-std::string identity_of(const model::Options& o) {
-  std::string id = o.checkpoint.string() + "|" + o.models.string() + "|" + o.text_encoder.string() + "|" +
-                   o.video_vae.string() + "|" + o.video_vae_decode.string() + "|" + o.image_vae.string() + "|" +
-                   o.audio_vae.string() + "|" + o.tokenizer.string();
-  if (o.is_vae_encode_int8) id += "|vae_enc_int8=1";
-  if (o.vae_decode_precision == vae::DecodePrecision::int4) id += "|vae_dec=int4";
-  else if (o.vae_decode_precision == vae::DecodePrecision::int8_bf16) id += "|vae_dec=int8_bf16";
-  static constexpr const char* k_text_tags[] = {"", "|text_int4=1", "|text=w4a8", "|text=nvfp4", "|text=nvfp4a8", "|text=bf16"};
-  id += k_text_tags[static_cast<std::size_t>(o.text_precision)];
-  if (!o.plato_key.empty()) id += "|plato_key=" + o.plato_key.string();
-  if (o.window_frames != 0) id += "|wf=" + std::to_string(o.window_frames);
-  if (o.window_overlap != 0) id += "|wo=" + std::to_string(o.window_overlap);
-  if (!o.codec_opsd.ref_mask.empty()) id += "|ref_mask=" + o.codec_opsd.ref_mask.string();
-  if (o.codec_opsd.mode == engine::RefTokensMode::pcrg) id += "|pcrg=1";
-  else if (o.codec_opsd.is_enabled) {
-    id += "|codec_opsd=" + (o.codec_opsd.video_drop ? std::to_string(*o.codec_opsd.video_drop) : std::string("threshold")) +
-          (o.codec_opsd.is_vlm_drop ? "|vlm=1" : "|vlm=0");
-  }
-  if (o.pack.is_remake) id += "|remake=1";
-  return id;
-}
-
 void check_control_compat(const model::Options& opts) {
   if (opts.controlnet.empty()) return;
   const plan::Settings& a = opts.attention;
@@ -530,7 +508,7 @@ class H3Pipeline final : public engine::Pipeline {
     build_default_knots(stage.next_options, head_src);
     log_head_config(plan, stage.next_options, model_.weights);
     warn_multistage_sampler_compat(stage.next_options, model_.weights);
-    if (plan.reset_cache) stage.next_cache.emplace(identity_of(stage.next_options));
+    if (plan.reset_cache) stage.next_cache.emplace(model::conditioning_identity(stage.next_options));
     stage_codecs(plan, stage, stream);
 
     commit_configure(plan, stage);
@@ -1197,7 +1175,7 @@ ConfigurePlan plan_configure(const ConfigureSnapshot& cur, const model::Options&
                          normalized.codec_opsd.lora_strength != cur_opts.codec_opsd.lora_strength);
   plan.reload_ref_lora = plan.reloads_weights() || ref_lora_changed;
   plan.reset_cache = !cur.configured || plan.reloads_weights() || plan.codecs == CodecAction::reset ||
-                     identity_of(normalized) != identity_of(cur_opts);
+                     model::conditioning_identity(normalized) != model::conditioning_identity(cur_opts);
   return plan;
 }
 

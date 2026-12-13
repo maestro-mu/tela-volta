@@ -15,6 +15,7 @@ add_library(tela_volta_pipeline STATIC
   src/models/h3/audio_splice.cpp
   src/models/h3/request.cpp
   src/models/h3/cache.cpp
+  src/models/h3/sheets.cpp
   src/models/common/blob_store.cpp
   src/models/common/quantize_cache.cpp
   src/models/h3/refmod.cpp

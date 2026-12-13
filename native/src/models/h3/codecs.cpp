@@ -1,4 +1,5 @@
 #include "models/h3/stages.h"
+#include "models/h3/sheets.h"
 
 #include "core/check.h"
 #include "core/cuda_raii.h"
@@ -166,11 +167,6 @@ struct Codecs::Impl {
   mutable std::shared_ptr<std::atomic<bool>> prefetch_cancel;
   mutable std::optional<std::future<PrefetchResult>> prefetch_fut;
 
-  struct PrefixSheet {
-    int width = 0, height = 0, label_index = 0;
-    std::vector<std::uint8_t> rgb;
-    bool operator==(const PrefixSheet&) const = default;
-  };
   std::vector<PrefixSheet> prefix_sheets;
   std::vector<std::vector<std::uint8_t>> prefix_vkeep;
   std::string prefix_picture_label;
@@ -660,13 +656,11 @@ Prompt Codecs::encode_prompt(const tela_inputs& in, const Geometry& g, Arena& ar
       return Prompt{std::move(batch.prompts[0].states), std::move(batch.prompts[0].tags)};
     });
   }
-  std::vector<Impl::PrefixSheet> fitted;
+  std::vector<PrefixSheet> fitted;
   fitted.reserve(pics.size() + (g.has_first_frame ? 1 : 0) + (g.has_last_frame ? 1 : 0));
   for (std::size_t i = 0; i < pics.size(); ++i) {
     if (!window_scope_includes(g.sheets[i].window_mask, window_index)) continue;
-    const int qw = g.sheets[i].vision_width > 0 ? g.sheets[i].vision_width : g.sheets[i].width;
-    const int qh = g.sheets[i].vision_height > 0 ? g.sheets[i].vision_height : g.sheets[i].height;
-    fitted.push_back({qw, qh, int(i) + 1, vae::fit_sheet(pics[i].rgb, pics[i].width, pics[i].height, qw, qh)});
+    fitted.push_back(fit_vision_sheet(pics[i], g.sheets[i], int(i) + 1));
   }
   int next_label = int(pics.size()) + 1;
   if (g.has_first_frame) {
@@ -728,7 +722,7 @@ Prompt Codecs::encode_prompt(const tela_inputs& in, const Geometry& g, Arena& ar
   std::vector<std::vector<std::uint8_t>> cur_vkeep;
   if (gazes) {
     cur_vkeep.reserve(fitted.size());
-    for (const Impl::PrefixSheet& fs : fitted) {
+    for (const PrefixSheet& fs : fitted) {
       const int src = fs.label_index - 1;
       if (src >= 0 && std::size_t(src) < gazes->sheets.size())
         cur_vkeep.push_back(sheet_vlm_keep(gazes->sheets[src], fs.height / 32, fs.width / 32));
@@ -783,17 +777,7 @@ std::vector<Sheet> Codecs::encode_sheets(const tela_inputs& in, const Geometry& 
   const std::vector<tela_picture> pics = checked_sheets(in, g, "encode_sheets");
   if (pics.empty()) return {};
   impl_->release_text_scratch();
-  vae::Encoder& enc = impl_->ensure_video_enc();
-  std::vector<Sheet> out;
-  out.reserve(pics.size());
-  for (std::size_t i = 0; i < pics.size(); ++i) {
-    const int sw = g.sheets[i].width, sh = g.sheets[i].height;
-    const std::vector<std::uint8_t> rgb = vae::fit_sheet(pics[i].rgb, pics[i].width, pics[i].height, sw, sh);
-    ensure_arena(arena, enc.scratch_bytes(1, sh, sw));
-    std::vector<float> latent = enc.encode(rgb.data(), 1, sh, sw, arena.at(0), arena.capacity(), stream);
-    out.push_back(Sheet{std::move(latent), sh / 16, sw / 16, {}});
-  }
-  return out;
+  return engine::encode_sheets(pics, g.sheets, impl_->ensure_video_enc(), arena, stream);
 }
 
 std::vector<Keyframe> Codecs::encode_keyframes(const KeyframeInputs& keyframes, const Geometry& g, Arena& arena,

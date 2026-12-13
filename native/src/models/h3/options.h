@@ -116,6 +116,7 @@ Options parse(std::span<const std::string_view> pairs, Options options = {});
 const char* apply_head_defaults(Options& options, const StepHead& head, bool has_audio);
 void resolve_vae_paths(Options& opts, std::span<const parse::ModelRoot> roots, bool include_image_vae,
                        bool emit_log = true);
+std::string conditioning_identity(const Options& options);
 engine::CodecPaths make_codec_paths(const Options& opts, bool refmod_only = false);
 
 gpu::Profile pick_profile(const gpu::Facts& facts, const Options& options);

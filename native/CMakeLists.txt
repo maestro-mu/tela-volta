@@ -425,6 +425,7 @@ add_library(tela_h3_pipeline STATIC
   src/models/h3/pack.cpp
   src/models/h3/request.cpp
   src/models/h3/cache.cpp
+  src/models/h3/sheets.cpp
   src/models/h3/audio_splice.cpp
   src/models/h3/codecs.cpp
   src/models/h3/tokenizer_path.cpp
