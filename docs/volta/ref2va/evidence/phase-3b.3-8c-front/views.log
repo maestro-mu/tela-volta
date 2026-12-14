@@ -1,0 +1,231 @@
+a248921d2ac78333822afb0edce4160e37abd42535c5103cd6d2c8f230ae56a4  old.tsv
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock build-sm70/views /home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors /home/mune/tela-phase3a/build-phase3a/safety-fixture run/views-old 2 50 1
+{
+  "arena_bytes": 5189128,
+  "audio_rows": 10,
+  "blocks": 50,
+  "forwards": 2,
+  "free_before": 33059766272,
+  "free_peak": 12476219392,
+  "full_trajectory": true,
+  "load_ms": 1960.825941,
+  "output_ms": 40.300229,
+  "pinned_bytes": 0,
+  "plan_ms": 28104.931073,
+  "refiner_event_ms": 41.534271240234375,
+  "refiner_ms": 41.561036,
+  "ring_bytes": 0,
+  "rows": 102,
+  "scratch_bytes": 365326592,
+  "steps": [
+    {
+      "audio_head_ms": 0.6963199973106384,
+      "block_ms": [
+        7.268320083618164,
+        5.755936145782471,
+        5.753856182098389,
+        5.739488124847412,
+        5.7190399169921875,
+        5.714943885803223,
+        5.735424041748047,
+        5.753856182098389,
+        5.693439960479736,
+        5.714943885803223,
+        5.748767852783203,
+        5.7190399169921875,
+        5.725152015686035,
+        5.7354559898376465,
+        5.724127769470215,
+        5.7282562255859375,
+        5.736447811126709,
+        5.734399795532227,
+        5.728288173675537,
+        5.730271816253662,
+        5.716991901397705,
+        5.745696067810059,
+        5.744639873504639,
+        5.715936183929443,
+        5.724192142486572,
+        5.747680187225342,
+        5.755936145782471,
+        5.734367847442627,
+        5.706751823425293,
+        5.7630720138549805,
+        5.7487359046936035,
+        5.626880168914795,
+        5.620736122131348,
+        5.603328227996826,
+        5.606400012969971,
+        5.6104960441589355,
+        5.611519813537598,
+        5.61356782913208,
+        5.631999969482422,
+        5.596159934997559,
+        5.626880168914795,
+        5.5951361656188965,
+        5.6453118324279785,
+        5.606400012969971,
+        5.641215801239014,
+        5.749760150909424,
+        5.592063903808594,
+        5.601280212402344,
+        5.743616104125977,
+        5.676032066345215
+      ],
+      "blocks_ms": 286.2663269042969,
+      "embed_ms": 0.19516800343990326,
+      "h2d_ms": 0.0,
+      "head_ms": 2.020416021347046,
+      "lease_wall_ms": 0.0,
+      "phase": "eager",
+      "sampler_ms": 0.13100799918174744,
+      "status": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 0,
+      "video_head_ms": 1.2781120538711548,
+      "wall_ms": 288.65095
+    },
+    {
+      "audio_head_ms": 0.6707199811935425,
+      "block_ms": [
+        5.574656009674072,
+        5.6156158447265625,
+        5.578752040863037,
+        5.592063903808594,
+        5.594111919403076,
+        5.577727794647217,
+        5.604351997375488,
+        5.600255966186523,
+        5.567488193511963,
+        5.540863990783691,
+        5.583871841430664,
+        5.5511040687561035,
+        5.583871841430664,
+        5.591040134429932,
+        5.6104960441589355,
+        5.5654401779174805,
+        5.562367916107178,
+        5.574656009674072,
+        5.577727794647217,
+        5.581823825836182,
+        5.570559978485107,
+        5.594111919403076,
+        5.581823825836182,
+        5.5859198570251465,
+        5.582848072052002,
+        5.598207950592041,
+        5.576704025268555,
+        5.56441593170166,
+        5.576704025268555,
+        5.570559978485107,
+        5.581823825836182,
+        5.598207950592041,
+        5.603328227996826,
+        5.5808000564575195,
+        5.6145920753479,
+        5.576704025268555,
+        5.588992118835449,
+        5.588992118835449,
+        5.587967872619629,
+        5.575679779052734,
+        5.553152084350586,
+        5.577727794647217,
+        5.598207950592041,
+        5.60537576675415,
+        5.590015888214111,
+        5.703680038452148,
+        5.573631763458252,
+        5.596159934997559,
+        5.706751823425293,
+        5.696512222290039
+      ],
+      "blocks_ms": 279.53253173828125,
+      "embed_ms": 0.10028800368309021,
+      "h2d_ms": 0.0,
+      "head_ms": 1.9133440256118774,
+      "lease_wall_ms": 0.0,
+      "phase": "eager",
+      "sampler_ms": 0.011776000261306763,
+      "status": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "step": 1,
+      "video_head_ms": 1.2002559900283813,
+      "wall_ms": 281.592739
+    }
+  ],
+  "text_rows": 91,
+  "total_bytes": 34072559616,
+  "total_steps": 2,
+  "video_rows": 1,
+  "wall_ms": 570.617226,
+  "weight_bytes": 20207000320,
+  "weight_upload_ms": 1671.93798828125
+}
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+a248921d2ac78333822afb0edce4160e37abd42535c5103cd6d2c8f230ae56a4  shared.tsv
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock build-sm70/views /home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors /home/mune/tela-phase3a/build-phase3a/safety-fixture run/views-shared 2 50 1
+mapped=20208156672 fixed=926129920 stage=0 transfer=20206999648
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+a248921d2ac78333822afb0edce4160e37abd42535c5103cd6d2c8f230ae56a4  staged.tsv
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock build-sm70/views /home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors /home/mune/tela-phase3a/build-phase3a/safety-fixture run/views-staged 2 50 1
+mapped=19381878784 fixed=99834112 stage=826295808 transfer=20206999648
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+a248921d2ac78333822afb0edce4160e37abd42535c5103cd6d2c8f230ae56a4  invalid.tsv
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock build-sm70/views /home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors /home/mune/tela-phase3a/build-phase3a/safety-fixture run/views-invalid 2 50 1
+reject missing /home/mune/tela-phase3b3-8c-front/tmp/invalid.TEBDZc2N/missing: no tensor token_refiner.blocks.1.mlp.fc2.weight
+reject shape /home/mune/tela-phase3b3-8c-front/tmp/invalid.TEBDZc2N/shape: token_refiner.blocks.1.mlp.fc2.weight has shape [5376, 14335], expected [5376, 14336]
+reject bias /home/mune/tela-phase3b3-8c-front/tmp/invalid.TEBDZc2N/bias: condition_proj.bias has shape [1], expected [5376]
+reject head /home/mune/tela-phase3b3-8c-front/tmp/invalid.TEBDZc2N/head: no tensor final_layer.audio_out.bias
+reject scale-shape /home/mune/tela-phase3b3-8c-front/tmp/invalid.TEBDZc2N/scale-shape: token_refiner.blocks.1.mlp.fc2.weight_scale has shape [1], expected [5376, 1]
+reject negative /home/mune/tela-phase3b3-8c-front/tmp/invalid.TEBDZc2N/negative: token_refiner.blocks.1.mlp.fc2.weight_scale contains non-finite or non-positive scale at row 5375
+reject zero /home/mune/tela-phase3b3-8c-front/tmp/invalid.TEBDZc2N/zero: token_refiner.blocks.1.mlp.fc2.weight_scale contains non-finite or non-positive scale at row 5375
+reject nan /home/mune/tela-phase3b3-8c-front/tmp/invalid.TEBDZc2N/nan: token_refiner.blocks.1.mlp.fc2.weight_scale contains non-finite or non-positive scale at row 5375
+reject inf /home/mune/tela-phase3b3-8c-front/tmp/invalid.TEBDZc2N/inf: token_refiner.blocks.1.mlp.fc2.weight_scale contains non-finite or non-positive scale at row 5375
+reject group /home/mune/tela-phase3b3-8c-front/tmp/invalid.TEBDZc2N/group: token_refiner.blocks.1.mlp.fc2.comfy_quant requires convrot_groupsize=256
+reject schema unsupported H3 quantization metadata: token_refiner.blocks.1.mlp.fc2
+reject condition-quant Volta native: unexpected quantization metadata: condition_proj
+reject main Volta native: mixed block projection formats: diffusion_model.blocks.49.mlp.fc2
+reject refiner Volta native: mixed block projection formats: diffusion_model.token_refiner.blocks.1.mlp.fc2
+reject extra Volta native: extra or invalid checkpoint block: blocks.50.norm1.weight
+reject index Volta native: extra or invalid checkpoint block: blocks.00.norm1.weight
+reject extra-refiner Volta native: extra or invalid checkpoint block: token_refiner.blocks.2.norm1.weight
+reject root Volta native: expected unprefixed H3 checkpoint
+reject overlay Volta native: unsupported checkpoint schema: blocks.0.lora_A
+reject late nonfinite checkpoint tensor: blocks.49.norm2.weight
+all 20 rejected, VRAM and pins recovered, retry
+mapped=20208156672 fixed=926129920 stage=0 transfer=20206999648
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+a248921d2ac78333822afb0edce4160e37abd42535c5103cd6d2c8f230ae56a4  green-staged.tsv
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock build-sm70/views /home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors /home/mune/tela-phase3a/build-phase3a/safety-fixture run/views-green-staged 2 50 1
+mapped=19381878784 fixed=99834112 stage=826295808 transfer=20206999648
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+a248921d2ac78333822afb0edce4160e37abd42535c5103cd6d2c8f230ae56a4  final.tsv
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock build-sm70/views /home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors /home/mune/tela-phase3a/build-phase3a/safety-fixture run/views-final 2 50 1
+mapped=20208156672 fixed=926129920 stage=0 transfer=20206999648
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+a248921d2ac78333822afb0edce4160e37abd42535c5103cd6d2c8f230ae56a4  final-staged.tsv
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock build-sm70/views /home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors /home/mune/tela-phase3a/build-phase3a/safety-fixture run/views-final-staged 2 50 1
+mapped=19381878784 fixed=99834112 stage=826295808 transfer=20206999648
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

@@ -1,0 +1,28 @@
+Test project /home/mune/tela-8cf-work/modern-debug
+      Start  5: core_arena
+ 1/10 Test  #5: core_arena .......................   Passed    0.32 sec
+      Start 10: core_safetensors
+ 2/10 Test #10: core_safetensors .................   Passed    0.12 sec
+      Start 13: text_states
+ 3/10 Test #13: text_states ......................   Passed    0.00 sec
+      Start 41: model_linears
+ 4/10 Test #41: model_linears ....................   Passed    0.11 sec
+      Start 42: model_controlnet
+ 5/10 Test #42: model_controlnet .................   Passed    0.30 sec
+      Start 43: model_modulation
+ 6/10 Test #43: model_modulation .................   Passed    0.04 sec
+      Start 44: model_nvfp4_cache
+ 7/10 Test #44: model_nvfp4_cache ................   Passed    0.18 sec
+      Start 49: plan_make
+ 8/10 Test #49: plan_make ........................   Passed    1.94 sec
+      Start 58: vram_pick
+ 9/10 Test #58: vram_pick ........................   Passed    0.07 sec
+      Start 69: residency
+10/10 Test #69: residency ........................   Passed    0.06 sec
+
+100% tests passed, 0 tests failed out of 10
+
+Label Time Summary:
+cpu    =   3.16 sec*proc (10 tests)
+
+Total Test time (real) =   3.16 sec

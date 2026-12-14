@@ -1,0 +1,14 @@
+Test project /home/mune/tela-8cf-work/modern-debug
+    Start 45: model_pdd
+1/3 Test #45: model_pdd ........................   Passed    0.56 sec
+    Start 48: model_w4a4_checkpoint
+2/3 Test #48: model_w4a4_checkpoint ............   Passed    0.09 sec
+    Start 63: convrot_quant_ssot
+3/3 Test #63: convrot_quant_ssot ...............   Passed    0.03 sec
+
+100% tests passed, 0 tests failed out of 3
+
+Label Time Summary:
+cpu    =   0.68 sec*proc (3 tests)
+
+Total Test time (real) =   0.68 sec

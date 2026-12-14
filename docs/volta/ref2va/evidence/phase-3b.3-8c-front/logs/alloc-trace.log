@@ -1,0 +1,35 @@
+e60092db71d5b92160b7b56f49738c7cbf7fc859480284dc9fd4f0467f50504f  run/trace-base.mp4
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+alloc at_ms=287.651 bytes=1054495488 ms=0.220 code=0
+alloc at_ms=443.165 bytes=24394777600 ms=53.490 code=0
+alloc at_ms=2734.071 bytes=628204032 ms=0.316 code=0
+release at_ms=3123.717 ms=18.360 code=0
+alloc at_ms=3234.422 bytes=211083776 ms=0.386 code=0
+release at_ms=3354.316 ms=2.371 code=0
+alloc at_ms=3650.965 bytes=20207000320 ms=241.461 code=0
+alloc at_ms=3892.797 bytes=508032256 ms=0.333 code=0
+release at_ms=10908.344 ms=14.733 code=0
+alloc at_ms=11045.791 bytes=4847787008 ms=0.916 code=0
+alloc at_ms=11894.296 bytes=325848832 ms=9.874 code=0
+release at_ms=12250.572 ms=3.367 code=0
+alloc at_ms=12789.212 bytes=307062528 ms=2.762 code=0
+[tela:perf] pack_ms=6.794 dit_load_ms=2199.376 dit_upload_ms=1683.445 denoise_ms=5303.091 video_decode_ms=1211.011 audio_decode_ms=617.333
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+e60092db71d5b92160b7b56f49738c7cbf7fc859480284dc9fd4f0467f50504f  run/trace-build-sm70.mp4
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+alloc at_ms=314.664 bytes=1054495488 ms=0.238 code=0
+alloc at_ms=466.717 bytes=24394777600 ms=41.745 code=0
+alloc at_ms=2717.715 bytes=628204032 ms=0.333 code=0
+release at_ms=3112.203 ms=18.402 code=0
+alloc at_ms=3220.093 bytes=211083776 ms=0.361 code=0
+release at_ms=3339.717 ms=2.361 code=0
+alloc at_ms=5717.113 bytes=508032256 ms=0.292 code=0
+alloc at_ms=11090.073 bytes=4847787008 ms=0.911 code=0
+alloc at_ms=12008.627 bytes=325848832 ms=8.901 code=0
+release at_ms=12370.049 ms=1.365 code=0
+release at_ms=12371.441 ms=7.007 code=0
+alloc at_ms=12912.496 bytes=307062528 ms=2.784 code=0
+[tela:perf] pack_ms=6.848 dit_load_ms=2355.909 dit_upload_ms=1710.438 denoise_ms=5319.213 video_decode_ms=1295.575 audio_decode_ms=615.979
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

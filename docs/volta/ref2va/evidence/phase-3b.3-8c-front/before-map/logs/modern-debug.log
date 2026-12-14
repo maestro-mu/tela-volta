@@ -1,0 +1,246 @@
+-- The CXX compiler identification is GNU 14.3.0
+-- The CUDA compiler identification is NVIDIA 12.9.86 with host compiler GNU 14.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++-14 - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Detecting CUDA compiler ABI info
+-- Detecting CUDA compiler ABI info - done
+-- Check for working CUDA compiler: /usr/local/cuda-12.9/bin/nvcc - skipped
+-- Detecting CUDA compile features
+-- Detecting CUDA compile features - done
+-- Found CUDAToolkit: /usr/local/cuda-12.9/targets/x86_64-linux/include (found version "12.9.86")
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done (58.3s)
+-- Generating done (0.2s)
+-- Build files have been written to: /home/mune/tela-8cf-work/modern-debug
+[0/2] Re-checking globbed directories...
+[1/223] Building CXX object CMakeFiles/tela_core.dir/src/core/arena.cpp.o
+[2/223] Building CXX object CMakeFiles/tela_core.dir/src/core/check.cpp.o
+[3/223] Building CXX object CMakeFiles/tela_core.dir/src/core/heap.cpp.o
+[4/223] Building CXX object CMakeFiles/tela_core.dir/src/core/log.cpp.o
+[5/223] Building CXX object CMakeFiles/tela_core.dir/src/core/os/mem.cpp.o
+[6/223] Building CXX object CMakeFiles/tela_core.dir/src/core/os/proc.cpp.o
+[7/223] Building CXX object CMakeFiles/tela_core.dir/src/core/os/term.cpp.o
+[8/223] Building CXX object CMakeFiles/tela_core.dir/src/core/os/fs.cpp.o
+[9/223] Building CXX object CMakeFiles/tela_core.dir/src/core/perf.cpp.o
+[10/223] Building CXX object CMakeFiles/tela_core.dir/src/core/pinned_uploader.cpp.o
+[11/223] Building CXX object CMakeFiles/tela_core.dir/src/core/ring.cpp.o
+[12/223] Building CXX object CMakeFiles/tela_core.dir/src/core/spill_file.cpp.o
+[13/223] Building CXX object CMakeFiles/tela_core.dir/src/core/safetensors.cpp.o
+[14/223] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/attn/attn.cu.o
+[15/223] Linking CXX static library libtela_core.a
+[16/223] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/attn/chunked.cu.o
+[17/223] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/attn/dense.cu.o
+[18/223] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/attn/gqa_prefill.cu.o
+[19/223] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/attn/prepare.cu.o
+[20/223] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/attn/reuse.cu.o
+[21/223] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/attn/spark/exact.cu.o
+[22/223] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/attn/spark/quantize.cu.o
+[23/223] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/attn/spark/reblock_project.cu.o
+[24/223] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/attn/spark/route.cu.o
+[25/223] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/attn/spark/reblock.cu.o
+[26/223] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/attn/spark/spark.cu.o
+[27/223] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/attn/spark/summarize.cu.o
+[28/223] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/attn/window2d.cu.o
+[29/223] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/common/l2.cu.o
+[30/223] Building CXX object CMakeFiles/tela_kernels.dir/src/kernels/conv/conv1d.cpp.o
+[31/223] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/conv/conv1d.cu.o
+[32/223] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/conv/conv3d_bf16.cu.o
+[33/223] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/conv/packing.cu.o
+[34/223] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/conv/prepare.cu.o
+[35/223] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/conv/convolve.cu.o
+[36/223] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/linear/bf16.cu.o
+[37/223] Building CXX object CMakeFiles/tela_kernels.dir/src/kernels/linear/blas.cpp.o
+[38/223] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/flash/flash.cu.o
+[39/223] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/linear/compat/a16.cu.o
+[40/223] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/linear/calibrate_int4.cu.o
+[41/223] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/linear/hessian_gptq.cu.o
+[42/223] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/linear/int4_gemm.cu.o
+[43/223] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/linear/int4_swiglu.cu.o
+[44/223] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/linear/int4_quant.cu.o
+[45/223] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/linear/int8_groupwise.cu.o
+[46/223] Building CXX object CMakeFiles/tela_kernels.dir/src/kernels/linear/linear.cpp.o
+[47/223] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/linear/int8.cu.o
+[48/223] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/linear/nvfp4_quant.cu.o
+[49/223] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/linear/w4a8_signmag.cu.o
+[50/223] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/linear/w4a8_gemm.cu.o
+[51/223] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/moe/route.cu.o
+[52/223] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/linear/w4a8_swiglu.cu.o
+[53/223] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/norm/f32.cu.o
+[54/223] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/moe/wgemm.cu.o
+[55/223] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/norm/gn_bf16.cu.o
+[56/223] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/rope/rope.cu.o
+[57/223] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/norm/norm.cu.o
+[58/223] Linking CXX static library libtela_kernels.a
+[59/223] Building CUDA object CMakeFiles/tela_lora.dir/src/lora/branch.cu.o
+[60/223] Building CUDA object CMakeFiles/tela_lora.dir/src/lora/fold.cu.o
+[61/223] Building CXX object CMakeFiles/tela_lora.dir/src/lora/keys.cpp.o
+[62/223] Building CXX object CMakeFiles/tela_gpu.dir/src/gpu/capability.cpp.o
+[63/223] Building CXX object CMakeFiles/tela_gpu.dir/src/gpu/profile.cpp.o
+[64/223] Building CXX object CMakeFiles/tela_lora.dir/src/lora/stack.cpp.o
+[65/223] Building CXX object CMakeFiles/tela_plan.dir/src/plan/dense.cpp.o
+[66/223] Building CXX object CMakeFiles/tela_plan.dir/src/plan/make.cpp.o
+[67/223] Building CXX object CMakeFiles/tela_plan.dir/src/plan/options.cpp.o
+[68/223] Building CUDA object CMakeFiles/tela_plan.dir/src/plan/cache.cu.o
+[69/223] Linking CXX static library libtela_lora.a
+[70/223] Building CXX object CMakeFiles/tela_nn.dir/src/nn/bounds.cpp.o
+[71/223] Building CXX object CMakeFiles/tela_plan.dir/src/plan/spark.cpp.o
+[72/223] Building CXX object CMakeFiles/tela_nn.dir/src/nn/norm_layer.cpp.o
+[73/223] Building CXX object CMakeFiles/tela_nn.dir/src/nn/norm.cpp.o
+[74/223] Building CXX object CMakeFiles/tela_nn.dir/src/nn/linear.cpp.o
+[75/223] Building CXX object CMakeFiles/tela_nn.dir/src/nn/mlp.cpp.o
+[76/223] Linking CXX static library libtela_gpu.a
+[77/223] Linking CXX static library libtela_plan.a
+[78/223] Linking CXX static library libtela_nn.a
+[79/223] Building CXX object CMakeFiles/tela_vram.dir/src/models/common/vram.cpp.o
+[80/223] Linking CXX static library libtela_vram.a
+[81/223] Building CXX object CMakeFiles/tela_common.dir/src/models/common/blob_store.cpp.o
+[82/223] Building CXX object CMakeFiles/tela_common.dir/src/models/common/checkpoint.cpp.o
+[83/223] Building CXX object CMakeFiles/tela_common.dir/src/models/common/graph.cpp.o
+[84/223] Building CXX object CMakeFiles/tela_common.dir/src/models/common/plato_key.cpp.o
+[85/223] Building CUDA object CMakeFiles/tela_common.dir/src/models/common/sampler.cu.o
+[86/223] Building CXX object CMakeFiles/tela_common.dir/src/models/common/quantize_cache.cpp.o
+[87/223] Building CUDA object CMakeFiles/tela_common.dir/src/models/common/horizon_basis.cu.o
+[88/223] Building CXX object CMakeFiles/tela_common.dir/src/models/common/quantize.cpp.o
+[89/223] Building CXX object CMakeFiles/tela_common.dir/src/models/common/tokenizer.cpp.o
+[90/223] Building CXX object CMakeFiles/tela_common.dir/src/models/common/tokenizer_load.cpp.o
+[91/223] Building CXX object CMakeFiles/tela_common.dir/src/models/common/fit.cpp.o
+[92/223] Building CXX object CMakeFiles/tela_common.dir/src/models/common/tile.cpp.o
+[93/223] Building CXX object CMakeFiles/tela_common.dir/src/models/common/resample.cpp.o
+[94/223] Building CUDA object CMakeFiles/tela_common.dir/src/models/common/hessian.cu.o
+[95/223] Linking CXX static library libtela_common.a
+[96/223] Building CXX object CMakeFiles/tela_engine_util.dir/src/engine/banner.cpp.o
+[97/223] Building CXX object CMakeFiles/tela_engine_util.dir/src/engine/options.cpp.o
+[98/223] Building CXX object CMakeFiles/tela_engine_util.dir/src/engine/inpaint.cpp.o
+[99/223] Building CXX object CMakeFiles/tela_engine_util.dir/src/engine/media.cpp.o
+[100/223] Building CXX object CMakeFiles/tela_h3_dit.dir/src/models/h3/checkpoint.cpp.o
+[101/223] Building CXX object CMakeFiles/tela_h3_dit.dir/src/models/h3/layout.cpp.o
+[102/223] Building CXX object CMakeFiles/tela_h3_dit.dir/src/models/h3/lora_policy.cpp.o
+[103/223] Building CXX object CMakeFiles/tela_h3_dit.dir/src/models/h3/controlnet.cpp.o
+[104/223] Building CXX object CMakeFiles/tela_h3_dit.dir/src/models/h3/ref_lora.cpp.o
+[105/223] Building CXX object CMakeFiles/tela_h3_dit.dir/src/models/h3/timestep.cpp.o
+[106/223] Building CXX object CMakeFiles/tela_h3_dit.dir/src/models/h3/step_head.cpp.o
+[107/223] Building CXX object CMakeFiles/tela_h3_dit.dir/src/models/h3/dit.cpp.o
+[108/223] Building CXX object CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_linears.cpp.o
+[109/223] Building CXX object CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_store.cpp.o
+[110/223] Building CXX object CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_io.cpp.o
+[111/223] Building CXX object CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_step.cpp.o
+[112/223] Building CXX object CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_branch.cpp.o
+[113/223] Building CXX object CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_graph.cpp.o
+[114/223] Building CXX object CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_quantize.cpp.o
+[115/223] Building CXX object CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_weights.cpp.o
+[116/223] Building CXX object CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_window_request.cpp.o
+[117/223] Building CXX object CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_sampler.cpp.o
+[118/223] Building CXX object CMakeFiles/tela_h3_dit.dir/src/models/h3/dwd_head.cpp.o
+[119/223] Building CXX object CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_windowed.cpp.o
+[120/223] Building CUDA object CMakeFiles/tela_h3_dit.dir/src/models/h3/kernels/dit_embed.cu.o
+[121/223] Building CXX object CMakeFiles/tela_h3_dit.dir/src/models/h3/refmod.cpp.o
+[122/223] Building CUDA object CMakeFiles/tela_h3_dit.dir/src/models/h3/kernels/dwd_kernels.cu.o
+[123/223] Building CXX object CMakeFiles/tela_h3_video_vae.dir/src/models/h3/video_vae_blend.cpp.o
+[124/223] Building CXX object CMakeFiles/tela_h3_video_vae.dir/src/models/h3/video_vae.cpp.o
+[125/223] Building CXX object CMakeFiles/tela_h3_video_vae.dir/src/models/h3/video_vae_encode.cpp.o
+[126/223] Building CXX object CMakeFiles/tela_h3_video_vae.dir/src/models/h3/image_vae.cpp.o
+[127/223] Building CUDA object CMakeFiles/tela_h3_video_vae.dir/src/models/h3/kernels/video_vae_attn.cu.o
+[128/223] Building CUDA object CMakeFiles/tela_h3_video_vae.dir/src/models/h3/kernels/video_vae_patch.cu.o
+[129/223] Building CUDA object CMakeFiles/tela_h3_video_vae.dir/src/models/h3/kernels/video_vae_quant.cu.o
+[130/223] Building CUDA object CMakeFiles/tela_h3_video_vae.dir/src/models/h3/kernels/image_vae_kernels.cu.o
+[131/223] Building CUDA object CMakeFiles/tela_h3_video_vae.dir/src/models/h3/kernels/video_vae_w4a4.cu.o
+[132/223] Building CXX object CMakeFiles/tela_h3_audio_vae.dir/src/models/h3/audio_vae.cpp.o
+[133/223] Building CXX object CMakeFiles/tela_h3_audio_vae.dir/src/models/h3/audio_vae_weights.cpp.o
+[134/223] Building CXX object CMakeFiles/tela_h3_latent_upscaler.dir/src/models/h3/latent_upscaler.cpp.o
+[135/223] Building CUDA object CMakeFiles/tela_h3_audio_vae.dir/src/models/h3/kernels/audio_vae_kernels.cu.o
+[136/223] Building CXX object CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/qwen3vl_config.cpp.o
+[137/223] Building CUDA object CMakeFiles/tela_h3_latent_upscaler.dir/src/models/h3/kernels/latent_upscaler_kernels.cu.o
+[138/223] Building CXX object CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/vision_weights.cpp.o
+[139/223] Building CXX object CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/qwen3vl.cpp.o
+[140/223] Building CUDA object CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/kernels/vision.cu.o
+[141/223] Building CXX object CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/qwen3vl_tokens.cpp.o
+[142/223] Building CXX object CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/qwen3vl_weights.cpp.o
+[143/223] Linking CXX static library libtela_engine_util.a
+[144/223] Linking CXX static library libtela_h3_dit.a
+[145/223] Linking CXX static library libtela_h3_video_vae.a
+[146/223] Linking CXX static library libtela_h3_audio_vae.a
+[147/223] Linking CXX static library libtela_h3_latent_upscaler.a
+[148/223] Building CUDA object CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/kernels/qwen3vl_kernels.cu.o
+[149/223] Linking CXX static library libtela_qwen3vl.a
+[150/223] Building CXX object CMakeFiles/tela_seedvr2.dir/src/models/seedvr2/options.cpp.o
+[151/223] Building CXX object CMakeFiles/tela_seedvr2.dir/src/models/seedvr2/window.cpp.o
+[152/223] Building CXX object CMakeFiles/tela_seedvr2.dir/src/models/seedvr2/dit_weights.cpp.o
+[153/223] Building CXX object CMakeFiles/tela_seedvr2.dir/src/models/seedvr2/dit.cpp.o
+[154/223] Building CXX object CMakeFiles/tela_seedvr2.dir/src/models/seedvr2/vae_weights.cpp.o
+[155/223] Building CXX object CMakeFiles/tela_seedvr2.dir/src/models/seedvr2/vae.cpp.o
+[156/223] Building CUDA object CMakeFiles/tela_seedvr2.dir/src/models/seedvr2/kernels/ops.cu.o
+[157/223] Building CXX object CMakeFiles/tela_seedvr2.dir/src/models/seedvr2/pipeline.cpp.o
+[158/223] Building CUDA object CMakeFiles/tela_seedvr2.dir/src/models/seedvr2/kernels/vae_ops.cu.o
+[159/223] Building CXX object CMakeFiles/tela_relayvsr.dir/src/models/relayvsr/options.cpp.o
+[160/223] Building CUDA object CMakeFiles/tela_seedvr2.dir/src/models/seedvr2/kernels/color_fix.cu.o
+[161/223] Building CXX object CMakeFiles/tela_relayvsr.dir/src/models/relayvsr/schedule.cpp.o
+[162/223] Building CXX object CMakeFiles/tela_relayvsr.dir/src/models/relayvsr/dit.cpp.o
+[163/223] Building CXX object CMakeFiles/tela_relayvsr.dir/src/models/relayvsr/dit_weights.cpp.o
+[164/223] Building CXX object CMakeFiles/tela_relayvsr.dir/src/models/relayvsr/flash_vae.cpp.o
+[165/223] Building CXX object CMakeFiles/tela_relayvsr.dir/src/models/relayvsr/pipeline.cpp.o
+[166/223] Building CUDA object CMakeFiles/tela_relayvsr.dir/src/models/relayvsr/kernels/ops.cu.o
+[167/223] Building CXX object CMakeFiles/tela_h3_pipeline.dir/src/models/h3/options.cpp.o
+[168/223] Building CXX object CMakeFiles/tela_h3_pipeline.dir/src/models/h3/options_precision.cpp.o
+[169/223] Building CXX object CMakeFiles/tela_h3_pipeline.dir/src/models/h3/geometry.cpp.o
+[170/223] Building CXX object CMakeFiles/tela_h3_pipeline.dir/src/models/h3/pack.cpp.o
+[171/223] Building CXX object CMakeFiles/tela_h3_pipeline.dir/src/models/h3/request.cpp.o
+[172/223] Building CXX object CMakeFiles/tela_h3_pipeline.dir/src/models/h3/cache.cpp.o
+[173/223] Building CXX object CMakeFiles/tela_h3_pipeline.dir/src/models/h3/sheets.cpp.o
+[174/223] Building CXX object CMakeFiles/tela_h3_pipeline.dir/src/models/h3/audio_splice.cpp.o
+[175/223] Building CXX object CMakeFiles/tela_h3_pipeline.dir/src/models/h3/tokenizer_path.cpp.o
+[176/223] Building CXX object CMakeFiles/tela_h3_pipeline.dir/src/models/h3/codecs.cpp.o
+[177/223] Building CXX object CMakeFiles/tela_h3_pipeline.dir/src/models/h3/codecopsd.cpp.o
+[178/223] Building CXX object CMakeFiles/tela_h3_pipeline.dir/src/models/h3/prompt_format.cpp.o
+[179/223] Building CXX object CMakeFiles/tela_h3_pipeline.dir/src/models/h3/prompt_encode.cpp.o
+[180/223] Building CXX object CMakeFiles/tela_h3_pipeline.dir/src/models/h3/refmod_build.cpp.o
+[181/223] Building CXX object CMakeFiles/tela_h3_pipeline.dir/src/models/h3/pipeline.cpp.o
+[182/223] Building CXX object CMakeFiles/tela_h3_pipeline.dir/src/models/h3/pipeline/modern.cpp.o
+[183/223] Building CXX object CMakeFiles/tela_h3_pipeline.dir/src/models/h3/pipeline/conditioning.cpp.o
+[184/223] Building CXX object CMakeFiles/tela_h3_pipeline.dir/src/models/h3/pipeline/inpaint.cpp.o
+[185/223] Building CXX object CMakeFiles/tela_h3_pipeline.dir/src/models/h3/pipeline/encode.cpp.o
+[186/223] Linking CXX static library libtela_seedvr2.a
+[187/223] Linking CXX static library libtela_relayvsr.a
+[188/223] Building CXX object CMakeFiles/tela_h3_pipeline.dir/src/models/h3/pipeline/upscale.cpp.o
+[189/223] Linking CXX static library libtela_h3_pipeline.a
+[190/223] Building CXX object CMakeFiles/tela_engine_core_obj.dir/src/engine/engine.cpp.o
+[191/223] Building CXX object CMakeFiles/tela_engine.dir/src/engine/registry.cpp.o
+[192/223] Building CXX object CMakeFiles/tela.dir/src/engine/registry.cpp.o
+[193/223] Building CXX object CMakeFiles/tela_engine.dir/src/engine/c_api.cpp.o
+[194/223] Linking CXX static library libtela_engine.a
+[195/223] Building CXX object CMakeFiles/tela.dir/src/engine/c_api.cpp.o
+[196/223] Building CXX object CMakeFiles/tela-cli.dir/apps/tela/main.cpp.o
+[197/223] Building CXX object CMakeFiles/tela-cli.dir/apps/tela/render_spec.cpp.o
+[198/223] Building CXX object CMakeFiles/tela-cli.dir/apps/tela/quantize.cpp.o
+[199/223] Building CXX object CMakeFiles/tela-cli.dir/apps/tela/render.cpp.o
+[200/223] Building CXX object CMakeFiles/tela-cli.dir/apps/tela/refmod.cpp.o
+[201/223] Building CXX object CMakeFiles/tela-cli.dir/apps/tela/serve/jobs.cpp.o
+[202/223] Building CXX object CMakeFiles/tela-cli.dir/apps/tela/serve/routes.cpp.o
+[203/223] Building CXX object CMakeFiles/tela-cli.dir/apps/tela/preview.cpp.o
+[204/223] Building CXX object CMakeFiles/tela-cli.dir/apps/tela/serve/http.cpp.o
+[205/223] Building CXX object CMakeFiles/test_engine_cache.dir/tests/cpu/engine_cache.cpp.o
+[206/223] Building CXX object CMakeFiles/test_engine_modalities_samplers.dir/tests/cpu/engine_modalities_samplers.cpp.o
+[207/223] Building CXX object CMakeFiles/test_engine_geometry.dir/tests/cpu/engine_geometry.cpp.o
+[208/223] Building CXX object CMakeFiles/test_sampler_oracle.dir/tests/cpu/sampler_oracle.cpp.o
+[209/223] Building CXX object CMakeFiles/test_engine_pack.dir/tests/cpu/engine_pack.cpp.o
+[210/223] Building CXX object CMakeFiles/test_engine_registry.dir/tests/cpu/engine_registry.cpp.o
+[211/223] Building CXX object CMakeFiles/test_volta_contract.dir/tests/volta/contract.cpp.o
+[212/223] Building CXX object CMakeFiles/test_engine_request.dir/tests/cpu/engine_request.cpp.o
+[213/223] Linking CXX shared library libtela.so
+[214/223] Linking CXX executable test_engine_cache
+[215/223] Linking CXX executable test_engine_geometry
+[216/223] Linking CXX executable test_engine_modalities_samplers
+[217/223] Linking CXX executable test_sampler_oracle
+[218/223] Linking CXX executable test_engine_pack
+[219/223] Linking CXX executable tela
+[220/223] Linking CXX executable test_engine_request
+[221/223] Linking CXX executable test_volta_contract
+[222/223] Linking CXX executable test_engine_registry
+76202af4e2580725b3829416850351ceadcc4a136288002c22799278ae201195  modern-debug/libtela.so
+0acd101fa05772685b5f5214bc2dd9bd9d5d1e2121b2dcc1e76d711922792696  modern-debug/tela
+927a315ab267daeeafaa808c13efc48bcf1f0afb68876e83436d79f539bf32cb  modern-debug/libtela_engine.a
+100% tests passed, 0 tests failed out of 8

@@ -1,0 +1,687 @@
+{
+  "lcm": {
+    "tags": "9269b32a752d54e8acc5dfe8de4d3c965235cbe7d49e6eb63f74af9e837c1e3e",
+    "video": "7cd9531e05299482d1fec4b0ab57598091ec642d8d22d8d010cd104f0402d1fa",
+    "audio": "5e1605504670b1326f1c2ccb3d063ce0558ddf274405e65016ed3ae257171e92",
+    "decoder_audio": "5e1605504670b1326f1c2ccb3d063ce0558ddf274405e65016ed3ae257171e92",
+    "raw_rgb": "0ea83845286434bef4e42080cacdd9bb82f760c600d1da25638a721aa2b21aa5",
+    "raw_pcm": "c8d7df7f559b91c45e6809a36d7003e147282cb5744355ddb690cd4b22ef1196",
+    "nfe": 8,
+    "weight_transfer_bytes": 20206999648,
+    "audio_scale": 4.0,
+    "stage_bytes": {
+      "render": {
+        "device": 1012793344,
+        "h2d": 0,
+        "d2h": 0,
+        "pinned": 0
+      },
+      "vision": {
+        "device": 2073952256,
+        "h2d": 0,
+        "d2h": 0,
+        "pinned": 0
+      },
+      "vision_done": {
+        "device": 2076049408,
+        "h2d": 1190717936,
+        "d2h": 4,
+        "pinned": 67125248
+      },
+      "switch": {
+        "device": 1021181952,
+        "h2d": 1190717936,
+        "d2h": 4,
+        "pinned": 67125248
+      },
+      "upload": {
+        "device": 25417351168,
+        "h2d": 1190717936,
+        "d2h": 4,
+        "pinned": 67125248
+      },
+      "lm": {
+        "device": 26046496768,
+        "h2d": 25586837696,
+        "d2h": 4,
+        "pinned": 67125248
+      },
+      "readback": {
+        "device": 26046496768,
+        "h2d": 25586837696,
+        "d2h": 3686408,
+        "pinned": 67125248
+      },
+      "text_return": {
+        "device": 1014890496,
+        "h2d": 25586837696,
+        "d2h": 3686408,
+        "pinned": 0
+      },
+      "vae": {
+        "device": 1014890496,
+        "h2d": 25586837696,
+        "d2h": 3686408,
+        "pinned": 360677376
+      },
+      "vae_return": {
+        "device": 1226702848,
+        "h2d": 25947697808,
+        "d2h": 3723276,
+        "pinned": 427843584
+      },
+      "conditioned": {
+        "device": 1014890496,
+        "h2d": 25947697808,
+        "d2h": 3723276,
+        "pinned": 0
+      },
+      "dit": {
+        "device": 1014890496,
+        "h2d": 25947697808,
+        "d2h": 3723276,
+        "pinned": 0
+      },
+      "dit_return": {
+        "device": 1016987648,
+        "h2d": 46159943132,
+        "d2h": 26946332,
+        "pinned": 0
+      },
+      "video": {
+        "device": 1016987648,
+        "h2d": 46159943132,
+        "d2h": 26946332,
+        "pinned": 0
+      },
+      "video_return": {
+        "device": 6192758784,
+        "h2d": 51007891044,
+        "d2h": 31001520,
+        "pinned": 67125248
+      },
+      "audio": {
+        "device": 1325268992,
+        "h2d": 51007891044,
+        "d2h": 31001520,
+        "pinned": 0
+      },
+      "audio_return": {
+        "device": 1325268992,
+        "h2d": 51267656292,
+        "d2h": 31238320,
+        "pinned": 67125248
+      },
+      "return": {
+        "device": 1016987648,
+        "h2d": 51267656292,
+        "d2h": 31238320,
+        "pinned": 0
+      }
+    }
+  },
+  "res1": {
+    "tags": "9269b32a752d54e8acc5dfe8de4d3c965235cbe7d49e6eb63f74af9e837c1e3e",
+    "video": "5feb94fe7892de90d15d662f285be5b96b397dd72daef80a96411e820695c1f7",
+    "audio": "f6809278a959c7ab9519e9d10a6cf9a35e47044cd2245ccad9bf0441e658b256",
+    "decoder_audio": "f6809278a959c7ab9519e9d10a6cf9a35e47044cd2245ccad9bf0441e658b256",
+    "raw_rgb": "6a95fcec2f61be35f23c12032533dd61efc1a9f22b4d489212b5ac50d55a2e52",
+    "raw_pcm": "456e25e00acaf941d6ddb8db2f32750cdd2b8ed162ff665c9fc8b348d83d0ad1",
+    "nfe": 8,
+    "weight_transfer_bytes": 20206999648,
+    "audio_scale": 4.0,
+    "stage_bytes": {
+      "render": {
+        "device": 1012793344,
+        "h2d": 0,
+        "d2h": 0,
+        "pinned": 0
+      },
+      "vision": {
+        "device": 2073952256,
+        "h2d": 0,
+        "d2h": 0,
+        "pinned": 0
+      },
+      "vision_done": {
+        "device": 2076049408,
+        "h2d": 1190717936,
+        "d2h": 4,
+        "pinned": 67125248
+      },
+      "switch": {
+        "device": 1021181952,
+        "h2d": 1190717936,
+        "d2h": 4,
+        "pinned": 67125248
+      },
+      "upload": {
+        "device": 25417351168,
+        "h2d": 1190717936,
+        "d2h": 4,
+        "pinned": 67125248
+      },
+      "lm": {
+        "device": 26046496768,
+        "h2d": 25586837696,
+        "d2h": 4,
+        "pinned": 67125248
+      },
+      "readback": {
+        "device": 26046496768,
+        "h2d": 25586837696,
+        "d2h": 3686408,
+        "pinned": 67125248
+      },
+      "text_return": {
+        "device": 1014890496,
+        "h2d": 25586837696,
+        "d2h": 3686408,
+        "pinned": 0
+      },
+      "vae": {
+        "device": 1014890496,
+        "h2d": 25586837696,
+        "d2h": 3686408,
+        "pinned": 360677376
+      },
+      "vae_return": {
+        "device": 1226702848,
+        "h2d": 25947697808,
+        "d2h": 3723276,
+        "pinned": 427843584
+      },
+      "conditioned": {
+        "device": 1014890496,
+        "h2d": 25947697808,
+        "d2h": 3723276,
+        "pinned": 0
+      },
+      "dit": {
+        "device": 1014890496,
+        "h2d": 25947697808,
+        "d2h": 3723276,
+        "pinned": 0
+      },
+      "dit_return": {
+        "device": 1016987648,
+        "h2d": 46158747868,
+        "d2h": 28496668,
+        "pinned": 0
+      },
+      "video": {
+        "device": 1016987648,
+        "h2d": 46158747868,
+        "d2h": 28496668,
+        "pinned": 0
+      },
+      "video_return": {
+        "device": 6192758784,
+        "h2d": 51006695780,
+        "d2h": 32551856,
+        "pinned": 67125248
+      },
+      "audio": {
+        "device": 1325268992,
+        "h2d": 51006695780,
+        "d2h": 32551856,
+        "pinned": 0
+      },
+      "audio_return": {
+        "device": 1325268992,
+        "h2d": 51266461028,
+        "d2h": 32788656,
+        "pinned": 67125248
+      },
+      "return": {
+        "device": 1016987648,
+        "h2d": 51266461028,
+        "d2h": 32788656,
+        "pinned": 0
+      }
+    }
+  },
+  "toy-lcm": {
+    "tags": "614e82506390a4208d4ca6b669f24f04b681d67c646e7010c06f0cfa764ab3e0",
+    "video": "08a91f71fb601f107ad1e59390fc1f566850b6fdb8c9dbac4e8e4485da7cea4d",
+    "audio": "852a906fd5111b51c81ea9eb833a56591505121a230d1a4acb9199956b8285ea",
+    "decoder_audio": "852a906fd5111b51c81ea9eb833a56591505121a230d1a4acb9199956b8285ea",
+    "raw_rgb": "98f198fba4319d7f20f070ac1235154d75de53fd418e07fff9809e382f335098",
+    "raw_pcm": "2bc1f7a4765b5a880a809be800d8b1972461742fc6bd92a26ad908cc2108d5ac",
+    "nfe": 8,
+    "weight_transfer_bytes": 20206999648,
+    "audio_scale": 4.0,
+    "stage_bytes": {
+      "render": {
+        "device": 1012793344,
+        "h2d": 0,
+        "d2h": 0,
+        "pinned": 0
+      },
+      "conditioned": {
+        "device": 1014890496,
+        "h2d": 24395776876,
+        "d2h": 1863684,
+        "pinned": 0
+      },
+      "dit": {
+        "device": 1014890496,
+        "h2d": 24395776876,
+        "d2h": 1863684,
+        "pinned": 0
+      },
+      "dit_return": {
+        "device": 1014890496,
+        "h2d": 44606168064,
+        "d2h": 23149844,
+        "pinned": 0
+      },
+      "video": {
+        "device": 1014890496,
+        "h2d": 44606168064,
+        "d2h": 23149844,
+        "pinned": 0
+      },
+      "video_return": {
+        "device": 6192758784,
+        "h2d": 49454115976,
+        "d2h": 27205032,
+        "pinned": 67125248
+      },
+      "audio": {
+        "device": 1325268992,
+        "h2d": 49454115976,
+        "d2h": 27205032,
+        "pinned": 0
+      },
+      "audio_return": {
+        "device": 1325268992,
+        "h2d": 49713881224,
+        "d2h": 27441832,
+        "pinned": 67125248
+      },
+      "return": {
+        "device": 1016987648,
+        "h2d": 49713881224,
+        "d2h": 27441832,
+        "pinned": 0
+      }
+    }
+  },
+  "toy-res": {
+    "tags": "614e82506390a4208d4ca6b669f24f04b681d67c646e7010c06f0cfa764ab3e0",
+    "video": "f3ed3e1abf07df1299383db3ed996ef7952506dcc02a2cf3f8ba633184752592",
+    "audio": "58aa44867de7ecad811540027283130a43be6aa713e69a04fedc771889139c98",
+    "decoder_audio": "58aa44867de7ecad811540027283130a43be6aa713e69a04fedc771889139c98",
+    "raw_rgb": "1a92f9bb30ca0c3b4a6edd8cfb6cf79e9c362dc1d8ebf4915a8852b830ff6dd5",
+    "raw_pcm": "26412e3b69b1f57f71cb4cd958be32025d0744159a64cb2c1612ad36fba3afc8",
+    "nfe": 8,
+    "weight_transfer_bytes": 20206999648,
+    "audio_scale": 4.0,
+    "stage_bytes": {
+      "render": {
+        "device": 1012793344,
+        "h2d": 0,
+        "d2h": 0,
+        "pinned": 0
+      },
+      "conditioned": {
+        "device": 1014890496,
+        "h2d": 24395776876,
+        "d2h": 1863684,
+        "pinned": 0
+      },
+      "dit": {
+        "device": 1014890496,
+        "h2d": 24395776876,
+        "d2h": 1863684,
+        "pinned": 0
+      },
+      "dit_return": {
+        "device": 1014890496,
+        "h2d": 44604972800,
+        "d2h": 24515860,
+        "pinned": 0
+      },
+      "video": {
+        "device": 1014890496,
+        "h2d": 44604972800,
+        "d2h": 24515860,
+        "pinned": 0
+      },
+      "video_return": {
+        "device": 6192758784,
+        "h2d": 49452920712,
+        "d2h": 28571048,
+        "pinned": 67125248
+      },
+      "audio": {
+        "device": 1325268992,
+        "h2d": 49452920712,
+        "d2h": 28571048,
+        "pinned": 0
+      },
+      "audio_return": {
+        "device": 1325268992,
+        "h2d": 49712685960,
+        "d2h": 28807848,
+        "pinned": 67125248
+      },
+      "return": {
+        "device": 1016987648,
+        "h2d": 49712685960,
+        "d2h": 28807848,
+        "pinned": 0
+      }
+    }
+  },
+  "observed-lcm-full": {
+    "tags": "9269b32a752d54e8acc5dfe8de4d3c965235cbe7d49e6eb63f74af9e837c1e3e",
+    "video": "89c9d83bf4a3800675024e82fd1d128545c045c9537211a9c72efe658df91ec4",
+    "audio": "f75424f9c6648cc066e1c7fe7fffb4b44c3c1e76cbf6097868d9972ca31e74cc",
+    "decoder_audio": "f75424f9c6648cc066e1c7fe7fffb4b44c3c1e76cbf6097868d9972ca31e74cc",
+    "raw_rgb": "e1180be57973c9e870719902e37e593a7d4619971bbe3c63851083a29c85c535",
+    "raw_pcm": "87f6355cac14355c53eb28578860cd309909a700f681659069611627a458e9ca",
+    "nfe": 8,
+    "weight_transfer_bytes": 20206999648,
+    "audio_scale": 4.0,
+    "stage_bytes": {
+      "render": {
+        "device": 1012793344,
+        "h2d": 0,
+        "d2h": 0,
+        "pinned": 0
+      },
+      "vision": {
+        "device": 2073952256,
+        "h2d": 0,
+        "d2h": 0,
+        "pinned": 0
+      },
+      "vision_done": {
+        "device": 2076049408,
+        "h2d": 1190717936,
+        "d2h": 4,
+        "pinned": 67125248
+      },
+      "switch": {
+        "device": 1021181952,
+        "h2d": 1190717936,
+        "d2h": 4,
+        "pinned": 67125248
+      },
+      "upload": {
+        "device": 25417351168,
+        "h2d": 1190717936,
+        "d2h": 4,
+        "pinned": 67125248
+      },
+      "lm": {
+        "device": 26046496768,
+        "h2d": 25586837696,
+        "d2h": 4,
+        "pinned": 67125248
+      },
+      "readback": {
+        "device": 26046496768,
+        "h2d": 25586837696,
+        "d2h": 3686408,
+        "pinned": 67125248
+      },
+      "text_return": {
+        "device": 1014890496,
+        "h2d": 25586837696,
+        "d2h": 3686408,
+        "pinned": 0
+      },
+      "vae": {
+        "device": 1014890496,
+        "h2d": 25586837696,
+        "d2h": 3686408,
+        "pinned": 360677376
+      },
+      "vae_return": {
+        "device": 1226702848,
+        "h2d": 25947697808,
+        "d2h": 3723276,
+        "pinned": 427843584
+      },
+      "conditioned": {
+        "device": 1014890496,
+        "h2d": 25947697808,
+        "d2h": 3723276,
+        "pinned": 0
+      },
+      "dit": {
+        "device": 1014890496,
+        "h2d": 25947697808,
+        "d2h": 3723276,
+        "pinned": 0
+      },
+      "dit_return": {
+        "device": 1016987648,
+        "h2d": 46253647772,
+        "d2h": 15396124,
+        "pinned": 0
+      },
+      "video": {
+        "device": 1016987648,
+        "h2d": 46253647772,
+        "d2h": 15396124,
+        "pinned": 0
+      },
+      "video_return": {
+        "device": 7081951232,
+        "h2d": 51113047308,
+        "d2h": 327271484,
+        "pinned": 67125248
+      },
+      "audio": {
+        "device": 1396572160,
+        "h2d": 51113047308,
+        "d2h": 327271484,
+        "pinned": 0
+      },
+      "audio_return": {
+        "device": 1396572160,
+        "h2d": 51372863244,
+        "d2h": 328775484,
+        "pinned": 67125248
+      },
+      "return": {
+        "device": 1016987648,
+        "h2d": 51372863244,
+        "d2h": 328775484,
+        "pinned": 0
+      }
+    }
+  },
+  "observed-res": {
+    "tags": "9269b32a752d54e8acc5dfe8de4d3c965235cbe7d49e6eb63f74af9e837c1e3e",
+    "video": "a1ea9a475187b0c6de41a0fae27368ef677ec359e80398debe74bea852f15c58",
+    "audio": "962598d416fce8d4ee2e30725c6668b7ffb107ac6a65823864270731704b0324",
+    "decoder_audio": "962598d416fce8d4ee2e30725c6668b7ffb107ac6a65823864270731704b0324",
+    "raw_rgb": "3f28f597b981bdbb33ab360e6b9d2d1e9453ca2617c0e601ca8813262638a653",
+    "raw_pcm": "5ecb2713e0180de43a60124085689390ee9d0370c1f8fefdde7a94f7d1890b2c",
+    "nfe": 8,
+    "weight_transfer_bytes": 20206999648,
+    "audio_scale": 4.0,
+    "stage_bytes": {
+      "render": {
+        "device": 1012793344,
+        "h2d": 0,
+        "d2h": 0,
+        "pinned": 0
+      },
+      "vision": {
+        "device": 2073952256,
+        "h2d": 0,
+        "d2h": 0,
+        "pinned": 0
+      },
+      "vision_done": {
+        "device": 2076049408,
+        "h2d": 1190717936,
+        "d2h": 4,
+        "pinned": 67125248
+      },
+      "switch": {
+        "device": 1021181952,
+        "h2d": 1190717936,
+        "d2h": 4,
+        "pinned": 67125248
+      },
+      "upload": {
+        "device": 25417351168,
+        "h2d": 1190717936,
+        "d2h": 4,
+        "pinned": 67125248
+      },
+      "lm": {
+        "device": 26046496768,
+        "h2d": 25586837696,
+        "d2h": 4,
+        "pinned": 67125248
+      },
+      "readback": {
+        "device": 26046496768,
+        "h2d": 25586837696,
+        "d2h": 3686408,
+        "pinned": 67125248
+      },
+      "text_return": {
+        "device": 1014890496,
+        "h2d": 25586837696,
+        "d2h": 3686408,
+        "pinned": 0
+      },
+      "vae": {
+        "device": 1014890496,
+        "h2d": 25586837696,
+        "d2h": 3686408,
+        "pinned": 360677376
+      },
+      "vae_return": {
+        "device": 1226702848,
+        "h2d": 25947697808,
+        "d2h": 3723276,
+        "pinned": 427843584
+      },
+      "conditioned": {
+        "device": 1014890496,
+        "h2d": 25947697808,
+        "d2h": 3723276,
+        "pinned": 0
+      },
+      "dit": {
+        "device": 1014890496,
+        "h2d": 25947697808,
+        "d2h": 3723276,
+        "pinned": 0
+      },
+      "dit_return": {
+        "device": 1016987648,
+        "h2d": 46171941532,
+        "d2h": 15396124,
+        "pinned": 0
+      },
+      "video": {
+        "device": 1016987648,
+        "h2d": 46171941532,
+        "d2h": 15396124,
+        "pinned": 0
+      },
+      "video_return": {
+        "device": 7081951232,
+        "h2d": 51031341068,
+        "d2h": 327271484,
+        "pinned": 67125248
+      },
+      "audio": {
+        "device": 1396572160,
+        "h2d": 51031341068,
+        "d2h": 327271484,
+        "pinned": 0
+      },
+      "audio_return": {
+        "device": 1396572160,
+        "h2d": 51291157004,
+        "d2h": 328775484,
+        "pinned": 67125248
+      },
+      "return": {
+        "device": 1016987648,
+        "h2d": 51291157004,
+        "d2h": 328775484,
+        "pinned": 0
+      }
+    }
+  },
+  "observed-toy": {
+    "tags": "614e82506390a4208d4ca6b669f24f04b681d67c646e7010c06f0cfa764ab3e0",
+    "video": "27b3c806bba93feaf399063962ec830cdbb7b5b83aacce945cbc6c368f68b77f",
+    "audio": "65c6ae9d26405e5a47a5e7727cec06dace74f3fa6f2eeef953fd84e0dd2c5404",
+    "decoder_audio": "65c6ae9d26405e5a47a5e7727cec06dace74f3fa6f2eeef953fd84e0dd2c5404",
+    "raw_rgb": "91a98e9454726dcc4b8c0b3a7120f7a8a94bdbaa85b8dbe90e6b3b69b539fe93",
+    "raw_pcm": "cde21199ca5a4c718aec0dc186704be5bc07eee8c16330b42a00335952c16af9",
+    "nfe": 8,
+    "weight_transfer_bytes": 20206999648,
+    "audio_scale": 4.0,
+    "stage_bytes": {
+      "render": {
+        "device": 1012793344,
+        "h2d": 0,
+        "d2h": 0,
+        "pinned": 0
+      },
+      "conditioned": {
+        "device": 1014890496,
+        "h2d": 24395776876,
+        "d2h": 1863684,
+        "pinned": 0
+      },
+      "dit": {
+        "device": 1014890496,
+        "h2d": 24395776876,
+        "d2h": 1863684,
+        "pinned": 0
+      },
+      "dit_return": {
+        "device": 1014890496,
+        "h2d": 44699872704,
+        "d2h": 13536532,
+        "pinned": 0
+      },
+      "video": {
+        "device": 1014890496,
+        "h2d": 44699872704,
+        "d2h": 13536532,
+        "pinned": 0
+      },
+      "video_return": {
+        "device": 7081951232,
+        "h2d": 49559272240,
+        "d2h": 325411892,
+        "pinned": 67125248
+      },
+      "audio": {
+        "device": 1396572160,
+        "h2d": 49559272240,
+        "d2h": 325411892,
+        "pinned": 0
+      },
+      "audio_return": {
+        "device": 1396572160,
+        "h2d": 49819088176,
+        "d2h": 326915892,
+        "pinned": 67125248
+      },
+      "return": {
+        "device": 1016987648,
+        "h2d": 49819088176,
+        "d2h": 326915892,
+        "pinned": 0
+      }
+    }
+  }
+}

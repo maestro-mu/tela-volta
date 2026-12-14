@@ -1,0 +1,18 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock build-sm70/allocation
+allocator=Arena chunk_mib=-1 bytes=20207000320 allocate_ms=11.321 release_ms=14.953 before=33059766272 after=33059766272
+allocator=Heap chunk_mib=128 bytes=20208156672 allocate_ms=250.093 release_ms=42.024 before=33059766272 after=33059766272
+allocator=Heap chunk_mib=64 bytes=20208156672 allocate_ms=471.106 release_ms=56.285 before=33059766272 after=33059766272
+allocator=Heap chunk_mib=32 bytes=20208156672 allocate_ms=494.871 release_ms=61.742 before=33059766272 after=33059766272
+allocator=Heap chunk_mib=16 bytes=20208156672 allocate_ms=495.263 release_ms=110.652 before=33059766272 after=33059766272
+allocator=Heap chunk_mib=8 bytes=20208156672 allocate_ms=445.030 release_ms=180.279 before=33059766272 after=33059766272
+allocator=Heap chunk_mib=4 bytes=20208156672 allocate_ms=481.471 release_ms=339.480 before=33059766272 after=33059766272
+allocator=Heap chunk_mib=4 bytes=20208156672 allocate_ms=476.610 release_ms=335.257 before=33059766272 after=33059766272
+allocator=Heap chunk_mib=8 bytes=20208156672 allocate_ms=237.798 release_ms=174.264 before=33059766272 after=33059766272
+allocator=Heap chunk_mib=16 bytes=20208156672 allocate_ms=120.602 release_ms=93.802 before=33059766272 after=33059766272
+allocator=Heap chunk_mib=32 bytes=20208156672 allocate_ms=376.906 release_ms=75.300 before=33059766272 after=33059766272
+allocator=Heap chunk_mib=64 bytes=20208156672 allocate_ms=482.101 release_ms=55.875 before=33059766272 after=33059766272
+allocator=Heap chunk_mib=128 bytes=20208156672 allocate_ms=502.708 release_ms=40.182 before=33059766272 after=33059766272
+allocator=Arena chunk_mib=-1 bytes=20207000320 allocate_ms=897.736 release_ms=32.978 before=33059766272 after=33059766272
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

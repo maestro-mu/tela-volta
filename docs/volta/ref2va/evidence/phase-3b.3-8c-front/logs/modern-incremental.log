@@ -1,0 +1,23 @@
+-- Configuring done (51.2s)
+-- Generating done (0.2s)
+-- Build files have been written to: /home/mune/tela-8cf-work/modern-debug
+[0/2] Re-checking globbed directories...
+[1/16] Building CXX object CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_store.cpp.o
+[2/16] Building CXX object CMakeFiles/tela_h3_dit.dir/src/models/h3/controlnet.cpp.o
+[3/16] Building CXX object CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_branch.cpp.o
+[4/16] Building CXX object CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_quantize.cpp.o
+[5/16] Building CXX object CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_weights.cpp.o
+[6/16] Linking CXX static library libtela_h3_dit.a
+[7/16] Linking CXX shared library libtela.so
+[8/16] Linking CXX executable tela
+[9/16] Linking CXX executable test_engine_cache
+[10/16] Linking CXX executable test_engine_geometry
+[11/16] Linking CXX executable test_sampler_oracle
+[12/16] Linking CXX executable test_engine_modalities_samplers
+[13/16] Linking CXX executable test_engine_pack
+[14/16] Linking CXX executable test_engine_request
+[15/16] Linking CXX executable test_engine_registry
+a933576ae3ede6107815f63bc7281e52e560316f10735ada941d5da26e0a8499  modern-debug/libtela.so
+8792a0415f5be9c4ae18d317e5626158b8fbdb8408dd7d225d5dac25ef4539d8  modern-debug/tela
+927a315ab267daeeafaa808c13efc48bcf1f0afb68876e83436d79f539bf32cb  modern-debug/libtela_engine.a
+100% tests passed, 0 tests failed out of 8

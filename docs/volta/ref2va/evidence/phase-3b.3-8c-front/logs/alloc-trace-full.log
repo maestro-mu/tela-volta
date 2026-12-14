@@ -1,0 +1,42 @@
+bc26ec757260eb7af37b651c5598ad7ebc7782d156fd71160ca6d37c02af03af  run/trace-full-build-sm70.mp4
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+alloc at_ms=313.552 bytes=1054495488 ms=0.232 code=0
+alloc at_ms=480.433 bytes=24394777600 ms=51.331 code=0
+alloc at_ms=2751.053 bytes=628204032 ms=0.357 code=0
+release at_ms=3141.720 ms=17.968 code=0
+alloc at_ms=3249.576 bytes=211083776 ms=0.387 code=0
+release at_ms=3369.128 ms=2.371 code=0
+alloc at_ms=3737.842 bytes=728952588 ms=6.826 code=0
+alloc at_ms=5777.331 bytes=7564058112 ms=0.746 code=0
+release at_ms=418923.825 ms=5.423 code=0
+alloc at_ms=418952.691 bytes=4847787008 ms=210.638 code=0
+alloc at_ms=420091.376 bytes=1215560192 ms=9.046 code=0
+release at_ms=450580.175 ms=2.329 code=0
+release at_ms=450582.538 ms=6.982 code=0
+alloc at_ms=451115.745 bytes=378025728 ms=3.251 code=0
+[tela:perf] pack_ms=324.438 dit_load_ms=2055.037 dit_upload_ms=1687.728 denoise_ms=413108.371 video_decode_ms=31644.378 audio_decode_ms=707.769
+clip i=1/1 guide=none out=run/trace-full-build-sm70.mp4 hit=0 encode_ms=3082.814342 sample_ms=415236.465198 decode_ms=32352.147782 s=452.003646
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+bc26ec757260eb7af37b651c5598ad7ebc7782d156fd71160ca6d37c02af03af  run/trace-full-base.mp4
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+alloc at_ms=294.598 bytes=1054495488 ms=0.224 code=0
+alloc at_ms=450.453 bytes=24394777600 ms=53.273 code=0
+alloc at_ms=2751.812 bytes=628204032 ms=0.333 code=0
+release at_ms=3140.929 ms=18.455 code=0
+alloc at_ms=3249.488 bytes=211083776 ms=0.402 code=0
+release at_ms=3369.454 ms=2.401 code=0
+alloc at_ms=3995.164 bytes=20207000320 ms=22.189 code=0
+alloc at_ms=4017.388 bytes=730302988 ms=0.212 code=0
+alloc at_ms=4017.640 bytes=7564058112 ms=0.599 code=0
+release at_ms=419034.131 ms=8.865 code=0
+release at_ms=419043.626 ms=15.277 code=0
+alloc at_ms=419170.226 bytes=4847787008 ms=104.948 code=0
+alloc at_ms=420201.659 bytes=1215560192 ms=9.407 code=0
+release at_ms=450643.403 ms=1.959 code=0
+release at_ms=450645.397 ms=3.343 code=0
+alloc at_ms=451138.551 bytes=378025728 ms=3.223 code=0
+[tela:perf] pack_ms=322.199 dit_load_ms=1990.571 dit_upload_ms=1692.643 denoise_ms=413286.832 video_decode_ms=31481.368 audio_decode_ms=666.279
+clip i=1/1 guide=none out=run/trace-full-base.mp4 hit=0 encode_ms=3092.683146 sample_ms=415460.326792 decode_ms=32147.646772 s=452.028707
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

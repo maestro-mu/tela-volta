@@ -1,0 +1,6 @@
+6c047eeba99b93e12aec6d3634704b0c70154f5dae60a914258baa88148e0318  /home/mune/tela-phase3a/build-phase3a/safety-fixture/inputs.safetensors
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock build-sm70/test_volta_trajectory_api /home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors /home/mune/tela-phase3a/build-phase3a/safety-fixture run/piece-red-trajectory run/views-old
+volta_trajectory_api FAILED: contiguous host block bypasses requested Ring staging
+exit 1
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

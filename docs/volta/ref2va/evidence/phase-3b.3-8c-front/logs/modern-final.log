@@ -1,0 +1,46 @@
+-- Configuring done (52.7s)
+-- Generating done (0.2s)
+-- Build files have been written to: /home/mune/tela-8cf-work/modern
+CMakeFiles/tela_common.dir/src/models/common/checkpoint.cpp.o -O3 -Werror
+4f94263d1601d0e5519531d4f0cd716513a6f786fc29580a122f2ff90840d213  CMakeFiles/tela_common.dir/src/models/common/checkpoint.cpp.o
+CMakeFiles/tela_common.dir/src/models/common/quantize.cpp.o -O3 -Werror
+28e3a973db9d2cffb8b03209acb1f1725b949203957807396c64bec36d9a943f  CMakeFiles/tela_common.dir/src/models/common/quantize.cpp.o
+CMakeFiles/tela_kernels.dir/src/kernels/linear/linear.cpp.o -O3 -Werror
+a5406944275e7ec2debab5af932950b20bc7e6599ada54a49355987be9245760  CMakeFiles/tela_kernels.dir/src/kernels/linear/linear.cpp.o
+CMakeFiles/tela_h3_dit.dir/src/models/h3/checkpoint.cpp.o -O3 -Werror
+fdde721584eafeba7224b7114e5f1db89e305b33452e38ce864f92c132be4e6e  CMakeFiles/tela_h3_dit.dir/src/models/h3/checkpoint.cpp.o
+CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_store.cpp.o -O3 -Werror
+8f1fc49722677da614c0a885689ea9cad0e23535507daa217e4bbca0d1b3aca6  CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_store.cpp.o
+CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_weights.cpp.o -O3 -Werror
+99ad83138eedfb6c59f62d9d52e5a7132cceaaa1abede29d76475769a21e3770  CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_weights.cpp.o
+CMakeFiles/tela_h3_dit.dir/src/models/h3/dit.cpp.o -O3 -Werror
+bcdb0aca7133ffebf786ba0dc228fa1fdd864b665b7f6805465bae1379f4425c  CMakeFiles/tela_h3_dit.dir/src/models/h3/dit.cpp.o
+CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_quantize.cpp.o -O3 -Werror
+19509fc8f89a90c1b953518398daed15ccc10604591a3107e423a4f90ec57504  CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_quantize.cpp.o
+CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_linears.cpp.o -O3 -Werror
+95ee56ac44180d3ed633ac78407084648f42e4fb23166af79fb30e073eb5b2da  CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_linears.cpp.o
+CMakeFiles/tela_h3_dit.dir/src/models/h3/controlnet.cpp.o -O3 -Werror
+475ff0b759025bd85a48d687c9028060da8a7726cacde94cd285036d49dd27b6  CMakeFiles/tela_h3_dit.dir/src/models/h3/controlnet.cpp.o
+CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_io.cpp.o -O3 -Werror
+d5d0f18cf66a110dbae613c327c6af77cbe89d965bbb0db346c315053aea8d57  CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_io.cpp.o
+CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_branch.cpp.o -O3 -Werror
+ed645081d7c5c9c108a5e57aa68e6f5b9cef6ef087c076dbffe7eb2b9115fc6f  CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_branch.cpp.o
+CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_graph.cpp.o -O3 -Werror
+7ec5ca9c413cec92af8caccd9316764ee7415026a3b508b64135c9ab3b70e731  CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_graph.cpp.o
+CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_step.cpp.o -O3 -Werror
+0c34d191cfa453be47a6d071fb3905a7b2b4d0415bb73bdb3e3a7f34c46774c6  CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_step.cpp.o
+CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_windowed.cpp.o -O3 -Werror
+e8c68c9375534a92b6aa93c51e43d3dabd2ae2e218fb6ab2efbb4b20d408562a  CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_windowed.cpp.o
+CMakeFiles/tela_h3_pipeline.dir/src/models/h3/pipeline.cpp.o -O3 -Werror
+088568b8ffbfd0cd38a8399ceca9122684796caa6cef235b68480aa25e494f3b  CMakeFiles/tela_h3_pipeline.dir/src/models/h3/pipeline.cpp.o
+CMakeFiles/test_engine_registry.dir/tests/cpu/engine_registry.cpp.o -O3 -Werror
+a0e1175ed8f56690d602bbe97c01427b7787bf0470d36384962431c43abb4050  CMakeFiles/test_engine_registry.dir/tests/cpu/engine_registry.cpp.o
+CMakeFiles/test_engine_request.dir/tests/cpu/engine_request.cpp.o -O3 -Werror
+d335e0a65c81e20a5fd50b56d78b78196d3777af3596f8b88b806fae70355c76  CMakeFiles/test_engine_request.dir/tests/cpu/engine_request.cpp.o
+CMakeFiles/test_volta_contract.dir/tests/volta/contract.cpp.o -O3 -Werror
+6a95b79113c21ac1b62e3401586c5e6011789b64e3db5ba5a0eb06815a910941  CMakeFiles/test_volta_contract.dir/tests/volta/contract.cpp.o
+CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_sampler.cpp.o -O3 -Werror
+    inlined from ‘tela::model::{anonymous}::build_h3_modes(const tela::model::Model&, int, const tela::plan::Settings&, bool, bool)::<lambda(int, int, bool, bool, tela::model::RingMode)>’ at /home/mune/tela-8cf-work/source/native/src/models/h3/dit_sampler.cpp:526:20,
+/usr/include/c++/14/bits/stl_construct.h:97:14: error: writing 2 bytes into a region of size 0 [-Werror=stringop-overflow=]
+/usr/include/c++/14/bits/stl_construct.h:97:14: error: writing 1 byte into a region of size 0 [-Werror=stringop-overflow=]
+dit_sampler.cpp FAILED (GCC 14.3), excluded from compile passes

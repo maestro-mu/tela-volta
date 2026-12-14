@@ -1,0 +1,49 @@
+d5d1c398c97dc0f303fd3cb853538d9407913730612e6f55b8d32c217d83017c  base/tela
+2b2afc6e3f2b07637037a3d38d3e7cb609c990acf41500d5607699bd5adfb4da  build-sm70/tela
+53071bd7893a5899076ce059a501082bd7fb3e6692ce407bcf77e4005523f59d  build-sm70/timing
+e60092db71d5b92160b7b56f49738c7cbf7fc859480284dc9fd4f0467f50504f  run/timing-base1.mp4
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+[tela:perf] pack_ms=6.884 dit_load_ms=2239.342 dit_upload_ms=1713.917 denoise_ms=5322.866 video_decode_ms=1207.729 audio_decode_ms=614.637
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+e60092db71d5b92160b7b56f49738c7cbf7fc859480284dc9fd4f0467f50504f  run/timing-timing1.mp4
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+timing file ms=3.949 host_info_calls=0 host_info_ms=0.000
+timing formats ms=13.547 host_info_calls=0 host_info_ms=0.000
+timing plan ms=0.322 host_info_calls=1 host_info_ms=0.146
+timing arena ms=0.254 host_info_calls=0 host_info_ms=0.000
+timing fixed_refiner ms=180.780 host_info_calls=124 host_info_ms=9.777
+timing blocks ms=31.884 host_info_calls=200 host_info_ms=15.090
+timing grow ms=288.222 host_info_calls=0 host_info_ms=0.000
+timing upload ms=1690.845 host_info_calls=0 host_info_ms=0.000
+[tela:perf] pack_ms=6.837 dit_load_ms=2330.918 dit_upload_ms=1690.763 denoise_ms=5323.569 video_decode_ms=1293.402 audio_decode_ms=616.670
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+e60092db71d5b92160b7b56f49738c7cbf7fc859480284dc9fd4f0467f50504f  run/timing-final1.mp4
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+[tela:perf] pack_ms=6.789 dit_load_ms=2327.683 dit_upload_ms=1682.800 denoise_ms=5315.232 video_decode_ms=1294.936 audio_decode_ms=614.046
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+e60092db71d5b92160b7b56f49738c7cbf7fc859480284dc9fd4f0467f50504f  run/timing-final2.mp4
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+[tela:perf] pack_ms=6.955 dit_load_ms=2354.244 dit_upload_ms=1708.675 denoise_ms=5323.404 video_decode_ms=1297.321 audio_decode_ms=616.611
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+e60092db71d5b92160b7b56f49738c7cbf7fc859480284dc9fd4f0467f50504f  run/timing-timing2.mp4
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+timing file ms=4.148 host_info_calls=0 host_info_ms=0.000
+timing formats ms=5.142 host_info_calls=0 host_info_ms=0.000
+timing plan ms=0.312 host_info_calls=1 host_info_ms=0.145
+timing arena ms=0.270 host_info_calls=0 host_info_ms=0.000
+timing fixed_refiner ms=181.580 host_info_calls=124 host_info_ms=9.431
+timing blocks ms=29.913 host_info_calls=200 host_info_ms=14.208
+timing grow ms=301.029 host_info_calls=0 host_info_ms=0.000
+timing upload ms=1688.092 host_info_calls=0 host_info_ms=0.000
+[tela:perf] pack_ms=7.006 dit_load_ms=2331.973 dit_upload_ms=1688.009 denoise_ms=5320.765 video_decode_ms=1305.849 audio_decode_ms=614.404
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+e60092db71d5b92160b7b56f49738c7cbf7fc859480284dc9fd4f0467f50504f  run/timing-base2.mp4
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+[tela:perf] pack_ms=6.678 dit_load_ms=2201.401 dit_upload_ms=1692.636 denoise_ms=5329.146 video_decode_ms=1207.488 audio_decode_ms=614.340
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

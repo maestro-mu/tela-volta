@@ -1,0 +1,28 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock compute-sanitizer --tool memcheck --leak-check full --error-exitcode 90 --kernel-name kns=step_linear_kernel build-sm70/test_volta_ref2va_request /home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors run/res1/request.safetensors run/mem lifecycle
+========= COMPUTE-SANITIZER
+rows=734 text=180 reference=60 video=420 audio=74 max_times=3 scratch_bytes=508032256 arena_bytes=21654028 weight_bytes=20208156672 weight_transfer_bytes=20206999648 refiner_ms=1155.58 refiner_linear=0 refiner_attention=0 refiner_epilogue=0 refiner_warnings=0
+step=0 embed_ms=11.3104 blocks_ms=49056.7 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=132.202 sampler_ms=0.362752 wall_ms=49200.2 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=1 embed_ms=10.4452 blocks_ms=49057 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=130.823 sampler_ms=0.182272 wall_ms=49198.1 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=2 embed_ms=10.4509 blocks_ms=49057.5 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=130.803 sampler_ms=0.171424 wall_ms=49198.6 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=3 embed_ms=10.4372 blocks_ms=49057.8 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=130.822 sampler_ms=0.172992 wall_ms=49199 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=4 embed_ms=10.446 blocks_ms=49054.9 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=130.777 sampler_ms=0.162592 wall_ms=49196.1 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=5 embed_ms=10.4646 blocks_ms=49054.3 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=130.813 sampler_ms=0.17088 wall_ms=49195.5 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=6 embed_ms=10.4493 blocks_ms=49047.2 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=130.877 sampler_ms=0.200416 wall_ms=49188.5 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=7 embed_ms=10.4484 blocks_ms=49045.3 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=130.772 sampler_ms=0.056544 wall_ms=49186.3 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+rows=734 text=180 reference=60 video=420 audio=74 max_times=3 scratch_bytes=508032256 arena_bytes=21654028 weight_bytes=20208156672 weight_transfer_bytes=20206999648 refiner_ms=1037.08 refiner_linear=0 refiner_attention=0 refiner_epilogue=0 refiner_warnings=0
+step=0 embed_ms=10.4834 blocks_ms=49053.4 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=130.848 sampler_ms=0.15904 wall_ms=49194.7 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=1 embed_ms=10.5608 blocks_ms=49058.1 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=130.846 sampler_ms=0.173248 wall_ms=49199.6 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=2 embed_ms=10.4272 blocks_ms=49057.3 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=130.785 sampler_ms=0.17104 wall_ms=49198.5 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=3 embed_ms=10.4674 blocks_ms=49047.8 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=130.788 sampler_ms=0.167872 wall_ms=49189 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=4 embed_ms=10.4609 blocks_ms=49055.8 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=130.776 sampler_ms=0.171936 wall_ms=49197.1 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=5 embed_ms=10.4237 blocks_ms=49053.8 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=130.767 sampler_ms=0.166688 wall_ms=49195 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=6 embed_ms=10.4748 blocks_ms=49055.3 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=130.844 sampler_ms=0.170176 wall_ms=49196.7 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+step=7 embed_ms=10.5052 blocks_ms=49048.5 attention_ms=0 qkv_out_ms=0 mlp_ms=0 head_ms=130.809 sampler_ms=0.042528 wall_ms=49189.7 h2d_ms=0 linear_status=0 attention_status=0 epilogue_status=0 warnings=0
+memory_before=32948617216 memory_after=32948617216 pins_before=0 pins_after=0
+reference_sha256=792712e17f9326f91863e721a2b47b611fb3667bd1d79bdf03517b25d6e6beaf
+volta_ref2va_request ok
+========= LEAK SUMMARY: 0 bytes leaked in 0 allocations
+========= ERROR SUMMARY: 0 errors
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

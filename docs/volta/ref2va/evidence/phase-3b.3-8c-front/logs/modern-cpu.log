@@ -1,0 +1,24 @@
+Test project /home/mune/tela-8cf-work/modern-debug
+    Start 14: engine_cache
+1/8 Test #14: engine_cache .....................   Passed    1.79 sec
+    Start 17: engine_geometry
+2/8 Test #17: engine_geometry ..................   Passed    0.50 sec
+    Start 21: engine_modalities_samplers
+3/8 Test #21: engine_modalities_samplers .......   Passed    0.74 sec
+    Start 22: sampler_oracle
+4/8 Test #22: sampler_oracle ...................   Passed    0.01 sec
+    Start 25: engine_pack
+5/8 Test #25: engine_pack ......................   Passed   20.33 sec
+    Start 27: engine_registry
+6/8 Test #27: engine_registry ..................   Passed    0.12 sec
+    Start 28: engine_request
+7/8 Test #28: engine_request ...................   Passed    0.52 sec
+    Start 33: volta_contract
+8/8 Test #33: volta_contract ...................   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 8
+
+Label Time Summary:
+cpu    =  24.01 sec*proc (8 tests)
+
+Total Test time (real) =  24.02 sec

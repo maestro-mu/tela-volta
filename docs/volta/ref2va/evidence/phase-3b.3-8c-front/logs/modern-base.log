@@ -1,0 +1,1 @@
+    inlined from ‘tela::model::{anonymous}::build_h3_modes(const tela::model::Model&, int, const tela::plan::Settings&, bool, bool)::<lambda(int, int, bool, bool, tela::model::RingMode)>’ at /home/mune/tela-8cf-work/base/native/src/models/h3/dit_sampler.cpp:533:20,
