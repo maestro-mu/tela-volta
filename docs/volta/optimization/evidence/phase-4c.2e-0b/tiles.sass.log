@@ -1,0 +1,7 @@
+_Z7partialIL6Method0EEvPK7ExampleP6Answer HMMA.884 64 LDL/STL 0 FFMA 39         /*0ba0*/                   HMMA.884.F32.F32.STEP0 R24, R12.reuse.ROW, R16.reuse.COL, RZ ;     /* 0x000000100c187236 */
+_Z7partialIL6Method1EEvPK7ExampleP6Answer HMMA.884 192 LDL/STL 0 FFMA 71         /*08b0*/                   HMMA.884.F32.F32.STEP0 R20, R16.reuse.ROW, R24.reuse.COL, RZ ;     /* 0x0000001810147236 */
+_Z7partialIL6Method2EEvPK7ExampleP6Answer HMMA.884 192 LDL/STL 0 FFMA 71         /*08d0*/                   HMMA.884.F32.F32.STEP0 R20, R16.reuse.ROW, R24.reuse.COL, RZ ;     /* 0x0000001810147236 */
+_Z7partialIL6Method3EEvPK7ExampleP6Answer HMMA.884 128 LDL/STL 0 FFMA 42         /*0be0*/                   HMMA.884.F32.F32.STEP0 R28, R8.reuse.ROW, R12.reuse.COL, RZ ;      /* 0x0000000c081c7236 */
+_Z7partialIL6Method4EEvPK7ExampleP6Answer HMMA.884 128 LDL/STL 0 FFMA 41         /*0d80*/                   HMMA.884.F32.F32.STEP0 R36, R16.reuse.ROW, R20.reuse.COL, RZ ;     /* 0x0000001410247236 */
+_Z7partialIL6Method5EEvPK7ExampleP6Answer HMMA.884 64 LDL/STL 0 FFMA 44         /*0b50*/                   HMMA.884.F32.F32.STEP0 R28, R8.reuse.ROW, R12.reuse.COL, RZ ;      /* 0x0000000c081c7236 */
+_Z7partialIL6Method6EEvPK7ExampleP6Answer HMMA.884 64 LDL/STL 0 FFMA 43         /*0d20*/                   HMMA.884.F32.F32.STEP0 R28, R8.reuse.ROW, R12.reuse.COL, RZ ;      /* 0x0000000c081c7236 */

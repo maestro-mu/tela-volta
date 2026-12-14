@@ -1,0 +1,4 @@
+full D normal requested=5972934116 free_before=33011531776 free_during=27022065664 scratch=2415662128 routing=109884688 summary=71550976 diagnostics=56
+v D normal requested=5972934116 free_before=33009434624 free_during=27019968512 scratch=2415662128 routing=109884688 summary=71550976 diagnostics=56
+qk D normal requested=5972934116 free_before=33009434624 free_during=27019968512 scratch=2415662128 routing=109884688 summary=71550976 diagnostics=56
+mixed D normal requested=5972934116 free_before=33009434624 free_during=27019968512 scratch=2415662128 routing=109884688 summary=71550976 diagnostics=56

@@ -1,0 +1,37 @@
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z7partialIL6Method6EEvPK7ExampleP6Answer' for 'sm_70'
+ptxas info    : Function properties for _Z7partialIL6Method6EEvPK7ExampleP6Answer
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 52 registers, used 0 barriers, 5120 bytes smem, 368 bytes cmem[0], 56 bytes cmem[2]
+ptxas info    : Compile time = 35.325 ms
+ptxas info    : Compiling entry function '_Z7partialIL6Method5EEvPK7ExampleP6Answer' for 'sm_70'
+ptxas info    : Function properties for _Z7partialIL6Method5EEvPK7ExampleP6Answer
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 52 registers, used 0 barriers, 5120 bytes smem, 368 bytes cmem[0], 56 bytes cmem[2]
+ptxas info    : Compile time = 27.780 ms
+ptxas info    : Compiling entry function '_Z7partialIL6Method4EEvPK7ExampleP6Answer' for 'sm_70'
+ptxas info    : Function properties for _Z7partialIL6Method4EEvPK7ExampleP6Answer
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 60 registers, used 0 barriers, 5120 bytes smem, 368 bytes cmem[0], 56 bytes cmem[2]
+ptxas info    : Compile time = 49.625 ms
+ptxas info    : Compiling entry function '_Z7partialIL6Method3EEvPK7ExampleP6Answer' for 'sm_70'
+ptxas info    : Function properties for _Z7partialIL6Method3EEvPK7ExampleP6Answer
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 60 registers, used 0 barriers, 5120 bytes smem, 368 bytes cmem[0], 56 bytes cmem[2]
+ptxas info    : Compile time = 44.326 ms
+ptxas info    : Compiling entry function '_Z7partialIL6Method2EEvPK7ExampleP6Answer' for 'sm_70'
+ptxas info    : Function properties for _Z7partialIL6Method2EEvPK7ExampleP6Answer
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 56 registers, used 0 barriers, 5120 bytes smem, 368 bytes cmem[0], 56 bytes cmem[2]
+ptxas info    : Compile time = 54.747 ms
+ptxas info    : Compiling entry function '_Z7partialIL6Method1EEvPK7ExampleP6Answer' for 'sm_70'
+ptxas info    : Function properties for _Z7partialIL6Method1EEvPK7ExampleP6Answer
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 58 registers, used 0 barriers, 5120 bytes smem, 368 bytes cmem[0], 56 bytes cmem[2]
+ptxas info    : Compile time = 53.853 ms
+ptxas info    : Compiling entry function '_Z7partialIL6Method0EEvPK7ExampleP6Answer' for 'sm_70'
+ptxas info    : Function properties for _Z7partialIL6Method0EEvPK7ExampleP6Answer
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 53 registers, used 0 barriers, 5120 bytes smem, 368 bytes cmem[0], 56 bytes cmem[2]
+ptxas info    : Compile time = 26.997 ms

@@ -1,0 +1,7 @@
+Old evidence verified with 8 failures preserved. Boundaries 45, CPU 8+4+13, GPU component passed.
+Controls k0/k8/k12/k14/k15/FP32 [4, 4, 4, 12, 12, 12]
+Four paths each passed 1628 synthetic + 216 real p20 + 216 real all. Limits 36 passed.
+HMMA, zero spills, 12 sanitizer runs, 176 full shape samples checked.
+Integrity PASS 73 files. Broad sweep failures including compensated controls
+{'k0': 208, 'k8': 162, 'k12': 144, 'k14': 129, 'k15': 123, 'fp32': 14, 'flagged_fp32': 3, 'flagged_tc': 9, 'global15': 131, 'local0': 186, 'local15': 107, 'simt_r': 9, 'two_tc': 9}
+Numerical gate FAIL

@@ -1,0 +1,36 @@
+k15 memcheck
+========= COMPUTE-SANITIZER
+========= ERROR SUMMARY: 0 errors
+k15 initcheck
+========= COMPUTE-SANITIZER
+========= ERROR SUMMARY: 0 errors
+k15 racecheck
+========= COMPUTE-SANITIZER
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+k15 synccheck
+========= COMPUTE-SANITIZER
+========= ERROR SUMMARY: 0 errors
+fp32 memcheck
+========= COMPUTE-SANITIZER
+========= ERROR SUMMARY: 0 errors
+fp32 initcheck
+========= COMPUTE-SANITIZER
+========= ERROR SUMMARY: 0 errors
+fp32 racecheck
+========= COMPUTE-SANITIZER
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+fp32 synccheck
+========= COMPUTE-SANITIZER
+========= ERROR SUMMARY: 0 errors
+tiles memcheck
+========= COMPUTE-SANITIZER
+========= ERROR SUMMARY: 0 errors
+tiles initcheck
+========= COMPUTE-SANITIZER
+========= ERROR SUMMARY: 0 errors
+tiles racecheck
+========= COMPUTE-SANITIZER
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+tiles synccheck
+========= COMPUTE-SANITIZER
+========= ERROR SUMMARY: 0 errors
