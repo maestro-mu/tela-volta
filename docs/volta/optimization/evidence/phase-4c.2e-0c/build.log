@@ -1,0 +1,28 @@
+Timing build
+1cat:d02a050666497ba88c9c048f656f46ae544fc170 clean
+cutlass:da5e086dab31d63815acafdac9a9c5893b1c69e2 clean
+Cuda compilation tools, release 12.9, V12.9.86
+14.3.0
+k0: OK
+k15: OK
+fp32: OK
+cb6a943fb09de14e5f4a2b2a801ba5d8b41cec23c59f4d54f115ab9b52b1fd14  repair
+Validation and profiler build
+1cat:d02a050666497ba88c9c048f656f46ae544fc170 clean
+cutlass:da5e086dab31d63815acafdac9a9c5893b1c69e2 clean
+Cuda compilation tools, release 12.9, V12.9.86
+14.3.0
+k0: OK
+k15: OK
+fp32: OK
+a2d92544a90536e0374b476009529866068cec4c2b11c4efd70926d2290331d9  repair
+ed3e068ae64f1328d07e4bdfd824ba3885e17eff7573667200f743848d953402  observe
+a2d92544a90536e0374b476009529866068cec4c2b11c4efd70926d2290331d9  repair
+ELF file    1: l0.sm_70.cubin
+ELF file    2: l0.sm_70.cubin
+ed3e068ae64f1328d07e4bdfd824ba3885e17eff7573667200f743848d953402  observe
+ELF file    1: l0.sm_70.cubin
+ELF file    2: l0.sm_70.cubin
+NVIDIA (R) Nsight Compute Command Line Profiler
+Copyright (c) 2018-2025 NVIDIA Corporation
+Version 2025.2.1.0 (build 35987062) (public-release)

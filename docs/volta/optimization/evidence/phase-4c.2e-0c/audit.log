@@ -1,0 +1,5 @@
+0B failures preserved. Integrity PASS 70 files
+Wide failures k0 / k15 / FP32 / retry32 / repair [208, 123, 14, 14, 0]
+Supplemental failures ['floor_0', 'hidden_0', 'summary_24', 'summary_60', 'summary_126']
+Model tested rows {'p20': 1851, 'all': 1851}
+Numerical gate FAIL

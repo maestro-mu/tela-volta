@@ -1,0 +1,32 @@
+[
+  {
+    "status": "OK",
+    "wall_s": 3.1751,
+    "peak_rss_mb": 2682.15,
+    "peak_swap_mb": 0.0,
+    "write_mb": 0.0,
+    "orphan_count": 0,
+    "gpu_available": true,
+    "baseline_vram_mb": 941.8,
+    "peak_vram_mb": 6030.0,
+    "peak_gpu_delta_mb": 6030.0,
+    "peak_gpu_total_mb": 6971.8,
+    "vram_leak_mb": 0,
+    "failures": []
+  },
+  {
+    "status": "OK",
+    "wall_s": 3.3032,
+    "peak_rss_mb": 2682.15,
+    "peak_swap_mb": 0.0,
+    "write_mb": 0.0,
+    "orphan_count": 0,
+    "gpu_available": true,
+    "baseline_vram_mb": 941.8,
+    "peak_vram_mb": 6030.0,
+    "peak_gpu_delta_mb": 6030.0,
+    "peak_gpu_total_mb": 6971.8,
+    "vram_leak_mb": 0,
+    "failures": []
+  }
+]
