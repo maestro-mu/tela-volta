@@ -3,9 +3,59 @@
 #include "models/qwen3vl/qwen3vl_tokens.h"
 
 #include <algorithm>
+#include <cstring>
+#include <fstream>
 #include <stdexcept>
 
 namespace tela::text_encoder {
+
+class EmbedReader {
+ public:
+  EmbedReader(const Config& cfg, const detail::EmbedMeta& meta, const Safetensors* file)
+      : meta_(meta), hidden_(cfg.hidden) {
+    if (meta.hidden != cfg.hidden || meta.vocab_rows != std::size_t(cfg.vocab))
+      throw std::runtime_error("text encoder: embedding shape mismatch");
+    if (file) {
+      mapped_ = expect_tensor(*file, std::string(cfg.lm_root()) + "embed_tokens.weight",
+                              meta.dtype, {cfg.vocab, cfg.hidden}).data;
+    } else {
+      stream_.open(meta_.shard_path, std::ios::binary);
+      if (!stream_) throw std::runtime_error("text encoder: cannot open " + meta_.shard_path.string());
+      if (meta_.dtype == Dtype::i8) i8_buf_.resize(std::size_t(hidden_));
+    }
+  }
+
+  void append_row(std::int32_t token_id, std::vector<__nv_bfloat16>& dst) {
+    if (token_id < 0 || static_cast<std::size_t>(token_id) >= meta_.vocab_rows)
+      throw std::out_of_range("text encoder: token id out of embed_tokens range");
+    const std::size_t row = static_cast<std::size_t>(token_id);
+    const std::size_t at = dst.size();
+    dst.resize(at + std::size_t(hidden_));
+    auto read_bytes = [&](void* out, std::size_t row_bytes) {
+      const std::uint64_t pos =
+          static_cast<std::uint64_t>(meta_.offset_bytes) + static_cast<std::uint64_t>(row) * row_bytes;
+      stream_.seekg(static_cast<std::streamoff>(pos));
+      stream_.read(static_cast<char*>(out), static_cast<std::streamsize>(row_bytes));
+      if (!stream_) throw std::runtime_error("text encoder: failed reading embed_tokens row");
+    };
+    if (meta_.dtype == Dtype::bf16) {
+      const std::size_t row_bytes = std::size_t(hidden_) * sizeof(__nv_bfloat16);
+      if (mapped_) std::memcpy(dst.data() + at, mapped_ + row * row_bytes, row_bytes);
+      else read_bytes(dst.data() + at, row_bytes);
+      return;
+    }
+    const std::int8_t* codes = mapped_ ? (reinterpret_cast<const std::int8_t*>(mapped_) + row * std::size_t(hidden_))
+                                       : (read_bytes(i8_buf_.data(), std::size_t(hidden_)), i8_buf_.data());
+    detail::dequant_embed_int8(codes, meta_.scales[row], dst.data() + at, hidden_);
+  }
+
+ private:
+  const detail::EmbedMeta& meta_;
+  int hidden_ = 0;
+  const std::byte* mapped_ = nullptr;
+  std::ifstream stream_;
+  std::vector<std::int8_t> i8_buf_;
+};
 
 struct Stack {
   int prefix_rows = 0, rows = 0;

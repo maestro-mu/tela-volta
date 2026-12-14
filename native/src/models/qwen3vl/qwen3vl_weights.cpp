@@ -62,6 +62,9 @@ using detail::Job;
 using detail::Placer;
 using detail::bf16s;
 using detail::walk_vision;
+using detail::walk_lm_norms;
+using detail::walk_layer_tail;
+using detail::walk_dense_layer;
 using detail::is_32b_vision_layout;
 
 
@@ -182,72 +185,6 @@ void run_parallel(int num_threads, std::size_t count, Fn&& fn) {
 
 bool should_pin_host(std::size_t extra_ram_bytes, std::size_t extra_pin_bytes) noexcept {
   return os::plan_host_tier(extra_ram_bytes, extra_pin_bytes, vram::probe_host_budget()) == os::HostTier::host_pinned;
-}
-
-const __nv_bfloat16* bf16s_append(Placer& at, int slot, const std::string& name, std::size_t count) {
-  return reinterpret_cast<const __nv_bfloat16*>(
-      at.append(slot, name, count * sizeof(__nv_bfloat16), Dtype::bf16, {std::int64_t(count)}));
-}
-
-template <class LayerT>
-void walk_lm_norms(Placer& at, int slot, const std::string& p, const Config& cfg, LayerT& l) {
-  l.ln1 = bf16s(at, slot, p + "input_layernorm.weight", std::size_t(cfg.hidden));
-  l.ln2 = bf16s(at, slot, p + "post_attention_layernorm.weight", std::size_t(cfg.hidden));
-  if (cfg.has_qk_norm) {
-    l.q_norm = bf16s(at, slot, p + "self_attn.q_norm.weight", std::size_t(cfg.head_dim));
-    l.k_norm = bf16s(at, slot, p + "self_attn.k_norm.weight", std::size_t(cfg.head_dim));
-  }
-}
-
-template <class LayerT>
-void walk_layer_tail(Placer& at, int slot, const std::string& p, const Config& cfg, LayerT& l) {
-  const int q = cfg.q_dim(), kv = cfg.kv_dim();
-  const std::string a = p + "self_attn.", m = p + "mlp.";
-  const auto scales = [&](const std::string& name, int rows, bool cont) {
-    const std::size_t bytes = std::size_t(rows) * sizeof(float);
-    return reinterpret_cast<float*>(cont ? at.append(slot, name + ".weight_scale", bytes, Dtype::f32, {rows, 1})
-                                         : at(slot, name + ".weight_scale", bytes, Dtype::f32, {rows, 1}));
-  };
-  l.qkv.scale = scales(a + "q_proj", q, false);
-  scales(a + "k_proj", kv, true);
-  scales(a + "v_proj", kv, true);
-  l.gate_up.scale = scales(m + "gate_proj", cfg.ffn, false);
-  scales(m + "up_proj", cfg.ffn, true);
-  l.o.scale = scales(a + "o_proj", cfg.hidden, false);
-  l.down.scale = scales(m + "down_proj", cfg.hidden, false);
-  walk_lm_norms(at, slot, p, cfg, l);
-}
-
-template <Dtype W>
-Layer walk_dense_layer(Placer& at, int slot, const std::string& p, const Config& cfg) {
-  constexpr std::size_t k_elem = (W == Dtype::bf16) ? sizeof(__nv_bfloat16) : 1;
-  const int q = cfg.q_dim(), kv = cfg.kv_dim();
-  const std::string a = p + "self_attn.", m = p + "mlp.";
-  const auto mat = [&](const std::string& name, int rows, int cols, bool cont) {
-    const std::size_t bytes = std::size_t(rows) * cols * k_elem;
-    return cont ? at.append(slot, name + ".weight", bytes, W, {rows, cols})
-                : at(slot, name + ".weight", bytes, W, {rows, cols});
-  };
-  Layer l;
-  l.qkv = {.rows = cfg.qkv_rows(), .cols = cfg.hidden};
-  l.gate_up = {.rows = 2 * cfg.ffn, .cols = cfg.hidden};
-  l.o = {.rows = cfg.hidden, .cols = q};
-  l.down = {.rows = cfg.hidden, .cols = cfg.ffn};
-  l.qkv.codes = mat(a + "q_proj", q, cfg.hidden, false);
-  mat(a + "k_proj", kv, cfg.hidden, true);
-  mat(a + "v_proj", kv, cfg.hidden, true);
-  l.gate_up.codes = mat(m + "gate_proj", cfg.ffn, cfg.hidden, false);
-  mat(m + "up_proj", cfg.ffn, cfg.hidden, true);
-  l.o.codes = mat(a + "o_proj", cfg.hidden, q, false);
-  l.down.codes = mat(m + "down_proj", cfg.hidden, cfg.ffn, false);
-  if constexpr (W == Dtype::i8) walk_layer_tail(at, slot, p, cfg, l);
-  else walk_lm_norms(at, slot, p, cfg, l);
-  if (cfg.has_qkv_bias) {
-    l.qkv.bias = bf16s(at, slot, a + "q_proj.bias", std::size_t(q));
-    bf16s_append(at, slot, a + "k_proj.bias", std::size_t(kv));
-    bf16s_append(at, slot, a + "v_proj.bias", std::size_t(kv));
-  }
-  return l;
 }
 
 LayerW4 walk_layer_w4(Placer& at, int slot, const std::string& p, const Config& cfg,
@@ -960,21 +897,17 @@ AllocatedHost load_host_layers(const Safetensors& checkpoint, const Config& cfg,
                                int v_pieces, const char* tag, bool allow_pin, WalkSize&& walk_size,
                                WalkLoad&& walk_load, PostPack&& post_pack, bool force_release_pages = false,
                                std::size_t peer_host_need_bytes = 0) {
-  const std::string lm(cfg.lm_root());
   AllocatedHost alloc = allocate_host(cfg, precision, v_pieces, walk_size, allow_pin, peer_host_need_bytes);
   load_final_norm(checkpoint, cfg, alloc.host);
-  if (!alloc.host.is_pinned()) {
-    Placer view(std::vector<std::byte*>(std::size_t(v_pieces + cfg.layers), nullptr), &checkpoint);
-    if (v_pieces > 0) walk_vision(view, cfg, v_pieces);
-    for (int layer = 0; layer < cfg.layers; ++layer)
-      walk_load(view, v_pieces + layer, lm + "layers." + std::to_string(layer) + ".", false);
-    alloc.host.pieces.copies = view.take_copies();
+  const bool pinned = alloc.host.is_pinned();
+  Placer loading(pinned ? alloc.bases : std::vector<std::byte*>(v_pieces + cfg.layers), &checkpoint);
+  detail::walk_host_layers(loading, cfg, v_pieces, [&](Placer& at, int slot, const std::string& prefix) {
+    walk_load(at, slot, prefix, pinned);
+  });
+  if (!pinned) {
+    alloc.host.pieces.copies = loading.take_copies();
     return alloc;
   }
-  Placer loading(alloc.bases, &checkpoint);
-  if (v_pieces > 0) walk_vision(loading, cfg, v_pieces);
-  for (int layer = 0; layer < cfg.layers; ++layer)
-    walk_load(loading, v_pieces + layer, lm + "layers." + std::to_string(layer) + ".", true);
   const std::vector<HostCopy> copies = to_host_copies(checkpoint, loading.jobs());
   const bool used_mmap = std::any_of(copies.begin(), copies.end(),
                                      [](const HostCopy& c) { return detail::source_uses_mmap(c.src); });
@@ -1232,58 +1165,6 @@ Host load_comfy_nvfp4(const Safetensors& checkpoint, const Config& cfg, WeightPr
 
 namespace detail {
 
-EmbedMeta read_embed_meta(const Safetensors& checkpoint) {
-  const std::string base = checkpoint.has("model.language_model.embed_tokens.weight") ? "model.language_model.embed_tokens"
-                                                                                      : "model.embed_tokens";
-  const TensorView& tv = checkpoint.at(base + ".weight");
-  if ((tv.dtype != Dtype::bf16 && tv.dtype != Dtype::i8) || tv.shape.size() != 2 || tv.shape[1] <= 0 ||
-      (tv.shape[1] % 256) != 0) {
-    throw std::runtime_error("text encoder: " + base + ".weight must be BF16 or I8 [*, hidden%256==0], got " +
-                             std::string(dtype_name(tv.dtype)));
-  }
-  const ByteSource sl = checkpoint.slice(tv);
-  if (!sl.file) throw std::runtime_error("text encoder: " + base + ".weight not backed by checkpoint file");
-  EmbedMeta out;
-  out.dtype = tv.dtype;
-  out.shard_path = sl.file->path();
-  out.offset_bytes = sl.offset_bytes;
-  out.vocab_rows = static_cast<std::size_t>(tv.shape[0]);
-  out.hidden = int(tv.shape[1]);
-  if (tv.dtype == Dtype::i8) {
-    const std::string cq_key = base + ".comfy_quant";
-    if (checkpoint.has(cq_key)) {
-      const TensorView& cq = checkpoint.at(cq_key);
-      const auto* p = reinterpret_cast<const char*>(cq.data);
-      const auto cq_json = nlohmann::json::parse(p, p + cq.bytes, nullptr, false);
-      if (cq_json.is_object() && cq_json.value("convrot", false)) {
-        throw std::runtime_error(
-            "text_encoder: embed_tokens uses unsupported ComfyUI convrot-256 int8 rotation; "
-            "use official BF16 or a canonical tela W4A8/NVFP4 checkpoint (see issue #99)");
-      }
-    }
-    const TensorView& sv = checkpoint.at(base + ".weight_scale");
-    const bool is_scalar = sv.bytes == sizeof(float) &&
-                           (sv.shape.empty() || (sv.shape.size() == 1 && sv.shape[0] == 1) ||
-                            (sv.shape.size() == 2 && sv.shape[0] == 1 && sv.shape[1] == 1));
-    const bool is_per_row = (sv.shape.size() == 1 && static_cast<std::size_t>(sv.shape[0]) == out.vocab_rows) ||
-                            (sv.shape.size() == 2 && static_cast<std::size_t>(sv.shape[0]) == out.vocab_rows &&
-                             sv.shape[1] == 1);
-    if (sv.dtype != Dtype::f32 || (!is_scalar && !is_per_row)) {
-      throw std::runtime_error("text encoder: " + base + ".weight_scale must be scalar or per-row F32 [" +
-                               std::to_string(out.vocab_rows) + "] / [" + std::to_string(out.vocab_rows) + ", 1]");
-    }
-    if (is_scalar) {
-      float s = 0.0f;
-      std::memcpy(&s, sv.data, sizeof(s));
-      out.scales.assign(out.vocab_rows, s);
-    } else {
-      out.scales.resize(out.vocab_rows);
-      std::memcpy(out.scales.data(), sv.data, out.vocab_rows * sizeof(float));
-    }
-  }
-  return out;
-}
-
 float quant_embed_int8(const __nv_bfloat16* src, std::int8_t* dst, int cols) {
   float max_abs = 0.0f;
   for (int c = 0; c < cols; ++c) max_abs = std::max(max_abs, std::fabs(bf16_to_f32(src[c])));
@@ -1298,10 +1179,6 @@ float quant_embed_int8(const __nv_bfloat16* src, std::int8_t* dst, int cols) {
     dst[c] = static_cast<std::int8_t>(q);
   }
   return scale;
-}
-
-void dequant_embed_int8(const std::int8_t* src, float scale, __nv_bfloat16* dst, int cols) {
-  for (int c = 0; c < cols; ++c) dst[c] = f32_to_bf16(static_cast<float>(src[c]) * scale);
 }
 
 bool is_comfy_nvfp4_checkpoint(const Safetensors& checkpoint) {

@@ -35,7 +35,6 @@
 #include <condition_variable>
 #include <cstring>
 #include <exception>
-#include <fstream>
 #include <mutex>
 #include <stdexcept>
 #include <string>
@@ -484,50 +483,6 @@ std::size_t measure_pass_workspace(const Config& cfg, int rows, int vision_rows,
   const std::size_t phase2 = kv_bytes + lm_ds + h_bytes + lm_work_bytes + std::size_t(rows) * 512;
   return std::max(phase0, phase2);
 }
-
-class EmbedReader {
- public:
-  explicit EmbedReader(const Encoder& e) : meta_(e.embed), hidden_(e.cfg.hidden) {
-    if (e.file) {
-      mapped_ = e.file->at(std::string(e.cfg.lm_root()) + "embed_tokens.weight").data;
-    } else {
-      stream_.open(meta_.shard_path, std::ios::binary);
-      if (!stream_) throw std::runtime_error("text encoder: cannot open " + meta_.shard_path.string());
-      if (meta_.dtype == Dtype::i8) i8_buf_.resize(std::size_t(hidden_));
-    }
-  }
-
-  void append_row(std::int32_t token_id, std::vector<__nv_bfloat16>& dst) {
-    if (token_id < 0 || static_cast<std::size_t>(token_id) >= meta_.vocab_rows)
-      throw std::out_of_range("text encoder: token id out of embed_tokens range");
-    const std::size_t row = static_cast<std::size_t>(token_id);
-    const std::size_t at = dst.size();
-    dst.resize(at + std::size_t(hidden_));
-    auto read_bytes = [&](void* out, std::size_t row_bytes) {
-      const std::uint64_t pos =
-          static_cast<std::uint64_t>(meta_.offset_bytes) + static_cast<std::uint64_t>(row) * row_bytes;
-      stream_.seekg(static_cast<std::streamoff>(pos));
-      stream_.read(static_cast<char*>(out), static_cast<std::streamsize>(row_bytes));
-      if (!stream_) throw std::runtime_error("text encoder: failed reading embed_tokens row");
-    };
-    if (meta_.dtype == Dtype::bf16) {
-      const std::size_t row_bytes = std::size_t(hidden_) * sizeof(__nv_bfloat16);
-      if (mapped_) std::memcpy(dst.data() + at, mapped_ + row * row_bytes, row_bytes);
-      else read_bytes(dst.data() + at, row_bytes);
-      return;
-    }
-    const std::int8_t* codes = mapped_ ? (reinterpret_cast<const std::int8_t*>(mapped_) + row * std::size_t(hidden_))
-                                       : (read_bytes(i8_buf_.data(), std::size_t(hidden_)), i8_buf_.data());
-    detail::dequant_embed_int8(codes, meta_.scales[row], dst.data() + at, hidden_);
-  }
-
- private:
-  const detail::EmbedMeta& meta_;
-  int hidden_ = 0;
-  const std::byte* mapped_ = nullptr;
-  std::ifstream stream_;
-  std::vector<std::int8_t> i8_buf_;
-};
 
 void append_vkeep_slice(std::vector<std::uint8_t>& out, std::span<const std::uint8_t> keep, std::size_t expected,
                         const char* kind) {
@@ -1388,7 +1343,7 @@ std::vector<__nv_bfloat16> encode(Encoder& e, const TokenBatch& batch, cudaStrea
     }
   }
 
-  EmbedReader embeds(e);
+  EmbedReader embeds(e.cfg, e.embed, e.file ? &*e.file : nullptr);
   for (int r = 0; r < rows; ++r) {
     if (!is_vision[std::size_t(r)]) {
       s.text.push_back(r);
@@ -1469,7 +1424,7 @@ Batch encode(Encoder& e, const Tokens& head, std::span<const Picture> sheets,
   out.prefix.grids = head_grids;
   out.prefix.pixel_digest = head_digest;
 
-  EmbedReader embeds(e);
+  EmbedReader embeds(e.cfg, e.embed, e.file ? &*e.file : nullptr);
   const std::size_t step = any_capture ? 1 : clips_per_pass(e, out.prefix.rows, widest, clips.size(), eff_save_prefix);
 
   for (std::size_t first = 0; first < clips.size(); first += step) {

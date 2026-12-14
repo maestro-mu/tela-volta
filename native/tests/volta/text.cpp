@@ -50,14 +50,25 @@ void rope(Matrix& x,int heads,const text_encoder::Tokens& tokens) {
     x[i]=a*std::cos(angle)-b*std::sin(angle); x[i+dim/2]=a*std::sin(angle)+b*std::cos(angle);
   }
 }
-void run(bool coded) {
+enum class Storage { bf16, int8, mixed, split_qkv, split_gate };
+
+void run(Storage storage) {
   std::map<std::string,Weight> weights;
   std::vector<std::pair<std::string,TensorView>> tensors;
   oracle::Random random(702026);
   const std::string schema=R"({"format": "int8_tensorwise", "convrot": true, "convrot_groupsize": 256})";
   auto add=[&](std::string name,int rows,int cols,bool matrix) {
     auto& w=weights[name]; w.rows=rows; w.cols=cols;
-    const bool quantized=matrix && coded;
+    const bool quantized = matrix && [&] {
+      switch (storage) {
+        case Storage::bf16: return false;
+        case Storage::int8: return true;
+        case Storage::mixed: return name.ends_with("o_proj") || name.ends_with("down_proj");
+        case Storage::split_qkv: return name.ends_with("k_proj");
+        case Storage::split_gate: return name.ends_with("gate_proj");
+      }
+      throw std::logic_error("unknown test storage");
+    }();
     if (quantized) {
       w.codes.resize(rows*cols); w.scales.resize(rows);
       for (auto& v:w.codes) v=std::int8_t(int(random.uniform()*127)-63);
@@ -93,6 +104,11 @@ void run(bool coded) {
     ~Cleanup() { std::error_code ec;std::filesystem::remove(path,ec); }
   } cleanup{path};
   write_safetensors(path,tensors);
+  if (storage == Storage::split_qkv || storage == Storage::split_gate) {
+    const auto error = check::error_of([&] { text_encoder::Fp32Encoder invalid(path, 0); });
+    check::require(error.find("mixed fused projection formats") != std::string::npos, "mixed fused codes rejected");
+    return;
+  }
   text_encoder::Tokens tokens;
   tokens.ids={1,3,2,7,0}; tokens.tags.assign(length,1);
   for (int axis=0;axis<3;++axis) for (int i=0;i<length;++i) tokens.positions.push_back(float(i*(axis+1)*17+axis));
@@ -144,7 +160,12 @@ void run(bool coded) {
   check::require(encoder.encode(tokens,stream)==actual,"TE retry after numeric failure");
   auto invalid=tokens;invalid.ids[0]=vocab;
   check::require(!check::error_of([&]{encoder.encode(invalid,stream);}).empty(),"invalid token refused");
-  std::printf("text coded=%d relative_l2=%.9g max_abs=%.9g\n",coded,std::sqrt(error/square),maximum);
+  std::printf("text storage=%d relative_l2=%.9g max_abs=%.9g\n",int(storage),std::sqrt(error/square),maximum);
 }
 }
-int main() { return check::run("volta_text",[]{run(false);run(true);}); }
+int main() {
+  return check::run("volta_text", [] {
+    for (auto storage : {Storage::bf16, Storage::int8, Storage::mixed, Storage::split_qkv, Storage::split_gate})
+      run(storage);
+  });
+}
