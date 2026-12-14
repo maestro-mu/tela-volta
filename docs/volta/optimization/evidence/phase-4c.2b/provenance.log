@@ -1,0 +1,10 @@
+RmProfilingAdminOnly: 1
+/opt/nvidia/nsight-compute/2025.2.1/ncu
+755 root root /usr/local/bin/ncu
+755 root root /opt/nvidia/nsight-compute/2025.2.1/target/linux-desktop-glibc_2_11_3-x64/ncu
+a44ff2c735c4dcf66c78f3f430155805d6a0b1f74f26331f98ecec03bfbf3f1a  /usr/local/bin/ncu
+da5e94a33c67f820e154da8a633755c44eb08b51a61e6fc3662ae592c5f59c82  /opt/nvidia/nsight-compute/2025.2.1/target/linux-desktop-glibc_2_11_3-x64/ncu
+nsight-compute-2025.2.1: /opt/nvidia/nsight-compute/2025.2.1/ncu
+NVIDIA (R) Nsight Compute Command Line Profiler
+Copyright (c) 2018-2025 NVIDIA Corporation
+Version 2025.2.1.0 (build 35987062) (public-release)

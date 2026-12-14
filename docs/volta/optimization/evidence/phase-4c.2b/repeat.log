@@ -1,0 +1,180 @@
+timestamp, name, driver_version, temperature.gpu, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], utilization.gpu [%], memory.free [MiB]
+2026/12/14 22:45:05.709, Tesla V100-PCIE-32GB, 580.196.07, 52, 1230 MHz, 877 MHz, 41.23 W, 0 %, 31747 MiB
+context C SM - memory - MiB 308
+context C SM - memory - MiB 346
+context C SM - memory - MiB 308
+context C SM - memory - MiB 346
+before repeat
+timestamp, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+2026/12/14 22:45:09.991, 32768 MiB, 748 MiB, 31747 MiB, 0 %
+resident-A llama-server 346 MiB
+resident-B python 308 MiB
+no experiment process
+repeat 0
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+M regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+S-add regs=224 static=47744 dynamic=0 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,exact_ms,summary_ms,kernels,blocks,valid_pairs,summary_ctas,summary_pairs,map_ms,bitmap_ms
+full before_free=32963297280 after_free=30660624384 requested=2295943248 input=1332215808 fp32=888143872 lse=6932800 scratch=52583696 extra=16067072 kv=14221312 bias=111104 bits=1734656 qkv_ms=104.873 sizes_ms=0.033056 kv_bias_ms=1.23398
+full,30950,56,p20,S,0,254.67,219.011,35.6588,2,3127040,12718191584,105728,639442944,4.2319,0.212928
+exit 0
+timestamp, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+2026/12/14 22:45:13.187, 32768 MiB, 748 MiB, 31747 MiB, 100 %
+resident-A llama-server 346 MiB
+resident-B python 308 MiB
+no experiment process
+repeat 1
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+M regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+S-add regs=224 static=47744 dynamic=0 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,exact_ms,summary_ms,kernels,blocks,valid_pairs,summary_ctas,summary_pairs,map_ms,bitmap_ms
+full before_free=32963297280 after_free=30660624384 requested=2295943248 input=1332215808 fp32=888143872 lse=6932800 scratch=52583696 extra=16067072 kv=14221312 bias=111104 bits=1734656 qkv_ms=110.732 sizes_ms=0.037856 kv_bias_ms=1.23882
+full,30950,56,p20,S,0,254.649,218.984,35.6649,2,3127040,12718191584,105728,639442944,4.23411,0.216864
+exit 1
+timestamp, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+2026/12/14 22:45:16.418, 32768 MiB, 748 MiB, 31747 MiB, 100 %
+resident-A llama-server 346 MiB
+resident-B python 308 MiB
+no experiment process
+repeat 2
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+M regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+S-add regs=224 static=47744 dynamic=0 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,exact_ms,summary_ms,kernels,blocks,valid_pairs,summary_ctas,summary_pairs,map_ms,bitmap_ms
+full before_free=32963297280 after_free=30660624384 requested=2295943248 input=1332215808 fp32=888143872 lse=6932800 scratch=52583696 extra=16067072 kv=14221312 bias=111104 bits=1734656 qkv_ms=104.677 sizes_ms=0.035712 kv_bias_ms=1.23136
+full,30950,56,p20,S,0,254.623,218.96,35.6628,2,3127040,12718191584,105728,639442944,4.21955,0.206048
+exit 2
+timestamp, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+2026/12/14 22:45:19.619, 32768 MiB, 748 MiB, 31747 MiB, 94 %
+resident-A llama-server 346 MiB
+resident-B python 308 MiB
+no experiment process
+repeat 3
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+M regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+S-add regs=224 static=47744 dynamic=0 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,exact_ms,summary_ms,kernels,blocks,valid_pairs,summary_ctas,summary_pairs,map_ms,bitmap_ms
+full before_free=32963297280 after_free=30660624384 requested=2295943248 input=1332215808 fp32=888143872 lse=6932800 scratch=52583696 extra=16067072 kv=14221312 bias=111104 bits=1734656 qkv_ms=110.311 sizes_ms=0.032064 kv_bias_ms=1.25818
+full,30950,56,p20,S,0,255.177,219.514,35.6628,2,3127040,12718191584,105728,639442944,4.37946,0.21808
+exit 3
+timestamp, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+2026/12/14 22:45:22.854, 32768 MiB, 748 MiB, 31747 MiB, 100 %
+resident-A llama-server 346 MiB
+resident-B python 308 MiB
+no experiment process
+repeat 4
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+M regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+S-add regs=224 static=47744 dynamic=0 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,exact_ms,summary_ms,kernels,blocks,valid_pairs,summary_ctas,summary_pairs,map_ms,bitmap_ms
+full before_free=32963297280 after_free=30660624384 requested=2295943248 input=1332215808 fp32=888143872 lse=6932800 scratch=52583696 extra=16067072 kv=14221312 bias=111104 bits=1734656 qkv_ms=104.66 sizes_ms=0.031104 kv_bias_ms=1.23251
+full,30950,56,p20,S,0,254.761,219.092,35.669,2,3127040,12718191584,105728,639442944,4.22314,0.207584
+exit 4
+timestamp, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+2026/12/14 22:45:26.069, 32768 MiB, 748 MiB, 31747 MiB, 100 %
+resident-A llama-server 346 MiB
+resident-B python 308 MiB
+no experiment process
+repeat 5
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+M regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+S-add regs=224 static=47744 dynamic=0 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,exact_ms,summary_ms,kernels,blocks,valid_pairs,summary_ctas,summary_pairs,map_ms,bitmap_ms
+full before_free=32963297280 after_free=30660624384 requested=2295943248 input=1332215808 fp32=888143872 lse=6932800 scratch=52583696 extra=16067072 kv=14221312 bias=111104 bits=1734656 qkv_ms=107.883 sizes_ms=0.033024 kv_bias_ms=1.24704
+full,30950,56,p20,S,0,254.706,219.034,35.6721,2,3127040,12718191584,105728,639442944,4.69766,0.251392
+exit 5
+timestamp, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+2026/12/14 22:45:29.291, 32768 MiB, 748 MiB, 31747 MiB, 100 %
+resident-A llama-server 346 MiB
+resident-B python 308 MiB
+no experiment process
+repeat 6
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+M regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+S-add regs=224 static=47744 dynamic=0 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,exact_ms,summary_ms,kernels,blocks,valid_pairs,summary_ctas,summary_pairs,map_ms,bitmap_ms
+full before_free=32963297280 after_free=30660624384 requested=2295943248 input=1332215808 fp32=888143872 lse=6932800 scratch=52583696 extra=16067072 kv=14221312 bias=111104 bits=1734656 qkv_ms=106.582 sizes_ms=0.033408 kv_bias_ms=1.30192
+full,30950,56,p20,S,0,254.71,219.04,35.67,2,3127040,12718191584,105728,639442944,4.43126,0.21264
+exit 6
+timestamp, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+2026/12/14 22:45:32.507, 32768 MiB, 748 MiB, 31747 MiB, 89 %
+resident-A llama-server 346 MiB
+resident-B python 308 MiB
+no experiment process
+repeat 7
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+M regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+S-add regs=224 static=47744 dynamic=0 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,exact_ms,summary_ms,kernels,blocks,valid_pairs,summary_ctas,summary_pairs,map_ms,bitmap_ms
+full before_free=32963297280 after_free=30660624384 requested=2295943248 input=1332215808 fp32=888143872 lse=6932800 scratch=52583696 extra=16067072 kv=14221312 bias=111104 bits=1734656 qkv_ms=107.372 sizes_ms=0.043168 kv_bias_ms=1.25814
+full,30950,56,p20,S,0,254.901,219.24,35.6608,2,3127040,12718191584,105728,639442944,4.46179,0.236608
+exit 7
+timestamp, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+2026/12/14 22:45:35.765, 32768 MiB, 748 MiB, 31747 MiB, 100 %
+resident-A llama-server 346 MiB
+resident-B python 308 MiB
+no experiment process
+repeat 8
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+M regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+S-add regs=224 static=47744 dynamic=0 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,exact_ms,summary_ms,kernels,blocks,valid_pairs,summary_ctas,summary_pairs,map_ms,bitmap_ms
+full before_free=32963297280 after_free=30660624384 requested=2295943248 input=1332215808 fp32=888143872 lse=6932800 scratch=52583696 extra=16067072 kv=14221312 bias=111104 bits=1734656 qkv_ms=104.679 sizes_ms=0.030112 kv_bias_ms=1.23034
+full,30950,56,p20,S,0,254.593,218.925,35.668,2,3127040,12718191584,105728,639442944,4.22358,0.206176
+exit 8
+timestamp, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+2026/12/14 22:45:38.974, 32768 MiB, 748 MiB, 31747 MiB, 100 %
+resident-A llama-server 346 MiB
+resident-B python 308 MiB
+no experiment process
+repeat 9
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+M regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+S-add regs=224 static=47744 dynamic=0 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,exact_ms,summary_ms,kernels,blocks,valid_pairs,summary_ctas,summary_pairs,map_ms,bitmap_ms
+full before_free=32963297280 after_free=30660624384 requested=2295943248 input=1332215808 fp32=888143872 lse=6932800 scratch=52583696 extra=16067072 kv=14221312 bias=111104 bits=1734656 qkv_ms=106.658 sizes_ms=0.031488 kv_bias_ms=1.2295
+full,30950,56,p20,S,0,254.781,219.11,35.671,2,3127040,12718191584,105728,639442944,4.4233,0.233568
+exit 9
+timestamp, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+2026/12/14 22:45:42.189, 32768 MiB, 748 MiB, 31747 MiB, 100 %
+resident-A llama-server 346 MiB
+resident-B python 308 MiB
+no experiment process
+repeat 10
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+M regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+S-add regs=224 static=47744 dynamic=0 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,exact_ms,summary_ms,kernels,blocks,valid_pairs,summary_ctas,summary_pairs,map_ms,bitmap_ms
+full before_free=32963297280 after_free=30660624384 requested=2295943248 input=1332215808 fp32=888143872 lse=6932800 scratch=52583696 extra=16067072 kv=14221312 bias=111104 bits=1734656 qkv_ms=104.897 sizes_ms=0.036128 kv_bias_ms=1.23702
+full,30950,56,p20,S,0,254.734,219.066,35.668,2,3127040,12718191584,105728,639442944,4.22362,0.206144
+exit 10
+timestamp, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+2026/12/14 22:45:45.400, 32768 MiB, 748 MiB, 31747 MiB, 92 %
+resident-A llama-server 346 MiB
+resident-B python 308 MiB
+no experiment process
+repeat 11
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+M regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+S-add regs=224 static=47744 dynamic=0 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,exact_ms,summary_ms,kernels,blocks,valid_pairs,summary_ctas,summary_pairs,map_ms,bitmap_ms
+full before_free=32963297280 after_free=30660624384 requested=2295943248 input=1332215808 fp32=888143872 lse=6932800 scratch=52583696 extra=16067072 kv=14221312 bias=111104 bits=1734656 qkv_ms=111.718 sizes_ms=0.03104 kv_bias_ms=1.23379
+full,30950,56,p20,S,0,254.14,218.467,35.6731,2,3127040,12718191584,105728,639442944,4.24518,0.217664
+exit 11
+timestamp, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+2026/12/14 22:45:48.623, 32768 MiB, 748 MiB, 31747 MiB, 100 %
+resident-A llama-server 346 MiB
+resident-B python 308 MiB
+no experiment process
+end repeat
+timestamp, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+2026/12/14 22:45:48.727, 32768 MiB, 748 MiB, 31747 MiB, 19 %
+resident-A llama-server 346 MiB
+resident-B python 308 MiB
+no experiment process
+after repeat
+timestamp, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+2026/12/14 22:45:51.824, 32768 MiB, 748 MiB, 31747 MiB, 0 %
+resident-A llama-server 346 MiB
+resident-B python 308 MiB
+no experiment process

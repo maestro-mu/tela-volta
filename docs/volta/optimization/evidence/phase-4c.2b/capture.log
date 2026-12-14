@@ -1,0 +1,21 @@
+$HOME/tela-phase4a/run/full/request.safetensors: OK
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 760']
+locked /tmp/tela-volta-phase2a.lock ./observe $HOME/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors $HOME/tela-phase4a/run/full/request.safetensors
+captured step 2 block 0
+captured step 2 block 24
+captured step 2 block 40
+captured step 2 block 45
+captured step 2 block 48
+captured step 2 block 49
+captured step 7 block 0
+captured step 7 block 24
+captured step 7 block 40
+captured step 7 block 45
+captured step 7 block 48
+captured step 7 block 49
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 760']
+video_sha256 89c9d83bf4a3800675024e82fd1d128545c045c9537211a9c72efe658df91ec4
+raw_audio_sha256 cdcf3288669a4cf16d45d86727958782284ebe91fe134ee6c6937f2f18a6f175
+refiner_status [0, 0, 0, 0]
+step status matches

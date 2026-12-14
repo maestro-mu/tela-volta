@@ -1,0 +1,375 @@
+[
+  {
+    "case": "hand",
+    "rows": 3,
+    "heads": 1,
+    "tiles": 1,
+    "width": 16,
+    "summary_cpu_ms": 0.06470200605690479,
+    "kv_bytes": 8192,
+    "bias_bytes": 64,
+    "bitmap_bytes": 4,
+    "summary_pad_bytes": 7740,
+    "bitmap_pad_bits": 31,
+    "kv_sha256": "9d243fa1d102aadf0fe5bf60a1a2974ca49866e7bd69fd9bccba93c73090e112",
+    "bias_sha256": "79bac77b3c2958976e04d348cf34116f2b7bb6b691a417bc2a1d2ef5e62aac60",
+    "bitmap_sha256": {
+      "all": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    "maxima": {
+      "mass64": 2.220446049250313e-16,
+      "value64": 4.440892098500626e-16,
+      "numerator64": 4.440892098500626e-16,
+      "mass16": 1.9834087902256907e-08,
+      "value16": 4.440892098500626e-16,
+      "numerator16": 5.950226311668416e-08,
+      "sk_abs": 0.0,
+      "sv_abs": 0.0,
+      "bias_abs": 1.9834087483516782e-08
+    }
+  },
+  {
+    "case": "63",
+    "rows": 63,
+    "heads": 2,
+    "tiles": 1,
+    "width": 16,
+    "summary_cpu_ms": 0.16617501387372613,
+    "kv_bytes": 16384,
+    "bias_bytes": 128,
+    "bitmap_bytes": 8,
+    "summary_pad_bytes": 15480,
+    "bitmap_pad_bits": 62,
+    "kv_sha256": "bda62d64eb5c8df6c495320bfcb4034952acebfac7c7064ad64863c39a58c72b",
+    "bias_sha256": "a401337ea1ef133a1395ee448f13b1a360c5be70d352d2b7698fb7e9a1dc4a99",
+    "bitmap_sha256": {
+      "all": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+    },
+    "maxima": {
+      "mass64": 8.881784197001256e-16,
+      "value64": 3.3306690738754696e-16,
+      "numerator64": 2.220446049250313e-16,
+      "mass16": 6.381040736590234e-06,
+      "value16": 0.00021642985280045934,
+      "numerator16": 0.00021799578332815095,
+      "sk_abs": 9.857721001482744e-05,
+      "sv_abs": 0.00021642985280012628,
+      "bias_abs": 1.9476500678905495e-07
+    }
+  },
+  {
+    "case": "64",
+    "rows": 64,
+    "heads": 2,
+    "tiles": 1,
+    "width": 16,
+    "summary_cpu_ms": 0.15540397725999355,
+    "kv_bytes": 16384,
+    "bias_bytes": 128,
+    "bitmap_bytes": 8,
+    "summary_pad_bytes": 15480,
+    "bitmap_pad_bits": 62,
+    "kv_sha256": "5496215476730169c76e636a76b4d61c86c5d2118a8e2f0ce58acaf7da3338e6",
+    "bias_sha256": "b22c49567fb1b2e5298d61e7ca8b4de7cc0cdf3aeb3aefaa2d8db26d09b9dcc8",
+    "bitmap_sha256": {
+      "all": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+    },
+    "maxima": {
+      "mass64": 8.881784197001248e-16,
+      "value64": 3.3306690738754696e-16,
+      "numerator64": 1.6653345369377348e-16,
+      "mass16": 5.254547524864885e-06,
+      "value16": 0.00012075960550261833,
+      "numerator16": 0.00012092429125809545,
+      "sk_abs": 0.00010670265874457296,
+      "sv_abs": 0.0001207596055025073,
+      "bias_abs": 1.3719779623500017e-07
+    }
+  },
+  {
+    "case": "65",
+    "rows": 65,
+    "heads": 2,
+    "tiles": 2,
+    "width": 16,
+    "summary_cpu_ms": 0.16130399308167398,
+    "kv_bytes": 16384,
+    "bias_bytes": 128,
+    "bitmap_bytes": 16,
+    "summary_pad_bytes": 14448,
+    "bitmap_pad_bits": 120,
+    "kv_sha256": "811c28161d5bc726c57255abd0a514db7e21fecb8fab5d73b46c71de428eca6b",
+    "bias_sha256": "a853cc1ac92a72d72934d88303b9c4012ed448106d8b6bd7ef5bcad27f39f695",
+    "bitmap_sha256": {
+      "all": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "single": "8350305011c9b785c1a83ca5c9d603530906e4e4eeab7f76ee8261bd21f6e20d"
+    },
+    "maxima": {
+      "mass64": 8.881784197001248e-16,
+      "value64": 3.0531133177191805e-16,
+      "numerator64": 1.6653345369377348e-16,
+      "mass16": 4.4415978920411855e-05,
+      "value16": 0.0009701251983642578,
+      "numerator16": 0.0011037201349606285,
+      "sk_abs": 0.0009031295776367188,
+      "sv_abs": 0.0009701251983642578,
+      "bias_abs": 1.1171366764983759e-07
+    }
+  },
+  {
+    "case": "127",
+    "rows": 127,
+    "heads": 2,
+    "tiles": 2,
+    "width": 16,
+    "summary_cpu_ms": 0.34958901233039796,
+    "kv_bytes": 16384,
+    "bias_bytes": 128,
+    "bitmap_bytes": 16,
+    "summary_pad_bytes": 14448,
+    "bitmap_pad_bits": 120,
+    "kv_sha256": "5fed1249fa53570da74cbf9f303c90b77f7f0beaa551edb9dfd6a1d7d78be51c",
+    "bias_sha256": "4c2ae981eec905064cdc74c27a44a13e855812a5a1d1e0c9d7cf609576cda23c",
+    "bitmap_sha256": {
+      "all": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "single": "8350305011c9b785c1a83ca5c9d603530906e4e4eeab7f76ee8261bd21f6e20d"
+    },
+    "maxima": {
+      "mass64": 1.7763568394002489e-15,
+      "value64": 8.326672684688674e-16,
+      "numerator64": 1.6653345369377348e-16,
+      "mass16": 2.0819642861692744e-06,
+      "value16": 0.00021679410833497226,
+      "numerator16": 0.00021707330361786514,
+      "sk_abs": 0.00011763678937865008,
+      "sv_abs": 0.00021679410833452817,
+      "bias_abs": 1.848654580527409e-07
+    }
+  },
+  {
+    "case": "128",
+    "rows": 128,
+    "heads": 2,
+    "tiles": 2,
+    "width": 16,
+    "summary_cpu_ms": 0.2405359991826117,
+    "kv_bytes": 16384,
+    "bias_bytes": 128,
+    "bitmap_bytes": 16,
+    "summary_pad_bytes": 14448,
+    "bitmap_pad_bits": 120,
+    "kv_sha256": "0eab185ebfa793cb7b19000d38255aa404d1d0ba16a39ff67b0709ef9775b15c",
+    "bias_sha256": "812913a9c8e059a56fa8ba66d3372c22b1926ac712c8b94271ea6b9824352f2c",
+    "bitmap_sha256": {
+      "all": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb",
+      "single": "8350305011c9b785c1a83ca5c9d603530906e4e4eeab7f76ee8261bd21f6e20d"
+    },
+    "maxima": {
+      "mass64": 1.7763568394002489e-15,
+      "value64": 4.996003610813204e-16,
+      "numerator64": 2.7755575615628914e-16,
+      "mass16": 2.1161694698646833e-06,
+      "value16": 0.000111619587672529,
+      "numerator16": 0.00011195551026160766,
+      "sk_abs": 0.00012201802174982568,
+      "sv_abs": 0.00011161958767247349,
+      "bias_abs": 1.3535683951459987e-07
+    }
+  },
+  {
+    "case": "129",
+    "rows": 129,
+    "heads": 2,
+    "tiles": 3,
+    "width": 16,
+    "summary_cpu_ms": 0.2598959836177528,
+    "kv_bytes": 16384,
+    "bias_bytes": 128,
+    "bitmap_bytes": 24,
+    "summary_pad_bytes": 13416,
+    "bitmap_pad_bits": 174,
+    "kv_sha256": "a47169f26323a29e8adccf034368281792020a5ce4739f6c5827e5410e0ba7b5",
+    "bias_sha256": "5bfc662e500fa003334e1e2846bd489c5279a997017ec595491a89617589c228",
+    "bitmap_sha256": {
+      "all": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0",
+      "single": "3a6c550198a0cb187349ddddaf5abb68ef2ae03ce7aa537a51352d637548a5ca"
+    },
+    "maxima": {
+      "mass64": 8.881784197001256e-16,
+      "value64": 6.106226635438361e-16,
+      "numerator64": 3.3306690738754696e-16,
+      "mass16": 2.9510502390975677e-05,
+      "value16": 0.0008924007415771484,
+      "numerator16": 0.0008101517437020256,
+      "sk_abs": 0.0009136199951171875,
+      "sv_abs": 0.0008924007415771484,
+      "bias_abs": 2.332634254642585e-07
+    }
+  },
+  {
+    "case": "zero",
+    "rows": 65,
+    "heads": 1,
+    "tiles": 2,
+    "width": 16,
+    "summary_cpu_ms": 0.0789219920989126,
+    "kv_bytes": 8192,
+    "bias_bytes": 64,
+    "bitmap_bytes": 8,
+    "summary_pad_bytes": 7224,
+    "bitmap_pad_bits": 60,
+    "kv_sha256": "5430df2c681d5c8456fdd918d9def55e0a13e738a7c8188e3b5ae9a37b3cb6a3",
+    "bias_sha256": "5ddf4c17465443d07f02f7b79c9fbacf92a2599fd8191875719febaa083d3596",
+    "bitmap_sha256": {
+      "all": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc",
+      "single": "7b2ed67587fcbc411fcb4b71b1cef1ef6cd9edf948148414cf5f0ab21362b9aa"
+    },
+    "maxima": {
+      "mass64": 0.0,
+      "value64": 0.0,
+      "numerator64": 0.0,
+      "mass16": 1.1427926226232769e-08,
+      "value16": 0.0,
+      "numerator16": 0.0,
+      "sk_abs": 0.0,
+      "sv_abs": 0.0,
+      "bias_abs": 1.1427926160934021e-08
+    }
+  },
+  {
+    "case": "short",
+    "rows": 734,
+    "heads": 4,
+    "tiles": 12,
+    "width": 16,
+    "summary_cpu_ms": 3.044347948161885,
+    "kv_bytes": 32768,
+    "bias_bytes": 256,
+    "bitmap_bytes": 192,
+    "summary_pad_bytes": 8256,
+    "bitmap_pad_bits": 960,
+    "kv_sha256": "66c9e9e8d6dd8a68359875ad77973c26167a34b4ba2ffbd313918a210100deb1",
+    "bias_sha256": "27f0705e0f699baf354f88d82280012ccae0988aaaae76de19b914244ed992b5",
+    "bitmap_sha256": {
+      "all": "5d89f056865052bcb89c910d2d62872e029fb273c3db03f8968a52a41593c1b5",
+      "single": "e7ef8840656054b3625ad529cca3191f2a02e14936f2e70d005b0012d519d4de",
+      "one_sink": "bb153d519a27783a75c89222f0a0821f5dce2aa8644766b8203d4ca5d2751be9",
+      "p10": "bb153d519a27783a75c89222f0a0821f5dce2aa8644766b8203d4ca5d2751be9",
+      "p20": "bb153d519a27783a75c89222f0a0821f5dce2aa8644766b8203d4ca5d2751be9",
+      "p50": "4c7fa412f9cd8c9bc1d7d6708a74acca6b8de8b56eafe4eb84172772f04f1422"
+    },
+    "maxima": {
+      "mass64": 1.776356839400252e-15,
+      "value64": 4.996003610813204e-16,
+      "numerator64": 3.0531133177191805e-16,
+      "mass16": 3.8491975330023266e-06,
+      "value16": 0.00012165518560225408,
+      "numerator16": 0.00012177186498141257,
+      "sk_abs": 0.00023948934372308717,
+      "sv_abs": 0.00012165518560253163,
+      "bias_abs": 2.3482322575318904e-07
+    }
+  },
+  {
+    "case": "forced",
+    "rows": 1140,
+    "heads": 3,
+    "tiles": 18,
+    "width": 32,
+    "summary_cpu_ms": 3.593652043491602,
+    "kv_bytes": 49152,
+    "bias_bytes": 384,
+    "bitmap_bytes": 216,
+    "summary_pad_bytes": 21672,
+    "bitmap_pad_bits": 756,
+    "kv_sha256": "78090546cc3a30bb929050930be5a9a3179ebb9869929769d2f08e659ae90d01",
+    "bias_sha256": "27ac7dd5ae6cc2a88dca85b86ff236be83a63353e3f354c13ad0b007c51d7c6b",
+    "bitmap_sha256": {
+      "all": "a5645e7a3fa0866cde8842c4dab96567507c3d1a3c028b816bc63f6966367b70",
+      "single": "1695a12263ae41f0596ee68c69f7f182d3b20065db47edc91ae1de8be9862172",
+      "one_sink": "d05e273de9d746fd6afe02825ecba7c991700421ea538ece436b7a78535c0e75",
+      "p10": "bc46f9f70aa36d178898c083427eceb6a03bc84dd82b8d612f0cc751164f9533",
+      "p20": "f7000ddfea906f4794abc4fbdf10d3935d914488a20b5f6603058f52da3d1ed8",
+      "p50": "da601f5dcc098dbf4c7ffb01a183856a74517eea83db12b41648b3fbd4654123",
+      "ties": "962f24807ce232753160c7ffea1a36743cd4f079ad38591c971c07a210b4cbd0"
+    },
+    "maxima": {
+      "mass64": 1.776356839400252e-15,
+      "value64": 7.216449660063518e-16,
+      "numerator64": 3.3306690738754696e-16,
+      "mass16": 2.565184018699367e-06,
+      "value16": 0.0002079452444925245,
+      "numerator16": 0.00020688993224660113,
+      "sk_abs": 0.0002357330740659913,
+      "sv_abs": 0.00020794524449241347,
+      "bias_abs": 2.2737606109046737e-07
+    }
+  },
+  {
+    "case": "full",
+    "rows": 30950,
+    "heads": 56,
+    "tiles": 484,
+    "width": 496,
+    "summary_cpu_ms": 3558.3428820827976,
+    "kv_bytes": 14221312,
+    "bias_bytes": 111104,
+    "bitmap_bytes": 1734656,
+    "summary_pad_bytes": 346752,
+    "bitmap_pad_bits": 758912,
+    "kv_sha256": "e9235503b430c3364a0b6a71b68810f86284e1a0e892155e1d154f31a9442d98",
+    "bias_sha256": "0703116128a69e5d4edc036f046923374d90b460e3d3afa24ba08424fd16985f",
+    "bitmap_sha256": {
+      "all": "cae8d03d8228586d18fd8e00b6a13d7ecb00d05ccba9df6ca2e4ffca00969643",
+      "single": "d51a8422c5270bf60ea969a9600aba94781b0b1b8acdd5fd616fc790a999bb96",
+      "one_sink": "ede51552d8600cf7a6433610fd11c7e109189d4607b450f975dc2737a98c3776",
+      "p10": "f9acde7aa294408c0a9bafb6e9ab7875c3aff10a75584cd09c3f6bcdf9adef56",
+      "p20": "cfd704d50eb7153f17081276c22e49b911b1679a8cb7a1fdbdebd3d9674063ef",
+      "p50": "0a1d8469be283b7c8dff080d25cdb5c20e3863523e477aa4f1c45de5ba83fe61"
+    },
+    "maxima": {
+      "mass64": 3.552713678800507e-15,
+      "value64": 1.5543122344752192e-15,
+      "numerator64": 5.551115123125783e-16,
+      "mass16": 1.5368274851838145e-06,
+      "value16": 0.00024324777200535053,
+      "numerator16": 0.00024326084962722483,
+      "sk_abs": 0.0004829914482438191,
+      "sv_abs": 0.00024324777200557257,
+      "bias_abs": 2.3841722285311562e-07
+    }
+  },
+  {
+    "case": "anchor",
+    "rows": 4097,
+    "heads": 1,
+    "tiles": 65,
+    "width": 80,
+    "summary_cpu_ms": 5.433815997093916,
+    "kv_bytes": 40960,
+    "bias_bytes": 320,
+    "bitmap_bytes": 780,
+    "summary_pad_bytes": 7740,
+    "bitmap_pad_bits": 2015,
+    "kv_sha256": "1cffcbd7ac8a5f3bb0e852dc49674e9ade604dee186b1fdbd020814b0d00c2cf",
+    "bias_sha256": "be49381be95dc6f58bb885b64ffe1aa708422ca16d96539668c3901ba994dd54",
+    "bitmap_sha256": {
+      "all": "679879a045a4fc0469906f91b6410cc32496e53b24d8e743d4b954826b25a6d1",
+      "first": "064a61d990d3026a67e1ef142015157fb5d237dd72d2d33beba8e3e1a6418659",
+      "last": "5dd48748e89c83e181c90565392ec319c2a8b16995145a6fa9fd9033bdcd68f8",
+      "odd": "348c0cbe96c9be4426505468a5ad2f3459b5866608a9d281287be99486c469c1",
+      "omit_one": "cbfbe0ea57392c0bba12902a56ef1aa92ba1fd2060eff96a16c50f68a5811b87"
+    },
+    "maxima": {
+      "mass64": 0.0,
+      "value64": 1.3322676295501878e-15,
+      "numerator64": 1.3322676295501878e-15,
+      "mass16": 1.1427926226232769e-08,
+      "value16": 1.3322676295501878e-15,
+      "numerator16": 4.4997458203965834e-08,
+      "sk_abs": 0.0,
+      "sv_abs": 0.0,
+      "bias_abs": 1.1427926160934021e-08
+    }
+  }
+]

@@ -1,0 +1,54 @@
+{
+  "targets": 1,
+  "arches": [
+    "sm_70"
+  ],
+  "total_entries": 3,
+  "hot_spill_count": 0,
+  "cold_spill_count": 0,
+  "spills": [],
+  "all": [
+    {
+      "file": "l0",
+      "arch": "sm_70",
+      "mangled": "_ZN37_GLOBAL__N__58ade8f1_5_l0_cu_6417c37b10dense_bodyEN7cutlass4gemm6kernel12H3FMHAKernelINS2_6H3FMHAINS0_6half_tENS0_4arch4Sm70ELb1ELi64ELi128ELi128ELNS2_17GroupScheduleModeE0EE3MM0EN4tela4attn6compat10TileOutputES5_fffLb1ELS8_0EE12DirectParamsEPf",
+      "name": "dense_body",
+      "regs": 255,
+      "smem": 0,
+      "stack": 0,
+      "local": 0,
+      "stl": 0,
+      "ldl": 0,
+      "hot": true,
+      "allowlisted": false
+    },
+    {
+      "file": "l0",
+      "arch": "sm_70",
+      "mangled": "_ZN10experiment11add_summaryEPK6__halfNS_7SummaryEPKiPfS6_if",
+      "name": "experiment::add_summary",
+      "regs": 224,
+      "smem": 47744,
+      "stack": 0,
+      "local": 0,
+      "stl": 0,
+      "ldl": 0,
+      "hot": true,
+      "allowlisted": false
+    },
+    {
+      "file": "l0",
+      "arch": "sm_70",
+      "mangled": "_ZN10experiment10mask_floatILb1EEEvN7cutlass4gemm6kernel12H3FMHAKernelINS3_6H3FMHAINS1_6half_tENS1_4arch4Sm70ELb1ELi64ELi64ELi128ELNS3_17GroupScheduleModeE0EE3MM0ENS_7FloatPVES6_fffLb1ELS9_0EE12DirectParamsEPfi",
+      "name": "experiment::mask_float<true>",
+      "regs": 216,
+      "smem": 0,
+      "stack": 0,
+      "local": 0,
+      "stl": 0,
+      "ldl": 0,
+      "hot": true,
+      "allowlisted": false
+    }
+  ]
+}

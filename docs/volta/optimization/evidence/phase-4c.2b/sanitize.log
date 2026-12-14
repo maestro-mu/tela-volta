@@ -1,0 +1,132 @@
+timestamp, name, driver_version, temperature.gpu, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], utilization.gpu [%], memory.free [MiB]
+2026/12/14 22:43:02.386, Tesla V100-PCIE-32GB, 580.196.07, 55, 1230 MHz, 877 MHz, 42.28 W, 0 %, 31735 MiB
+context C SM - memory - MiB 308
+context C SM - memory - MiB 346
+context C SM - memory - MiB 308
+context C SM - memory - MiB 346
+before sanitize
+timestamp, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+2026/12/14 22:43:06.662, 32768 MiB, 760 MiB, 31735 MiB, 0 %
+resident-A llama-server 346 MiB
+resident-B python 308 MiB
+no experiment process
+memcheck 129 all S
+========= COMPUTE-SANITIZER
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+M regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+S-add regs=224 static=47744 dynamic=0 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,exact_ms,summary_ms,kernels,blocks,valid_pairs,summary_ctas,summary_pairs,map_ms,bitmap_ms
+129 before_free=32847953920 after_free=32845856768 requested=509196 input=294912 fp32=196608 lse=1032 scratch=108 extra=16536 kv=16384 bias=128 bits=24 qkv_ms=0.296416 sizes_ms=0.012192 kv_bias_ms=0.023552
+129,129,2,all,S,0,1.5104,1.5104,0,1,18,33282,0,0,0.02048,0
+========= ERROR SUMMARY: 0 errors
+memcheck forced p20 S
+========= COMPUTE-SANITIZER
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+M regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+S-add regs=224 static=47744 dynamic=0 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,exact_ms,summary_ms,kernels,blocks,valid_pairs,summary_ctas,summary_pairs,map_ms,bitmap_ms
+forced before_free=32847953920 after_free=32841662464 requested=4491288 input=2654208 fp32=1769472 lse=13680 scratch=4176 extra=49752 kv=49152 bias=384 bits=216 qkv_ms=0.305632 sizes_ms=0.012576 kv_bias_ms=0.02864
+forced,1140,3,p20,S,0,7.06048,5.92691,1.13357,2,258,974256,204,45696,0.021504,0.010208
+========= ERROR SUMMARY: 0 errors
+memcheck 65 single S
+========= COMPUTE-SANITIZER
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+M regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+S-add regs=224 static=47744 dynamic=0 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,exact_ms,summary_ms,kernels,blocks,valid_pairs,summary_ctas,summary_pairs,map_ms,bitmap_ms
+65 before_free=32847953920 after_free=32845856768 requested=344784 input=196608 fp32=131072 lse=520 scratch=56 extra=16528 kv=16384 bias=128 bits=16 qkv_ms=0.408544 sizes_ms=0.012224 kv_bias_ms=0.026624
+65,65,2,single,S,0,1.29946,0.913408,0.386048,2,4,8194,10,130,0.019488,0.01024
+========= ERROR SUMMARY: 0 errors
+initcheck 129 all S
+========= COMPUTE-SANITIZER
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+M regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+S-add regs=224 static=47744 dynamic=0 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,exact_ms,summary_ms,kernels,blocks,valid_pairs,summary_ctas,summary_pairs,map_ms,bitmap_ms
+129 before_free=32866828288 after_free=32864731136 requested=509196 input=294912 fp32=196608 lse=1032 scratch=108 extra=16536 kv=16384 bias=128 bits=24 qkv_ms=1.32979 sizes_ms=0.014304 kv_bias_ms=0.667616
+129,129,2,all,S,0,0.44032,0.44032,0,1,18,33282,0,0,0.03376,0
+========= ERROR SUMMARY: 0 errors
+initcheck forced p20 S
+========= COMPUTE-SANITIZER
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+M regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+S-add regs=224 static=47744 dynamic=0 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,exact_ms,summary_ms,kernels,blocks,valid_pairs,summary_ctas,summary_pairs,map_ms,bitmap_ms
+forced before_free=32866828288 after_free=32860536832 requested=4491288 input=2654208 fp32=1769472 lse=13680 scratch=4176 extra=49752 kv=49152 bias=384 bits=216 qkv_ms=0.33312 sizes_ms=0.022432 kv_bias_ms=0.045024
+forced,1140,3,p20,S,0,2.56819,1.6896,0.878592,2,258,974256,204,45696,0.036864,0.01744
+========= ERROR SUMMARY: 0 errors
+initcheck 65 single S
+========= COMPUTE-SANITIZER
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+M regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+S-add regs=224 static=47744 dynamic=0 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,exact_ms,summary_ms,kernels,blocks,valid_pairs,summary_ctas,summary_pairs,map_ms,bitmap_ms
+65 before_free=32866828288 after_free=32864731136 requested=344784 input=196608 fp32=131072 lse=520 scratch=56 extra=16528 kv=16384 bias=128 bits=16 qkv_ms=1.40605 sizes_ms=0.0152 kv_bias_ms=0.660448
+65,65,2,single,S,0,0.58368,0.311264,0.272416,2,4,8194,10,130,0.02768,0.012288
+========= ERROR SUMMARY: 0 errors
+racecheck 129 all S
+========= COMPUTE-SANITIZER
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+M regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+S-add regs=224 static=47744 dynamic=0 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,exact_ms,summary_ms,kernels,blocks,valid_pairs,summary_ctas,summary_pairs,map_ms,bitmap_ms
+129 before_free=32868925440 after_free=32866828288 requested=509196 input=294912 fp32=196608 lse=1032 scratch=108 extra=16536 kv=16384 bias=128 bits=24 qkv_ms=0.052672 sizes_ms=0.00976 kv_bias_ms=0.020544
+129,129,2,all,S,0,82.8109,82.8109,0,1,18,33282,0,0,0.018432,0
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+racecheck forced p20 S
+========= COMPUTE-SANITIZER
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+M regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+S-add regs=224 static=47744 dynamic=0 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,exact_ms,summary_ms,kernels,blocks,valid_pairs,summary_ctas,summary_pairs,map_ms,bitmap_ms
+forced before_free=32868925440 after_free=32862633984 requested=4491288 input=2654208 fp32=1769472 lse=13680 scratch=4176 extra=49752 kv=49152 bias=384 bits=216 qkv_ms=0.31488 sizes_ms=0.0104 kv_bias_ms=0.027648
+forced,1140,3,p20,S,0,821.688,715.917,105.771,2,258,974256,204,45696,0.017408,0.009216
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+racecheck 65 single S
+========= COMPUTE-SANITIZER
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+M regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+S-add regs=224 static=47744 dynamic=0 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,exact_ms,summary_ms,kernels,blocks,valid_pairs,summary_ctas,summary_pairs,map_ms,bitmap_ms
+65 before_free=32868925440 after_free=32866828288 requested=344784 input=196608 fp32=131072 lse=520 scratch=56 extra=16528 kv=16384 bias=128 bits=16 qkv_ms=0.041792 sizes_ms=0.011168 kv_bias_ms=0.021504
+65,65,2,single,S,0,55.4138,38.2874,17.1264,2,4,8194,10,130,0.019456,0.01024
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+synccheck 129 all S
+========= COMPUTE-SANITIZER
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+M regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+S-add regs=224 static=47744 dynamic=0 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,exact_ms,summary_ms,kernels,blocks,valid_pairs,summary_ctas,summary_pairs,map_ms,bitmap_ms
+129 before_free=32889896960 after_free=32887799808 requested=509196 input=294912 fp32=196608 lse=1032 scratch=108 extra=16536 kv=16384 bias=128 bits=24 qkv_ms=0.600352 sizes_ms=0.012 kv_bias_ms=0.023552
+129,129,2,all,S,0,1.42131,1.42131,0,1,18,33282,0,0,0.019456,0
+========= ERROR SUMMARY: 0 errors
+synccheck forced p20 S
+========= COMPUTE-SANITIZER
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+M regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+S-add regs=224 static=47744 dynamic=0 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,exact_ms,summary_ms,kernels,blocks,valid_pairs,summary_ctas,summary_pairs,map_ms,bitmap_ms
+forced before_free=32889896960 after_free=32883605504 requested=4491288 input=2654208 fp32=1769472 lse=13680 scratch=4176 extra=49752 kv=49152 bias=384 bits=216 qkv_ms=0.284704 sizes_ms=0.010848 kv_bias_ms=0.027648
+forced,1140,3,p20,S,0,4.65203,4.32435,0.32768,2,258,974256,204,45696,0.02048,0.01024
+========= ERROR SUMMARY: 0 errors
+synccheck 65 single S
+========= COMPUTE-SANITIZER
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+M regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+S-add regs=224 static=47744 dynamic=0 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,exact_ms,summary_ms,kernels,blocks,valid_pairs,summary_ctas,summary_pairs,map_ms,bitmap_ms
+65 before_free=32889896960 after_free=32887799808 requested=344784 input=196608 fp32=131072 lse=520 scratch=56 extra=16528 kv=16384 bias=128 bits=16 qkv_ms=0.976608 sizes_ms=0.011936 kv_bias_ms=0.021504
+65,65,2,single,S,0,1.07213,0.979968,0.09216,2,4,8194,10,130,0.019456,0.01024
+========= ERROR SUMMARY: 0 errors
+end sanitize
+timestamp, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+2026/12/14 22:43:14.195, 32768 MiB, 760 MiB, 31735 MiB, 11 %
+resident-A llama-server 346 MiB
+resident-B python 308 MiB
+no experiment process
+after sanitize
+timestamp, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+2026/12/14 22:43:17.295, 32768 MiB, 760 MiB, 31735 MiB, 0 %
+resident-A llama-server 346 MiB
+resident-B python 308 MiB
+no experiment process

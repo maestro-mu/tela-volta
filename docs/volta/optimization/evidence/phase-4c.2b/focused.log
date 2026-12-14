@@ -1,0 +1,28 @@
+timestamp, name, driver_version, temperature.gpu, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], utilization.gpu [%], memory.free [MiB]
+2026/12/14 22:42:49.957, Tesla V100-PCIE-32GB, 580.196.07, 57, 1230 MHz, 877 MHz, 42.96 W, 0 %, 31735 MiB
+context C SM - memory - MiB 308
+context C SM - memory - MiB 346
+context C SM - memory - MiB 308
+context C SM - memory - MiB 346
+before regression
+timestamp, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+2026/12/14 22:42:54.229, 32768 MiB, 760 MiB, 31735 MiB, 0 %
+resident-A llama-server 346 MiB
+resident-B python 308 MiB
+no experiment process
+16: Test command: $WORK/tests70/test_volta_component
+16: Test timeout computed to be: 10000000
+1/1 Test #16: volta_component ..................   Passed    4.84 sec
+100% tests passed, 0 tests failed out of 1
+end regression
+timestamp, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+2026/12/14 22:42:59.183, 32768 MiB, 760 MiB, 31735 MiB, 11 %
+resident-A llama-server 346 MiB
+resident-B python 308 MiB
+no experiment process
+after regression
+timestamp, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+2026/12/14 22:43:02.282, 32768 MiB, 760 MiB, 31735 MiB, 0 %
+resident-A llama-server 346 MiB
+resident-B python 308 MiB
+no experiment process

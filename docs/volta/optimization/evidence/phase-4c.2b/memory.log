@@ -1,0 +1,15 @@
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+M regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+S-add regs=224 static=47744 dynamic=0 blocks_per_sm=2 occupancy=0.125
+hand before_free=32950714368 after_free=32948617216 requested=90204 input=49152 fp32=32768 lse=12 scratch=12 extra=8260 kv=8192 bias=64 bits=4 qkv_ms=0.027648 sizes_ms=0.01024 kv_bias_ms=0.021504
+63 before_free=32950714368 after_free=32948617216 requested=180884 input=98304 fp32=65536 lse=504 scratch=20 extra=16520 kv=16384 bias=128 bits=8 qkv_ms=0.027168 sizes_ms=0.01152 kv_bias_ms=0.02256
+64 before_free=32950714368 after_free=32948617216 requested=180892 input=98304 fp32=65536 lse=512 scratch=20 extra=16520 kv=16384 bias=128 bits=8 qkv_ms=0.027104 sizes_ms=0.020384 kv_bias_ms=0.024576
+65 before_free=32950714368 after_free=32948617216 requested=344784 input=196608 fp32=131072 lse=520 scratch=56 extra=16528 kv=16384 bias=128 bits=16 qkv_ms=0.03776 sizes_ms=0.011328 kv_bias_ms=0.022464
+127 before_free=32950714368 after_free=32948617216 requested=345280 input=196608 fp32=131072 lse=1016 scratch=56 extra=16528 kv=16384 bias=128 bits=16 qkv_ms=0.038496 sizes_ms=0.010496 kv_bias_ms=0.022528
+128 before_free=32950714368 after_free=32948617216 requested=345288 input=196608 fp32=131072 lse=1024 scratch=56 extra=16528 kv=16384 bias=128 bits=16 qkv_ms=0.03824 sizes_ms=0.011296 kv_bias_ms=0.022528
+129 before_free=32950714368 after_free=32948617216 requested=509196 input=294912 fp32=196608 lse=1032 scratch=108 extra=16536 kv=16384 bias=128 bits=24 qkv_ms=0.050528 sizes_ms=0.010944 kv_bias_ms=0.021568
+zero before_free=32950714368 after_free=32948617216 requested=172396 input=98304 fp32=65536 lse=260 scratch=32 extra=8264 kv=8192 bias=64 bits=8 qkv_ms=0.026176 sizes_ms=0.011232 kv_bias_ms=0.020448
+short before_free=32950714368 after_free=32944422912 requested=3979664 input=2359296 fp32=1572864 lse=11744 scratch=2544 extra=33216 kv=32768 bias=256 bits=192 qkv_ms=0.272384 sizes_ms=0.01168 kv_bias_ms=0.026624
+forced before_free=32950714368 after_free=32944422912 requested=4491288 input=2654208 fp32=1769472 lse=13680 scratch=4176 extra=49752 kv=49152 bias=384 bits=216 qkv_ms=0.282624 sizes_ms=0.011424 kv_bias_ms=0.029696
+full before_free=32950714368 after_free=30648041472 requested=2295943248 input=1332215808 fp32=888143872 lse=6932800 scratch=52583696 extra=16067072 kv=14221312 bias=111104 bits=1734656 qkv_ms=104.861 sizes_ms=0.030528 kv_bias_ms=1.22774
+anchor before_free=32950714368 after_free=32940228608 requested=5400668 input=3194880 fp32=2129920 lse=16388 scratch=17420 extra=42060 kv=40960 bias=320 bits=780 qkv_ms=1.08301 sizes_ms=0.012992 kv_bias_ms=0.027648

@@ -1,0 +1,10 @@
+sources, 11 fixtures, anchor and buffers OK
+numeric {'pass': 3632, 'zero_pass': 6, 'observe': 1028} {'groups': 1552, 'failed': 0, 'max_rel': 0.0002664580563716325, 'min_cos': 0.9999999646066507, 'max_abs': 0.0001595174923280096, 'max_lse': 2.0492928349824524e-06}
+p10 video median B C 0.07447934934289938 0.04345824844204464
+p20 video median B C 0.04426956164048812 0.017168735550193735
+p50 video median B C 0.009430422533739762 0.0024381546287802697
+model heads 36 scaled 30 groups 432
+events 86 x 11, full medians {'A': 574.667, 'M': 219.941, 'S': 255.58}
+CPU and KV+bias H2D median ms 3340.84739399259 1.23702 peak MiB 3254 post-exit free MiB [31747]
+SM70, SASS, sanitizer, counters and process checks OK
+P rounding controls {'exact_sq': 0.00019435643975051288, 'summary_sq': 5.583668163694487e-05, 'both_sq': 0.00020209635526539813, 'gpu_sq': 0.00020219614661319836, 'residual_sq': 2.8609211008579567e-05}

@@ -1,0 +1,320 @@
+{
+  "captures": [
+    {
+      "admission": 0,
+      "block": 0,
+      "head": 0,
+      "step": 2,
+      "warnings": 0
+    },
+    {
+      "admission": 0,
+      "block": 0,
+      "head": 27,
+      "step": 2,
+      "warnings": 0
+    },
+    {
+      "admission": 0,
+      "block": 0,
+      "head": 55,
+      "step": 2,
+      "warnings": 0
+    },
+    {
+      "admission": 0,
+      "block": 24,
+      "head": 0,
+      "step": 2,
+      "warnings": 0
+    },
+    {
+      "admission": 0,
+      "block": 24,
+      "head": 27,
+      "step": 2,
+      "warnings": 0
+    },
+    {
+      "admission": 0,
+      "block": 24,
+      "head": 55,
+      "step": 2,
+      "warnings": 0
+    },
+    {
+      "admission": 0,
+      "block": 40,
+      "head": 0,
+      "step": 2,
+      "warnings": 0
+    },
+    {
+      "admission": 0,
+      "block": 40,
+      "head": 27,
+      "step": 2,
+      "warnings": 0
+    },
+    {
+      "admission": 0,
+      "block": 40,
+      "head": 55,
+      "step": 2,
+      "warnings": 0
+    },
+    {
+      "admission": 0,
+      "block": 45,
+      "head": 0,
+      "step": 2,
+      "warnings": 0
+    },
+    {
+      "admission": 0,
+      "block": 45,
+      "head": 27,
+      "step": 2,
+      "warnings": 0
+    },
+    {
+      "admission": 0,
+      "block": 45,
+      "head": 55,
+      "step": 2,
+      "warnings": 0
+    },
+    {
+      "admission": 0,
+      "block": 48,
+      "head": 0,
+      "step": 2,
+      "warnings": 0
+    },
+    {
+      "admission": 0,
+      "block": 48,
+      "head": 27,
+      "step": 2,
+      "warnings": 0
+    },
+    {
+      "admission": 0,
+      "block": 48,
+      "head": 55,
+      "step": 2,
+      "warnings": 0
+    },
+    {
+      "admission": 0,
+      "block": 49,
+      "head": 0,
+      "step": 2,
+      "warnings": 0
+    },
+    {
+      "admission": 0,
+      "block": 49,
+      "head": 27,
+      "step": 2,
+      "warnings": 0
+    },
+    {
+      "admission": 0,
+      "block": 49,
+      "head": 55,
+      "step": 2,
+      "warnings": 0
+    },
+    {
+      "admission": 0,
+      "block": 0,
+      "head": 0,
+      "step": 7,
+      "warnings": 0
+    },
+    {
+      "admission": 0,
+      "block": 0,
+      "head": 27,
+      "step": 7,
+      "warnings": 0
+    },
+    {
+      "admission": 0,
+      "block": 0,
+      "head": 55,
+      "step": 7,
+      "warnings": 0
+    },
+    {
+      "admission": 0,
+      "block": 24,
+      "head": 0,
+      "step": 7,
+      "warnings": 0
+    },
+    {
+      "admission": 0,
+      "block": 24,
+      "head": 27,
+      "step": 7,
+      "warnings": 0
+    },
+    {
+      "admission": 0,
+      "block": 24,
+      "head": 55,
+      "step": 7,
+      "warnings": 0
+    },
+    {
+      "admission": 0,
+      "block": 40,
+      "head": 0,
+      "step": 7,
+      "warnings": 0
+    },
+    {
+      "admission": 0,
+      "block": 40,
+      "head": 27,
+      "step": 7,
+      "warnings": 0
+    },
+    {
+      "admission": 0,
+      "block": 40,
+      "head": 55,
+      "step": 7,
+      "warnings": 0
+    },
+    {
+      "admission": 0,
+      "block": 45,
+      "head": 0,
+      "step": 7,
+      "warnings": 0
+    },
+    {
+      "admission": 0,
+      "block": 45,
+      "head": 27,
+      "step": 7,
+      "warnings": 0
+    },
+    {
+      "admission": 0,
+      "block": 45,
+      "head": 55,
+      "step": 7,
+      "warnings": 0
+    },
+    {
+      "admission": 0,
+      "block": 48,
+      "head": 0,
+      "step": 7,
+      "warnings": 0
+    },
+    {
+      "admission": 0,
+      "block": 48,
+      "head": 27,
+      "step": 7,
+      "warnings": 0
+    },
+    {
+      "admission": 0,
+      "block": 48,
+      "head": 55,
+      "step": 7,
+      "warnings": 0
+    },
+    {
+      "admission": 0,
+      "block": 49,
+      "head": 0,
+      "step": 7,
+      "warnings": 0
+    },
+    {
+      "admission": 0,
+      "block": 49,
+      "head": 27,
+      "step": 7,
+      "warnings": 0
+    },
+    {
+      "admission": 0,
+      "block": 49,
+      "head": 55,
+      "step": 7,
+      "warnings": 0
+    }
+  ],
+  "order": "QKV,engine,channel",
+  "raw_audio_sha256": "cdcf3288669a4cf16d45d86727958782284ebe91fe134ee6c6937f2f18a6f175",
+  "refiner_status": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "shape": [
+    3,
+    30950,
+    128
+  ],
+  "step_status": [
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "video_sha256": "89c9d83bf4a3800675024e82fd1d128545c045c9537211a9c72efe658df91ec4"
+}

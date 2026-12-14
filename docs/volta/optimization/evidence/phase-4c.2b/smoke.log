@@ -1,0 +1,63 @@
+timestamp, name, driver_version, temperature.gpu, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], utilization.gpu [%], memory.free [MiB]
+2026/12/14 22:41:07.074, Tesla V100-PCIE-32GB, 580.196.07, 53, 1230 MHz, 877 MHz, 41.81 W, 0 %, 31735 MiB
+context C SM - memory - MiB 308
+context C SM - memory - MiB 346
+context C SM - memory - MiB 308
+context C SM - memory - MiB 346
+before smoke
+timestamp, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+2026/12/14 22:41:11.341, 32768 MiB, 760 MiB, 31735 MiB, 0 %
+resident-A llama-server 346 MiB
+resident-B python 308 MiB
+no experiment process
+empty
+case,rows,heads,mode,variant,rep,ms,exact_ms,summary_ms,kernels,blocks,valid_pairs,summary_ctas,summary_pairs,map_ms,bitmap_ms
+empty mask
+overlap
+case,rows,heads,mode,variant,rep,ms,exact_ms,summary_ms,kernels,blocks,valid_pairs,summary_ctas,summary_pairs,map_ms,bitmap_ms
+bad complement
+hole
+case,rows,heads,mode,variant,rep,ms,exact_ms,summary_ms,kernels,blocks,valid_pairs,summary_ctas,summary_pairs,map_ms,bitmap_ms
+bad complement
+padding
+case,rows,heads,mode,variant,rep,ms,exact_ms,summary_ms,kernels,blocks,valid_pairs,summary_ctas,summary_pairs,map_ms,bitmap_ms
+bad complement
+nan
+case,rows,heads,mode,variant,rep,ms,exact_ms,summary_ms,kernels,blocks,valid_pairs,summary_ctas,summary_pairs,map_ms,bitmap_ms
+nonfinite or excessive operand
+inf
+case,rows,heads,mode,variant,rep,ms,exact_ms,summary_ms,kernels,blocks,valid_pairs,summary_ctas,summary_pairs,map_ms,bitmap_ms
+nonfinite or excessive operand
+-inf
+case,rows,heads,mode,variant,rep,ms,exact_ms,summary_ms,kernels,blocks,valid_pairs,summary_ctas,summary_pairs,map_ms,bitmap_ms
+nonfinite or excessive operand
+33
+case,rows,heads,mode,variant,rep,ms,exact_ms,summary_ms,kernels,blocks,valid_pairs,summary_ctas,summary_pairs,map_ms,bitmap_ms
+nonfinite or excessive operand
+bias
+case,rows,heads,mode,variant,rep,ms,exact_ms,summary_ms,kernels,blocks,valid_pairs,summary_ctas,summary_pairs,map_ms,bitmap_ms
+bad bias
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+M regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+S-add regs=224 static=47744 dynamic=0 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,exact_ms,summary_ms,kernels,blocks,valid_pairs,summary_ctas,summary_pairs,map_ms,bitmap_ms
+forced before_free=32950714368 after_free=32944422912 requested=4491288 input=2654208 fp32=1769472 lse=13680 scratch=4176 extra=49752 kv=49152 bias=384 bits=216 qkv_ms=0.279104 sizes_ms=0.011168 kv_bias_ms=0.028672
+forced,1140,3,p20,S,0,0.17408,0.135168,0.038912,2,258,974256,204,45696,0.018432,0.009216
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+M regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+S-add regs=224 static=47744 dynamic=0 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,exact_ms,summary_ms,kernels,blocks,valid_pairs,summary_ctas,summary_pairs,map_ms,bitmap_ms
+anchor before_free=32950714368 after_free=32940228608 requested=5400668 input=3194880 fp32=2129920 lse=16388 scratch=17420 extra=42060 kv=40960 bias=320 bits=780 qkv_ms=0.323968 sizes_ms=0.011424 kv_bias_ms=0.034816
+anchor,4097,1,last,S,0,0.072704,0.021504,0.0512,2,65,4097,257,262208,0.023552,0.009216
+end smoke
+timestamp, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+2026/12/14 22:41:13.594, 32768 MiB, 760 MiB, 31735 MiB, 8 %
+resident-A llama-server 346 MiB
+resident-B python 308 MiB
+no experiment process
+after smoke
+timestamp, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+2026/12/14 22:41:16.695, 32768 MiB, 760 MiB, 31735 MiB, 0 %
+resident-A llama-server 346 MiB
+resident-B python 308 MiB
+no experiment process

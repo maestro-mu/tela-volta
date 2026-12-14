@@ -1,0 +1,56 @@
+d02a050666497ba88c9c048f656f46ae544fc170 clean
+da5e086dab31d63815acafdac9a9c5893b1c69e2 clean
+Cuda compilation tools, release 12.9, V12.9.86
+14.3.0
+extract.py: OK
+locality.py: OK
+numeric.py: OK
+performance.py: OK
+verify.py: OK
+build.sh: OK
+counters.sh: OK
+gpu.sh: OK
+l0.cu: OK
+mask.cuh: OK
+0a53dbe13f5604e161c984e8e65d90ebffad91aee0277d8a7d8083fb3f81e1b0  l0.cu
+c9254e90d74e9f2d4bfc999ba715a8773873a69e4d7fa89dab0663aa7c732e68  summary.cuh
+fde1b8bd7da3cd794be3ac2b71a102a973f1db3ed4e7ec46bd2c86b3db55aa83  $WORK/source/docs/volta/optimization/evidence/phase-4c.2a/mask.cuh
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+ptxas info    : 11 bytes gmem, 88 bytes cmem[4]
+ptxas info    : Compiling entry function '_ZN10experiment10mask_floatILb1EEEvN7cutlass4gemm6kernel12H3FMHAKernelINS3_6H3FMHAINS1_6half_tENS1_4arch4Sm70ELb1ELi64ELi64ELi128ELNS3_17GroupScheduleModeE0EE3MM0ENS_7FloatPVES6_fffLb1ELS9_0EE12DirectParamsEPfi' for 'sm_70'
+ptxas info    : Function properties for _ZN10experiment10mask_floatILb1EEEvN7cutlass4gemm6kernel12H3FMHAKernelINS3_6H3FMHAINS1_6half_tENS1_4arch4Sm70ELb1ELi64ELi64ELi128ELNS3_17GroupScheduleModeE0EE3MM0ENS_7FloatPVES6_fffLb1ELS9_0EE12DirectParamsEPfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 216 registers, used 1 barriers, 444 bytes cmem[0]
+ptxas info    : Compile time = 432.087 ms
+ptxas info    : Compiling entry function '_ZN10experiment11add_summaryEPK6__halfNS_7SummaryEPKiPfS6_if' for 'sm_70'
+ptxas info    : Function properties for _ZN10experiment11add_summaryEPK6__halfNS_7SummaryEPKiPfS6_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 224 registers, used 1 barriers, 47744 bytes smem, 432 bytes cmem[0]
+ptxas info    : Compile time = 119.041 ms
+ptxas info    : Compiling entry function '_ZN37_GLOBAL__N__58ade8f1_5_l0_cu_6417c37b10dense_bodyEN7cutlass4gemm6kernel12H3FMHAKernelINS2_6H3FMHAINS0_6half_tENS0_4arch4Sm70ELb1ELi64ELi128ELi128ELNS2_17GroupScheduleModeE0EE3MM0EN4tela4attn6compat10TileOutputES5_fffLb1ELS8_0EE12DirectParamsEPf' for 'sm_70'
+ptxas info    : Function properties for _ZN37_GLOBAL__N__58ade8f1_5_l0_cu_6417c37b10dense_bodyEN7cutlass4gemm6kernel12H3FMHAKernelINS2_6H3FMHAINS0_6half_tENS0_4arch4Sm70ELb1ELi64ELi128ELi128ELNS2_17GroupScheduleModeE0EE3MM0EN4tela4attn6compat10TileOutputES5_fffLb1ELS8_0EE12DirectParamsEPf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 440 bytes cmem[0]
+ptxas info    : Compile time = 508.820 ms
+6cb662132635c6aba13a282105b3b2a4a47c67116dca4c314f5ce2d158db8908  l0
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [ld-linux-x86-64.so.2]
+	linux-vdso.so.1
+	libstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6
+	libgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1
+	libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6
+	/lib64/ld-linux-x86-64.so.2
+	libm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6
+ELF file    1: l0.sm_70.cubin
+ELF file    2: l0.sm_70.cubin
+## Law 4 Zero-Spill Audit (`cuobjdump`) — 1 target(s), 3 kernel-arch entries (sm_70)
+
+| Status | Arch | Kernel | File | REGS | SMEM (B) | STACK (B) | LOCAL (B) | STL | LDL |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| PASS | `sm_70` | `dense_body` | `l0` | 255 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `experiment::add_summary` | `l0` | 224 | 47744 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `experiment::mask_float<true>` | `l0` | 216 | 0 | **0** | **0** | **0** | **0** |
+
+Summary: **0** hot spill(s), **0** allowlisted cold spill(s), **3** total kernel-arch entries checked.

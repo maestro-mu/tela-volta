@@ -1,0 +1,13 @@
+test_hand_and_visibility (__main__.ReferenceTests.test_hand_and_visibility) ... ok
+test_hilbert (__main__.ReferenceTests.test_hilbert) ... ok
+test_layout (__main__.ReferenceTests.test_layout) ... ok
+test_operand_edges (__main__.ReferenceTests.test_operand_edges) ... ok
+test_partition (__main__.ReferenceTests.test_partition) ... ok
+test_route_and_bitmap (__main__.ReferenceTests.test_route_and_bitmap) ... ok
+test_scaled_dot_and_value_restoration (__main__.ReferenceTests.test_scaled_dot_and_value_restoration) ... ok
+test_summary (__main__.ReferenceTests.test_summary) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.122s
+
+OK
