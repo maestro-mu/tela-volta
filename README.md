@@ -1,4 +1,4 @@
-# Tela Volta
+# tela Volta
 
 **Native MiniMax H3 video and stereo audio generation on NVIDIA Tesla V100 (Volta, SM70)**
 
