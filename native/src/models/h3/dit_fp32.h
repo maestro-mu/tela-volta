@@ -6,7 +6,7 @@
 namespace tela::model::dense {
 
 std::unique_ptr<DitModel<float>> load(const std::filesystem::path& path, const TrajectoryOptions& options,
-                                       Slots slots, int steps, TrajectoryResult& result, cudaStream_t stream,
+                                       Slots slots, int steps, TrajectoryStats& result, cudaStream_t stream,
                                        const detail::DitShape& shape = {});
 
 }

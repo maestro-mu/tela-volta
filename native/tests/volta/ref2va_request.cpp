@@ -40,25 +40,46 @@ int main(int argc, char** argv) {
     options.trace=mode=="eight" || mode=="one";
     if (mode=="zero-reference") std::fill(request.cond_video.begin(),request.cond_video.end(),0.f);
     const auto run=[&](const std::filesystem::path& out) {
-      auto result=model::dense::denoise(argv[1],request,0,stream,options,out);
-      check::require(result.rows==request.layout.rows && result.reference_rows==int(original.size()/model::video_in) &&
+      model::dense::TrajectoryStats stats;
+      std::vector<std::vector<float>> previews;
+      auto run_options = options;
+      run_options.on_step_x0 = [&](int step, const float* ptr, double) {
+        check::require(step == int(previews.size()) && ptr, "X0 step and pointer");
+        auto& values = previews.emplace_back(request.video.size());
+        CUDA_CHECK(cudaMemcpyAsync(values.data(), ptr, values.size() * sizeof(float), cudaMemcpyDeviceToHost, stream));
+        gpu::sync_download(stream);
+      };
+      auto result = model::dense::denoise(argv[1], request, 0, stream, stats, std::move(run_options), out);
+      check::require(stats.rows==request.layout.rows && stats.reference_rows==int(original.size()/model::video_in) &&
                      result.video.size()==request.video.size() && result.audio.size()==request.audio.size(),
                      "reference rows and generated latent shapes follow the shared Request");
       const int steps = options.steps ? options.steps : int(request.sigmas.size()) - 1;
-      check::require(result.forwards == steps && int(result.steps.size()) == steps, "one evaluation per step");
+      check::require(stats.forwards == steps && int(stats.steps.size()) == steps, "one evaluation per step");
+      check::require(int(previews.size()) == steps && int(result.step_ms.size()) == steps, "X0 count and step times");
+      for (int i = 0; i < steps; ++i) {
+        const auto prediction = read_as<float>(Safetensors(out / ("prediction-" + std::to_string(i) + ".safetensors")), "packed");
+        check::require(same_bits(previews[i], std::span(prediction).first(request.video.size())), "borrowed X0 prediction");
+      }
+      const auto final = read_as<float>(Safetensors(out / ("latent-" + std::to_string(steps - 1) + ".safetensors")), "packed");
+      check::require(same_bits(result.video, std::span(final).first(request.video.size())) &&
+                     same_bits(result.audio, std::span(final).subspan(request.video.size())), "unscaled result");
+      const auto audio = read_as<float>(Safetensors(out / "audio.safetensors"), "latent");
+      check::require(audio.size() == result.audio.size(), "decoder audio length");
+      for (std::size_t i = 0; i < audio.size(); ++i)
+        check::require(audio[i] == result.audio[i] / request.audio_scale, "decoder audio scale");
       if (options.trace)
         check::require(same_bits(read_as<float>(Safetensors(out/"reference.safetensors"),"rows"),request.cond_video),
                        "device reference conditioning is bit-exact after the executed trajectory");
       for (const auto* values:{&result.video,&result.audio})
         check::require(std::all_of(values->begin(),values->end(),[](float v) { return std::isfinite(v); }),"finite real-model output");
-      std::cout<<"rows="<<result.rows<<" text="<<result.text_rows<<" reference="<<result.reference_rows
-          <<" video="<<result.video_rows<<" audio="<<result.audio_rows<<" max_times="<<result.max_timesteps
-          <<" scratch_bytes="<<result.scratch_bytes<<" arena_bytes="<<result.arena_bytes
-          <<" weight_bytes="<<result.weight_bytes<<" weight_transfer_bytes="<<result.weight_transfer_bytes<<" refiner_ms="<<result.refiner_event_ms
-          <<" refiner_linear="<<result.refiner_status.linear<<" refiner_attention="<<result.refiner_status.attention
-          <<" refiner_epilogue="<<result.refiner_status.epilogue<<" refiner_warnings="<<result.refiner_status.warnings<<'\n';
-      for (std::size_t i=0;i<result.steps.size();++i) {
-        const auto& step=result.steps[i];
+      std::cout<<"rows="<<stats.rows<<" text="<<stats.text_rows<<" reference="<<stats.reference_rows
+          <<" video="<<stats.video_rows<<" audio="<<stats.audio_rows<<" max_times="<<stats.max_timesteps
+          <<" scratch_bytes="<<stats.scratch_bytes<<" arena_bytes="<<stats.arena_bytes
+          <<" weight_bytes="<<stats.weight_bytes<<" weight_transfer_bytes="<<stats.weight_transfer_bytes<<" refiner_ms="<<stats.refiner_event_ms
+          <<" refiner_linear="<<stats.refiner_status.linear<<" refiner_attention="<<stats.refiner_status.attention
+          <<" refiner_epilogue="<<stats.refiner_status.epilogue<<" refiner_warnings="<<stats.refiner_status.warnings<<'\n';
+      for (std::size_t i=0;i<stats.steps.size();++i) {
+        const auto& step=stats.steps[i];
         check::require(step.status.ok(),"real-model fatal numeric status is zero");
         std::cout<<"step="<<i<<" embed_ms="<<step.embed_ms<<" blocks_ms="<<step.blocks_ms
             <<" attention_ms="<<step.attention_ms<<" qkv_out_ms="<<step.linear_ms<<" mlp_ms="<<step.mlp_ms

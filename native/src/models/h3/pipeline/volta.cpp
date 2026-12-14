@@ -168,7 +168,7 @@ void run_conditioning_and_pack(const model::Options& opts, std::uint64_t generat
   out.pack_ms = since_ms(mark);
 }
 
-model::dense::TrajectoryResult run_dit(const model::Options& opts, RenderState& s, cudaStream_t stream,
+model::Result run_dit(const model::Options& opts, RenderState& s, cudaStream_t stream,
                                        engine::RenderResult& out) {
   auto& relay = s.relay;
   relay.base.packed_rows = s.request.layout.rows;
@@ -183,7 +183,12 @@ model::dense::TrajectoryResult run_dit(const model::Options& opts, RenderState& 
   relay.emit(TELA_STAGE_SAMPLE_START);
   throw_if_cancelled(relay.cancel);
   const auto start = Clock::now();
-  auto result = model::dense::denoise(opts.checkpoint, s.request, opts.device, stream, std::move(run));
+  model::dense::TrajectoryStats stats;
+  auto result = model::dense::denoise(opts.checkpoint, s.request, opts.device, stream, stats, std::move(run));
+  s.dit_load_ms = stats.load_ms;
+  s.dit_upload_ms = stats.weight_upload_ms;
+  s.denoise_ms = stats.wall_ms;
+  out.peak_bytes = std::max(out.peak_bytes, stats.total_bytes - stats.free_peak);
   relay.base.dit_ms = out.sample_ms = since_ms(start);
   return result;
 }

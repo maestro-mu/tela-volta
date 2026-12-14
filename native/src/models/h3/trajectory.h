@@ -29,8 +29,7 @@ struct StepTime {
   double attention_ms = 0, linear_ms = 0, mlp_ms = 0;
 };
 
-struct TrajectoryResult {
-  std::vector<float> video, audio;
+struct TrajectoryStats {
   int rows = 0, text_rows = 0, video_rows = 0, audio_rows = 0, reference_rows = 0, max_timesteps = 0;
   int forwards = 0, total_steps = 0;
   Status refiner_status;
@@ -52,15 +51,15 @@ struct TrajectoryInput {
 inline constexpr int k_max_steps = 1000;
 void check_schedule(Sampler sampler, std::span<const float> sigmas);
 void check_request(const Request& request);
-TrajectoryResult denoise(const std::filesystem::path& checkpoint, const Request& request,
+Result denoise(const std::filesystem::path& checkpoint, const Request& request, int device, cudaStream_t stream,
+               TrajectoryStats& stats, TrajectoryOptions options = {},
+               const std::filesystem::path& diagnostic_output = {});
+
+TrajectoryStats denoise(const std::filesystem::path& checkpoint, const TrajectoryInput& input,
                          int device, cudaStream_t stream, TrajectoryOptions options = {},
                          const std::filesystem::path& diagnostic_output = {});
 
-TrajectoryResult denoise(const std::filesystem::path& checkpoint, const TrajectoryInput& input,
-                         int device, cudaStream_t stream, TrajectoryOptions options = {},
-                         const std::filesystem::path& diagnostic_output = {});
-
-TrajectoryResult denoise(const std::filesystem::path& checkpoint, const std::filesystem::path& fixture,
+TrajectoryStats denoise(const std::filesystem::path& checkpoint, const std::filesystem::path& fixture,
                          const std::filesystem::path& output, TrajectoryOptions options = {});
 
 }

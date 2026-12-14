@@ -50,15 +50,6 @@ std::vector<float> build_split_full_schedule(const model::Options& opts, const m
   return model::shifted_schedule(total, opts.pack.shift_video, 1.0f, final_scale);
 }
 
-std::vector<float> unscale_audio_latent(std::span<const float> audio, float audio_scale) {
-  std::vector<float> out(audio.begin(), audio.end());
-  if (audio_scale != 1.0f && audio_scale != 0.0f) {
-    const float inv = 1.0f / audio_scale;
-    for (float& v : out) v *= inv;
-  }
-  return out;
-}
-
 }
 
 std::pair<int, int> resolve_upscale_target_size(const model::LatentUpscalerSpec& spec, int src_w, int src_h) {
@@ -271,7 +262,7 @@ bool run_latent_upscale_handoff(const model::Options& opts, model::Model& model,
 
   std::vector<float> audio_vae;
   if (!stage1_res.audio.empty() && s.request.audio_t > 0) {
-    audio_vae = unscale_audio_latent(stage1_res.audio, s.request.audio_scale);
+    audio_vae = model::unscale_audio_latent(stage1_res.audio, s.request.audio_scale);
   }
 
   if (!s.eff_pack.sheet_megapixels) {

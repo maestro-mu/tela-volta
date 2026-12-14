@@ -1056,7 +1056,6 @@ Result render(Model& model, const Request& request, const plan::Settings& attent
   detail::init_render_tables(model, request, eff_attn, stream);
   if (has_cfg) prepare_cfg_state(model, request, eff_attn, evals, text_u, b.latents.floats, cfg, stream);
 
-  const std::size_t video_floats = b.latents.video_floats, floats = b.latents.floats;
   Result result;
   TimerEvents timer;
   result.refiner_ms = timer.elapsed_ms(stream, [&] {
@@ -1074,19 +1073,10 @@ Result render(Model& model, const Request& request, const plan::Settings& attent
   denoise(model, request, eff_attn, evals, has_cfg, has_dwd, cfg, dwd_cap_arena, dwd_capture, result, timer,
                    stream);
 
-  const float* out_src = (request.stop_after_step > 0) ? b.denoised : b.x;
-  result.video.resize(video_floats);
-  result.audio.resize(floats - video_floats);
-  {
-    gpu::StreamSyncGuard d2h_guard{stream};
-    CUDA_CHECK(cudaMemcpyAsync(result.video.data(), out_src, video_floats * sizeof(float), cudaMemcpyDeviceToHost, stream));
-    if (!result.audio.empty())
-      CUDA_CHECK(cudaMemcpyAsync(result.audio.data(), out_src + video_floats, result.audio.size() * sizeof(float), cudaMemcpyDeviceToHost, stream));
+  detail::download_result(result, b, request, stream, [&] {
     plan::sync(model.plan);
     if (model.ref_lora) model.ref_lora->sync();
-    gpu::sync_download(stream);
-    d2h_guard.dismiss();
-  }
+  });
 
   if (has_dwd && dwd_capture.video_h != nullptr)
     run_dwd_head(model, request, dwd_capture, cfg, result, stream);

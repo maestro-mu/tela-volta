@@ -128,7 +128,7 @@ std::size_t prepare_dit_plan(Slots& slots, DitModel<float>& model, const detail:
 }
 
 void plan_dit_residency(WeightStorage& model, const TrajectoryOptions& options, const detail::BlockLayout& blocks,
-                        std::size_t arena_bytes, TrajectoryResult& result) {
+                        std::size_t arena_bytes, TrajectoryStats& result) {
   const auto prefix = std::span(blocks.aligned_bytes).first(options.resident);
   const auto resident = std::accumulate(prefix.begin(), prefix.end(), std::size_t(0));
   result.weight_bytes = round_up(model.weights.non_block_bytes + resident, model.heap.ensure_granularity());
@@ -150,7 +150,7 @@ void plan_dit_residency(WeightStorage& model, const TrajectoryOptions& options, 
 }
 
 std::unique_ptr<DitModel<float>> load(const std::filesystem::path& path, const TrajectoryOptions& options,
-                                       Slots slots, int steps, TrajectoryResult& result, cudaStream_t stream,
+                                       Slots slots, int steps, TrajectoryStats& result, cudaStream_t stream,
                                        const detail::DitShape& shape) {
   if (options.resident < 0 || options.resident > block_count || steps < 1 || steps > k_max_steps ||
       options.slots < 1 || options.slots > 2 || (options.stage_refiner && options.graph))

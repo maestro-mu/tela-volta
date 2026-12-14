@@ -7,7 +7,6 @@
 #include "models/h3/cache.h"
 #include "models/h3/prompt_format.h"
 #include "models/h3/sheets.h"
-#include "models/h3/trajectory.h"
 #include "models/h3/video_vae_fp16.h"
 #include "models/h3/video_vae_plan.h"
 #include "models/qwen3vl/f32.h"
@@ -73,7 +72,7 @@ Encoders Codecs::encoders(CodecContext ctx) {
   };
 }
 
-Decoded Codecs::decode(const model::dense::TrajectoryResult& audio_scale_applied, const model::Request& request,
+Decoded Codecs::decode(const model::Result& result, const model::Request& request,
                        CodecContext ctx) const {
   const auto& paths = impl_->paths;
   const auto budget = paths.vram_budget.value_or(0);
@@ -81,7 +80,7 @@ Decoded Codecs::decode(const model::dense::TrajectoryResult& audio_scale_applied
   const auto start = std::chrono::steady_clock::now();
   {
     vae::Fp16Decoder decoder(paths.video_vae, paths.device, budget);
-    out.frames = decoder.decode(audio_scale_applied.video.data(), request.video_t, request.video_h, request.video_w, ctx.stream,
+    out.frames = decoder.decode(result.video.data(), request.video_t, request.video_h, request.video_w, ctx.stream,
                                 nullptr, ctx.cancel);
     ctx.capture_peak();
   }
@@ -97,7 +96,8 @@ Decoded Codecs::decode(const model::dense::TrajectoryResult& audio_scale_applied
     throw std::runtime_error("Volta native: audio decoder exceeds VRAM budget");
   Arena arena;
   arena.resize(scratch);
-  out.audio = audio_vae::decode(*decoder, audio_scale_applied.audio.data(), request.audio_t, arena.at(0), ctx.stream);
+  const auto audio = model::unscale_audio_latent(result.audio, request.audio_scale);
+  out.audio = audio_vae::decode(*decoder, audio.data(), request.audio_t, arena.at(0), ctx.stream);
   for (const float value : out.audio)
     if (!std::isfinite(value)) throw std::runtime_error("Volta native: nonfinite decoded PCM");
   out.audio_rate = audio_vae::k_sample_rate;

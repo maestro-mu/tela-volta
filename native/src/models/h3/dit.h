@@ -92,6 +92,14 @@ struct Result {
   int dwd_frame_count = 0, dwd_width = 0, dwd_height = 0;
 };
 
+inline std::vector<float> unscale_audio_latent(std::vector<float> audio, float audio_scale) {
+  if (audio_scale != 1.f && audio_scale != 0.f) {
+    const float inv = 1.f / audio_scale;
+    for (float& value : audio) value *= inv;
+  }
+  return audio;
+}
+
 enum class RingMode : std::uint8_t { none, block, linear_2slot };
 
 struct H3Mode {

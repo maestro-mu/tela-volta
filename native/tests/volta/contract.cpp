@@ -92,6 +92,14 @@ int main() {
   return check::run("volta_contract", [] {
 #if defined(TELA_VOLTA_DENSE)
     check_h3_specs();
+    const std::vector<float> audio{1.5f, -3.f, 0.f};
+    for (float scale : {0.f, 1.f, 0.5f, 3.f, 8.f}) {
+      const auto decoded = model::unscale_audio_latent(audio, scale);
+      check::require(decoded.size() == audio.size(), "audio latent shape");
+      for (std::size_t i = 0; i < decoded.size(); ++i)
+        check::require(decoded[i] == (scale == 0.f ? audio[i] : audio[i] / scale), "audio decoder scale");
+    }
+    check::require(audio[0] == 1.5f && audio[1] == -3.f, "preserve DiT result for repeat decode");
     check_int8();
     {
       model::Request r;

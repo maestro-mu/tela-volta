@@ -144,9 +144,9 @@ void check_request(const Request& r) {
   for (const auto& values : r.step_noise_audio) finite(values);
 }
 
-static TrajectoryResult run_trajectory(const std::filesystem::path& checkpoint_path, const TrajectoryInput& input,
+static Result run_trajectory(const std::filesystem::path& checkpoint_path, const TrajectoryInput& input,
                          int device_id, cudaStream_t stream, TrajectoryOptions options, const std::filesystem::path& output,
-                         const Request* canonical) {
+                         const Request* canonical, TrajectoryStats& stats) {
   if (options.resident < 0 || options.resident > block_count || options.slots < 1 || options.slots > 2 ||
       options.chunk_rows <= 0 || (options.graph && (options.resident != block_count || options.trace)))
     throw std::runtime_error("trajectory: invalid residency/chunk/graph policy");
@@ -258,7 +258,7 @@ static TrajectoryResult run_trajectory(const std::filesystem::path& checkpoint_p
       .hist = steps > 1 ? history_count(canonical->sampler) : 0, .floats = floats,
       .video_floats = nv, .audio_floats = na, .cond_video = canonical->cond_video.size(),
       .has_step_noise = noise_count(canonical->sampler, sigmas) != 0};
-  TrajectoryResult result;
+  TrajectoryStats result;
   result.total_steps = count;
   result.reference_rows = int(canonical->cond_video.size()/video_in); result.max_timesteps = max_timesteps;
   result.rows = rows; result.text_rows = text; result.video_rows = vr; result.audio_rows = ar;
@@ -453,12 +453,17 @@ static TrajectoryResult run_trajectory(const std::filesystem::path& checkpoint_p
   result.wall_ms = milliseconds(begin) - result.output_ms;
   const auto output_begin = Clock::now();
   if (!output.empty()) save_tensor(output / "video.safetensors", "latent", x, vshape, stream);
-  std::vector<float> audio(na);
-  CUDA_CHECK(cudaMemcpyAsync(audio.data(), x + nv, na * sizeof(float), cudaMemcpyDeviceToHost, stream));
-  gpu::sync_download(stream);
-  for (auto& value : audio) value /= shift_video / shift_audio;
-  const std::pair<std::string, TensorView> tensor{"latent", {Dtype::f32, ashape, reinterpret_cast<const std::byte*>(audio.data()), na * sizeof(float)}};
-  if (!output.empty()) write_safetensors(output / "audio.safetensors", {&tensor, 1});
+  Result latents;
+  latents.refiner_ms = result.refiner_event_ms;
+  latents.step_ms.reserve(result.steps.size());
+  for (const auto& step : result.steps) latents.step_ms.push_back(step.wall_ms);
+  detail::download_result(latents, b, *canonical, stream, [] {});
+  if (!output.empty()) {
+    const auto audio = unscale_audio_latent(latents.audio, canonical->audio_scale);
+    const std::pair<std::string, TensorView> tensor{"latent", {Dtype::f32, ashape,
+        reinterpret_cast<const std::byte*>(audio.data()), audio.size() * sizeof(float)}};
+    write_safetensors(output / "audio.safetensors", {&tensor, 1});
+  }
   if (options.trace) {
     if (!canonical->cond_video.empty())
       save_tensor(output / "reference.safetensors", "rows", cond_video,
@@ -471,21 +476,20 @@ static TrajectoryResult run_trajectory(const std::filesystem::path& checkpoint_p
     SafetensorsStreamWriter writer(output / "attention-scales.safetensors", {&spec, 1});
     writer.write_dev(scales, spec.bytes, stream); writer.finish();
   }
-  result.video.resize(nv);
-  CUDA_CHECK(cudaMemcpyAsync(result.video.data(),x,nv*sizeof(float),cudaMemcpyDeviceToHost,stream));
-  gpu::sync_download(stream);
-  result.audio = std::move(audio);
   result.output_ms += milliseconds(output_begin) + refiner_output_ms;
-  return result;
+  stats = std::move(result);
+  return latents;
 }
 
-TrajectoryResult denoise(const std::filesystem::path& checkpoint, const TrajectoryInput& input,
+TrajectoryStats denoise(const std::filesystem::path& checkpoint, const TrajectoryInput& input,
                          int device, cudaStream_t stream, TrajectoryOptions options, const std::filesystem::path& output) {
-  return run_trajectory(checkpoint,input,device,stream,std::move(options),output,nullptr);
+  TrajectoryStats stats;
+  run_trajectory(checkpoint,input,device,stream,std::move(options),output,nullptr,stats);
+  return stats;
 }
 
-TrajectoryResult denoise(const std::filesystem::path& checkpoint, const Request& request,
-                         int device, cudaStream_t stream, TrajectoryOptions options, const std::filesystem::path& output) {
+Result denoise(const std::filesystem::path& checkpoint, const Request& request, int device, cudaStream_t stream,
+               TrajectoryStats& stats, TrajectoryOptions options, const std::filesystem::path& output) {
   check_request(request);
   if (options.graph && request.sampler == Sampler::res_multistep)
     throw std::runtime_error("Volta native: res_multistep requires --cuda-graph off");
@@ -493,10 +497,10 @@ TrajectoryResult denoise(const std::filesystem::path& checkpoint, const Request&
     throw std::runtime_error("Volta native: reference CUDA Graph is not qualified");
   const TrajectoryInput input{request.video_t,request.video_h,request.video_w,request.audio_t,
       request.video,request.audio,request.text.fp32(),request.sigmas,{},{},request.layout.positions,{}};
-  return run_trajectory(checkpoint,input,device,stream,std::move(options),output,&request);
+  return run_trajectory(checkpoint,input,device,stream,std::move(options),output,&request,stats);
 }
 
-TrajectoryResult denoise(const std::filesystem::path& checkpoint, const std::filesystem::path& fixture,
+TrajectoryStats denoise(const std::filesystem::path& checkpoint, const std::filesystem::path& fixture,
                          const std::filesystem::path& output, TrajectoryOptions options) {
   if (output.empty()) throw std::runtime_error("trajectory: diagnostic output directory required");
   const Safetensors inputs(fixture/"inputs.safetensors");

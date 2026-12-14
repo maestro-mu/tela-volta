@@ -189,6 +189,21 @@ void run_denoise_loop(const Request& request, const DitBuffers<State>& b, std::s
   }
 }
 
+template<class State, class Sync>
+void download_result(Result& result, const DitBuffers<State>& b, const Request& request, cudaStream_t stream, Sync sync) {
+  const float* src = request.stop_after_step > 0 ? b.denoised : b.x;
+  result.video.resize(b.latents.video_floats);
+  result.audio.resize(b.latents.floats - b.latents.video_floats);
+  gpu::StreamSyncGuard drain(stream);
+  CUDA_CHECK(cudaMemcpyAsync(result.video.data(), src, result.video.size() * sizeof(float), cudaMemcpyDeviceToHost, stream));
+  if (!result.audio.empty())
+    CUDA_CHECK(cudaMemcpyAsync(result.audio.data(), src + result.video.size(), result.audio.size() * sizeof(float),
+                               cudaMemcpyDeviceToHost, stream));
+  sync();
+  gpu::sync_download(stream);
+  drain.dismiss();
+}
+
 void mask_input_at(const Request& request, const Latents& latents, const EvalPoint& eval, const float* x, float* x_in,
                    cudaStream_t stream);
 

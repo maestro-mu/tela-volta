@@ -87,6 +87,7 @@ struct RenderState {
   std::string name = "render";
   double prompt_ms = 0, sheet_ms = 0, guide_ms = 0, sound_ms = 0, keyframe_ms = 0, upscale_ms = 0;
   std::size_t dit_peak_bytes = 0;
+  double dit_load_ms = 0, dit_upload_ms = 0, denoise_ms = 0;
   std::optional<engine::Cache> staged_cache;
 #if !defined(TELA_VOLTA_DENSE)
   engine::Codecs::PrefetchGuard decode_prep;

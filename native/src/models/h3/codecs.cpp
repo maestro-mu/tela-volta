@@ -1125,11 +1125,7 @@ Decoded Codecs::decode(const model::Result& result, const model::Request& reques
   if (audio_mode == AudioMode::none || request.audio_t <= 0) return out;
   if (needs_audio_decode(audio_mode, audio_window)) {
     audio_vae::DecoderHostModel& dec = impl_->ensure_audio_dec();
-    std::vector<float> z = result.audio;
-    if (request.audio_scale != 1.f && request.audio_scale != 0.f) {
-      const float inv = 1.f / request.audio_scale;
-      for (float& v : z) v *= inv;
-    }
+    const auto z = model::unscale_audio_latent(result.audio, request.audio_scale);
     ensure_arena(arena, audio_vae::decode_scratch_bytes(dec, request.audio_t));
     out.audio = audio_vae::decode(dec, z.data(), request.audio_t, arena.at(0), stream);
     out.audio_rate = audio_vae::k_sample_rate;

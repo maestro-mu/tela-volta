@@ -353,15 +353,13 @@ class H3Pipeline final : public engine::Pipeline {
     volta::run_conditioning_and_pack(options_, weight_generation_, *codecs_, cache_, stream, s, out, start);
   }
 
-  model::dense::TrajectoryResult sample(RenderState& s, cudaStream_t stream, engine::RenderResult& out, bool) {
+  model::Result sample(RenderState& s, cudaStream_t stream, engine::RenderResult& out, bool) {
     auto result = volta::run_dit(options_, s, stream, out);
-    out.peak_bytes = std::max(out.peak_bytes, result.total_bytes - result.free_peak);
-    out.step_ms.reserve(result.steps.size());
-    for (const auto& step : result.steps) out.step_ms.push_back(step.wall_ms);
+    out.step_ms = std::move(result.step_ms);
     return result;
   }
 
-  engine::Decoded decode_outputs(RenderState& s, const model::dense::TrajectoryResult& result,
+  engine::Decoded decode_outputs(RenderState& s, const model::Result& result,
                                  cudaStream_t stream, engine::RenderResult& out) {
     s.relay.emit(TELA_STAGE_DECODE_START);
     throw_if_cancelled(cancel_flag_);
@@ -371,12 +369,12 @@ class H3Pipeline final : public engine::Pipeline {
     out.decode_ms = since_ms(start);
     log("[tela:perf]", std::format("pack_ms={:.3f} dit_load_ms={:.3f} dit_upload_ms={:.3f} "
                                    "denoise_ms={:.3f} video_decode_ms={:.3f} audio_decode_ms={:.3f}",
-                                   out.pack_ms, result.load_ms, result.weight_upload_ms, result.wall_ms,
+                                   out.pack_ms, s.dit_load_ms, s.dit_upload_ms, s.denoise_ms,
                                    decoded.video_ms, out.decode_ms - decoded.video_ms));
     return decoded;
   }
 
-  void finish_render(RenderState&, cudaStream_t, const model::dense::TrajectoryResult&, engine::RenderResult& out) const {
+  void finish_render(RenderState&, cudaStream_t, const model::Result&, engine::RenderResult& out) const {
     if (out.frame_count) out.fps = spec().default_fps;
     log("[tela:perf]", std::string("backend=volta_native dit=") + quant() + " text=" +
         (options_.text_precision == text_encoder::WeightPrecision::int8 ? "W8A16" : "W16A16") +
@@ -531,11 +529,7 @@ class H3Pipeline final : public engine::Pipeline {
     if (!options_.is_oneshot && model_.profile.residency == gpu::Residency::park) park_heaps(model_, stream);
     out.fps = (out.frame_count > 1 || model_.weights.has_audio) ? 24.f : 0.f;
     if (!dit_result.audio.empty() && s.request.audio_t > 0 && s.eff_pack.audio_mode != engine::AudioMode::none) {
-      out.audio_latent = std::move(dit_result.audio);
-      if (s.request.audio_scale != 1.f && s.request.audio_scale != 0.f) {
-        const float inv = 1.f / s.request.audio_scale;
-        for (float& v : out.audio_latent) v *= inv;
-      }
+      out.audio_latent = model::unscale_audio_latent(std::move(dit_result.audio), s.request.audio_scale);
       out.audio_latent_shape = {model::audio_in, model::audio_streams, s.request.audio_t, 0};
       out.audio_latent_ndim = 3;
     }
