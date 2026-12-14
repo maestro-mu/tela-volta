@@ -1,0 +1,71 @@
+{
+  "short": {
+    "file": "/home/mune/tela-phase4a/short.nvvp",
+    "bytes": 12251136,
+    "sha256": "832d73356b26f212af1fe1df76c62790df47038ee5f560fdd396fdaa5de895db",
+    "stages": {
+      "prompt_ms": 2645.344,
+      "sheet_ms": 230.132,
+      "pack_ms": 6.838,
+      "dit_load_ms": 2319.679,
+      "dit_upload_ms": 1693.871,
+      "denoise_ms": 5374.197,
+      "video_decode_ms": 1289.855,
+      "audio_decode_ms": 612.379,
+      "encode_ms": 2876.863468,
+      "sample_ms": 7740.912177,
+      "decode_ms": 1902.23443,
+      "clip_s": 12.773603
+    },
+    "profiler_wall_s": 13.62,
+    "warnings": [
+      "Child processes are not profiled. Use option --profile-child-processes to profile them."
+    ]
+  },
+  "probe": {
+    "file": "/home/mune/tela-phase4a/probe.nvvp",
+    "bytes": 12247040,
+    "sha256": "e8a6aaafb2eaaaa11b19a08f4706873a6a2d43f3972cc4de110963174ec90e7f",
+    "stages": {
+      "prompt_ms": 2638.064,
+      "sheet_ms": 228.335,
+      "pack_ms": 6.954,
+      "dit_load_ms": 2292.857,
+      "dit_upload_ms": 1679.206,
+      "denoise_ms": 5356.756,
+      "video_decode_ms": 1281.196,
+      "audio_decode_ms": 613.507,
+      "encode_ms": 2866.473021,
+      "sample_ms": 7705.000751,
+      "decode_ms": 1894.702933,
+      "clip_s": 12.713187
+    },
+    "profiler_wall_s": 13.58,
+    "warnings": [
+      "Child processes are not profiled. Use option --profile-child-processes to profile them."
+    ]
+  },
+  "full": {
+    "file": "/home/mune/tela-phase4a/full.nvvp",
+    "bytes": 56168448,
+    "sha256": "c5bd0380a56340980de97570b75af7267deb39abb22c5ec9837d96d77caee6d5",
+    "stages": {
+      "prompt_ms": 2633.392,
+      "sheet_ms": 229.952,
+      "pack_ms": 326.839,
+      "dit_load_ms": 2045.329,
+      "dit_upload_ms": 1692.085,
+      "denoise_ms": 414265.14,
+      "video_decode_ms": 31612.173,
+      "audio_decode_ms": 704.949,
+      "encode_ms": 2863.41971,
+      "sample_ms": 416605.38875,
+      "decode_ms": 32317.121895,
+      "clip_s": 453.25998
+    },
+    "profiler_wall_s": 455.0,
+    "warnings": [
+      "Child processes are not profiled. Use option --profile-child-processes to profile them."
+    ]
+  }
+}

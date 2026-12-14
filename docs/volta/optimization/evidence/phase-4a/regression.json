@@ -1,0 +1,69 @@
+{
+  "base1": {
+    "file_sha256": "bc26ec757260eb7af37b651c5598ad7ebc7782d156fd71160ca6d37c02af03af",
+    "rgb24_sha256": "59c092b7d988791d4b6425aa6310ec63d80f526159285d18def2b047c6b59397",
+    "frame_count": 141,
+    "pcm_f32le_sha256": "4e27314cf20ed12e3c308ded938eae955a0dcea180ba03126b1f142a4a51e0d5",
+    "pcm_floats": 376832,
+    "pcm_finite": true,
+    "max_pts_error_s": {
+      "video": 3.33333333379926e-07,
+      "audio": 0.0
+    },
+    "matching_frame_hashes": 141,
+    "strip_sha256": "7eb8d542f01e6f23a86aa5c6c6ba2dd3e6e9b1ab6e9570347d2147d44ca3cc72",
+    "crop_sha256": "144871dcf211afe1957740d80bceead7be70f417b69f21227c5a844f92263993"
+  },
+  "base2": {
+    "file_sha256": "bc26ec757260eb7af37b651c5598ad7ebc7782d156fd71160ca6d37c02af03af",
+    "rgb24_sha256": "59c092b7d988791d4b6425aa6310ec63d80f526159285d18def2b047c6b59397",
+    "frame_count": 141,
+    "pcm_f32le_sha256": "4e27314cf20ed12e3c308ded938eae955a0dcea180ba03126b1f142a4a51e0d5",
+    "pcm_floats": 376832,
+    "pcm_finite": true,
+    "max_pts_error_s": {
+      "video": 3.33333333379926e-07,
+      "audio": 0.0
+    },
+    "matching_frame_hashes": 141
+  },
+  "base3": {
+    "file_sha256": "bc26ec757260eb7af37b651c5598ad7ebc7782d156fd71160ca6d37c02af03af",
+    "rgb24_sha256": "59c092b7d988791d4b6425aa6310ec63d80f526159285d18def2b047c6b59397",
+    "frame_count": 141,
+    "pcm_f32le_sha256": "4e27314cf20ed12e3c308ded938eae955a0dcea180ba03126b1f142a4a51e0d5",
+    "pcm_floats": 376832,
+    "pcm_finite": true,
+    "max_pts_error_s": {
+      "video": 3.33333333379926e-07,
+      "audio": 0.0
+    },
+    "matching_frame_hashes": 141
+  },
+  "full": {
+    "file_sha256": "bc26ec757260eb7af37b651c5598ad7ebc7782d156fd71160ca6d37c02af03af",
+    "rgb24_sha256": "59c092b7d988791d4b6425aa6310ec63d80f526159285d18def2b047c6b59397",
+    "frame_count": 141,
+    "pcm_f32le_sha256": "4e27314cf20ed12e3c308ded938eae955a0dcea180ba03126b1f142a4a51e0d5",
+    "pcm_floats": 376832,
+    "pcm_finite": true,
+    "max_pts_error_s": {
+      "video": 3.33333333379926e-07,
+      "audio": 0.0
+    },
+    "matching_frame_hashes": 141,
+    "request_sha256": "86b9acf5cb46cdf23284e652b594d8850d9575cd397197ebb30d571bdedad7d3",
+    "latent_hashes_match_8d": true
+  },
+  "warmup": {
+    "file_sha256": "e60092db71d5b92160b7b56f49738c7cbf7fc859480284dc9fd4f0467f50504f"
+  },
+  "short": {
+    "file_sha256": "e60092db71d5b92160b7b56f49738c7cbf7fc859480284dc9fd4f0467f50504f"
+  },
+  "probe": {
+    "file_sha256": "e60092db71d5b92160b7b56f49738c7cbf7fc859480284dc9fd4f0467f50504f",
+    "request_sha256": "f30b3c4ef24a683b369fb0552381eb8a77ed29487850b880b121e88f8563e58e",
+    "latent_hashes_match_8d": true
+  }
+}

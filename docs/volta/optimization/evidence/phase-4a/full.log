@@ -1,0 +1,33 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock /usr/bin/time -f profile_wall_s=%e nvprof --profile-api-trace all --concurrent-kernels on --unified-memory-profiling off --export-profile full.nvvp observed/tela render --checkpoint /home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors --models /home/mune/ComfyUI/models --sampler lcm --knots 1,0.9882352948188782,0.9729729890823364,0.9523809552192688,0.9230769276618958,0.8780487775802612,0.800000011920929,0.6315789222717285,0 --cfg 1 --shift 12/3 --spark off --reuse off --audio generate --lora none --quant dit=int8 --quant text=int8 --quant vae-video-dec=fp16 --cuda-graph off --encode-cache off --prompt subject_definitions: A red ceramic mug with a round handle on a wooden table, matching Picture 1.
+summary: The mug stays on the table while thin steam rises slowly.
+retention_analysis: Keep the same red mug, handle, table and background throughout the shot.
+detailed_description: A fixed camera shows the whole mug in soft daylight with deep focus. Thin curls of steam rise above the dark drink. No people appear.
+overall_soundscape: Quiet room ambience and soft distant rain. No speech or singing.
+non_diegetic_music: None.
+ --ref /home/mune/tela-phase3b3-3/fixture/reference.png:320x192 --seed 703033 --size 640x1152 --frames 141 -o run/full.mp4
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+==455419== NVPROF is profiling process 455419, command: observed/tela render --checkpoint /home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors --models /home/mune/ComfyUI/models --sampler lcm --knots 1,0.9882352948188782,0.9729729890823364,0.9523809552192688,0.9
+==455421== Warning: Child processes are not profiled. Use option --profile-child-processes to profile them.
+
+schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)
+model text_encoder=/home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors [explicit]
+model video_vae=/home/mune/ComfyUI/models/vae/minimax_h3_video_vae_fp16.safetensors [explicit]
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+cache prompt=miss sheet=miss guide=miss sound=miss
+[tela:perf] prompt_ms=2633.392 sheet_ms=229.952
+[tela:perf] pack_ms=326.839 dit_load_ms=2045.329 dit_upload_ms=1692.085 denoise_ms=414265.140 video_decode_ms=31612.173 audio_decode_ms=704.949
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+clip i=1/1 guide=none out=run/full.mp4 hit=0 encode_ms=2863.419710 sample_ms=416605.388750 decode_ms=32317.121895 s=453.259980
+==455419== Generated result file: /home/mune/tela-phase4a/full.nvvp
+profile_wall_s=455.00
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+bc26ec757260eb7af37b651c5598ad7ebc7782d156fd71160ca6d37c02af03af  run/full.mp4
+c5bd0380a56340980de97570b75af7267deb39abb22c5ec9837d96d77caee6d5  full.nvvp
+86b9acf5cb46cdf23284e652b594d8850d9575cd397197ebb30d571bdedad7d3  run/full/request.safetensors
+50376ffbb3637ac3e9ad8d966e33f3397fdcc83f9ad80e4ae2313f205d6a1a1b  run/full/stats.json
+f643dbcadda466b8bafd0105e8b0421d8d00cc89538fd2cd85e6c9fed90a6545  run/full/shapes.json

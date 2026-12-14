@@ -1,0 +1,9 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock nvprof --metrics achieved_occupancy ./observed/reference counter
+==453648== NVPROF is profiling process 453648, command: ./observed/reference counter
+==453648== Error: Internal profiling error 4212:27.
+======== Profiling result:
+No events/metrics were profiled.
+======== Error: CUDA profiling error.
+exit 12
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

@@ -1,0 +1,16 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock ./access
+cuptiProfilerInitialize: 0
+cuptiProfilerGetCounterAvailability: 0 CUPTI_SUCCESS
+cuptiRangeProfilerEnable: 0 CUPTI_SUCCESS
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock ./observed/range counter
+QKV 4096 21504 5376 metric=sm__ctas_launched.sum
+
+
+Error: /usr/local/cuda-12.9/extras/CUPTI/samples/range_profiling/range_profiling.h:413: Function cuptiProfilerGetCounterAvailability(&getCounterAvailabilityParams) failed with error(35): CUPTI_ERROR_INSUFFICIENT_PRIVILEGES.
+
+exit 1
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

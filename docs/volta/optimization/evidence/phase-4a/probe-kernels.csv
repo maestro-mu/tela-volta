@@ -1,0 +1,70 @@
+scope,class,kernel,gx,gy,gz,bx,by,bz,regs,smem_static_B,smem_dynamic_B,local_B_thread,carveout_B,stream,count,sum_ms,mean_us,median_us,p95_us,max_us
+loop,gemm,cutlass::Kernel2<cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8>,48,28,1,128,1,1,236,0,32768,0,65536,13,400,1091.621336,2729.0533,2728.8305,2756.493,2764.461
+loop,int8_decode,linear::compat::a16::decode,65535,1,1,256,1,1,16,0,0,0,0,13,1600,864.073387,540.0459,537.5805,864.954,881.659
+loop,gemm,cutlass::Kernel2<cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8>,48,6,3,128,1,1,236,0,32768,0,65536,13,800,854.029494,1067.5369,1054.281,1394.487,1402.903
+loop,gemm,cutlass::Kernel2<cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8>,48,21,1,128,1,1,236,0,32768,0,65536,13,400,845.204169,2113.0104,2113.666,2136.146,2142.193
+loop,activation_pack,"linear::compat::a16::pack<float, true, false>",734,1,1,256,1,1,64,17472,0,0,98304,13,1600,421.711626,263.5698,203.791,479.837,491.485
+loop,scale_v,attn::compat::quantize_values<false>,56,1,1,128,1,1,32,16,0,0,8192,13,400,194.531947,486.3299,487.5805,492.156,497.341
+loop,full,attn::compat::full,12,56,1,128,1,1,255,0,34304,0,98304,13,400,170.028337,425.0708,451.965,457.565,463.869
+loop,transform,attn::compat::transform_rows<float>,41104,1,1,128,1,1,27,528,0,0,16384,13,1200,157.028087,130.8567,147.903,150.143,151.679
+loop,rescale_bias_check,linear::compat::a16::finish<float>,65535,1,1,256,1,1,22,0,0,0,0,13,400,120.089443,300.2236,300.206,303.614,306.878
+loop,rescale_bias_check,linear::compat::a16::finish<float>,61656,1,1,256,1,1,22,0,0,0,0,13,400,89.322541,223.3064,223.295,225.502,228.062
+loop,swiglu,norm::f32::activate,41104,1,1,256,1,1,26,0,0,0,0,13,400,76.553119,191.3828,191.294,193.79,196.126
+loop,norm,linear::compat::a16::rms,734,1,1,256,1,1,28,32,0,0,8192,13,800,70.604058,88.2551,88.128,90.047,93.12
+loop,scale_qk,attn::compat::quantize_rows<false>,41104,1,1,128,1,1,28,16,0,0,8192,13,800,58.029261,72.5366,72.512,74.048,75.231
+loop,gate_add,norm::f32::apply<true>,15414,1,1,256,1,1,28,0,0,0,0,13,800,56.908703,71.1359,71.103,72.576,74.336
+loop,modulate,norm::f32::apply<false>,15414,1,1,256,1,1,30,0,0,0,0,13,800,46.853605,58.567,58.5435,59.584,60.8
+loop,check,attn::compat::check_output<float>,512,1,1,256,1,1,44,0,0,0,0,13,400,45.740429,114.3511,125.4555,128.383,129.471
+loop,rescale_bias_check,linear::compat::a16::finish<float>,15414,1,1,256,1,1,22,0,0,0,0,13,800,41.967251,52.4591,52.48,53.44,54.4
+loop,restore,attn::compat::finish<float>,512,1,1,256,1,1,36,0,0,0,0,13,400,40.723231,101.8081,101.6795,104.895,106.368
+loop,semantic,attn::compat::semantic<false>,12,56,1,128,1,1,247,0,26112,0,98304,13,400,13.588657,33.9716,7.392,329.63,696.443
+loop,head,"embed::head_kernel<96, float>",7,1,1,256,1,1,63,11008,0,0,65536,13,8,13.557926,1694.7407,1694.981,1709.012,1709.237
+loop,mixed,attn::compat::mixed_full,12,56,1,128,1,1,255,0,34304,0,98304,13,400,11.269682,28.1742,3.872,356.67,458.109
+loop,status_merge,norm::f32::merge,1,1,1,1,1,1,16,0,0,0,0,13,4000,8.018197,2.0045,2.079,2.432,2.72
+loop,head,"embed::head_kernel<32, float>",2,1,1,256,1,1,56,6912,0,0,32768,13,8,6.898739,862.3424,862.554,869.115,870.394
+refiner,int8_decode,linear::compat::a16::decode,65535,1,1,256,1,1,16,0,0,0,0,13,8,4.264323,533.0404,534.2365,845.37,848.474
+loop,adaln,norm::project_kernel,378,1,1,256,1,1,64,0,0,0,0,13,400,3.514797,8.787,8.832,9.376,9.92
+loop,visibility,attn::compat::visibility,1,1,1,256,1,1,18,32,0,0,8192,13,400,2.231805,5.5795,5.568,5.824,6.079
+loop,metadata,linear::compat::a16::metadata,21,1,1,256,1,1,22,0,0,0,0,13,800,2.224153,2.7802,2.847,3.232,3.52
+refiner,gemm,volta_s884gemm_fp16_128x256_ldg8_tn,224,1,1,256,1,1,250,49152,16384,0,65536,13,2,2.149008,1074.504,1074.504,1074.232,1074.776
+refiner,gemm,cutlass::Kernel2<cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8>,16,21,3,128,1,1,236,0,32768,0,65536,13,2,1.893907,946.9535,946.9535,941.306,952.601
+refiner,gemm,cutlass::Kernel2<cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8>,16,6,3,128,1,1,236,0,32768,0,65536,13,2,1.347127,673.5635,673.5635,668.572,678.555
+loop,metadata,linear::compat::a16::metadata,112,1,1,256,1,1,22,0,0,0,0,13,400,1.149892,2.8747,2.879,3.136,3.328
+loop,metadata,linear::compat::a16::metadata,84,1,1,256,1,1,22,0,0,0,0,13,400,1.115436,2.7886,2.7515,3.04,3.296
+loop,visibility,attn::compat::key_metadata,3,1,1,256,1,1,20,0,0,0,0,13,400,1.084321,2.7108,2.656,3.008,3.231
+loop,embedding,embed::project_kernel<float>,42,4,1,256,1,1,100,16640,0,0,65536,13,8,0.745629,93.2036,92.2395,94.176,98.912
+refiner,gemm,volta_s884gemm_fp16_128x64_ldg8_tn,42,3,2,128,1,1,186,32768,0,0,65536,13,2,0.723195,361.5975,361.5975,358.046,365.149
+refiner,activation_pack,"linear::compat::a16::pack<float, true, false>",180,1,1,256,1,1,64,17472,0,0,98304,13,8,0.552798,69.0998,55.1195,118.111,119.808
+loop,embedding,embed::project_kernel<float>,42,1,1,256,1,1,100,16640,0,0,65536,13,16,0.523898,32.7436,32.112,46.591,46.624
+refiner,gemm,volta_s884gemm_fp16_128x64_ldg8_tn,42,3,1,128,1,1,186,32768,0,0,65536,13,1,0.235774,235.774,235.774,235.774,235.774
+refiner,transform,attn::compat::transform_rows<float>,10080,1,1,128,1,1,27,528,0,0,16384,13,6,0.184192,30.6987,33.056,33.344,33.6
+refiner,bf16_weight_pack,"linear::compat::a16::pack<__nv_bfloat16, false, true>",5376,1,1,256,1,1,29,64,0,0,8192,13,1,0.182527,182.527,182.527,182.527,182.527
+refiner,full,attn::compat::full,3,56,1,128,1,1,255,0,34304,0,98304,13,2,0.180094,90.047,90.047,86.431,93.663
+refiner,scale_v,attn::compat::quantize_values<false>,56,1,1,128,1,1,32,16,0,0,8192,13,2,0.155552,77.776,77.776,77.696,77.856
+refiner,rescale_bias_check,linear::compat::a16::finish<float>,20160,1,1,256,1,1,22,0,0,0,0,13,2,0.149247,74.6235,74.6235,74.431,74.816
+refiner,rescale_bias_check,linear::compat::a16::finish<float>,15120,1,1,256,1,1,22,0,0,0,0,13,2,0.111838,55.919,55.919,55.711,56.127
+refiner,norm,linear::compat::a16::rms,180,1,1,256,1,1,28,32,0,0,8192,13,5,0.103744,20.7488,20.864,20.992,21.664
+refiner,swiglu,norm::f32::activate,10080,1,1,256,1,1,26,0,0,0,0,13,2,0.098399,49.1995,49.1995,48.799,49.6
+refiner,scale_qk,attn::compat::quantize_rows<false>,10080,1,1,128,1,1,28,16,0,0,8192,13,4,0.08416,21.04,20.848,20.864,21.632
+refiner,rescale_bias_check,linear::compat::a16::finish<float>,3780,1,1,256,1,1,22,0,0,0,0,13,5,0.071937,14.3874,14.368,14.56,15.168
+refiner,gate_add,norm::f32::apply<true>,3780,1,1,256,1,1,28,0,0,0,0,13,4,0.064128,16.032,15.904,16.128,16.736
+refiner,check,attn::compat::check_output<float>,512,1,1,256,1,1,44,0,0,0,0,13,2,0.056256,28.128,28.128,26.688,29.568
+refiner,modulate,norm::f32::apply<false>,3780,1,1,256,1,1,30,0,0,0,0,13,4,0.05488,13.72,13.872,14.048,14.112
+refiner,restore,attn::compat::finish<float>,512,1,1,256,1,1,36,0,0,0,0,13,2,0.051264,25.632,25.632,25.184,26.08
+refiner,status_merge,norm::f32::merge,1,1,1,1,1,1,16,0,0,0,0,13,22,0.042016,1.9098,1.9355,2.336,2.528
+loop,head,embed::denoise_kernel<false>,158,1,1,256,1,1,28,0,0,0,0,13,8,0.040255,5.0319,5.024,5.088,5.344
+loop,adaln,norm::project_kernel,42,1,1,256,1,1,64,0,0,0,0,13,8,0.034273,4.2841,4.288,4.384,4.545
+loop,finite,norm::f32::finite_values,167,1,1,256,1,1,16,0,0,0,0,13,16,0.031392,1.962,2.0155,2.144,2.208
+loop,embedding,embed::patchify_kernel<false>,158,1,1,256,1,1,28,0,0,0,0,13,8,0.02912,3.64,3.52,3.648,4.416
+loop,head,embed::denoise_audio_kernel<false>,10,1,1,256,1,1,22,0,0,0,0,13,8,0.022272,2.784,2.72,2.976,3.008
+loop,embedding,embed::curve_kernel,1,1,1,256,1,1,16,0,0,0,0,13,8,0.018593,2.3241,2.2725,2.496,2.528
+loop,embedding,embed::pack_audio_kernel<false>,10,1,1,256,1,1,20,0,0,0,0,13,8,0.017632,2.204,2.144,2.176,2.56
+loop,sampler,model::step_linear_kernel,167,1,1,256,1,1,16,0,0,0,0,13,7,0.01571,2.2443,2.272,2.272,2.272
+refiner,activation_pack,"linear::compat::a16::pack<float, false, false>",180,1,1,256,1,1,32,64,0,0,8192,13,1,0.014432,14.432,14.432,14.432,14.432
+refiner,metadata,linear::compat::a16::metadata,21,1,1,256,1,1,22,0,0,0,0,13,5,0.014176,2.8352,2.848,3.168,3.2
+refiner,semantic,attn::compat::semantic<false>,3,56,1,128,1,1,247,0,26112,0,98304,13,2,0.008256,4.128,4.128,4.128,4.128
+refiner,visibility,attn::compat::visibility,1,1,1,256,1,1,18,32,0,0,8192,13,2,0.0072,3.6,3.6,3.552,3.648
+refiner,metadata,linear::compat::a16::metadata,112,1,1,256,1,1,22,0,0,0,0,13,2,0.005376,2.688,2.688,2.624,2.752
+refiner,metadata,linear::compat::a16::metadata,84,1,1,256,1,1,22,0,0,0,0,13,2,0.005344,2.672,2.672,2.592,2.752
+refiner,visibility,attn::compat::key_metadata,1,1,1,256,1,1,20,0,0,0,0,13,2,0.005312,2.656,2.656,2.656,2.656
+refiner,mixed,attn::compat::mixed_full,3,56,1,128,1,1,255,0,34304,0,98304,13,2,0.00496,2.48,2.48,2.336,2.624

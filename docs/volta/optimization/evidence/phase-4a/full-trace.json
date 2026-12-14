@@ -1,0 +1,1443 @@
+{
+  "device": {
+    "numMultiprocessors": 80,
+    "l2CacheSize": 6291456,
+    "coreClockRate": 1380000,
+    "globalMemoryBandwidth": 898048000,
+    "maxSharedMemoryPerMultiprocessor": 98304,
+    "maxRegistersPerMultiprocessor": 65536,
+    "maxWarpsPerMultiprocessor": 64
+  },
+  "rows": 30950,
+  "refiner_event_ms": 13.415303,
+  "loop": {
+    "span_ms": 414265.140009,
+    "kernel_ms": 414073.322373,
+    "kernel_count": 87711,
+    "copy": {
+      "memset": {
+        "count": 22400,
+        "sum_ms": 30.237456,
+        "mean_us": 1.3499,
+        "median_us": 1.376,
+        "p95_us": 2.08,
+        "max_us": 2.56,
+        "bytes": 74761600
+      },
+      "H2D": {
+        "count": 30,
+        "sum_ms": 6.602422,
+        "mean_us": 220.0807,
+        "median_us": 10.241,
+        "p95_us": 919.194,
+        "max_us": 927.418,
+        "bytes": 82696732
+      },
+      "D2D": {
+        "count": 9,
+        "sum_ms": 0.122495,
+        "mean_us": 13.6106,
+        "median_us": 11.648,
+        "p95_us": 11.968,
+        "max_us": 30.816,
+        "bytes": 42638080
+      },
+      "D2H": {
+        "count": 32,
+        "sum_ms": 0.058625,
+        "mean_us": 1.832,
+        "median_us": 1.7125,
+        "p95_us": 2.272,
+        "max_us": 3.744,
+        "bytes": 512
+      }
+    },
+    "gpu_union_ms": 414110.343371,
+    "uncovered": {
+      "count": 110183,
+      "sum_ms": 154.796638,
+      "mean_us": 1.4049,
+      "median_us": 1.024,
+      "p95_us": 1.952,
+      "max_us": 5669.82
+    },
+    "gaps_over_100us_ms": 20.252953,
+    "host_api_union_ms": 414104.205203,
+    "api": {
+      "cuLaunchKernel": {
+        "count": 10000,
+        "sum_ms": 221302.156459,
+        "mean_us": 22130.2156,
+        "median_us": 309.938,
+        "p95_us": 15090.615,
+        "max_us": 584557.226
+      },
+      "cudaLaunchKernel": {
+        "count": 77711,
+        "sum_ms": 127281.914677,
+        "mean_us": 1637.888,
+        "median_us": 63.003,
+        "p95_us": 11204.773,
+        "max_us": 541554.556
+      },
+      "cudaMemsetAsync": {
+        "count": 28800,
+        "sum_ms": 34785.00531,
+        "mean_us": 1207.8127,
+        "median_us": 4.78,
+        "p95_us": 8188.625,
+        "max_us": 15549.556
+      },
+      "cudaMemcpyAsync": {
+        "count": 71,
+        "sum_ms": 30372.067614,
+        "mean_us": 427775.6002,
+        "median_us": 15.171,
+        "p95_us": 3781623.235,
+        "max_us": 3802940.409
+      },
+      "cudaEventRecord": {
+        "count": 472,
+        "sum_ms": 268.053457,
+        "mean_us": 567.9099,
+        "median_us": 660.9975,
+        "p95_us": 673.019,
+        "max_us": 2420.073
+      },
+      "cudaPointerGetAttributes": {
+        "count": 76000,
+        "sum_ms": 31.973105,
+        "mean_us": 0.4207,
+        "median_us": 0.37,
+        "p95_us": 0.68,
+        "max_us": 15.791
+      },
+      "cudaMemGetInfo": {
+        "count": 8,
+        "sum_ms": 18.840575,
+        "mean_us": 2355.0719,
+        "median_us": 2927.9885,
+        "p95_us": 4010.049,
+        "max_us": 5493.302
+      },
+      "cudaGetDevice": {
+        "count": 41632,
+        "sum_ms": 12.522326,
+        "mean_us": 0.3008,
+        "median_us": 0.29,
+        "p95_us": 0.38,
+        "max_us": 5.95
+      },
+      "cudaGetLastError": {
+        "count": 80511,
+        "sum_ms": 8.238343,
+        "mean_us": 0.1023,
+        "median_us": 0.1,
+        "p95_us": 0.13,
+        "max_us": 7.82
+      },
+      "cuOccupancyMaxActiveBlocksPerMultiprocessorWithFlags": {
+        "count": 10000,
+        "sum_ms": 4.136276,
+        "mean_us": 0.4136,
+        "median_us": 0.3,
+        "p95_us": 0.4,
+        "max_us": 419.258
+      },
+      "cudaStreamIsCapturing": {
+        "count": 7200,
+        "sum_ms": 4.12288,
+        "mean_us": 0.5726,
+        "median_us": 0.56,
+        "p95_us": 0.72,
+        "max_us": 5.881
+      },
+      "cuKernelGetFunction": {
+        "count": 10000,
+        "sum_ms": 3.805943,
+        "mean_us": 0.3806,
+        "median_us": 0.35,
+        "p95_us": 0.52,
+        "max_us": 5.82
+      },
+      "cudaDeviceGetAttribute": {
+        "count": 10000,
+        "sum_ms": 3.426985,
+        "mean_us": 0.3427,
+        "median_us": 0.31,
+        "p95_us": 0.48,
+        "max_us": 5.82
+      },
+      "cudaStreamGetDevice": {
+        "count": 7200,
+        "sum_ms": 2.304439,
+        "mean_us": 0.3201,
+        "median_us": 0.31,
+        "p95_us": 0.4,
+        "max_us": 4.91
+      },
+      "cudaOccupancyMaxActiveBlocksPerMultiprocessor": {
+        "count": 2820,
+        "sum_ms": 2.19096,
+        "mean_us": 0.7769,
+        "median_us": 0.74,
+        "p95_us": 1.09,
+        "max_us": 4.36
+      },
+      "cuCtxGetCurrent": {
+        "count": 10000,
+        "sum_ms": 1.250028,
+        "mean_us": 0.125,
+        "median_us": 0.11,
+        "p95_us": 0.17,
+        "max_us": 5.07
+      },
+      "cudaEventElapsedTime": {
+        "count": 448,
+        "sum_ms": 1.13073,
+        "mean_us": 2.524,
+        "median_us": 2.63,
+        "p95_us": 2.94,
+        "max_us": 4.571
+      },
+      "cudaEventSynchronize": {
+        "count": 8,
+        "sum_ms": 0.95406,
+        "mean_us": 119.2575,
+        "median_us": 139.686,
+        "p95_us": 145.116,
+        "max_us": 145.446
+      },
+      "cudaStreamSynchronize": {
+        "count": 32,
+        "sum_ms": 0.111036,
+        "mean_us": 3.4699,
+        "median_us": 2.31,
+        "p95_us": 7.331,
+        "max_us": 12.29
+      }
+    },
+    "sync_copy_meminfo_union_ms": 30391.973285,
+    "sync_copy_meminfo_uncovered_ms": 30.105733,
+    "launch_start_interval": {
+      "count": 87710,
+      "sum_ms": 414260.840148,
+      "mean_us": 4723.0742,
+      "median_us": 311.393,
+      "p95_us": 11799.348,
+      "max_us": 3806322.891
+    },
+    "gpu_start_interval": {
+      "count": 87710,
+      "sum_ms": 414260.855259,
+      "mean_us": 4723.0744,
+      "median_us": 462.237,
+      "p95_us": 11720.115,
+      "max_us": 584562.165
+    },
+    "launch_to_gpu_start": {
+      "count": 87711,
+      "sum_ms": 321195393.255772,
+      "mean_us": 3661973.9058,
+      "median_us": 3956605.846,
+      "p95_us": 4075957.296,
+      "max_us": 4489601.654
+    }
+  },
+  "process_cuda": {
+    "span_ms": 453577.701103,
+    "kernel_ms": 445018.618562,
+    "kernel_count": 136238,
+    "copy": {
+      "H2D": {
+        "count": 3062,
+        "sum_ms": 4358.593477,
+        "mean_us": 1423.4466,
+        "median_us": 31.648,
+        "p95_us": 6351.764,
+        "max_us": 12968.775,
+        "bytes": 51372863244
+      },
+      "memset": {
+        "count": 30550,
+        "sum_ms": 43.619142,
+        "mean_us": 1.4278,
+        "median_us": 1.407,
+        "p95_us": 2.304,
+        "max_us": 15.712,
+        "bytes": 446809020
+      },
+      "D2H": {
+        "count": 90,
+        "sum_ms": 30.957632,
+        "mean_us": 343.9737,
+        "median_us": 1.84,
+        "p95_us": 3541.642,
+        "max_us": 3588.521,
+        "bytes": 328775484
+      },
+      "D2D": {
+        "count": 50,
+        "sum_ms": 1.434034,
+        "mean_us": 28.6807,
+        "median_us": 34.304,
+        "p95_us": 52.639,
+        "max_us": 53.343,
+        "bytes": 534117120
+      }
+    },
+    "gpu_union_ms": 449446.708561,
+    "uncovered": {
+      "count": 169548,
+      "sum_ms": 4130.992542,
+      "mean_us": 24.3647,
+      "median_us": 1.024,
+      "p95_us": 1.984,
+      "max_us": 1168729.733
+    },
+    "gaps_over_100us_ms": 3902.743022,
+    "host_api_union_ms": 449066.979743,
+    "api": {
+      "cuLaunchKernel": {
+        "count": 17296,
+        "sum_ms": 221495.664032,
+        "mean_us": 12806.1785,
+        "median_us": 4.101,
+        "p95_us": 8163.844,
+        "max_us": 584557.226
+      },
+      "cudaLaunchKernel": {
+        "count": 118942,
+        "sum_ms": 130419.4562,
+        "mean_us": 1096.4962,
+        "median_us": 4.421,
+        "p95_us": 8187.196,
+        "max_us": 541554.556
+      },
+      "cudaMemcpyAsync": {
+        "count": 3202,
+        "sum_ms": 58210.909432,
+        "mean_us": 18179.547,
+        "median_us": 4.471,
+        "p95_us": 8941.446,
+        "max_us": 3802940.409
+      },
+      "cudaMemsetAsync": {
+        "count": 41584,
+        "sum_ms": 36356.217499,
+        "mean_us": 874.2838,
+        "median_us": 3.55,
+        "p95_us": 3855.203,
+        "max_us": 15549.556
+      },
+      "cudaEventSynchronize": {
+        "count": 1900,
+        "sum_ms": 1796.945019,
+        "mean_us": 945.7605,
+        "median_us": 846.7805,
+        "p95_us": 3666.865,
+        "max_us": 5661.91
+      },
+      "cudaEventRecord": {
+        "count": 2374,
+        "sum_ms": 273.083699,
+        "mean_us": 115.031,
+        "median_us": 2.38,
+        "p95_us": 666.518,
+        "max_us": 2420.073
+      },
+      "cudaSetDevice": {
+        "count": 6,
+        "sum_ms": 97.705706,
+        "mean_us": 16284.2843,
+        "median_us": 10.971,
+        "p95_us": 415.527,
+        "max_us": 97262.857
+      },
+      "cudaMalloc": {
+        "count": 10,
+        "sum_ms": 78.285109,
+        "mean_us": 7828.5109,
+        "median_us": 1984.574,
+        "p95_us": 10066.046,
+        "max_us": 51719.808
+      },
+      "cudaHostRegister": {
+        "count": 10,
+        "sum_ms": 64.599785,
+        "mean_us": 6459.9785,
+        "median_us": 3359.877,
+        "p95_us": 4093.992,
+        "max_us": 36688.718
+      },
+      "cudaPointerGetAttributes": {
+        "count": 94368,
+        "sum_ms": 39.058436,
+        "mean_us": 0.4139,
+        "median_us": 0.34,
+        "p95_us": 0.7,
+        "max_us": 17.871
+      },
+      "cudaFree": {
+        "count": 10,
+        "sum_ms": 31.217921,
+        "mean_us": 3121.7921,
+        "median_us": 726.7405,
+        "p95_us": 5305.824,
+        "max_us": 18709.214
+      },
+      "cudaFuncSetAttribute": {
+        "count": 6268,
+        "sum_ms": 20.325188,
+        "mean_us": 3.2427,
+        "median_us": 0.45,
+        "p95_us": 0.73,
+        "max_us": 11780.284
+      },
+      "cudaMemGetInfo": {
+        "count": 21,
+        "sum_ms": 19.565915,
+        "mean_us": 931.7102,
+        "median_us": 57.832,
+        "p95_us": 4010.049,
+        "max_us": 5493.302
+      },
+      "cudaGetDevice": {
+        "count": 64408,
+        "sum_ms": 18.689798,
+        "mean_us": 0.2902,
+        "median_us": 0.28,
+        "p95_us": 0.36,
+        "max_us": 16.051
+      },
+      "cuKernelGetFunction": {
+        "count": 17296,
+        "sum_ms": 17.951431,
+        "mean_us": 1.0379,
+        "median_us": 0.32,
+        "p95_us": 0.5,
+        "max_us": 5027.991
+      },
+      "cudaStreamSynchronize": {
+        "count": 148,
+        "sum_ms": 17.651752,
+        "mean_us": 119.2686,
+        "median_us": 2.355,
+        "p95_us": 6.79,
+        "max_us": 17130.878
+      },
+      "cuMemRelease": {
+        "count": 1,
+        "sum_ms": 16.089141,
+        "mean_us": 16089.141,
+        "median_us": 16089.141,
+        "p95_us": 16089.141,
+        "max_us": 16089.141
+      },
+      "cudaHostUnregister": {
+        "count": 10,
+        "sum_ms": 15.91766,
+        "mean_us": 1591.766,
+        "median_us": 886.0225,
+        "p95_us": 960.691,
+        "max_us": 8618.011
+      },
+      "cudaGetDeviceProperties_v2": {
+        "count": 108,
+        "sum_ms": 15.5218,
+        "mean_us": 143.7204,
+        "median_us": 141.306,
+        "p95_us": 149.116,
+        "max_us": 229.18
+      },
+      "cuMemCreate": {
+        "count": 1,
+        "sum_ms": 13.612961,
+        "mean_us": 13612.961,
+        "median_us": 13612.961,
+        "p95_us": 13612.961,
+        "max_us": 13612.961
+      },
+      "cudaGetLastError": {
+        "count": 124588,
+        "sum_ms": 12.599445,
+        "mean_us": 0.1011,
+        "median_us": 0.1,
+        "p95_us": 0.12,
+        "max_us": 43.451
+      },
+      "cudaGetSymbolAddress": {
+        "count": 1,
+        "sum_ms": 9.631314,
+        "mean_us": 9631.314,
+        "median_us": 9631.314,
+        "p95_us": 9631.314,
+        "max_us": 9631.314
+      },
+      "cuOccupancyMaxActiveBlocksPerMultiprocessorWithFlags": {
+        "count": 17296,
+        "sum_ms": 8.866729,
+        "mean_us": 0.5126,
+        "median_us": 0.27,
+        "p95_us": 0.39,
+        "max_us": 483.03
+      },
+      "cuLibraryLoadData": {
+        "count": 8,
+        "sum_ms": 6.830408,
+        "mean_us": 853.801,
+        "median_us": 287.6225,
+        "p95_us": 2398.0,
+        "max_us": 2562.487
+      },
+      "cudaDeviceGetAttribute": {
+        "count": 20407,
+        "sum_ms": 6.320062,
+        "mean_us": 0.3097,
+        "median_us": 0.27,
+        "p95_us": 0.45,
+        "max_us": 58.982
+      },
+      "cudaOccupancyMaxActiveBlocksPerMultiprocessor": {
+        "count": 3704,
+        "sum_ms": 4.814217,
+        "mean_us": 1.2997,
+        "median_us": 0.72,
+        "p95_us": 1.07,
+        "max_us": 2118.94
+      },
+      "cudaStreamIsCapturing": {
+        "count": 7564,
+        "sum_ms": 4.320539,
+        "mean_us": 0.5712,
+        "median_us": 0.55,
+        "p95_us": 0.72,
+        "max_us": 13.801
+      },
+      "cudaStreamGetDevice": {
+        "count": 9108,
+        "sum_ms": 2.933396,
+        "mean_us": 0.3221,
+        "median_us": 0.31,
+        "p95_us": 0.4,
+        "max_us": 6.12
+      },
+      "cuCtxGetCurrent": {
+        "count": 17328,
+        "sum_ms": 2.053656,
+        "mean_us": 0.1185,
+        "median_us": 0.11,
+        "p95_us": 0.16,
+        "max_us": 5.07
+      },
+      "cuMemSetAccess": {
+        "count": 1,
+        "sum_ms": 1.313695,
+        "mean_us": 1313.695,
+        "median_us": 1313.695,
+        "p95_us": 1313.695,
+        "max_us": 1313.695
+      },
+      "cudaEventElapsedTime": {
+        "count": 450,
+        "sum_ms": 1.13962,
+        "mean_us": 2.5325,
+        "median_us": 2.63,
+        "p95_us": 2.96,
+        "max_us": 4.88
+      },
+      "cuDeviceGetAttribute": {
+        "count": 225,
+        "sum_ms": 0.358805,
+        "mean_us": 1.5947,
+        "median_us": 0.09,
+        "p95_us": 0.68,
+        "max_us": 82.644
+      },
+      "cuMemUnmap": {
+        "count": 1,
+        "sum_ms": 0.277932,
+        "mean_us": 277.932,
+        "median_us": 277.932,
+        "p95_us": 277.932,
+        "max_us": 277.932
+      },
+      "cudaOccupancyMaxActiveBlocksPerMultiprocessorWithFlags": {
+        "count": 76,
+        "sum_ms": 0.242343,
+        "mean_us": 3.1887,
+        "median_us": 0.42,
+        "p95_us": 0.48,
+        "max_us": 210.929
+      },
+      "cudaEventCreateWithFlags": {
+        "count": 78,
+        "sum_ms": 0.111674,
+        "mean_us": 1.4317,
+        "median_us": 0.54,
+        "p95_us": 6.48,
+        "max_us": 8.41
+      },
+      "cuGetProcAddress": {
+        "count": 419,
+        "sum_ms": 0.077672,
+        "mean_us": 0.1854,
+        "median_us": 0.14,
+        "p95_us": 0.44,
+        "max_us": 0.87
+      },
+      "cudaEventDestroy": {
+        "count": 78,
+        "sum_ms": 0.062402,
+        "mean_us": 0.8,
+        "median_us": 0.55,
+        "p95_us": 2.05,
+        "max_us": 4.45
+      },
+      "cudaStreamDestroy": {
+        "count": 2,
+        "sum_ms": 0.039151,
+        "mean_us": 19.5755,
+        "median_us": 19.5755,
+        "p95_us": 11.92,
+        "max_us": 27.231
+      },
+      "cudaStreamCreate": {
+        "count": 1,
+        "sum_ms": 0.036742,
+        "mean_us": 36.742,
+        "median_us": 36.742,
+        "p95_us": 36.742,
+        "max_us": 36.742
+      },
+      "cuMemAddressFree": {
+        "count": 1,
+        "sum_ms": 0.035951,
+        "mean_us": 35.951,
+        "median_us": 35.951,
+        "p95_us": 35.951,
+        "max_us": 35.951
+      },
+      "cuDeviceGetName": {
+        "count": 3,
+        "sum_ms": 0.029202,
+        "mean_us": 9.734,
+        "median_us": 10.891,
+        "p95_us": 10.891,
+        "max_us": 14.55
+      },
+      "cudaStreamWaitEvent": {
+        "count": 5,
+        "sum_ms": 0.026011,
+        "mean_us": 5.2022,
+        "median_us": 4.24,
+        "p95_us": 4.39,
+        "max_us": 9.94
+      },
+      "cuLibraryGetKernel": {
+        "count": 11,
+        "sum_ms": 0.023451,
+        "mean_us": 2.1319,
+        "median_us": 0.51,
+        "p95_us": 5.18,
+        "max_us": 11.971
+      },
+      "cuMemAddressReserve": {
+        "count": 1,
+        "sum_ms": 0.021061,
+        "mean_us": 21.061,
+        "median_us": 21.061,
+        "p95_us": 21.061,
+        "max_us": 21.061
+      },
+      "cudaStreamCreateWithFlags": {
+        "count": 1,
+        "sum_ms": 0.01234,
+        "mean_us": 12.34,
+        "median_us": 12.34,
+        "p95_us": 12.34,
+        "max_us": 12.34
+      },
+      "cuMemMap": {
+        "count": 1,
+        "sum_ms": 0.012001,
+        "mean_us": 12.001,
+        "median_us": 12.001,
+        "p95_us": 12.001,
+        "max_us": 12.001
+      },
+      "cudaDeviceGetPCIBusId": {
+        "count": 1,
+        "sum_ms": 0.009051,
+        "mean_us": 9.051,
+        "median_us": 9.051,
+        "p95_us": 9.051,
+        "max_us": 9.051
+      },
+      "cuDeviceGet": {
+        "count": 4,
+        "sum_ms": 0.00594,
+        "mean_us": 1.485,
+        "median_us": 0.165,
+        "p95_us": 0.23,
+        "max_us": 5.52
+      },
+      "cudaDeviceSynchronize": {
+        "count": 1,
+        "sum_ms": 0.00486,
+        "mean_us": 4.86,
+        "median_us": 4.86,
+        "p95_us": 4.86,
+        "max_us": 4.86
+      },
+      "cuInit": {
+        "count": 2,
+        "sum_ms": 0.003321,
+        "mean_us": 1.6605,
+        "median_us": 1.6605,
+        "p95_us": 1.411,
+        "max_us": 1.91
+      },
+      "cuDeviceGetCount": {
+        "count": 3,
+        "sum_ms": 0.00165,
+        "mean_us": 0.55,
+        "median_us": 0.14,
+        "p95_us": 0.14,
+        "max_us": 1.4
+      },
+      "cuDeviceGetPCIBusId": {
+        "count": 1,
+        "sum_ms": 0.00161,
+        "mean_us": 1.61,
+        "median_us": 1.61,
+        "p95_us": 1.61,
+        "max_us": 1.61
+      },
+      "cuMemGetAllocationGranularity": {
+        "count": 1,
+        "sum_ms": 0.00096,
+        "mean_us": 0.96,
+        "median_us": 0.96,
+        "p95_us": 0.96,
+        "max_us": 0.96
+      },
+      "cudaGetDriverEntryPoint": {
+        "count": 2,
+        "sum_ms": 0.00077,
+        "mean_us": 0.385,
+        "median_us": 0.385,
+        "p95_us": 0.28,
+        "max_us": 0.49
+      },
+      "cuCtxGetLimit": {
+        "count": 1,
+        "sum_ms": 0.00073,
+        "mean_us": 0.73,
+        "median_us": 0.73,
+        "p95_us": 0.73,
+        "max_us": 0.73
+      },
+      "cuDeviceTotalMem": {
+        "count": 2,
+        "sum_ms": 0.00067,
+        "mean_us": 0.335,
+        "median_us": 0.335,
+        "p95_us": 0.27,
+        "max_us": 0.4
+      },
+      "cuModuleGetLoadingMode": {
+        "count": 2,
+        "sum_ms": 0.00025,
+        "mean_us": 0.125,
+        "median_us": 0.125,
+        "p95_us": 0.12,
+        "max_us": 0.13
+      },
+      "cuDeviceGetUuid": {
+        "count": 2,
+        "sum_ms": 0.00024,
+        "mean_us": 0.12,
+        "median_us": 0.12,
+        "p95_us": 0.11,
+        "max_us": 0.13
+      },
+      "cuDriverGetVersion": {
+        "count": 1,
+        "sum_ms": 0.0001,
+        "mean_us": 0.1,
+        "median_us": 0.1,
+        "p95_us": 0.1,
+        "max_us": 0.1
+      }
+    },
+    "sync_copy_meminfo_union_ms": 60045.076978,
+    "sync_copy_meminfo_uncovered_ms": 218.33871,
+    "launch_start_interval": {
+      "count": 136237,
+      "sum_ms": 452003.518705,
+      "mean_us": 3317.7736,
+      "median_us": 9.861,
+      "p95_us": 8351.143,
+      "max_us": 3806322.891
+    },
+    "gpu_start_interval": {
+      "count": 136237,
+      "sum_ms": 452101.65476,
+      "mean_us": 3318.4939,
+      "median_us": 387.741,
+      "p95_us": 8477.605,
+      "max_us": 2401885.894
+    },
+    "launch_to_gpu_start": {
+      "count": 136238,
+      "sum_ms": 336766568.948921,
+      "mean_us": 2471898.9485,
+      "median_us": 3347497.1575,
+      "p95_us": 4014274.093,
+      "max_us": 4489601.654
+    }
+  },
+  "process_top_kernels": {
+    "attn::compat::full": {
+      "count": 1869,
+      "sum_ms": 220248.321079,
+      "mean_us": 117842.8684,
+      "median_us": 4868.289,
+      "p95_us": 572536.978,
+      "max_us": 584561.237
+    },
+    "cutlass::Kernel2<cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8>": {
+      "count": 10154,
+      "sum_ms": 93671.105157,
+      "mean_us": 9225.0448,
+      "median_us": 11226.7095,
+      "p95_us": 15194.072,
+      "max_us": 15598.875
+    },
+    "volta_s884gemm_fp16_256x128_ldg8_tn": {
+      "count": 2810,
+      "sum_ms": 23036.681235,
+      "mean_us": 8198.1072,
+      "median_us": 8241.6915,
+      "p95_us": 8321.195,
+      "max_us": 8425.29
+    },
+    "linear::compat::a16::pack<float, true, false>": {
+      "count": 13008,
+      "sum_ms": 16063.746549,
+      "mean_us": 1234.9129,
+      "median_us": 927.418,
+      "p95_us": 2363.28,
+      "max_us": 2423.984
+    },
+    "cutlass::Kernel2<cutlass_70_tensorop_f16_s884gemm_relu_f16_128x128_tn_align8>": {
+      "count": 6624,
+      "sum_ms": 14615.107793,
+      "mean_us": 2206.387,
+      "median_us": 2293.9695,
+      "p95_us": 3401.803,
+      "max_us": 3484.106
+    },
+    "attn::compat::mixed_full": {
+      "count": 1869,
+      "sum_ms": 11973.474564,
+      "mean_us": 6406.3534,
+      "median_us": 11.936,
+      "p95_us": 68.383,
+      "max_us": 554372.494
+    },
+    "linear::compat::a16::finish<float>": {
+      "count": 13126,
+      "sum_ms": 11121.027053,
+      "mean_us": 847.2518,
+      "median_us": 299.71,
+      "p95_us": 1786.773,
+      "max_us": 1834.164
+    },
+    "attn::compat::quantize_values<false>": {
+      "count": 1919,
+      "sum_ms": 10739.644239,
+      "mean_us": 5596.4795,
+      "median_us": 1385.303,
+      "p95_us": 22092.563,
+      "max_us": 22256.305
+    },
+    "attn::compat::transform_rows<float>": {
+      "count": 1437,
+      "sum_ms": 7264.324272,
+      "mean_us": 5055.2013,
+      "median_us": 6857.46,
+      "p95_us": 6985.427,
+      "max_us": 7029.043
+    },
+    "attn::compat::semantic<false>": {
+      "count": 1919,
+      "sum_ms": 6441.62324,
+      "mean_us": 3356.7604,
+      "median_us": 27.231,
+      "p95_us": 147.199,
+      "max_us": 582547.286
+    },
+    "linear::compat::a16::decode": {
+      "count": 7408,
+      "sum_ms": 4776.714299,
+      "mean_us": 644.8048,
+      "median_us": 550.812,
+      "p95_us": 907.322,
+      "max_us": 1497.91
+    },
+    "attn::compat::quantize_rows<false>": {
+      "count": 3838,
+      "sum_ms": 3631.477652,
+      "mean_us": 946.1901,
+      "median_us": 410.5255,
+      "p95_us": 3239.148,
+      "max_us": 3295.466
+    },
+    "norm::f32::activate": {
+      "count": 3252,
+      "sum_ms": 3311.251991,
+      "mean_us": 1018.2202,
+      "median_us": 1091.737,
+      "p95_us": 1105.753,
+      "max_us": 1122.936
+    },
+    "attn::compat::transform_rows<__half>": {
+      "count": 4320,
+      "sum_ms": 2741.376543,
+      "mean_us": 634.5779,
+      "median_us": 772.251,
+      "p95_us": 819.227,
+      "max_us": 829.851
+    },
+    "linear::compat::a16::rms": {
+      "count": 3705,
+      "sum_ms": 2678.486931,
+      "mean_us": 722.9384,
+      "median_us": 457.789,
+      "p95_us": 3222.411,
+      "max_us": 3368.235
+    },
+    "norm::f32::apply<true>": {
+      "count": 3704,
+      "sum_ms": 2438.559739,
+      "mean_us": 658.3585,
+      "median_us": 383.646,
+      "p95_us": 3188.459,
+      "max_us": 3232.042
+    },
+    "attn::compat::check_output<float>": {
+      "count": 479,
+      "sum_ms": 2363.886247,
+      "mean_us": 4935.0444,
+      "median_us": 5865.53,
+      "p95_us": 6925.076,
+      "max_us": 6934.836
+    },
+    "attn::compat::finish<float>": {
+      "count": 479,
+      "sum_ms": 1951.888549,
+      "mean_us": 4074.9239,
+      "median_us": 4912.864,
+      "p95_us": 4964.128,
+      "max_us": 5220.574
+    },
+    "norm::f32::apply<false>": {
+      "count": 3604,
+      "sum_ms": 1814.388927,
+      "mean_us": 503.4375,
+      "median_us": 317.454,
+      "p95_us": 2133.554,
+      "max_us": 2165.074
+    },
+    "volta_fp16_s884gemm_fp16_256x128_ldg8_relu_f2f_tn": {
+      "count": 1440,
+      "sum_ms": 1042.965228,
+      "mean_us": 724.2814,
+      "median_us": 805.883,
+      "p95_us": 821.083,
+      "max_us": 835.45
+    },
+    "vae::swiglu_fp16_kernel": {
+      "count": 2592,
+      "sum_ms": 785.808789,
+      "mean_us": 303.167,
+      "median_us": 312.222,
+      "p95_us": 353.341,
+      "max_us": 358.494
+    },
+    "vae::scaled_add_kernel": {
+      "count": 4032,
+      "sum_ms": 475.93708,
+      "mean_us": 118.04,
+      "median_us": 102.8635,
+      "p95_us": 183.103,
+      "max_us": 185.823
+    },
+    "attn::compat::check_output<__half>": {
+      "count": 1440,
+      "sum_ms": 415.140051,
+      "mean_us": 288.2917,
+      "median_us": 317.918,
+      "p95_us": 329.15,
+      "max_us": 341.726
+    },
+    "attn::compat::finish<__half>": {
+      "count": 1440,
+      "sum_ms": 379.687346,
+      "mean_us": 263.6718,
+      "median_us": 292.8945,
+      "p95_us": 300.254,
+      "max_us": 311.167
+    }
+  },
+  "video_kernel_window_ms": 30474.278969,
+  "video_kernels": {
+    "cutlass::Kernel2<cutlass_70_tensorop_f16_s884gemm_relu_f16_128x128_tn_align8>": {
+      "count": 6624,
+      "sum_ms": 14615.107793,
+      "mean_us": 2206.387,
+      "median_us": 2293.9695,
+      "p95_us": 3401.803,
+      "max_us": 3484.106
+    },
+    "attn::compat::full": {
+      "count": 1440,
+      "sum_ms": 6288.018547,
+      "mean_us": 4366.6795,
+      "median_us": 4852.2895,
+      "p95_us": 4959.36,
+      "max_us": 5025.921
+    },
+    "attn::compat::transform_rows<__half>": {
+      "count": 4320,
+      "sum_ms": 2741.376543,
+      "mean_us": 634.5779,
+      "median_us": 772.251,
+      "p95_us": 819.227,
+      "max_us": 829.851
+    },
+    "attn::compat::quantize_values<false>": {
+      "count": 1440,
+      "sum_ms": 1933.247253,
+      "mean_us": 1342.5328,
+      "median_us": 1382.391,
+      "p95_us": 1402.168,
+      "max_us": 1417.079
+    },
+    "attn::compat::quantize_rows<false>": {
+      "count": 2880,
+      "sum_ms": 1061.053068,
+      "mean_us": 368.4212,
+      "median_us": 409.2935,
+      "p95_us": 420.221,
+      "max_us": 426.398
+    },
+    "volta_fp16_s884gemm_fp16_256x128_ldg8_relu_f2f_tn": {
+      "count": 1440,
+      "sum_ms": 1042.965228,
+      "mean_us": 724.2814,
+      "median_us": 805.883,
+      "p95_us": 821.083,
+      "max_us": 835.45
+    },
+    "vae::swiglu_fp16_kernel": {
+      "count": 2592,
+      "sum_ms": 785.808789,
+      "mean_us": 303.167,
+      "median_us": 312.222,
+      "p95_us": 353.341,
+      "max_us": 358.494
+    },
+    "vae::scaled_add_kernel": {
+      "count": 4032,
+      "sum_ms": 475.93708,
+      "mean_us": 118.04,
+      "median_us": 102.8635,
+      "p95_us": 183.103,
+      "max_us": 185.823
+    },
+    "attn::compat::check_output<__half>": {
+      "count": 1440,
+      "sum_ms": 415.140051,
+      "mean_us": 288.2917,
+      "median_us": 317.918,
+      "p95_us": 329.15,
+      "max_us": 341.726
+    },
+    "attn::compat::finish<__half>": {
+      "count": 1440,
+      "sum_ms": 379.687346,
+      "mean_us": 263.6718,
+      "median_us": 292.8945,
+      "p95_us": 300.254,
+      "max_us": 311.167
+    },
+    "vae::check_fp16_kernel": {
+      "count": 2920,
+      "sum_ms": 272.507544,
+      "mean_us": 93.3245,
+      "median_us": 103.264,
+      "p95_us": 106.015,
+      "max_us": 124.127
+    },
+    "norm::row_norm_vec8_kernel<__half, float, false, 256, 1>": {
+      "count": 4032,
+      "sum_ms": 195.904554,
+      "mean_us": 48.5874,
+      "median_us": 42.495,
+      "p95_us": 73.376,
+      "max_us": 76.799
+    },
+    "cutlass::Kernel2<cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8>": {
+      "count": 40,
+      "sum_ms": 42.412791,
+      "mean_us": 1060.3198,
+      "median_us": 1164.873,
+      "p95_us": 1201.656,
+      "max_us": 1213.528
+    },
+    "attn::compat::semantic<false>": {
+      "count": 1440,
+      "sum_ms": 35.454502,
+      "mean_us": 24.6212,
+      "median_us": 27.104,
+      "p95_us": 27.712,
+      "max_us": 28.192
+    },
+    "attn::compat::mixed_full": {
+      "count": 1440,
+      "sum_ms": 15.84104,
+      "mean_us": 11.0007,
+      "median_us": 11.872,
+      "p95_us": 12.288,
+      "max_us": 12.672
+    },
+    "vae::unpatchify_kept_fp16_kernel": {
+      "count": 40,
+      "sum_ms": 11.66892,
+      "mean_us": 291.723,
+      "median_us": 324.3345,
+      "p95_us": 330.494,
+      "max_us": 332.094
+    },
+    "attn::compat::visibility": {
+      "count": 1440,
+      "sum_ms": 10.826834,
+      "mean_us": 7.5186,
+      "median_us": 7.488,
+      "p95_us": 7.935,
+      "max_us": 8.256
+    },
+    "vae::embed_and_norm0_quant_kernel<false>": {
+      "count": 40,
+      "sum_ms": 9.666883,
+      "mean_us": 241.6721,
+      "median_us": 266.2385,
+      "p95_us": 275.102,
+      "max_us": 276.831
+    },
+    "vae::copy_rect_vec8_kernel": {
+      "count": 360,
+      "sum_ms": 7.890799,
+      "mean_us": 21.9189,
+      "median_us": 22.624,
+      "p95_us": 32.256,
+      "max_us": 33.024
+    },
+    "norm::f32::finite_values": {
+      "count": 40,
+      "sum_ms": 5.247424,
+      "mean_us": 131.1856,
+      "median_us": 144.191,
+      "p95_us": 146.431,
+      "max_us": 146.655
+    },
+    "attn::compat::key_metadata": {
+      "count": 1440,
+      "sum_ms": 4.177679,
+      "mean_us": 2.9012,
+      "median_us": 2.848,
+      "p95_us": 3.2,
+      "max_us": 3.456
+    },
+    "norm::row_norm_vec8_kernel<__half, float, true, 256, 1>": {
+      "count": 144,
+      "sum_ms": 3.400559,
+      "mean_us": 23.615,
+      "median_us": 24.0955,
+      "p95_us": 25.088,
+      "max_us": 25.696
+    },
+    "vae::blend_left_x_kernel": {
+      "count": 96,
+      "sum_ms": 1.921455,
+      "mean_us": 20.0152,
+      "median_us": 19.7755,
+      "p95_us": 21.535,
+      "max_us": 22.368
+    },
+    "vae::finalize_frames_kernel": {
+      "count": 9,
+      "sum_ms": 1.621846,
+      "mean_us": 180.2051,
+      "median_us": 194.431,
+      "p95_us": 198.526,
+      "max_us": 198.591
+    },
+    "vae::blend_strip_y_vec8_kernel": {
+      "count": 120,
+      "sum_ms": 1.524565,
+      "mean_us": 12.7047,
+      "median_us": 13.12,
+      "p95_us": 13.664,
+      "max_us": 14.304
+    },
+    "vae::build_rope_kernel": {
+      "count": 40,
+      "sum_ms": 0.960122,
+      "mean_us": 24.003,
+      "median_us": 24.288,
+      "p95_us": 25.408,
+      "max_us": 25.952
+    },
+    "vae::blend_temporal_vec8_kernel": {
+      "count": 7,
+      "sum_ms": 0.587995,
+      "mean_us": 83.9993,
+      "median_us": 84.064,
+      "p95_us": 84.159,
+      "max_us": 84.447
+    },
+    "vae::denorm_pack_tiles_kernel": {
+      "count": 40,
+      "sum_ms": 0.282393,
+      "mean_us": 7.0598,
+      "median_us": 7.2155,
+      "p95_us": 7.52,
+      "max_us": 8.416
+    }
+  },
+  "before_refiner": {
+    "H2D": {
+      "count": 2533,
+      "sum_ms": 3703.817285,
+      "mean_us": 1462.2255,
+      "median_us": 122.815,
+      "p95_us": 6383.796,
+      "max_us": 12968.775,
+      "bytes": 46167264640
+    },
+    "memset": {
+      "count": 1135,
+      "sum_ms": 1.714509,
+      "mean_us": 1.5106,
+      "median_us": 1.311,
+      "p95_us": 5.567,
+      "max_us": 7.489,
+      "bytes": 120836
+    },
+    "D2H": {
+      "count": 5,
+      "sum_ms": 0.309182,
+      "mean_us": 61.8364,
+      "median_us": 2.816,
+      "p95_us": 4.992,
+      "max_us": 297.918,
+      "bytes": 3723276
+    },
+    "D2D": {
+      "count": 5,
+      "sum_ms": 0.015744,
+      "mean_us": 3.1488,
+      "median_us": 2.848,
+      "p95_us": 3.264,
+      "max_us": 5.152,
+      "bytes": 4952064
+    }
+  },
+  "after_loop": {
+    "H2D": {
+      "count": 498,
+      "sum_ms": 647.88254,
+      "mean_us": 1300.969,
+      "median_us": 3.2325,
+      "p95_us": 4698.05,
+      "max_us": 4812.609,
+      "bytes": 5119215472
+    },
+    "D2H": {
+      "count": 52,
+      "sum_ms": 30.586817,
+      "mean_us": 588.208,
+      "median_us": 2.1925,
+      "p95_us": 3556.298,
+      "max_us": 3588.521,
+      "bytes": 325051680
+    },
+    "memset": {
+      "count": 6983,
+      "sum_ms": 11.632645,
+      "mean_us": 1.6659,
+      "median_us": 1.536,
+      "p95_us": 2.496,
+      "max_us": 15.712,
+      "bytes": 371919776
+    },
+    "D2D": {
+      "count": 36,
+      "sum_ms": 1.295795,
+      "mean_us": 35.9943,
+      "median_us": 34.672,
+      "p95_us": 52.671,
+      "max_us": 53.343,
+      "bytes": 486526976
+    }
+  },
+  "loop_host_gap_ms": 20.084607000055257,
+  "loop_role_breakdown_ms": {
+    "embedding": {
+      "embedding": 32.975818
+    },
+    "norm_mod": {
+      "adaln": 3.676542,
+      "norm": 2676.342621,
+      "modulate": 1814.334176
+    },
+    "qkv": {
+      "int8_decode": 265.529396,
+      "metadata": 1.224377,
+      "activation_pack": 2743.983019,
+      "gemm": 34848.020277,
+      "rescale_bias_check": 4002.013508
+    },
+    "status": {
+      "status_merge": 32.625211,
+      "finite": 0.385247
+    },
+    "attention": {
+      "visibility": 23.261235,
+      "transform": 7259.952011,
+      "scale_qk": 2568.28155,
+      "scale_v": 8800.290051,
+      "full": 213958.63595,
+      "mixed": 11957.558357,
+      "semantic": 6394.627122,
+      "check": 2362.861839,
+      "restore": 1950.088977
+    },
+    "out": {
+      "int8_decode": 92.332171,
+      "metadata": 1.261662,
+      "activation_pack": 3480.025949,
+      "gemm": 11619.051513,
+      "rescale_bias_check": 854.987354
+    },
+    "residual": {
+      "gate_add": 2436.935591
+    },
+    "fc1": {
+      "int8_decode": 2853.528594,
+      "metadata": 9.789891,
+      "activation_pack": 2700.226278,
+      "gemm": 45334.921369,
+      "rescale_bias_check": 5364.319934
+    },
+    "mlp": {
+      "swiglu": 3307.067732
+    },
+    "fc2": {
+      "int8_decode": 1425.090972,
+      "metadata": 8.695037,
+      "activation_pack": 7120.263147,
+      "gemm": 24806.899004,
+      "rescale_bias_check": 889.258588
+    },
+    "head": {
+      "head": 71.643154
+    },
+    "sampler": {
+      "sampler": 0.357149
+    }
+  },
+  "max_block_event_difference_ms": 0.011690617187468888,
+  "kernels_ms": {
+    "refiner": {
+      "gemm": 6.38207,
+      "int8_decode": 4.248133,
+      "activation_pack": 0.563995,
+      "rescale_bias_check": 0.332733,
+      "transform": 0.185568,
+      "bf16_weight_pack": 0.182911,
+      "full": 0.177535,
+      "scale_v": 0.153247,
+      "norm": 0.102911,
+      "swiglu": 0.09776,
+      "scale_qk": 0.084256,
+      "gate_add": 0.067936,
+      "check": 0.055775,
+      "modulate": 0.054751,
+      "restore": 0.04976,
+      "status_merge": 0.039807,
+      "metadata": 0.026077,
+      "visibility": 0.012416,
+      "semantic": 0.008577,
+      "mixed": 0.004992
+    },
+    "loop": {
+      "full": 213958.63595,
+      "gemm": 116608.892163,
+      "activation_pack": 16044.498393,
+      "mixed": 11957.558357,
+      "rescale_bias_check": 11110.579384,
+      "scale_v": 8800.290051,
+      "transform": 7259.952011,
+      "semantic": 6394.627122,
+      "int8_decode": 4636.481133,
+      "swiglu": 3307.067732,
+      "norm": 2676.342621,
+      "scale_qk": 2568.28155,
+      "gate_add": 2436.935591,
+      "check": 2362.861839,
+      "restore": 1950.088977,
+      "modulate": 1814.334176,
+      "head": 71.643154,
+      "embedding": 32.975818,
+      "status_merge": 32.625211,
+      "visibility": 23.261235,
+      "metadata": 20.970967,
+      "adaln": 3.676542,
+      "finite": 0.385247,
+      "sampler": 0.357149
+    }
+  },
+  "roles_ms": {
+    "refiner": {
+      "fc1": 4.104165,
+      "qkv": 3.412616,
+      "fc2": 2.386702,
+      "out": 1.318584,
+      "attention": 0.732126,
+      "condition": 0.513852,
+      "norm_mod": 0.157662,
+      "mlp": 0.09776,
+      "residual": 0.067936,
+      "status": 0.039807
+    },
+    "loop": {
+      "attention": 255275.557092,
+      "fc1": 56262.786066,
+      "qkv": 41860.770577,
+      "fc2": 34250.206748,
+      "out": 16047.658649,
+      "norm_mod": 4494.353339,
+      "mlp": 3307.067732,
+      "residual": 2436.935591,
+      "head": 71.643154,
+      "status": 33.010458,
+      "embedding": 32.975818,
+      "sampler": 0.357149
+    }
+  }
+}
