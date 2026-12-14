@@ -1,0 +1,11 @@
+1/1 Test #16: volta_component ..................   Passed    4.83 sec
+100% tests passed, 0 tests failed out of 1
+cache sequence blocks=50 stores=150 hits=150 mismatches=0
+cache sequence blocks=50 stores=150 hits=150 mismatches=0
+ownership changes=11 cancel/retry/replan=3 PASS
+cache sequence blocks=2 stores=6 hits=6 mismatches=0
+stage allocation failure -> direct PASS, pinned restored
+reblock_cache disabled need_gib=0.32 cap_gib=0.00
+pinned limit disabled PASS
+bad_rb rejected
+inf_rb rejected

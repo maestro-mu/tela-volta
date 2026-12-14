@@ -1,0 +1,19 @@
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN46_GLOBAL__N__72639787_13_cache_test_cu_610f32ef7patternEPiiiibS0_' for 'sm_70'
+ptxas info    : Function properties for _ZN46_GLOBAL__N__72639787_13_cache_test_cu_610f32ef7patternEPiiiibS0_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 14 registers, used 0 barriers, 384 bytes cmem[0]
+ptxas info    : Compile time = 3.063 ms
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN4tela4plan40_GLOBAL__N__da45fbdd_8_cache_cu_10a0c18518forecast_x0_kernelEPKfS3_Pfmdd' for 'sm_70'
+ptxas info    : Function properties for _ZN4tela4plan40_GLOBAL__N__da45fbdd_8_cache_cu_10a0c18518forecast_x0_kernelEPKfS3_Pfmdd
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 13 registers, used 0 barriers, 400 bytes cmem[0]
+ptxas info    : Compile time = 2.080 ms
+ptxas info    : Compiling entry function '_ZN4tela4plan40_GLOBAL__N__da45fbdd_8_cache_cu_10a0c18519rel_l1_accum_kernelEPKfS3_mPd' for 'sm_70'
+ptxas info    : Function properties for _ZN4tela4plan40_GLOBAL__N__da45fbdd_8_cache_cu_10a0c18519rel_l1_accum_kernelEPKfS3_mPd
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 23 registers, used 1 barriers, 4096 bytes smem, 384 bytes cmem[0]
+ptxas info    : Compile time = 5.238 ms

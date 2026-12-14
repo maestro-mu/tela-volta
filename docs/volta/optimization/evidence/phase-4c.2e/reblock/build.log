@@ -1,0 +1,32 @@
+1cat:d02a050666497ba88c9c048f656f46ae544fc170 clean
+cutlass:da5e086dab31d63815acafdac9a9c5893b1c69e2 clean
+Cuda compilation tools, release 12.9, V12.9.86
+14.3.0
+599fae79241189a8483e31145f73fe7aaccc6870c288506aebaea928a1765cc4  generate.cuh
+e4faf7f7f19dd444d8cba1bcca0991a81804afa3a2bfa1035b213cca13a759e4  merge.cuh
+5292d430e3da3e5bb7eab7bde56d0d184f1c335c41864b65665c6c990af69b32  partition.cuh
+85a60dc296ed337cbb7eadc8819f6256e32cf9db36d562aaf84f9474a1edf235  project.cuh
+8b68a3a72b85d8053ef2329dd505f343ebf7a7a238942df084cfd720aef789f5  pv.cuh
+0fdc2e3a0e7f7ee503f4d9dd62fd9ff3b52c11849977d1c35682057fea172c86  runner.cuh
+91e4c01f14b8640842c8d8117c7e6da8dc36a233b8c41c82317745d820c72546  scaled.cuh
+60fdd097e32f96cb76d90ffc3aab575bd5fc9d48ca58d5dd0d23e16ad202d307  default_fmha.h
+f2c1a3e1c17e2a97cd7f5a4027c0e96594b57a1360c63b091ff708bd14469c56  fmha.h
+49b6951671f2745bad4a8b0ec6573ac0ff03a2ea1a4832e978fe4650900e4d95  owner.h
+04ecff7083599a8cceae87e6bce4e47ee5336b97a0178f596d92cc4bb2ad0fc0  shared.inc
+a5e6eedbaa1f9034c9ad7e4f809d79c2143716a7ce653074f4364c64e5ca6ac9  l0.cu
+c9f7e3587d6f7ff24240bbca8e35b8ae58892262e42a00f372bf3bf1b30804b6  cache.cu
+acab1ff513439e3d009b6c9d5bdc9615ebf2c964578defec6cc1ab61a941fe41  libtela_core.a
+l0.cu: OK
+fe00a82d878b112d5d6fd82276d15496dad67e3880c8ee28f6915976a1680e11  rb
+ad306997827e2bdff3f1fe5591d2510bd718ddf8dcb30d6124f94f3867820769  cache_test
+fe00a82d878b112d5d6fd82276d15496dad67e3880c8ee28f6915976a1680e11  rb
+ELF file    1: connected-cache-libtela_core.sm_70.cubin
+ELF file    2: connected.sm_70.cubin
+ELF file    3: cache.sm_70.cubin
+ad306997827e2bdff3f1fe5591d2510bd718ddf8dcb30d6124f94f3867820769  cache_test
+ELF file    1: cache_test-cache-libtela_core.sm_70.cubin
+ELF file    2: cache_test.sm_70.cubin
+ELF file    3: cache.sm_70.cubin
+NVIDIA (R) Nsight Compute Command Line Profiler
+Copyright (c) 2018-2025 NVIDIA Corporation
+Version 2025.2.1.0 (build 35987062) (public-release)

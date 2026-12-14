@@ -1,0 +1,66 @@
+{
+  "off": [
+    {
+      "status": "OK",
+      "wall_s": 3.4065,
+      "peak_rss_mb": 2845.76,
+      "peak_swap_mb": 0.0,
+      "write_mb": 0.0,
+      "orphan_count": 0,
+      "gpu_available": true,
+      "baseline_vram_mb": 1055.8,
+      "peak_vram_mb": 11216.0,
+      "peak_gpu_delta_mb": 11216.0,
+      "peak_gpu_total_mb": 12271.8,
+      "vram_leak_mb": 0,
+      "failures": []
+    },
+    {
+      "status": "OK",
+      "wall_s": 3.4106,
+      "peak_rss_mb": 2845.67,
+      "peak_swap_mb": 0.0,
+      "write_mb": 0.0,
+      "orphan_count": 0,
+      "gpu_available": true,
+      "baseline_vram_mb": 1055.8,
+      "peak_vram_mb": 11216.0,
+      "peak_gpu_delta_mb": 11216.0,
+      "peak_gpu_total_mb": 12271.8,
+      "vram_leak_mb": 0,
+      "failures": []
+    }
+  ],
+  "stage": [
+    {
+      "status": "OK",
+      "wall_s": 3.4294,
+      "peak_rss_mb": 2859.16,
+      "peak_swap_mb": 0.0,
+      "write_mb": 0.0,
+      "orphan_count": 0,
+      "gpu_available": true,
+      "baseline_vram_mb": 1055.8,
+      "peak_vram_mb": 11224.0,
+      "peak_gpu_delta_mb": 11224.0,
+      "peak_gpu_total_mb": 12279.8,
+      "vram_leak_mb": 0,
+      "failures": []
+    },
+    {
+      "status": "OK",
+      "wall_s": 3.3519,
+      "peak_rss_mb": 2859.11,
+      "peak_swap_mb": 0.0,
+      "write_mb": 0.0,
+      "orphan_count": 0,
+      "gpu_available": true,
+      "baseline_vram_mb": 1055.8,
+      "peak_vram_mb": 11224.0,
+      "peak_gpu_delta_mb": 11224.0,
+      "peak_gpu_total_mb": 12279.8,
+      "vram_leak_mb": 0,
+      "failures": []
+    }
+  ]
+}
