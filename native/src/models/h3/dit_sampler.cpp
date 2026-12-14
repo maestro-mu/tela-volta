@@ -522,6 +522,7 @@ std::vector<H3Mode> build_h3_modes(const Model& model, int rows, const plan::Set
   };
 
   std::vector<H3Mode> modes;
+  modes.reserve(6);
   auto add = [&](int qkv, int g, bool sb, bool sr, RingMode rm) {
     modes.push_back({qkv, g, sb, sr, rm});
   };
