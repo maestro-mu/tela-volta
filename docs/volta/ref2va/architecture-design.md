@@ -145,7 +145,7 @@ Qwenは共有run_pass/run_lm_layersと入力組立を使い、Visionのlinear/at
 
 ## 8. CMakeとruntime dispatch
 
-現行は`Volta.cmake`→`VoltaDense.cmake`→`VoltaPipeline.cmake`で独立libraryとCLI/shared libraryを構築する。早期returnは安全なcompile closureを作った一方、共有ターゲットの進化を取り込めなくする。
+[8D](phase-3b.3-8d-report.md) で以下の移行を実施した。設計時点では`Volta.cmake`→`VoltaDense.cmake`→`VoltaPipeline.cmake`で独立libraryとCLI/shared libraryを構築する。早期returnは安全なcompile closureを作った一方、共有ターゲットの進化を取り込めなくする。
 
 1. CUDA 12.9、SM70-only、CUDA 13拒否、mixed fatbin拒否を維持する。
 2. 純粋共有host処理を先に標準targetへ整理し、SM70側からも同じsourceを参照する。複製しない。

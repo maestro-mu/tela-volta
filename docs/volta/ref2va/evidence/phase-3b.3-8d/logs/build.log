@@ -1,0 +1,239 @@
+[  0%] Building CXX object CMakeFiles/tela_core.dir/src/core/heap.cpp.o
+[  1%] Building CXX object CMakeFiles/tela_core.dir/src/core/check.cpp.o
+[  1%] Building CXX object CMakeFiles/tela_core.dir/src/core/arena.cpp.o
+[  2%] Building CXX object CMakeFiles/tela_core.dir/src/core/log.cpp.o
+[  2%] Building CXX object CMakeFiles/tela_core.dir/src/core/os/mem.cpp.o
+[  3%] Building CXX object CMakeFiles/tela_core.dir/src/core/os/proc.cpp.o
+[  4%] Building CXX object CMakeFiles/tela_core.dir/src/core/os/term.cpp.o
+[  4%] Building CXX object CMakeFiles/tela_core.dir/src/core/os/fs.cpp.o
+[  4%] Building CXX object CMakeFiles/tela_core.dir/src/core/ring.cpp.o
+[  5%] Building CXX object CMakeFiles/tela_core.dir/src/core/pinned_uploader.cpp.o
+[  6%] Building CXX object CMakeFiles/tela_core.dir/src/core/safetensors.cpp.o
+[  6%] Building CXX object CMakeFiles/tela_core.dir/src/core/perf.cpp.o
+[  6%] Building CXX object CMakeFiles/tela_core.dir/src/core/spill_file.cpp.o
+[  7%] Linking CXX static library libtela_core.a
+[  7%] Built target tela_core
+[  7%] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/linear/compat/a16.cu.o
+[  8%] Building CXX object CMakeFiles/tela_kernels.dir/src/kernels/linear/blas.cpp.o
+[  9%] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/norm/f32.cu.o
+[ 10%] Building CXX object CMakeFiles/tela_vram.dir/src/models/common/vram.cpp.o
+[ 11%] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/norm/norm.cu.o
+[ 11%] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/common/l2.cu.o
+[ 12%] Building CXX object CMakeFiles/tela_kernels.dir/src/kernels/conv/conv1d.cpp.o
+[ 12%] Linking CXX static library libtela_vram.a
+[ 12%] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/conv/conv1d.cu.o
+[ 13%] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/conv/prepare.cu.o
+[ 13%] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/conv/packing.cu.o
+[ 14%] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/attn/compat/prepare.cu.o
+[ 14%] Building CXX object CMakeFiles/tela_kernels.dir/src/kernels/attn/compat/component.cpp.o
+[ 15%] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/conv/compat/leaf.cu.o
+[ 15%] Built target tela_vram
+[ 15%] Building CUDA object CMakeFiles/tela_kernels.dir/src/kernels/attn/compat/leaf.cu.o
+[ 16%] Linking CXX static library libtela_kernels.a
+[ 16%] Built target tela_kernels
+[ 17%] Building CXX object CMakeFiles/tela_nn.dir/src/nn/norm_layer.cpp.o
+[ 17%] Building CXX object CMakeFiles/tela_nn.dir/src/nn/bounds.cpp.o
+[ 17%] Building CXX object CMakeFiles/tela_gpu.dir/src/gpu/capability.cpp.o
+[ 18%] Building CXX object CMakeFiles/tela_plan.dir/src/plan/options.cpp.o
+[ 18%] Building CXX object CMakeFiles/tela_nn.dir/src/nn/f32/linear.cpp.o
+[ 19%] Building CXX object CMakeFiles/tela_gpu.dir/src/gpu/profile.cpp.o
+[ 20%] Building CXX object CMakeFiles/tela_nn.dir/src/nn/f32/norm.cpp.o
+[ 20%] Linking CXX static library libtela_plan.a
+[ 21%] Building CXX object CMakeFiles/tela_nn.dir/src/nn/f32/mlp.cpp.o
+[ 22%] Linking CXX static library libtela_gpu.a
+[ 22%] Linking CXX static library libtela_nn.a
+[ 22%] Built target tela_plan
+[ 22%] Built target tela_gpu
+[ 22%] Built target tela_nn
+[ 23%] Building CXX object CMakeFiles/test_volta_a16.dir/tests/volta/a16.cpp.o
+[ 23%] Building CXX object CMakeFiles/test_kernels_conv_prepare.dir/tests/l0/kernels_conv_prepare.cpp.o
+[ 24%] Building CXX object CMakeFiles/test_volta_component.dir/tests/volta/component.cpp.o
+[ 24%] Building CXX object CMakeFiles/tela_common.dir/src/models/common/checkpoint.cpp.o
+[ 24%] Linking CXX executable test_volta_a16
+[ 25%] Linking CXX executable test_kernels_conv_prepare
+[ 25%] Linking CXX executable test_volta_component
+[ 26%] Building CXX object CMakeFiles/tela_common.dir/src/models/common/blob_store.cpp.o
+[ 26%] Building CXX object CMakeFiles/tela_common.dir/src/models/common/graph.cpp.o
+[ 27%] Building CUDA object CMakeFiles/tela_common.dir/src/models/common/sampler.cu.o
+[ 27%] Building CXX object CMakeFiles/tela_common.dir/src/models/common/quantize_cache.cpp.o
+[ 28%] Building CXX object CMakeFiles/tela_common.dir/src/models/common/tokenizer.cpp.o
+[ 28%] Built target test_kernels_conv_prepare
+[ 28%] Built target test_volta_a16
+[ 28%] Built target test_volta_component
+[ 28%] Building CXX object CMakeFiles/tela_common.dir/src/models/common/tokenizer_load.cpp.o
+[ 28%] Building CXX object CMakeFiles/tela_common.dir/src/models/common/tile.cpp.o
+[ 29%] Building CXX object CMakeFiles/tela_common.dir/src/models/common/fit.cpp.o
+[ 30%] Building CXX object CMakeFiles/tela_common.dir/src/models/common/resample.cpp.o
+[ 31%] Linking CXX static library libtela_common.a
+[ 31%] Built target tela_common
+[ 32%] Building CXX object CMakeFiles/tela_engine_util.dir/src/engine/options.cpp.o
+[ 32%] Building CXX object CMakeFiles/tela_h3_audio_vae.dir/src/models/h3/audio_vae.cpp.o
+[ 32%] Building CXX object CMakeFiles/tela_h3_video_vae.dir/src/models/h3/video_vae_blend.cpp.o
+[ 32%] Building CXX object CMakeFiles/tela_h3_dit.dir/src/models/h3/checkpoint.cpp.o
+[ 32%] Building CXX object CMakeFiles/tela_engine_util.dir/src/engine/banner.cpp.o
+[ 33%] Building CXX object CMakeFiles/tela_h3_audio_vae.dir/src/models/h3/audio_vae_weights.cpp.o
+[ 34%] Building CXX object CMakeFiles/tela_h3_video_vae.dir/src/models/h3/video_vae_encode.cpp.o
+[ 35%] Building CXX object CMakeFiles/tela_h3_dit.dir/src/models/h3/layout.cpp.o
+[ 35%] Building CUDA object CMakeFiles/tela_h3_audio_vae.dir/src/models/h3/kernels/audio_vae_kernels.cu.o
+[ 36%] Building CXX object CMakeFiles/tela_engine_util.dir/src/engine/media.cpp.o
+[ 36%] Building CUDA object CMakeFiles/tela_h3_video_vae.dir/src/models/h3/kernels/video_vae_patch.cu.o
+[ 36%] Building CXX object CMakeFiles/tela_h3_dit.dir/src/models/h3/timestep.cpp.o
+ptxas warning : Local memory used for function '_ZN4tela3vae51_GLOBAL__N__37ed0d03_18_video_vae_patch_cu_76091a1b17build_rope_kernelEiiiiP6float2Pi', size of stack frame: 32 bytes
+[ 37%] Linking CXX static library libtela_h3_audio_vae.a
+[ 37%] Building CXX object CMakeFiles/tela_engine_util.dir/src/engine/inpaint.cpp.o
+[ 38%] Building CXX object CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_linears.cpp.o
+[ 39%] Building CXX object CMakeFiles/tela_h3_video_vae.dir/src/models/h3/video_vae_fp16.cpp.o
+[ 40%] Linking CXX static library libtela_engine_util.a
+[ 40%] Building CXX object CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_store.cpp.o
+[ 40%] Linking CXX static library libtela_h3_video_vae.a
+[ 41%] Building CXX object CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_io.cpp.o
+[ 41%] Built target tela_h3_audio_vae
+[ 41%] Building CXX object CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_step.cpp.o
+[ 42%] Building CXX object CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/qwen3vl_config.cpp.o
+[ 42%] Built target tela_h3_video_vae
+[ 42%] Built target tela_engine_util
+[ 43%] Building CXX object CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_window_request.cpp.o
+[ 43%] Building CXX object CMakeFiles/tela_h3_dit.dir/src/models/h3/refmod.cpp.o
+[ 43%] Building CXX object CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/embedding.cpp.o
+[ 44%] Building CXX object CMakeFiles/test_text_states.dir/tests/cpu/text_states.cpp.o
+[ 45%] Building CUDA object CMakeFiles/tela_h3_dit.dir/src/models/h3/kernels/dit_embed.cu.o
+[ 46%] Building CXX object CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/vision_weights.cpp.o
+[ 47%] Building CXX object CMakeFiles/tela-volta-codecs.dir/apps/volta/codecs.cpp.o
+[ 47%] Linking CXX executable test_text_states
+[ 48%] Building CXX object CMakeFiles/tela_h3_dit.dir/src/models/h3/dense.cpp.o
+[ 48%] Building CUDA object CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/kernels/vision.cu.o
+[ 49%] Linking CXX executable tela-volta-codecs
+ptxas warning : Local memory used for function '_ZN4tela12text_encoder41_GLOBAL__N__036c8938_9_vision_cu_0af68a0617build_rope_kernelEPKiPK4int2iiiP6float2', size of stack frame: 40 bytes
+[ 49%] Building CXX object CMakeFiles/tela_h3_dit.dir/src/models/h3/trajectory.cpp.o
+[ 50%] Building CXX object CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/qwen3vl_tokens.cpp.o
+[ 51%] Building CXX object CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_fp32.cpp.o
+[ 51%] Building CXX object CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/vision_f32.cpp.o
+[ 51%] Building CXX object CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_render_fp32.cpp.o
+[ 52%] Building CXX object CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/f32.cpp.o
+[ 52%] Built target test_text_states
+[ 53%] Linking CXX static library libtela_h3_dit.a
+[ 53%] Linking CXX static library libtela_qwen3vl.a
+[ 54%] Building CXX object CMakeFiles/test_volta_video_plan.dir/tests/volta/video_plan.cpp.o
+[ 54%] Linking CXX executable test_volta_video_plan
+[ 54%] Built target tela-volta-codecs
+[ 54%] Built target tela_qwen3vl
+[ 54%] Built target tela_h3_dit
+[ 55%] Building CXX object CMakeFiles/test_volta_encoder_conv.dir/tests/volta/encoder_conv.cpp.o
+[ 56%] Building CXX object CMakeFiles/test_volta_video_ops.dir/tests/volta/video_ops.cpp.o
+[ 57%] Building CXX object CMakeFiles/test_volta_video_encoder.dir/tests/volta/video_encoder.cpp.o
+[ 58%] Linking CXX executable test_volta_encoder_conv
+[ 58%] Linking CXX executable test_volta_video_ops
+[ 58%] Linking CXX executable test_volta_video_encoder
+[ 58%] Built target test_volta_video_plan
+[ 58%] Built target test_volta_video_ops
+[ 59%] Building CXX object CMakeFiles/test_volta_trajectory_repeat.dir/tests/volta/trajectory_repeat.cpp.o
+[ 59%] Built target test_volta_encoder_conv
+[ 59%] Linking CXX executable test_volta_trajectory_repeat
+[ 59%] Built target test_volta_video_encoder
+[ 60%] Building CXX object CMakeFiles/test_volta_trajectory_api.dir/tests/volta/trajectory_api.cpp.o
+[ 60%] Building CXX object CMakeFiles/tela_h3_pipeline.dir/src/models/h3/options.cpp.o
+[ 60%] Building CXX object CMakeFiles/tela_engine_core_obj.dir/src/engine/engine.cpp.o
+[ 60%] Linking CXX executable test_volta_trajectory_api
+[ 61%] Building CXX object CMakeFiles/tela_h3_pipeline.dir/src/models/h3/geometry.cpp.o
+[ 61%] Built target tela_engine_core_obj
+[ 61%] Building CXX object CMakeFiles/tela_h3_pipeline.dir/src/models/h3/pack.cpp.o
+[ 61%] Building CXX object CMakeFiles/test_layout_regroup.dir/tests/cpu/layout_regroup.cpp.o
+[ 62%] Building CXX object CMakeFiles/tela_h3_pipeline.dir/src/models/h3/request.cpp.o
+[ 63%] Linking CXX executable test_layout_regroup
+[ 63%] Building CXX object CMakeFiles/tela_h3_pipeline.dir/src/models/h3/cache.cpp.o
+[ 64%] Building CXX object CMakeFiles/tela_h3_pipeline.dir/src/models/h3/sheets.cpp.o
+[ 64%] Building CXX object CMakeFiles/tela_h3_pipeline.dir/src/models/h3/audio_splice.cpp.o
+[ 64%] Built target test_volta_trajectory_repeat
+[ 65%] Building CXX object CMakeFiles/tela_h3_pipeline.dir/src/models/h3/tokenizer_path.cpp.o
+[ 65%] Building CXX object CMakeFiles/tela-volta-trajectory.dir/apps/volta/trajectory.cpp.o
+[ 65%] Built target test_volta_trajectory_api
+[ 65%] Building CXX object CMakeFiles/tela_h3_pipeline.dir/src/models/h3/codecopsd.cpp.o
+[ 66%] Building CXX object CMakeFiles/tela_h3_pipeline.dir/src/models/h3/prompt_format.cpp.o
+[ 66%] Built target test_layout_regroup
+[ 67%] Linking CXX executable tela-volta-trajectory
+[ 68%] Building CXX object CMakeFiles/tela_h3_pipeline.dir/src/models/h3/pipeline.cpp.o
+[ 69%] Building CXX object CMakeFiles/test_volta_vision.dir/tests/volta/vision.cpp.o
+[ 69%] Building CXX object CMakeFiles/tela_h3_pipeline.dir/src/models/h3/pipeline/conditioning.cpp.o
+[ 69%] Building CXX object CMakeFiles/test_volta_text.dir/tests/volta/text.cpp.o
+[ 69%] Linking CXX executable test_volta_vision
+[ 70%] Building CXX object CMakeFiles/tela_h3_pipeline.dir/src/models/h3/codecs_fp32.cpp.o
+[ 71%] Linking CXX executable test_volta_text
+[ 71%] Building CXX object CMakeFiles/tela_h3_pipeline.dir/src/models/h3/pipeline/volta.cpp.o
+[ 72%] Linking CXX static library libtela_h3_pipeline.a
+[ 72%] Built target tela-volta-trajectory
+[ 72%] Built target tela_h3_pipeline
+[ 72%] Built target test_volta_vision
+[ 72%] Building CXX object CMakeFiles/test_volta_ref2va.dir/tests/volta/ref2va.cpp.o
+[ 72%] Building CXX object CMakeFiles/test_volta_trajectory.dir/tests/volta/trajectory.cpp.o
+[ 72%] Building CXX object CMakeFiles/test_volta_integration.dir/tests/volta/integration.cpp.o
+[ 72%] Built target test_volta_text
+[ 73%] Linking CXX executable test_volta_ref2va
+[ 74%] Linking CXX executable test_volta_trajectory
+[ 75%] Linking CXX executable test_volta_integration
+[ 75%] Building CXX object CMakeFiles/test_volta_ref2va_request.dir/tests/volta/ref2va_request.cpp.o
+[ 76%] Linking CXX executable test_volta_ref2va_request
+[ 76%] Built target test_volta_ref2va
+[ 76%] Built target test_volta_trajectory
+[ 76%] Building CXX object CMakeFiles/tela_engine_core.dir/src/engine/c_api.cpp.o
+[ 76%] Built target test_volta_integration
+[ 77%] Building CXX object CMakeFiles/tela_engine.dir/src/engine/registry.cpp.o
+[ 78%] Linking CXX static library libtela_engine_core.a
+[ 78%] Building CXX object CMakeFiles/tela_engine.dir/src/engine/c_api.cpp.o
+[ 78%] Building CXX object CMakeFiles/tela.dir/src/engine/registry.cpp.o
+[ 79%] Linking CXX static library libtela_engine.a
+[ 79%] Built target test_volta_ref2va_request
+[ 80%] Building CXX object CMakeFiles/tela.dir/src/engine/c_api.cpp.o
+[ 80%] Built target tela_engine_core
+[ 80%] Linking CXX shared library libtela.so
+[ 80%] Building CXX object CMakeFiles/test_model_blob_store.dir/tests/cpu/model_blob_store.cpp.o
+[ 80%] Building CXX object CMakeFiles/tela-volta-text.dir/apps/volta/text.cpp.o
+[ 80%] Built target tela_engine
+[ 81%] Linking CXX executable test_model_blob_store
+[ 82%] Linking CXX executable tela-volta-text
+[ 83%] Building CXX object CMakeFiles/test_volta_vision_tokens.dir/tests/volta/vision_tokens.cpp.o
+[ 84%] Linking CXX executable test_volta_vision_tokens
+[ 84%] Built target test_model_blob_store
+[ 84%] Built target test_volta_vision_tokens
+[ 84%] Built target tela-volta-text
+[ 85%] Building CXX object CMakeFiles/tela-cli.dir/apps/tela/main.cpp.o
+[ 85%] Built target tela
+[ 86%] Building CXX object CMakeFiles/test_text_precision.dir/tests/cpu/text_precision.cpp.o
+[ 86%] Building CXX object CMakeFiles/tela-cli.dir/apps/tela/render_spec.cpp.o
+[ 87%] Building CXX object CMakeFiles/test_engine_cache.dir/tests/cpu/engine_cache.cpp.o
+[ 87%] Linking CXX executable test_text_precision
+[ 87%] Building CXX object CMakeFiles/test_engine_geometry.dir/tests/cpu/engine_geometry.cpp.o
+[ 88%] Building CXX object CMakeFiles/tela-cli.dir/apps/tela/render.cpp.o
+[ 89%] Linking CXX executable test_engine_cache
+[ 90%] Linking CXX executable test_engine_geometry
+[ 90%] Building CXX object CMakeFiles/tela-cli.dir/apps/tela/quantize.cpp.o
+[ 91%] Building CXX object CMakeFiles/tela-cli.dir/apps/tela/refmod.cpp.o
+[ 91%] Building CXX object CMakeFiles/tela-cli.dir/apps/tela/serve/jobs.cpp.o
+[ 92%] Building CXX object CMakeFiles/tela-cli.dir/apps/tela/serve/routes.cpp.o
+[ 92%] Building CXX object CMakeFiles/tela-cli.dir/apps/tela/serve/http.cpp.o
+[ 92%] Built target test_text_precision
+[ 93%] Building CXX object CMakeFiles/tela-cli.dir/apps/tela/preview.cpp.o
+[ 93%] Built target test_engine_cache
+[ 93%] Built target test_engine_geometry
+[ 94%] Building CXX object CMakeFiles/test_sampler_oracle.dir/tests/cpu/sampler_oracle.cpp.o
+[ 94%] Linking CXX executable tela
+[ 94%] Building CXX object CMakeFiles/test_engine_pack.dir/tests/cpu/engine_pack.cpp.o
+[ 94%] Building CXX object CMakeFiles/test_engine_request.dir/tests/cpu/engine_request.cpp.o
+[ 94%] Linking CXX executable test_sampler_oracle
+[ 95%] Linking CXX executable test_engine_pack
+[ 96%] Linking CXX executable test_engine_request
+[ 96%] Built target test_sampler_oracle
+[ 96%] Built target test_engine_request
+[ 96%] Built target test_engine_pack
+[ 97%] Building CXX object CMakeFiles/test_volta_contract.dir/tests/volta/contract.cpp.o
+[ 98%] Building CXX object CMakeFiles/test_model_modulation.dir/tests/cpu/model_modulation.cpp.o
+[ 98%] Building CXX object CMakeFiles/test_volta_ref2va_api.dir/tests/volta/ref2va_api.cpp.o
+[ 98%] Linking CXX executable test_volta_contract
+[ 98%] Linking CXX executable test_model_modulation
+[ 99%] Linking CXX executable test_volta_ref2va_api
+[ 99%] Built target tela-cli
+[ 99%] Building CXX object CMakeFiles/test_volta_pipeline.dir/tests/volta/pipeline.cpp.o
+[ 99%] Built target test_volta_ref2va_api
+[ 99%] Built target test_model_modulation
+[100%] Linking CXX executable test_volta_pipeline
+[100%] Built target test_volta_contract
+[100%] Built target test_volta_pipeline

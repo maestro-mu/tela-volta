@@ -12,7 +12,7 @@ Phase 3B.3-0（`d240ed5`）の案C、-1 の規約と基準、[-2 の共有状態
 
 **2026-12-14 の依頼者判断**　8A、[8B](phase-3b.3-8b-report.md)、[8C 前半](phase-3b.3-8c-front-report.md)は承認済み。450 秒規模の全尺で約 2 秒（約 0.44%）の増加を許容し、C1〜C3 の速度判定は合格とした。これは時間に限る。不要な評価・転送・同期・確保、stage 単位の劣化、メモリ増加を別に調べ、数値とリークの基準を維持する。
 
-[8C 後半](phase-3b.3-8c-back-report.md)の C4〜C6 は依頼者レビュー待ち。性能は 8C 前半からの差と 8B からの累積差を併記する。[統合設計](refactor-design.md)と[実装一覧](refactor-inventory.md)に実行制御と所有関係を記載した。[移行計画](refactor-migration-plan.md)の 8D は後半のレビュー・承認後に開始する。
+同日、[8C 後半](phase-3b.3-8c-back-report.md)の C4〜C6 も依頼者承認済み。[8D](phase-3b.3-8d-report.md) では [移行計画](refactor-migration-plan.md) に沿ってビルドと配布を統合した。速度は 8C 後半に対する直接差と 8B からの累積を示す。[統合設計](refactor-design.md)と[実装一覧](refactor-inventory.md)に制御、所有関係、ソース選択を記載した。[全体の判定](completion-report.md) は 8D のレビュー待ち。
 
 ## 1. 最初の対応範囲
 
@@ -69,8 +69,8 @@ Phase 3B.3-0（`d240ed5`）の案C、-1 の規約と基準、[-2 の共有状態
 | [3B.3-8A（承認済み）](phase-3b.3-8a-report.md) | 構造と本家差分を再調査。probe と実行時の ModelSpec を共通化 | -7.1 機能承認済み | SM70 製品同一、短尺4条件、CPU・GPU・ABI、Modern の変更範囲を確認 |
 | [3B.3-8B（承認済み）](phase-3b.3-8b-report.md) | H3Pipeline と Registry を一本化。精度ごとに Codecs の実装を選択 | 8A 承認済み | 通常・保存入力、cache の成功時確定、中断と解放、短尺・全尺の照合後に旧実装を削除 |
 | [3B.3-8C 前半](phase-3b.3-8c-front-report.md) | C1〜C3 の形式検査、重み所有、配置、FP32 Buffers | 8B 承認済み | 全740件の重みと短尺・全尺が一致。改訂した時間条件を含め依頼者承認済み |
-| [3B.3-8C 後半](phase-3b.3-8c-back-report.md) | C4 の DiT 実行、C5 の sampler・Result、C6 の Qwen | C1〜C3 承認済み | 実行順序と Qwen の配置を共有。未補正音声を復号入力で一度補正。レビュー待ち |
-| 3B.3-8D | ISA 別のソース選択、共通 target、install と最終回帰 | 8C 後半の依頼者レビュー・承認後 | SM70 早期 return と重複 target の撤去、配布、全尺・性能・メモリと数値の検証 |
+| [3B.3-8C 後半](phase-3b.3-8c-back-report.md) | C4 の DiT 実行、C5 の sampler・Result、C6 の Qwen | C1〜C3 承認済み | 実行順序と Qwen の配置を共有。未補正音声を復号入力で一度補正。依頼者承認済み |
+| [3B.3-8D](phase-3b.3-8d-report.md) | ISA 別のソース選択、共通 target、install と最終回帰 | 8C 後半承認済み | SM70 早期 return と重複 target を撤去。依頼者レビュー待ち |
 | 後続 | 複数参照/音声/動画、LoRA拡張、residency、W4A16、Spark | 個別の能力・予算・Oracleを追加 | 新Pipeline/新DiTを作らず共有境界へ追加 |
 
 最短の技術検証経路は-2→-3で参照意味処理を先に試すこと。画像全体を使う生成には-5と-6も必須である。画像圧縮と画像の意味抽出は別経路なので、一方だけでRef2VA完成としない。全体規模はL〜XLで、既存独立エンジンを単純に延長してもVision/Conv/行配置の難所は消えない。
@@ -123,7 +123,7 @@ Phase 3B.3-0（`d240ed5`）の案C、-1 の規約と基準、[-2 の共有状態
 
 新Conv/Visionの許容誤差は独立したFP64/FP32 referenceと対象shapeに基づき、最適化前に固定する。既存A16/文章Encoderの閾値をそのまま流用せず、各境界と全モデルで根拠を記録する。
 
-現行SM70 CMakeの早期returnは標準CPU testsの多くを登録しない。CPU配置/保存/意味処理の試験を「標準ソースにあるからSM70でも走った」と扱わず、必要なshared host testをSM70 closureにも登録する。`test_volta_pipeline`とtrajectory API/repeatはasset依存で既定CTestに自動登録されていない。指定asset付きの明示実行を別gateとして記録する。
+8D で SM70 の早期 return を撤去し、標準の登録関数を共用した。SM70 の CPU 13件、L0 10件、L1 1件と、Modern で選んだ CPU 25件を区別する。`test_volta_pipeline`とtrajectory API/repeatはasset依存で既定CTestに自動登録されていない。指定asset付きの明示実行を別gateとして記録する。
 
 ソース変更時はrepo-local style/perf lintと該当CPU suitesを実施する。CUDA変更の必須実機はV100 SM70で、strict-hot spill/sanitizer/数値/回帰を通す。modern全arch/3090/4090は一律必須ではなく、共有ソース互換性を可能な限り維持する。各段階の実施範囲は個別報告を参照する。
 
@@ -152,7 +152,7 @@ fork規約ではcanonicalを推奨し、全4本の生成は一律必須にしな
 | 問い | 回答 |
 | --- | --- |
 | 本家Engine/Pipelineをどこまで使えるか | CLI/C API/registry facade、入力意味処理を共有できる。Pipeline全体はModel/Codecs型境界を解けば再利用候補。無改変で即実行は不可 |
-| Volta専用実装をどこまで廃止できるか | 8B で独立 Pipeline と Registry、8C で重複する DiT 実行制御・重み配置を撤去。FP32 の演算、検査と資源計画は維持。ビルドの統合は 8D に残る |
+| Volta専用実装をどこまで廃止できるか | 8B で独立 Pipeline と Registry、8C で重複する DiT 実行制御・重み配置を撤去。FP32 の演算、検査と資源計画は維持。8D でビルドを統合 |
 | FP32状態を維持した共有化は可能か | 設計上可能。所有文章型、Buffers/NN/evaluate、丸め/保存/cacheの契約を通す必要がある。GPU実証は未実施 |
 | Ref2VAの具体的改修は何か | 本書§4のRequest/時刻/行/head/Conv3D/Vision/deepstack/Codecs/build。kernelのみの対応ではない |
 | 差分とrebaseを局所化できるか | Precision/leafと共有意味処理へ分離し、fork CI/READMEを独立commit化。実際のrebaseは初回停止までで完走未確認 |
@@ -167,4 +167,4 @@ Phase 3B.3-7の機能的完了は、通常CLI/C APIからNative Ref2VAをV10032G
 
 Phase 3B.3-8のアーキテクチャ的完了は、T2VA/Ref2VAが共有Pipelineを使い、不要なpipeline_dense/registry_dense、trajectoryの重複モデル制御/sampler/weight管理、Volta CMake早期分岐・重複targetを解消し、VoltaのFP32/A16/Attentionを明示backendへ配置すること。変更単位と所有境界が将来rebaseを考慮していることも確認する。
 
-**Ref2VAプロジェクト全体の完了には両方を要する。** 検証済み Volta 固有 kernel は保持する。今回の対象は 8C 後半まで。8D の実装・最終回帰は未着手。
+**Ref2VAプロジェクト全体の完了には両方を要する。** 検証済み Volta 固有 kernel は保持する。8D の承認とプロジェクト全体の正式完了は依頼者が判断する。

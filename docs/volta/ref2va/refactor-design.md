@@ -87,6 +87,15 @@ flowchart TD
 
 [EmbedReader](../../../native/src/models/qwen3vl/sequence.h) は [共通 metadata](../../../native/src/models/qwen3vl/embedding.cpp) を使い、必要行だけを mmap またはファイルから取得する。SM70 では BF16 行を読み、FP32 の演算入力へ広げる。画像特徴と DeepStack は共有の列処理で置換・注入する。画像付きでは Vision 転送と演算を完了し、重みと scratch を解放してから LM を配置。TextStates を読み戻し LM も解放する。文章単独では呼び出し元の解放境界を維持し、DiT と重ねない。
 
+## 8D で統合したビルド
+
+[標準ターゲット](../../../native/CMakeLists.txt) に共通ソースを置き、モデルごとに追加分を選択する。ビルド構成、実行可否、精度の選択は次の順で決まる。
+
+1. CMake は CUDA のアーキテクチャを展開し、SM70 単独か Modern かを決める。`TELA_SM70` は内部の選択値。SM70 は CUDA 12.x、固定した外部ソース2組と限定列挙した kernel を使う。Modern の 120 系専用オブジェクト、Spark や LoRA は SM70 へ入れない。
+2. `tela_gpu` は [compiled_backends](../../../native/src/gpu/capability.cpp) の根拠を持つ。SM70 は全段が常に揃うため `TELA_VOLTA_DENSE` のみを公開依存に伝える。DiT と Pipeline の内部ヘッダー、Encoder の静止画制限、テストが同じ選択を使う。Modern の cubin、PTX、exact、family は private。実行時は実機の Facts と Build で capability を検査し、[pick](../../../native/src/gpu/profile.cpp) が precision と residency を決める。
+3. `tela_engine_deps` は H3 と利用可能な family を結線する。SM70 の `TELA_H3_ONLY` は registry.cpp だけに設定し、両方の ABI から未対応の family・機能を拒否する。`tela_engine_core_obj` で Engine の実装を共用し、C API は静的用と共有用に別々にコンパイルする。
+4. 標準の `tela_add_test` は引数を受け取り、モデル指定が必要な `manual` を既定の CTest から分離する。配布の差は Modern の独立 W4A4 ライブラリと SM70 の外部ライセンス2本。[再現手順](../../SM70.md#build)を参照。
+
 ## 設計監査
 
 規約の3観点を並行に確認した。Simplicity は3値の型と共通関数1個に絞り、個別キー検査を維持する。Maintainability は cache の確定点、再設定時の世代、旧 device での解放、音声倍率を移行条件にした。Extensibility は追加 family を自動登録せず、保存形式の群別計画と graph 無効化を条件にした。いずれも設計への判断であり、8B 以降の実装や検証の承認は含まない。

@@ -1,8 +1,8 @@
 # H3 の実装と統合対象
 
-## 8C 後半の所有関係
+## 8D の所有関係
 
-[8B](phase-3b.3-8b-report.md) と [8C 前半](phase-3b.3-8c-front-report.md)は承認済み。前半の時間差は全尺約 450 秒あたり約 2 秒の許容内。以下は [C4〜C6](phase-3b.3-8c-back-report.md) の現行経路。通常入力と保存 Request の双方で CLI と C API が同じ family と H3Pipeline を使う。
+[8B](phase-3b.3-8b-report.md) と [8C 前半](phase-3b.3-8c-front-report.md)は承認済み。前半の時間差は全尺約 450 秒あたり約 2 秒の許容内。以下は [C4〜C6](phase-3b.3-8c-back-report.md) の承認後に [8D](phase-3b.3-8d-report.md) でビルドを統合した現行経路。通常入力と保存 Request の双方で CLI と C API が同じ family と H3Pipeline を使う。
 
 | 入口・資源 | 共有箇所 | SM70 で選ぶ処理と残作業 |
 | --- | --- | --- |
@@ -17,9 +17,10 @@
 | sampler と結果 | [run_denoise_loop、download_result](../../../native/src/models/h3/dit_sampler_internal.h) と [Result](../../../native/src/models/h3/dit.h) | 更新前 X0 は callback の間だけ借用。両 backend とも未補正音声を返す。復号時に `unscale_audio_latent` を1回適用。SM70 は音声 latent 非公開 |
 | 診断 | [trajectory.cpp](../../../native/src/models/h3/trajectory.cpp) で固定入力を Request に変換・検査 | 同じ `dense::denoise` を呼ぶ。時間・転送量・数値 status は `TrajectoryStats` に分離。独自の step 進行は廃止 |
 | Qwen | [weight_layout.h](../../../native/src/models/qwen3vl/weight_layout.h) の配置、[embedding.cpp](../../../native/src/models/qwen3vl/embedding.cpp) の metadata、[sequence.h](../../../native/src/models/qwen3vl/sequence.h) の EmbedReader と列処理 | [f32.cpp](../../../native/src/models/qwen3vl/f32.cpp) で BF16 行の必要分を参照。Vision を解放してから LM に切替。FP32 と W8A16、転送の中断・解放を維持 |
-| ビルド | [VoltaPipeline.cmake](../../../native/cmake/VoltaPipeline.cmake) と [標準構成](../../../native/CMakeLists.txt) で共通ソースを選択 | 8D に早期 return、重複 target と配布構成の統合が残る |
+| ビルド | [CMakeLists.txt](../../../native/CMakeLists.txt) でライブラリ、Engine、CLI、登録関数と配布を一度定義 | [VoltaDense.cmake](../../../native/cmake/VoltaDense.cmake) は Attention の依存検査、[Volta.cmake](../../../native/cmake/Volta.cmake) は診断と追加テスト |
+| 製品の依存 | [SM70](evidence/phase-3b.3-8d/after-70.json) は17 target、105単位・103パス。[SM86](evidence/phase-3b.3-8d/after-86.json) は21 target、187単位・185パス | [統合前との比較](evidence/phase-3b.3-8d/dependencies.md) で両構成のパス集合を維持。70 の engine.cpp の重複コンパイルを解消 |
 
-`DensePipeline`、`DenseCodecs`、`pipeline_dense.cpp`、`registry_dense.cpp`、`TrajectoryResult`、`run_trajectory`、`carve_weights`、`MappedEmbeds` は廃止した。以下は 8A の比較時点の記録。表の B と C1〜C3 は承認済み。C4〜C6 はレビュー待ち。D は未着手。
+`DensePipeline`、`DenseCodecs`、`pipeline_dense.cpp`、`registry_dense.cpp`、`TrajectoryResult`、`run_trajectory`、`carve_weights`、`MappedEmbeds` は廃止した。以下は 8A の比較時点の記録。表の B と C1〜C6 は承認済み。D の実装はレビュー待ち。
 
 ## 8A 調査時の構造
 
@@ -105,7 +106,7 @@
 | ADAPT / C | qwen3vl/f32.cpp carve_weights, projection, MappedEmbeds | qwen3vl_weights.cpp、qwen3vl.cpp run_pass / run_lm_layers | 検査・配置を共有し、行読出しと stage 制御を保持 | 埋込 BF16 行、LM 状態 FP32 | Vision 終了後に LM 常駐、特徴のみ引継ぎ | B の owner | 全層、DeepStack、再読込み、peak | 同じ型・生存期間で個別計画を削除 |
 | DEFER / C | pick_block が LoRA、Spark 等を拒否 | lora::open, attach_branches, plan | 標準の管理機構を維持し受付を拡張しない | 追加形式なし | branch 域を増やさない | 別途承認 | 未対応エラー | 削除対象外 |
 
-### ビルドと配布
+### ビルドと配布（8A 時点の移行対象）
 
 [構成別の全ソース](evidence/phase-3b.3-8a/closure.json)は sweet の CMake File API の codemodel-v2 で `tela` と `tela-cli` から依存を辿った。Linux Release で SM70 は10 target、99コンパイル単位・96パス、SM86 は21 target、182単位・180パス。共通パスは81。これは生成された構成の集合で、Modern の全コンパイル成功や静的ライブラリの全関数の使用を意味しない。個別 test・standalone ライブラリ・外部ヘッダーはこの集計の外。
 

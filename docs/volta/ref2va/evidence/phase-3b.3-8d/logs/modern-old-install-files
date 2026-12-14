@@ -1,0 +1,16 @@
+assets/h3-act-scales.safetensors
+assets/h3-image-act-scales.safetensors
+assets/qwen2-tokenizer/MANIFEST.json
+assets/qwen2-tokenizer/merges.txt
+assets/qwen2-tokenizer/tokenizer_config.json
+assets/qwen2-tokenizer/vocab.json
+assets/qwen3vl-act-scales.safetensors
+bin/tela
+include/tela/engine.h
+include/tela/w4a4_c.h
+lib/libtela.so
+lib/libtela_w4a4.so
+presets/anyflow2-ref2va.txt
+presets/anyflow2-t2va.txt
+presets/default.txt
+presets/viggle-remake.txt

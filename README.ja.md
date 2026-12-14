@@ -12,6 +12,12 @@
 2. [ビルド手順](docs/SM70.md#build)に従い、1Cat-vLLM と CUTLASS を指定コミットで用意します。各ディレクトリの絶対パスを `FMHA_ROOT` と `CUTLASS_ROOT` に設定し、`CMAKE_CUDA_ARCHITECTURES=70` を指定して専用ディレクトリでビルドします。CUDA 13 では SM70 向けにコンパイルできません。
 3. [生成例](docs/SM70.md#reproducible-smoke-render)に記載の Eros INT8、Qwen3-VL、映像・音声 VAE を用意します。リポジトリ直下で例のコマンドを実行すると、おもちゃの船の動画が `native-t2va.mp4` に出力されます。
 
+## ビルドと配布
+
+Volta と Modern は同じ CMake ターゲットを使います。ビルド先を分け、V100 は SM70 単独を指定します。`tela-cli` が実行ファイル `tela`、`tela` が C ABI v5 の共有ライブラリ、`tela_engine` がビルド内の静的エンジンです。Linux の Ninja では出力名との衝突を避けるため、共有ライブラリに `libtela.so` を指定します。Modern の既定は SM86・89・120 で、専用ライブラリ `tela_w4a4` も配布します。外部の固定 checkout は SM70 のみ必要です。
+
+[インストール](docs/SM70.md#build)したフォルダ全体を保ち、トークナイザー、プリセット、ライセンスを同梱してください。[テスト手順](docs/SM70.md#testing)と[検証結果・保留事項](docs/volta/ref2va/completion-report.md)も参照してください。
+
 ## V100 での対応範囲
 
 | 機能 | 状況 |

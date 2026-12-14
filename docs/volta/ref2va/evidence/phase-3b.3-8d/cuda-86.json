@@ -1,0 +1,522 @@
+{
+  "tela_common.dir/src/models/common/hessian.cu.o": [
+    {
+      "object": "d4f3eb526ff5f7dc178387d931d94a1ddf7d2745649ecdbb9bbb0536a12dc709"
+    },
+    {
+      "object": "d4f3eb526ff5f7dc178387d931d94a1ddf7d2745649ecdbb9bbb0536a12dc709"
+    }
+  ],
+  "tela_common.dir/src/models/common/horizon_basis.cu.o": [
+    {
+      "object": "1b3467c6b5bbf14c1da780046e9ac8fca82dcd1313cd0267119289be59d216c4"
+    },
+    {
+      "object": "1b3467c6b5bbf14c1da780046e9ac8fca82dcd1313cd0267119289be59d216c4"
+    }
+  ],
+  "tela_common.dir/src/models/common/sampler.cu.o": [
+    {
+      "object": "86402763783bd532a63123cf42916a9eba34e5c1e364d1ef49ed40641c1047a0"
+    },
+    {
+      "object": "86402763783bd532a63123cf42916a9eba34e5c1e364d1ef49ed40641c1047a0"
+    }
+  ],
+  "tela_h3_audio_vae.dir/src/models/h3/kernels/audio_vae_kernels.cu.o": [
+    {
+      "object": "1212f71f14a42ff4df59391961290d88e996280a5169d12b97c5e8eb97d85335"
+    },
+    {
+      "object": "1212f71f14a42ff4df59391961290d88e996280a5169d12b97c5e8eb97d85335"
+    }
+  ],
+  "tela_h3_dit.dir/src/models/h3/kernels/dit_embed.cu.o": [
+    {
+      "object": "74d9b946eb97e1b23f0d2d147aedafb4e40af40fa79fb6a53abec64839f6d10b"
+    },
+    {
+      "object": "74d9b946eb97e1b23f0d2d147aedafb4e40af40fa79fb6a53abec64839f6d10b"
+    }
+  ],
+  "tela_h3_dit.dir/src/models/h3/kernels/dwd_kernels.cu.o": [
+    {
+      "object": "6ee376c448bd833fb5b94b2b44e869bae4cafa55dc1f3b4a4c295e75200623b9"
+    },
+    {
+      "object": "6ee376c448bd833fb5b94b2b44e869bae4cafa55dc1f3b4a4c295e75200623b9"
+    }
+  ],
+  "tela_h3_latent_upscaler.dir/src/models/h3/kernels/latent_upscaler_kernels.cu.o": [
+    {
+      "object": "f86a4cee7d6973c280fd0627cf93d843630de8179b96f101247f95fce0a4e924"
+    },
+    {
+      "object": "f86a4cee7d6973c280fd0627cf93d843630de8179b96f101247f95fce0a4e924"
+    }
+  ],
+  "tela_h3_video_vae.dir/src/models/h3/kernels/image_vae_kernels.cu.o": [
+    {
+      "object": "4a3f8328646f48c3134ba7ef2bb2854ebced48edec4df688642dd26a043b2caa"
+    },
+    {
+      "object": "4a3f8328646f48c3134ba7ef2bb2854ebced48edec4df688642dd26a043b2caa"
+    }
+  ],
+  "tela_h3_video_vae.dir/src/models/h3/kernels/video_vae_attn.cu.o": [
+    {
+      "object": "e7aa6d090672d5496b45b1b3d90ca56904f3f4f3a709a46a295b284a568d33dd"
+    },
+    {
+      "object": "e7aa6d090672d5496b45b1b3d90ca56904f3f4f3a709a46a295b284a568d33dd"
+    }
+  ],
+  "tela_h3_video_vae.dir/src/models/h3/kernels/video_vae_patch.cu.o": [
+    {
+      "object": "5c0c72f9afa16fca4c379cb61b7ec2cedaf38edcd7968f326e957349cff2ed97"
+    },
+    {
+      "object": "5c0c72f9afa16fca4c379cb61b7ec2cedaf38edcd7968f326e957349cff2ed97"
+    }
+  ],
+  "tela_h3_video_vae.dir/src/models/h3/kernels/video_vae_quant.cu.o": [
+    {
+      "object": "30efe73c78edd1a2ed5723376176d4a26ac5701086fd939459863c07edae2ff8"
+    },
+    {
+      "object": "30efe73c78edd1a2ed5723376176d4a26ac5701086fd939459863c07edae2ff8"
+    }
+  ],
+  "tela_h3_video_vae.dir/src/models/h3/kernels/video_vae_w4a4.cu.o": [
+    {
+      "object": "eb7abd214b27f8fc54803025bfec97ea40831a970ea614eed46f2829f76cf2e6"
+    },
+    {
+      "object": "eb7abd214b27f8fc54803025bfec97ea40831a970ea614eed46f2829f76cf2e6"
+    }
+  ],
+  "tela_kernels.dir/src/kernels/attn/attn.cu.o": [
+    {
+      "object": "e29dd64c310828db05e4cce3d08d0b2d0dbdb86259313580e839c9dc854303ca"
+    },
+    {
+      "object": "e29dd64c310828db05e4cce3d08d0b2d0dbdb86259313580e839c9dc854303ca"
+    }
+  ],
+  "tela_kernels.dir/src/kernels/attn/chunked.cu.o": [
+    {
+      "object": "f2eceab26ec7d29f99aeaee6598f6841f0de1d65077ca995aadce29d5e1a2b19"
+    },
+    {
+      "object": "f2eceab26ec7d29f99aeaee6598f6841f0de1d65077ca995aadce29d5e1a2b19"
+    }
+  ],
+  "tela_kernels.dir/src/kernels/attn/dense.cu.o": [
+    {
+      "object": "08bca1c4ab1304457b53a60f0f228362e9478f521dc7ecd8795c0968df62ead0"
+    },
+    {
+      "object": "08bca1c4ab1304457b53a60f0f228362e9478f521dc7ecd8795c0968df62ead0"
+    }
+  ],
+  "tela_kernels.dir/src/kernels/attn/gqa_prefill.cu.o": [
+    {
+      "object": "e63452f39a09dae40b460ddf788454bacb8d04fdd828448bfd5472dd2398108a"
+    },
+    {
+      "object": "e63452f39a09dae40b460ddf788454bacb8d04fdd828448bfd5472dd2398108a"
+    }
+  ],
+  "tela_kernels.dir/src/kernels/attn/prepare.cu.o": [
+    {
+      "object": "c776c46138965258bca88aabb9f7dec8675bb0956ec41a6552cc68427540e7be"
+    },
+    {
+      "object": "c776c46138965258bca88aabb9f7dec8675bb0956ec41a6552cc68427540e7be"
+    }
+  ],
+  "tela_kernels.dir/src/kernels/attn/reuse.cu.o": [
+    {
+      "object": "56d388d92233534ccbc8fb6c00fc9285d138074d4ca57c89a43ad99f5c796bb6"
+    },
+    {
+      "object": "56d388d92233534ccbc8fb6c00fc9285d138074d4ca57c89a43ad99f5c796bb6"
+    }
+  ],
+  "tela_kernels.dir/src/kernels/attn/spark/exact.cu.o": [
+    {
+      "object": "69f86a5bb4ce637c7773be5c058b000bcf4bc43ed5e04c4918f56df63ac2cf06"
+    },
+    {
+      "object": "69f86a5bb4ce637c7773be5c058b000bcf4bc43ed5e04c4918f56df63ac2cf06"
+    }
+  ],
+  "tela_kernels.dir/src/kernels/attn/spark/quantize.cu.o": [
+    {
+      "object": "403fd277a4b2dfd11da5376557913495875e68e8486f8989cf44ffabcede864f"
+    },
+    {
+      "object": "403fd277a4b2dfd11da5376557913495875e68e8486f8989cf44ffabcede864f"
+    }
+  ],
+  "tela_kernels.dir/src/kernels/attn/spark/reblock.cu.o": [
+    {
+      "object": "2bc2ea3d85860a80ac660cffb77a8ae76e068f998a68b7291b69171b109b3746"
+    },
+    {
+      "object": "2bc2ea3d85860a80ac660cffb77a8ae76e068f998a68b7291b69171b109b3746"
+    }
+  ],
+  "tela_kernels.dir/src/kernels/attn/spark/reblock_project.cu.o": [
+    {
+      "object": "aab663f6329f7e29a4083c27f9f6fd819c0411b7b0c6f26168c7e858e8c67b90"
+    },
+    {
+      "object": "aab663f6329f7e29a4083c27f9f6fd819c0411b7b0c6f26168c7e858e8c67b90"
+    }
+  ],
+  "tela_kernels.dir/src/kernels/attn/spark/route.cu.o": [
+    {
+      "object": "467156e16489ee9393b933b61fc87b408896d4ffe2afed0d29112d6f4f2fbd86"
+    },
+    {
+      "object": "467156e16489ee9393b933b61fc87b408896d4ffe2afed0d29112d6f4f2fbd86"
+    }
+  ],
+  "tela_kernels.dir/src/kernels/attn/spark/spark.cu.o": [
+    {
+      "object": "85bf27628e221c215522586e2752e4fc3987da95b3084ffe4fdc963ee692cce9"
+    },
+    {
+      "object": "85bf27628e221c215522586e2752e4fc3987da95b3084ffe4fdc963ee692cce9"
+    }
+  ],
+  "tela_kernels.dir/src/kernels/attn/spark/summarize.cu.o": [
+    {
+      "object": "4c5f047f244e108afa2491fcf87fcddc86e1ae7f09921b3b71bfbe63c4c69845"
+    },
+    {
+      "object": "4c5f047f244e108afa2491fcf87fcddc86e1ae7f09921b3b71bfbe63c4c69845"
+    }
+  ],
+  "tela_kernels.dir/src/kernels/attn/window2d.cu.o": [
+    {
+      "object": "4dcc1016213fded3b4f8a742a8fc0910115a014b323812d540d4c2e0958b0449"
+    },
+    {
+      "object": "4dcc1016213fded3b4f8a742a8fc0910115a014b323812d540d4c2e0958b0449"
+    }
+  ],
+  "tela_kernels.dir/src/kernels/common/l2.cu.o": [
+    {
+      "object": "3234255442c830c7e24c59c70c1d64ab9414691e143d321a94b183152863f05d"
+    },
+    {
+      "object": "3234255442c830c7e24c59c70c1d64ab9414691e143d321a94b183152863f05d"
+    }
+  ],
+  "tela_kernels.dir/src/kernels/conv/conv1d.cu.o": [
+    {
+      "object": "571b6f669bb7013bf71a7e35777c3f0510c1a8055de8c5a2c6b0d8d29ab33da2"
+    },
+    {
+      "object": "571b6f669bb7013bf71a7e35777c3f0510c1a8055de8c5a2c6b0d8d29ab33da2"
+    }
+  ],
+  "tela_kernels.dir/src/kernels/conv/conv3d_bf16.cu.o": [
+    {
+      "object": "454dbb131b9cc2d3de7c3e4cdcfd849918eae7b1db05eacb37fd2437e7fd8366"
+    },
+    {
+      "object": "454dbb131b9cc2d3de7c3e4cdcfd849918eae7b1db05eacb37fd2437e7fd8366"
+    }
+  ],
+  "tela_kernels.dir/src/kernels/conv/convolve.cu.o": [
+    {
+      "object": "d583f605d949a9b2b7350c5482805f9cb2d55a59d811deb4522ebd6ab0a2f4b0"
+    },
+    {
+      "object": "d583f605d949a9b2b7350c5482805f9cb2d55a59d811deb4522ebd6ab0a2f4b0"
+    }
+  ],
+  "tela_kernels.dir/src/kernels/conv/packing.cu.o": [
+    {
+      "object": "a25990f261338bbd2fe1c1caae1473584ce4dc942f33aa3faae9bfc0b5c53367"
+    },
+    {
+      "object": "a25990f261338bbd2fe1c1caae1473584ce4dc942f33aa3faae9bfc0b5c53367"
+    }
+  ],
+  "tela_kernels.dir/src/kernels/conv/prepare.cu.o": [
+    {
+      "object": "4073f1d9ba145a65ee15c35d46fad4077ee9c6bc346465729cea3bca46288ff1"
+    },
+    {
+      "object": "4073f1d9ba145a65ee15c35d46fad4077ee9c6bc346465729cea3bca46288ff1"
+    }
+  ],
+  "tela_kernels.dir/src/kernels/flash/flash.cu.o": [
+    {
+      "object": "994fe1dcb3f2e9a08d448e7b225c71c5f3eecc223fd3f6c4286ff2f5885d5b51"
+    },
+    {
+      "object": "994fe1dcb3f2e9a08d448e7b225c71c5f3eecc223fd3f6c4286ff2f5885d5b51"
+    }
+  ],
+  "tela_kernels.dir/src/kernels/linear/bf16.cu.o": [
+    {
+      "object": "6b5baf75117d1be118c5bfbc319eeed0c0e4b9dfa72e0b490ebab8262d42d694"
+    },
+    {
+      "object": "6b5baf75117d1be118c5bfbc319eeed0c0e4b9dfa72e0b490ebab8262d42d694"
+    }
+  ],
+  "tela_kernels.dir/src/kernels/linear/calibrate_int4.cu.o": [
+    {
+      "object": "f224b24f5fc0994a20f355e569609cf1d6cfccc09bc1c33c02b47abe65ea4733"
+    },
+    {
+      "object": "f224b24f5fc0994a20f355e569609cf1d6cfccc09bc1c33c02b47abe65ea4733"
+    }
+  ],
+  "tela_kernels.dir/src/kernels/linear/compat/a16.cu.o": [
+    {
+      "object": "3bba0030cded43026d6be5705d5362b21a58cd3d322b76185a6e66a5b90ebf76"
+    },
+    {
+      "object": "3bba0030cded43026d6be5705d5362b21a58cd3d322b76185a6e66a5b90ebf76"
+    }
+  ],
+  "tela_kernels.dir/src/kernels/linear/hessian_gptq.cu.o": [
+    {
+      "object": "ee89a3f92b09cd3da349e7de1ca3007b897c6fb5dc20eb0d552d191439f49b84"
+    },
+    {
+      "object": "ee89a3f92b09cd3da349e7de1ca3007b897c6fb5dc20eb0d552d191439f49b84"
+    }
+  ],
+  "tela_kernels.dir/src/kernels/linear/int4_gemm.cu.o": [
+    {
+      "object": "cb87c807bff9eb75d0b929a4002d88340d47f40d9181b18c828a6d13523b26b6"
+    },
+    {
+      "object": "cb87c807bff9eb75d0b929a4002d88340d47f40d9181b18c828a6d13523b26b6"
+    }
+  ],
+  "tela_kernels.dir/src/kernels/linear/int4_quant.cu.o": [
+    {
+      "object": "221b3718ebab7c1000103dee7d4c558e96d704c7df35114d99afe33b88d2181d"
+    },
+    {
+      "object": "221b3718ebab7c1000103dee7d4c558e96d704c7df35114d99afe33b88d2181d"
+    }
+  ],
+  "tela_kernels.dir/src/kernels/linear/int4_swiglu.cu.o": [
+    {
+      "object": "1e92b6eccd026bdf31dd742fb49076e269d654721b8a48a3b98825b9c4ae8514"
+    },
+    {
+      "object": "1e92b6eccd026bdf31dd742fb49076e269d654721b8a48a3b98825b9c4ae8514"
+    }
+  ],
+  "tela_kernels.dir/src/kernels/linear/int8.cu.o": [
+    {
+      "object": "ffd8f97ad6096c2e99f87e4ebe8c660cb6d355fd8f98a1c1d329c744ad54e8e0"
+    },
+    {
+      "object": "ffd8f97ad6096c2e99f87e4ebe8c660cb6d355fd8f98a1c1d329c744ad54e8e0"
+    }
+  ],
+  "tela_kernels.dir/src/kernels/linear/int8_groupwise.cu.o": [
+    {
+      "object": "73eb72875770c0ad30ece08025e50a2f9632573f8f65483d7c8ae4a0bdebc0c8"
+    },
+    {
+      "object": "73eb72875770c0ad30ece08025e50a2f9632573f8f65483d7c8ae4a0bdebc0c8"
+    }
+  ],
+  "tela_kernels.dir/src/kernels/linear/nvfp4_quant.cu.o": [
+    {
+      "object": "0215c2d5308d07feee13b76ac105db30be0fc45501ae421d163936c72d066f3e"
+    },
+    {
+      "object": "0215c2d5308d07feee13b76ac105db30be0fc45501ae421d163936c72d066f3e"
+    }
+  ],
+  "tela_kernels.dir/src/kernels/linear/w4a8_gemm.cu.o": [
+    {
+      "object": "31955a3f9baab6ba8438a22157aed71a67bc266737942198e7ea05cfe1ec77d8"
+    },
+    {
+      "object": "31955a3f9baab6ba8438a22157aed71a67bc266737942198e7ea05cfe1ec77d8"
+    }
+  ],
+  "tela_kernels.dir/src/kernels/linear/w4a8_signmag.cu.o": [
+    {
+      "object": "c7847e776f3c4d48e5d354bcbd3337d533bceb8d5224c71047b8bbcd4facb25d"
+    },
+    {
+      "object": "c7847e776f3c4d48e5d354bcbd3337d533bceb8d5224c71047b8bbcd4facb25d"
+    }
+  ],
+  "tela_kernels.dir/src/kernels/linear/w4a8_swiglu.cu.o": [
+    {
+      "object": "f13374fea8075018b7b4f60af4b14eba2a11adc5e5d8dba92b0ebe89c7aee6ff"
+    },
+    {
+      "object": "f13374fea8075018b7b4f60af4b14eba2a11adc5e5d8dba92b0ebe89c7aee6ff"
+    }
+  ],
+  "tela_kernels.dir/src/kernels/moe/route.cu.o": [
+    {
+      "object": "4985e9cd481829682ec5601e663a4aa36ef28f16c3d6ba4a244c340b4c0a66c7"
+    },
+    {
+      "object": "4985e9cd481829682ec5601e663a4aa36ef28f16c3d6ba4a244c340b4c0a66c7"
+    }
+  ],
+  "tela_kernels.dir/src/kernels/moe/wgemm.cu.o": [
+    {
+      "object": "c14debd0cbe7f3c326ec64a243039b6e1454a386ed8005d5b45b5d362238a15b"
+    },
+    {
+      "object": "c14debd0cbe7f3c326ec64a243039b6e1454a386ed8005d5b45b5d362238a15b"
+    }
+  ],
+  "tela_kernels.dir/src/kernels/norm/f32.cu.o": [
+    {
+      "object": "3305c94fd3291117355fe5c43ee06814498c0e7ad84d81056359709fa4796110"
+    },
+    {
+      "object": "3305c94fd3291117355fe5c43ee06814498c0e7ad84d81056359709fa4796110"
+    }
+  ],
+  "tela_kernels.dir/src/kernels/norm/gn_bf16.cu.o": [
+    {
+      "object": "b786098307926255d4df1565c9fabccd3b751b7bfd0cc4f6a8279eb61d8e8049"
+    },
+    {
+      "object": "b786098307926255d4df1565c9fabccd3b751b7bfd0cc4f6a8279eb61d8e8049"
+    }
+  ],
+  "tela_kernels.dir/src/kernels/norm/norm.cu.o": [
+    {
+      "object": "a696782881f7d49fd8bc6fd1bd4b8faf3737e58a6e0cd494110f3dead99176ae"
+    },
+    {
+      "object": "a696782881f7d49fd8bc6fd1bd4b8faf3737e58a6e0cd494110f3dead99176ae"
+    }
+  ],
+  "tela_kernels.dir/src/kernels/rope/rope.cu.o": [
+    {
+      "object": "ec83d9b9188139f5c55d9aa7e48352f3e74c05f4d83dbfb1c9ce17402331e04d"
+    },
+    {
+      "object": "ec83d9b9188139f5c55d9aa7e48352f3e74c05f4d83dbfb1c9ce17402331e04d"
+    }
+  ],
+  "tela_lora.dir/src/lora/branch.cu.o": [
+    {
+      "object": "2c50bb665a19c0f77d28651203025b05be7b31e66c9ebdd007e74745fefb5c56"
+    },
+    {
+      "object": "2c50bb665a19c0f77d28651203025b05be7b31e66c9ebdd007e74745fefb5c56"
+    }
+  ],
+  "tela_lora.dir/src/lora/fold.cu.o": [
+    {
+      "object": "1a503a2ef23cda7c0a01f9fd204b976e41b7f040f46c2017754eeca206ffc24f"
+    },
+    {
+      "object": "1a503a2ef23cda7c0a01f9fd204b976e41b7f040f46c2017754eeca206ffc24f"
+    }
+  ],
+  "tela_plan.dir/src/plan/cache.cu.o": [
+    {
+      "object": "936baa04596519a70b345562b14100d816eeb43aa7fd8be47d4de014e7752293"
+    },
+    {
+      "object": "936baa04596519a70b345562b14100d816eeb43aa7fd8be47d4de014e7752293"
+    }
+  ],
+  "tela_qwen3vl.dir/src/models/qwen3vl/kernels/qwen3vl_kernels.cu.o": [
+    {
+      "object": "670d4b62b04bbec9b2b2bb30b0b3c680d3499680a2823f3fccec9d721e65c1b9"
+    },
+    {
+      "object": "670d4b62b04bbec9b2b2bb30b0b3c680d3499680a2823f3fccec9d721e65c1b9"
+    }
+  ],
+  "tela_qwen3vl.dir/src/models/qwen3vl/kernels/vision.cu.o": [
+    {
+      "object": "b691a167e6a426bf2e76354d77fae487ba1d4d92629f9c49984fbda3888d01f7"
+    },
+    {
+      "object": "b691a167e6a426bf2e76354d77fae487ba1d4d92629f9c49984fbda3888d01f7"
+    }
+  ],
+  "tela_relayvsr.dir/src/models/relayvsr/kernels/ops.cu.o": [
+    {
+      "object": "ba0f3cb54f2b6eaef5811879818b6815603dc87f361aefadeecb926c3f977e7f"
+    },
+    {
+      "object": "ba0f3cb54f2b6eaef5811879818b6815603dc87f361aefadeecb926c3f977e7f"
+    }
+  ],
+  "tela_seedvr2.dir/src/models/seedvr2/kernels/color_fix.cu.o": [
+    {
+      "object": "47918a6d9681adcd52f8d2916f2e333cb467859871f1643995c224ef96e0a12f"
+    },
+    {
+      "object": "47918a6d9681adcd52f8d2916f2e333cb467859871f1643995c224ef96e0a12f"
+    }
+  ],
+  "tela_seedvr2.dir/src/models/seedvr2/kernels/ops.cu.o": [
+    {
+      "object": "5f5ae1ce7d0e4a190fdc0b984110707265399ff8fee921e6e887a74a69b03637"
+    },
+    {
+      "object": "5f5ae1ce7d0e4a190fdc0b984110707265399ff8fee921e6e887a74a69b03637"
+    }
+  ],
+  "tela_seedvr2.dir/src/models/seedvr2/kernels/vae_ops.cu.o": [
+    {
+      "object": "98fc83f125d2167decd1acf307d09cb1d51b7d3dc4afb94516e0d3734dda8578"
+    },
+    {
+      "object": "98fc83f125d2167decd1acf307d09cb1d51b7d3dc4afb94516e0d3734dda8578"
+    }
+  ],
+  "tela_w4a4.dir/src/kernels/linear/int4_gemm.cu.o": [
+    {
+      "object": "7c3e82080615031af263b7faaaea4833151bd84a62a3847ce37ce72150a727e6"
+    },
+    {
+      "object": "7c3e82080615031af263b7faaaea4833151bd84a62a3847ce37ce72150a727e6"
+    }
+  ],
+  "tela_w4a4.dir/src/kernels/linear/int4_quant.cu.o": [
+    {
+      "object": "74dd6da2bc6c42484824171eb656ffffedf1778659ffb9caae441c7d914d49c3"
+    },
+    {
+      "object": "74dd6da2bc6c42484824171eb656ffffedf1778659ffb9caae441c7d914d49c3"
+    }
+  ],
+  "tela_w4a4.dir/src/kernels/linear/w4a4_c.cu.o": [
+    {
+      "object": "0db0d7dba8a7f2b22fe864f33c3622e2f5888859582afb5d81270ec4af7b3ff4"
+    },
+    {
+      "object": "0db0d7dba8a7f2b22fe864f33c3622e2f5888859582afb5d81270ec4af7b3ff4"
+    }
+  ],
+  "tela_w4a4.dir/src/kernels/linear/w4a8_gemm.cu.o": [
+    {
+      "object": "c9da071e816715ddbad17c147678b91272ff709b483e53b4bbb248e4edfb5176"
+    },
+    {
+      "object": "c9da071e816715ddbad17c147678b91272ff709b483e53b4bbb248e4edfb5176"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+## Law 4 Zero-Spill Audit (`cuobjdump`) — 65 target(s), 1280 kernel-arch entries (sm_86)
+
+| Status | Arch | Kernel | File | REGS | SMEM (B) | STACK (B) | LOCAL (B) | STL | LDL |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| ALLOWLIST(cold) | `sm_86` | `tela::text_encoder::build_rope_kernel` | `CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/kernels/vision.cu.o` | 32 | 0 | **40** | **0** | **2** | **3** |
+| ALLOWLIST(cold) | `sm_86` | `tela::linear::nvfp4::eval_act_mse_kernel<false>` | `CMakeFiles/tela_kernels.dir/src/kernels/linear/nvfp4_quant.cu.o` | 141 | 96 | **32** | **0** | **64** | **96** |
+| ALLOWLIST(cold) | `sm_86` | `tela::linear::nvfp4::eval_act_mse_kernel<true>` | `CMakeFiles/tela_kernels.dir/src/kernels/linear/nvfp4_quant.cu.o` | 160 | 96 | **32** | **0** | **64** | **96** |
+| ALLOWLIST(cold) | `sm_86` | `tela::vae::build_rope_kernel` | `CMakeFiles/tela_h3_video_vae.dir/src/models/h3/kernels/video_vae_patch.cu.o` | 26 | 0 | **32** | **0** | **48** | **72** |
+| FAIL(hot) | `sm_86` | `tela::linear::nvfp4::fill_gaussian_philox_kernel` | `CMakeFiles/tela_kernels.dir/src/kernels/linear/nvfp4_quant.cu.o` | 24 | 0 | **32** | **0** | **8** | **12** |
+| FAIL(hot) | `sm_86` | `tela::embed::rope_kernel` | `CMakeFiles/tela_h3_dit.dir/src/models/h3/kernels/dit_embed.cu.o` | 20 | 0 | **32** | **0** | **4** | **6** |
+| ALLOWLIST(cold) | `sm_86` | `tela::linear::calib::fill_gaussian_f32_kernel` | `CMakeFiles/tela_kernels.dir/src/kernels/linear/calibrate_int4.cu.o` | 20 | 0 | **32** | **0** | **4** | **6** |
+| ALLOWLIST(cold) | `sm_86` | `tela::linear::calib::fill_gaussian_f32_kernel` | `CMakeFiles/tela_kernels.dir/src/kernels/linear/hessian_gptq.cu.o` | 20 | 0 | **32** | **0** | **4** | **6** |
+| FAIL(hot) | `sm_86` | `tela::linear::calib::fill_gaussian_f32_kernel` | `CMakeFiles/tela_kernels.dir/src/kernels/linear/nvfp4_quant.cu.o` | 20 | 0 | **32** | **0** | **4** | **6** |
+| FAIL(hot) | `sm_86` | `tela::linear::int4::gemm_swiglu_quant128_kernel` | `CMakeFiles/tela_kernels.dir/src/kernels/linear/int4_swiglu.cu.o` | 255 | 0 | **8** | **0** | **2** | **2** |
+| FAIL(hot) | `sm_86` | `tela::linear::w4a8_signmag::signmag_gemm_kernel<64, true>` | `CMakeFiles/tela_kernels.dir/src/kernels/linear/w4a8_signmag.cu.o` | 128 | 36864 | **8** | **0** | **1** | **1** |
+
+Summary: **5** hot spill(s), **6** allowlisted cold spill(s), **1280** total kernel-arch entries checked.

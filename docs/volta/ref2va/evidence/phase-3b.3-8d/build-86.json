@@ -1,0 +1,515 @@
+{
+  "arch": 86,
+  "builds": {
+    "modern": {
+      "command": "/usr/bin/g++-14 -I/home/mune/tela-8d-work/source/native/src -I/home/mune/tela-8d-work/source/native/include -isystem /home/mune/tela-8d-work/source/native/third_party -isystem /usr/local/cuda-12.9/targets/x86_64-linux/include -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-missing-field-initializers -Wno-dangling-reference -Werror -o CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_sampler.cpp.o -c /home/mune/tela-8d-work/source/native/src/models/h3/dit_sampler.cpp",
+      "products": {
+        "libtela.so": "1e45f7db2bd7b7a33670e52319cc23dabd46b3bf8e7a620c8de397fc71e62b46",
+        "libtela_engine.a": "df90c450ada2320fe7dd7d0137640884607c6742b51e72ff8a74c36d94b3c23c",
+        "tela": "2d6e522d289b8867ddc96c15f522e6e69aaace55398ad711066e274eab86c73c"
+      },
+      "tests": "ON"
+    },
+    "modern-debug": {
+      "command": "/usr/bin/g++-14 -I/home/mune/tela-8d-work/source/native/src -I/home/mune/tela-8d-work/source/native/include -isystem /home/mune/tela-8d-work/source/native/third_party -isystem /usr/local/cuda-12.9/targets/x86_64-linux/include -g -std=c++20 -fPIC -Wall -Wextra -Wno-missing-field-initializers -Wno-dangling-reference -Werror -o CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_sampler.cpp.o -c /home/mune/tela-8d-work/source/native/src/models/h3/dit_sampler.cpp",
+      "products": {
+        "libtela.so": "0006844a32d2f80f272af758e0bdbb055260519ca61c8ce8bbde970808c19f52",
+        "libtela_engine.a": "4afc08186f35b380caedcc89ccbdf53c12850d37a964eedcfdf27a87acb68745",
+        "tela": "f666e64d0f0723c327136903d67b313257fcb9321c2363277751efc3207f6fdc"
+      },
+      "tests": "ON"
+    },
+    "modern-off": {
+      "command": "/usr/bin/g++-14 -I/home/mune/tela-8d-work/source/native/src -I/home/mune/tela-8d-work/source/native/include -isystem /home/mune/tela-8d-work/source/native/third_party -isystem /usr/local/cuda-12.9/targets/x86_64-linux/include -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-missing-field-initializers -Wno-dangling-reference -Werror -o CMakeFiles/tela_h3_dit.dir/src/models/h3/dit_sampler.cpp.o -c /home/mune/tela-8d-work/source/native/src/models/h3/dit_sampler.cpp",
+      "products": {
+        "libtela.so": "1e45f7db2bd7b7a33670e52319cc23dabd46b3bf8e7a620c8de397fc71e62b46",
+        "libtela_engine.a": "df90c450ada2320fe7dd7d0137640884607c6742b51e72ff8a74c36d94b3c23c",
+        "tela": "2d6e522d289b8867ddc96c15f522e6e69aaace55398ad711066e274eab86c73c"
+      },
+      "tests": "OFF"
+    }
+  },
+  "cmake": "cmake version 4.2.3",
+  "compiler": "g++-14 (Ubuntu 14.3.0-14ubuntu1.1) 14.3.0",
+  "nvcc": "Build cuda_12.9.r12.9/compiler.36037853_0",
+  "unchanged_labels": {
+    "audio_vae_decode": [
+      "l1"
+    ],
+    "audio_vae_encode": [
+      "l1"
+    ],
+    "audio_vae_resample": [
+      "cpu"
+    ],
+    "basis_head": [
+      "l0"
+    ],
+    "bench_samples": [
+      "cpu"
+    ],
+    "branch_heap_lifecycle": [
+      "l1"
+    ],
+    "cgroup_mem": [
+      "cpu"
+    ],
+    "cli_combinations": [
+      "cpu"
+    ],
+    "concurrency": [
+      "cpu"
+    ],
+    "controlnet_reload": [
+      "l1"
+    ],
+    "controlnet_stream_parity": [
+      "l1"
+    ],
+    "convrot_quant_ssot": [
+      "cpu"
+    ],
+    "core_arena": [
+      "cpu"
+    ],
+    "core_duty": [
+      "cpu"
+    ],
+    "core_heap": [
+      "l0"
+    ],
+    "core_heap_alloc": [
+      "l0"
+    ],
+    "core_heap_lifecycle": [
+      "l0"
+    ],
+    "core_io": [
+      "l0"
+    ],
+    "core_oom_report": [
+      "cpu"
+    ],
+    "core_os": [
+      "cpu"
+    ],
+    "core_ring": [
+      "l1"
+    ],
+    "core_safetensors": [
+      "cpu"
+    ],
+    "engine_banner": [
+      "cpu"
+    ],
+    "engine_cache": [
+      "cpu"
+    ],
+    "engine_codecopsd": [
+      "cpu"
+    ],
+    "engine_failfast_guards": [
+      "cpu"
+    ],
+    "engine_geometry": [
+      "cpu"
+    ],
+    "engine_inpaint": [
+      "cpu"
+    ],
+    "engine_interactions": [
+      "cpu"
+    ],
+    "engine_media": [
+      "cpu"
+    ],
+    "engine_modalities_samplers": [
+      "cpu"
+    ],
+    "engine_options": [
+      "cpu"
+    ],
+    "engine_output_name": [
+      "cpu"
+    ],
+    "engine_pack": [
+      "cpu"
+    ],
+    "engine_preview": [
+      "cpu"
+    ],
+    "engine_registry": [
+      "cpu"
+    ],
+    "engine_render": [
+      "l1"
+    ],
+    "engine_request": [
+      "cpu"
+    ],
+    "engine_serve": [
+      "cpu"
+    ],
+    "engine_switch_cpu": [
+      "cpu"
+    ],
+    "engine_switch_lifecycle": [
+      "l0"
+    ],
+    "gpu_pick": [
+      "cpu"
+    ],
+    "gpu_read": [
+      "l0"
+    ],
+    "h3_latent_upscaler": [
+      "l0"
+    ],
+    "h3_latent_upscaler_parity": [
+      "l1"
+    ],
+    "head_group_attn": [
+      "l0"
+    ],
+    "health_residency": [
+      "cpu"
+    ],
+    "heap_fold_spill_under_cgroup": [
+      "l0"
+    ],
+    "kernels_attn_dense": [
+      "l1"
+    ],
+    "kernels_attn_fp4": [
+      "l0"
+    ],
+    "kernels_attn_oracle": [
+      "golden"
+    ],
+    "kernels_attn_quad_overflow": [
+      "l0"
+    ],
+    "kernels_attn_reblock": [
+      "l1"
+    ],
+    "kernels_attn_reblock_large": [
+      "l0"
+    ],
+    "kernels_attn_spark": [
+      "l1"
+    ],
+    "kernels_attn_window2d": [
+      "l0"
+    ],
+    "kernels_controlnet": [
+      "l0"
+    ],
+    "kernels_conv_convolve": [
+      "l1"
+    ],
+    "kernels_conv_prepare": [
+      "l0"
+    ],
+    "kernels_embed": [
+      "l0"
+    ],
+    "kernels_embed_golden": [
+      "l1"
+    ],
+    "kernels_flash": [
+      "l0"
+    ],
+    "kernels_gqa_flash": [
+      "l0"
+    ],
+    "kernels_hessian_gptq": [
+      "l0"
+    ],
+    "kernels_int8_rope": [
+      "l0"
+    ],
+    "kernels_linear_bf16": [
+      "l0"
+    ],
+    "kernels_linear_bf16_golden": [
+      "l1"
+    ],
+    "kernels_linear_calibrate_int4": [
+      "l0"
+    ],
+    "kernels_linear_int4": [
+      "l0"
+    ],
+    "kernels_linear_int4_hsvd": [
+      "cpu"
+    ],
+    "kernels_linear_int8": [
+      "l0"
+    ],
+    "kernels_linear_int8_golden": [
+      "l1"
+    ],
+    "kernels_linear_norm": [
+      "l0"
+    ],
+    "kernels_linear_nvfp4": [
+      "l0"
+    ],
+    "kernels_linear_w4a8": [
+      "l0"
+    ],
+    "kernels_norm": [
+      "l0"
+    ],
+    "kernels_norm_golden": [
+      "l1"
+    ],
+    "kernels_nvfp4_format": [
+      "cpu"
+    ],
+    "kernels_philox": [
+      "l0"
+    ],
+    "kernels_roofline": [
+      "bench"
+    ],
+    "kernels_w4a4_c": [
+      "cpu"
+    ],
+    "kernels_w4a8_moe": [
+      "l0"
+    ],
+    "latent_upscaler_cpu": [
+      "cpu"
+    ],
+    "layout_regroup": [
+      "cpu"
+    ],
+    "lora_branch_universal": [
+      "l0"
+    ],
+    "lora_fold_universal": [
+      "l0"
+    ],
+    "lora_h3_lifecycle": [
+      "l0"
+    ],
+    "lora_universal": [
+      "cpu"
+    ],
+    "model_anyflow2": [
+      "cpu"
+    ],
+    "model_blob_store": [
+      "cpu"
+    ],
+    "model_block": [
+      "l1"
+    ],
+    "model_branch_heap": [
+      "l0"
+    ],
+    "model_controlnet": [
+      "cpu"
+    ],
+    "model_controlnet_oracle": [
+      "l1"
+    ],
+    "model_cuda_graph": [
+      "l0"
+    ],
+    "model_linears": [
+      "cpu"
+    ],
+    "model_load": [
+      "l1"
+    ],
+    "model_lora_fold": [
+      "l1"
+    ],
+    "model_modulation": [
+      "cpu"
+    ],
+    "model_nvfp4_cache": [
+      "cpu"
+    ],
+    "model_pdd": [
+      "cpu"
+    ],
+    "model_pih3_adapter": [
+      "cpu"
+    ],
+    "model_refmod": [
+      "cpu"
+    ],
+    "model_reuse": [
+      "l1"
+    ],
+    "model_sampler": [
+      "l0"
+    ],
+    "model_w4a4_checkpoint": [
+      "cpu"
+    ],
+    "model_weight_backing": [
+      "l0"
+    ],
+    "nn_primitives": [
+      "l0"
+    ],
+    "nvfp4_bf16_dequant": [
+      "l0"
+    ],
+    "nvfp4_parity": [
+      "l1"
+    ],
+    "os_cgroup_mem_info": [],
+    "plan_cache": [
+      "l1"
+    ],
+    "plan_make": [
+      "cpu"
+    ],
+    "plan_ratios": [
+      "cpu"
+    ],
+    "plato_key": [
+      "cpu"
+    ],
+    "plato_key_gpu": [
+      "l0"
+    ],
+    "qwen3vl_prefix_hotswap": [
+      "l1"
+    ],
+    "regressions_v0518": [
+      "cpu"
+    ],
+    "relayvsr_dit_and_flash_vae": [
+      "l0"
+    ],
+    "relayvsr_ops": [
+      "l0"
+    ],
+    "relayvsr_probe_and_validation": [
+      "cpu"
+    ],
+    "relayvsr_schedule_and_rope": [
+      "cpu"
+    ],
+    "residency": [
+      "cpu"
+    ],
+    "ring_dual_lease": [
+      "l0"
+    ],
+    "safetensors_prefix_filter": [
+      "cpu"
+    ],
+    "sampler_oracle": [
+      "cpu"
+    ],
+    "seedvr2_color_fix": [
+      "l0"
+    ],
+    "seedvr2_dit_and_graph": [
+      "l0"
+    ],
+    "seedvr2_ops": [
+      "l0"
+    ],
+    "seedvr2_probe_and_validation": [
+      "cpu"
+    ],
+    "seedvr2_vae": [
+      "l0"
+    ],
+    "seedvr2_window_and_chunk": [
+      "cpu"
+    ],
+    "serve_auth": [
+      "cpu"
+    ],
+    "spill_file_lifecycle_and_stale_sweep": [
+      "cpu"
+    ],
+    "text_encoder_bf16_parity": [
+      "l1"
+    ],
+    "text_encoder_encode": [
+      "l1"
+    ],
+    "text_encoder_kernels": [
+      "l0"
+    ],
+    "text_encoder_layer": [
+      "l1"
+    ],
+    "text_encoder_nvfp4": [
+      "cpu"
+    ],
+    "text_encoder_nvfp4_parity": [
+      "l1"
+    ],
+    "text_encoder_tokenizer": [
+      "cpu"
+    ],
+    "text_encoder_tokens": [
+      "cpu"
+    ],
+    "text_encoder_vision": [
+      "l1"
+    ],
+    "text_encoder_w4a8": [
+      "cpu"
+    ],
+    "text_encoder_w4a8_parity": [
+      "l1"
+    ],
+    "text_encoder_weights": [
+      "l1"
+    ],
+    "text_precision": [
+      "cpu"
+    ],
+    "text_states": [
+      "cpu"
+    ],
+    "tokenizer_gemma": [
+      "cpu"
+    ],
+    "upscaler_cli_and_policy": [
+      "cpu"
+    ],
+    "vae_blend_per_batch": [
+      "l1"
+    ],
+    "vae_dec_attn": [
+      "l0"
+    ],
+    "vae_decode": [
+      "l1"
+    ],
+    "vae_encode": [
+      "l1"
+    ],
+    "vae_fit": [
+      "cpu"
+    ],
+    "vae_image": [
+      "cpu"
+    ],
+    "vae_image_decode": [
+      "l1"
+    ],
+    "volta_contract": [
+      "cpu"
+    ],
+    "vram_pick": [
+      "cpu"
+    ],
+    "wan_vae_parity": [
+      "l1"
+    ]
+  }
+}

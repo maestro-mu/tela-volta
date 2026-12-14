@@ -1,0 +1,26 @@
+-- Install configuration: "Release"
+-- Installing: /home/mune/tela-8d-work/install/bin/tela
+-- Set non-toolchain portion of runtime path of "/home/mune/tela-8d-work/install/bin/tela" to "$ORIGIN/../lib:$ORIGIN"
+-- Installing: /home/mune/tela-8d-work/install/lib/libtela.so
+-- Set non-toolchain portion of runtime path of "/home/mune/tela-8d-work/install/lib/libtela.so" to "$ORIGIN"
+-- Installing: /home/mune/tela-8d-work/install/lib/libtela_w4a4.so
+-- Set non-toolchain portion of runtime path of "/home/mune/tela-8d-work/install/lib/libtela_w4a4.so" to "$ORIGIN"
+-- Installing: /home/mune/tela-8d-work/install/include/tela
+-- Installing: /home/mune/tela-8d-work/install/include/tela/w4a4_c.h
+-- Installing: /home/mune/tela-8d-work/install/include/tela/engine.h
+-- Installing: /home/mune/tela-8d-work/install/assets
+-- Installing: /home/mune/tela-8d-work/install/assets/h3-act-scales.safetensors
+-- Installing: /home/mune/tela-8d-work/install/assets/qwen2-tokenizer
+-- Installing: /home/mune/tela-8d-work/install/assets/qwen2-tokenizer/tokenizer_config.json
+-- Installing: /home/mune/tela-8d-work/install/assets/qwen2-tokenizer/merges.txt
+-- Installing: /home/mune/tela-8d-work/install/assets/qwen2-tokenizer/vocab.json
+-- Installing: /home/mune/tela-8d-work/install/assets/qwen2-tokenizer/MANIFEST.json
+-- Installing: /home/mune/tela-8d-work/install/assets/qwen3vl-act-scales.safetensors
+-- Installing: /home/mune/tela-8d-work/install/assets/h3-image-act-scales.safetensors
+-- Installing: /home/mune/tela-8d-work/install/presets
+-- Installing: /home/mune/tela-8d-work/install/presets/anyflow2-t2va.txt
+-- Installing: /home/mune/tela-8d-work/install/presets/anyflow2-ref2va.txt
+-- Installing: /home/mune/tela-8d-work/install/presets/default.txt
+-- Installing: /home/mune/tela-8d-work/install/presets/viggle-remake.txt
+-- Installing: /home/mune/tela-8d-work/install/share/tela/licenses/LICENSE
+-- Installing: /home/mune/tela-8d-work/install/share/tela/licenses/THIRD_PARTY_NOTICES.txt

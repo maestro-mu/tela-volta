@@ -1,0 +1,16 @@
+d02a050666497ba88c9c048f656f46ae544fc170
+da5e086dab31d63815acafdac9a9c5893b1c69e2
+clean fixed pair accepted
+neither:   Volta Dense requires both pinned source roots; no automatic downloads
+only-fmha:   Volta Dense requires both pinned source roots; no automatic downloads
+only-cutlass:   Volta Dense requires both pinned source roots; no automatic downloads
+wrong-fmha:   Volta Dense source revision mismatch:
+wrong-cutlass:   Volta Dense source revision mismatch:
+subdir:   Expected a pinned Git checkout root:
+mixed:   Volta requires an sm70-only build directory; mixed architectures are not
+mixed-real:   Volta requires an sm70-only build directory; mixed architectures are not
+mixed-all:   Volta requires an sm70-only build directory; mixed architectures are not
+simulated-cuda13:   Volta requires CUDA 12.x (validated: 12.9); CUDA 13 removed sm70
+untracked:   Volta Dense source tree modified:
+tracked-cutlass:   Volta Dense source tree modified:
+tracked-fmha:   Volta Dense source tree modified:

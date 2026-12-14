@@ -1,0 +1,12 @@
+cmake_object_order_depends_target_tela-bench: phony
+tela-bench: CXX_EXECUTABLE_LINKER__tela-bench_Release
+cmake_object_order_depends_target_tela-bench: phony
+tela-bench: CXX_EXECUTABLE_LINKER__tela-bench_Debug
+100% tests passed, 0 tests failed out of 25
+f666e64d0f0723c327136903d67b313257fcb9321c2363277751efc3207f6fdc  modern-debug/tela
+0006844a32d2f80f272af758e0bdbb055260519ca61c8ce8bbde970808c19f52  modern-debug/libtela.so
+4afc08186f35b380caedcc89ccbdf53c12850d37a964eedcfdf27a87acb68745  modern-debug/libtela_engine.a
+100% tests passed, 0 tests failed out of 25
+2d6e522d289b8867ddc96c15f522e6e69aaace55398ad711066e274eab86c73c  modern/tela
+1e45f7db2bd7b7a33670e52319cc23dabd46b3bf8e7a620c8de397fc71e62b46  modern/libtela.so
+df90c450ada2320fe7dd7d0137640884607c6742b51e72ff8a74c36d94b3c23c  modern/libtela_engine.a

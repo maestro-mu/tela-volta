@@ -14,15 +14,33 @@ The text, vision and video encoders, denoiser and both decoders run in C++20 and
 2. Follow the [SM70 build instructions](docs/SM70.md#build) to check out the pinned 1Cat-vLLM and CUTLASS sources. Set `FMHA_ROOT` and `CUTLASS_ROOT` to their absolute paths. Build separately with `CMAKE_CUDA_ARCHITECTURES=70`. CUDA 13 cannot compile this target.
 3. Supply the Eros INT8 checkpoint, Qwen3-VL text encoder and video/audio VAEs listed in the [smoke render](docs/SM70.md#reproducible-smoke-render). Run the command there from the repository root. It generates `native-t2va.mp4` from the toy-boat prompt.
 
+## Build and install
+
+Both GPU builds use the same CMake targets. Use a separate build directory
+for each. On V100, select SM70 only and supply both [pinned dependencies](docs/SM70.md#build).
+Modern builds default to SM86, SM89 and SM120 and need neither external checkout.
+
+| Target | Output or purpose |
+| --- | --- |
+| `tela-cli` | The `tela` executable with the static engine |
+| `tela` | The shared library with C ABI v5. Request `libtela.so` with Linux Ninja |
+| `tela_engine` | The static engine for in-tree clients |
+| `tela_w4a4` | Standalone library included in the Modern installation only |
+
+Install the [complete prefix](docs/SM70.md#build) so the executable can locate
+the tokenizer, presets and notices. See [tests](docs/SM70.md#testing) for the
+CPU suites, GPU checks and diagnostics that require model files.
+
 ## V100 support
 
 | Feature | Status |
 | --- | --- |
 | Text to video and audio (T2VA) | Tested with Eros INT8, dense attention, CFG 1 and both LCM and `res_multistep` |
 | CLI and C API | `tela render` and `libtela` with the `tela_*` API |
-| [Single-image Ref2VA](docs/SM70.md#single-image-ref2va) | CLI and C ABI v5 on `feature/volta-ref2va`. Eros INT8, LCM8 or `res_multistep`, CFG1, CUDA Graph off. [Quality review pending](docs/volta/ref2va/phase-3b.3-7.1-report.md) |
+| [Single-image Ref2VA](docs/SM70.md#single-image-ref2va) | CLI and C ABI v5 on `feature/volta-ref2va`. Eros INT8, LCM8 or `res_multistep`, CFG1, CUDA Graph off. [Validation and pending listening review](docs/volta/ref2va/completion-report.md) |
 | Multiple images, video or audio references, first/last-frame conditioning | Unsupported on SM70 |
 | I2V, FL2VA, LoRA, Spark, INT4 and partial residency | Unsupported in the SM70 build |
+| SeedVR2, RelayVSR, quantization export, RefMod build and Codec gazer | Unavailable on SM70 |
 
 LCM remains the default. To try `res_multistep`, change the [eight-step command](docs/SM70.md#single-image-ref2va) to `--sampler res_multistep` and keep the same knots and `--cuda-graph off`. The sampler reuses the previous video and audio prediction and draws no extra step noise. [Sampler options and C API](docs/SM70.md#samplers).
 

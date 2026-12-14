@@ -1,0 +1,120 @@
+{
+  "arch": 70,
+  "builds": {
+    "build-sm70": {
+      "command": "/usr/bin/g++-14 -DTELA_VOLTA_DENSE=1 -I/home/mune/tela-phase3b3-8d/source/native/src -I/home/mune/tela-phase3b3-8d/source/native/include -isystem /usr/local/cuda-12.9/targets/x86_64-linux/include -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-missing-field-initializers -Wno-dangling-reference -o CMakeFiles/tela_gpu.dir/src/gpu/capability.cpp.o -c /home/mune/tela-phase3b3-8d/source/native/src/gpu/capability.cpp",
+      "products": {
+        "libtela.so": "0b4afcd7081c527e37e7b6b8599427d1fd99368a5699f91fed4baf8513c3b696",
+        "libtela_engine.a": "f23c6e1e3a162cc6a47d05e183d23f9b256da856f5aa07d6f7cdd9ad340d260b",
+        "tela": "512d5d4a216c814b8848f100a1be3205d521caf30c3aac6b7e0b207407bc67ef"
+      },
+      "tests": "ON"
+    },
+    "debug": {
+      "command": "/usr/bin/g++-14 -DTELA_VOLTA_DENSE=1 -I/home/mune/tela-phase3b3-8d/source/native/src -I/home/mune/tela-phase3b3-8d/source/native/include -isystem /usr/local/cuda-12.9/targets/x86_64-linux/include -g -std=c++20 -fPIC -Wall -Wextra -Wno-missing-field-initializers -Wno-dangling-reference -o CMakeFiles/tela_gpu.dir/src/gpu/capability.cpp.o -c /home/mune/tela-phase3b3-8d/source/native/src/gpu/capability.cpp",
+      "products": {
+        "libtela.so": "5b61c9d02602b9b3a1429e60a8b49e75b807aa43fb2013d51ba721d05f8d7b63",
+        "libtela_engine.a": "fc1c7286173f1dfd8fc2fbe4ff0e9c21c163f1878d4e4c8f3a27628ed7590119",
+        "tela": "ad7a002cdd0927feafed4851c1d5173f167b1a67e48a603ce20d10031b3371d9"
+      },
+      "tests": "OFF"
+    },
+    "off": {
+      "command": "/usr/bin/g++-14 -DTELA_VOLTA_DENSE=1 -I/home/mune/tela-phase3b3-8d/source/native/src -I/home/mune/tela-phase3b3-8d/source/native/include -isystem /usr/local/cuda-12.9/targets/x86_64-linux/include -O3 -DNDEBUG -std=c++20 -fPIC -Wall -Wextra -Wno-missing-field-initializers -Wno-dangling-reference -o CMakeFiles/tela_gpu.dir/src/gpu/capability.cpp.o -c /home/mune/tela-phase3b3-8d/source/native/src/gpu/capability.cpp",
+      "products": {
+        "libtela.so": "0b4afcd7081c527e37e7b6b8599427d1fd99368a5699f91fed4baf8513c3b696",
+        "libtela_engine.a": "f23c6e1e3a162cc6a47d05e183d23f9b256da856f5aa07d6f7cdd9ad340d260b",
+        "tela": "512d5d4a216c814b8848f100a1be3205d521caf30c3aac6b7e0b207407bc67ef"
+      },
+      "tests": "OFF"
+    }
+  },
+  "cmake": "cmake version 4.2.3",
+  "compiler": "g++-14 (Ubuntu 14.3.0-14ubuntu1.1) 14.3.0",
+  "nvcc": "Build cuda_12.9.r12.9/compiler.36037853_0",
+  "unchanged_labels": {
+    "engine_cache": [
+      "cpu"
+    ],
+    "engine_geometry": [
+      "cpu"
+    ],
+    "engine_pack": [
+      "cpu"
+    ],
+    "engine_request": [
+      "cpu"
+    ],
+    "kernels_conv_prepare": [
+      "l0",
+      "volta"
+    ],
+    "layout_regroup": [
+      "cpu"
+    ],
+    "model_blob_store": [
+      "cpu"
+    ],
+    "model_modulation": [
+      "cpu"
+    ],
+    "sampler_oracle": [
+      "cpu"
+    ],
+    "text_precision": [
+      "cpu"
+    ],
+    "text_states": [
+      "cpu"
+    ],
+    "volta_a16": [
+      "l0",
+      "volta"
+    ],
+    "volta_component": [
+      "l0",
+      "volta"
+    ],
+    "volta_contract": [
+      "cpu"
+    ],
+    "volta_encoder_conv": [
+      "l0",
+      "volta"
+    ],
+    "volta_encoder_shapes": [
+      "l1",
+      "volta"
+    ],
+    "volta_integration": [
+      "l0",
+      "volta"
+    ],
+    "volta_ref2va": [
+      "l0",
+      "volta"
+    ],
+    "volta_text": [
+      "l0",
+      "volta"
+    ],
+    "volta_trajectory": [
+      "l0",
+      "volta"
+    ],
+    "volta_video_ops": [
+      "l0",
+      "volta"
+    ],
+    "volta_video_plan": [
+      "cpu"
+    ],
+    "volta_vision": [
+      "l0",
+      "volta"
+    ],
+    "volta_vision_tokens": [
+      "cpu"
+    ]
+  }
+}

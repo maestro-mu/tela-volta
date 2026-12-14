@@ -1,6 +1,6 @@
 # 8B〜8D　移行順と削除条件
 
-8A で [対象と所有者](refactor-inventory.md) と [採用設計](refactor-design.md) を固定した。8A・[8B](phase-3b.3-8b-report.md) は承認済み。**2026-12-14 に [8C 前半](phase-3b.3-8c-front-report.md)が承認された。[8C 後半](phase-3b.3-8c-back-report.md)はレビュー待ち。8D は後半の依頼者承認後に開始する。** 順序は B → C → D を保つ。先に CMake の早期 return を消すと、両方の family 定義、標準 kernel と未対応モデルが同じ構成へ入る。一方、Registry と H3 のソース選択だけは B で切替と同時に行う。C では標準 loader に BF16 固定箇所があるため、loader の形式を確定してから実行側を切り替える。
+8A で [対象と所有者](refactor-inventory.md) と [採用設計](refactor-design.md) を固定した。8A・[8B](phase-3b.3-8b-report.md) は承認済み。**2026-12-14 に [8C 前半](phase-3b.3-8c-front-report.md)が承認された。[8C 後半](phase-3b.3-8c-back-report.md)も承認され、[8D](phase-3b.3-8d-report.md) に進んだ。8D はレビュー待ち。** 順序は B → C → D を保つ。先に CMake の早期 return を消すと、両方の family 定義、標準 kernel と未対応モデルが同じ構成へ入る。一方、Registry と H3 のソース選択だけは B で切替と同時に行う。C では標準 loader に BF16 固定箇所があるため、loader の形式を確定してから実行側を切り替える。
 
 ## 8B　Pipeline、Codecs、Registry の実施記録
 
@@ -33,11 +33,17 @@ C1〜C3 では検査、形式計画、所有、配置、実行への接続、状
 
 C4 で Refiner と評価を分けて切り替え、C5 で sampler 進行、Result と音声、旧制御の削除を分離した。C6 は Qwen の配置と埋込管理を統合。変更単位、検証と切り戻しの境界は[後半の報告](phase-3b.3-8c-back-report.md)を参照。
 
-## 8D　ビルド、配布、最終回帰（未着手）
+## 8D　ビルド、配布、最終回帰の実施順
 
-1. B・C 後の CMake File API で `tela` と `tela-cli` の推移依存を抽出し、[8A の一覧](evidence/phase-3b.3-8a/closure.json)から増減理由を説明する。core、vram、common、H3、Qwen、engine、CLI の共通定義と ISA ごとのソースを分ける。SM70 の CUDA 13・混在拒否、1Cat / CUTLASS 固定と clean 検査、静止画制約、capability の定義を保持する。
-2. static / shared の `TELA_STATIC` と `TELA_BUILDING_SHARED`、公開 symbol、RPATH、Windows manifest、assets、presets、BUSL-1.1 と第三者 notices を検査する。共通テストの登録と明示実行を先に移す。
-3. 代替 target で clean build / install / smoke を確認後、重複 target と早期 return を撤去して再検査する。Modern の共有境界を警告設定を変えず検査し、`build_h3_modes` の独立修正後の Release ビルドも維持する。構成だけ成功した target を合格にしない。
+| 手順 | 変更と判定 |
+| --- | --- |
+| D1 | 変更前の両構成と配布先を分離し、[File API の記録](evidence/phase-3b.3-8d/dependencies.md)で 8A、8B からの差を確認 |
+| D2 | 標準ターゲットへ統合。ISA・精度別のソースを選択し、両構成の製品パスと test 実行ファイルの集合を照合 |
+| D3 | Engine の object、依存、static / shared、CLI を共有。未解決 symbol と 21 exports を確認 |
+| D4・D5 | テストの登録関数と install を共有。SM70 で CPU 13件、GPU ラベル11件の登録と導入済み CLI の短尺出力を確認 |
+| D6 | 早期 return と VoltaPipeline.cmake を廃止。固定 checkout、CUDA 版と混在の検査を補強。別ディレクトリで再構成・ビルドし、install、ABI、回帰と資源を再検査 |
+
+問題が出た場合は [8D の報告](phase-3b.3-8d-report.md) の変更単位を新しい順に切り戻し、起点の配布物・固定入力と比較する。8D は 8C 後半の実測に直接比較し、8B からの累積差も残す。
 
 **D の終了**　共有経路だけで下記を満たし、専用 Pipeline、Registry、DiT 制御、重み管理、CMake の早期分岐への依存がない。演算用の backend は保持する。失敗時は構成単位で戻し、実行可能な直前構成で原因を確認する。最終報告で 7 / 7.1 の機能承認、8 の構造、未達、聴感判断を別々に示す。
 

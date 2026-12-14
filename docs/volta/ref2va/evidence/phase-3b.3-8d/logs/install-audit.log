@@ -1,0 +1,64 @@
+ABI 5
+970f46408e1ba4708987e235e2dea1a7169ac6bdc0f74b1516ee7b33b0bedef5  old-install/bin/tela
+b716b71ff2f096f0514b38457358f2a360016def6940c4314d77bafc44f111c9  old-install/lib/libtela.so
+3cfc46d22656f89ef9145f16c2f450a11b7a038e10406856a0baf2af92fc7ba6  logs/old-install-help
+80debbb9b8c8dc7b2401a15d5fdb2172120b93d41a228fba49cf65ef02817aa0  logs/old-install-data
+ABI 5
+53ba38e69e858174f3d7546076439478b493b7d3fa339d7a718021b4aa4fc5d6  install/bin/tela
+757ec86e1abc541464ecad42a5857b7977e203b4fb6c92f652c4259a24e22513  install/lib/libtela.so
+3cfc46d22656f89ef9145f16c2f450a11b7a038e10406856a0baf2af92fc7ba6  logs/install-help
+80debbb9b8c8dc7b2401a15d5fdb2172120b93d41a228fba49cf65ef02817aa0  logs/install-data
+ABI 5
+tela_picture 32
+tela_video 64
+tela_audio_ref 24
+tela_inputs 160
+tela_outputs 128
+tela_output_spec 32
+tela_progress_event 200
+tela_abi_version
+tela_audio_ref_bytes
+tela_cancel
+tela_close
+tela_error
+tela_free_vram
+tela_get_audio_latent
+tela_get_output_spec
+tela_inputs_bytes
+tela_open
+tela_open_ex
+tela_output_spec_bytes
+tela_outputs_bytes
+tela_picture_bytes
+tela_preview_mode
+tela_progress_event_bytes
+tela_quantize_checkpoint
+tela_render
+tela_set
+tela_set_progress
+tela_video_bytes
+bin/tela
+ 0x0000000000000001 (NEEDED)             Shared library: [libcudart.so.12]
+ 0x0000000000000001 (NEEDED)             Shared library: [libcublasLt.so.12]
+ 0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld-linux-x86-64.so.2]
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN/../lib:$ORIGIN]
+lib/libtela.so
+ 0x0000000000000001 (NEEDED)             Shared library: [libcudart.so.12]
+ 0x0000000000000001 (NEEDED)             Shared library: [libcublasLt.so.12]
+ 0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld-linux-x86-64.so.2]
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
+  19 logs/old-install-files
+  19 logs/install-files
+  38 total
+f5bb48b59e45ad3f1481627d8906448b456ebed0d31a874cdf2a12f1e3a8854f  install/share/tela/licenses/1Cat-FlashAttention-BSD3.txt
+7bc733829f16663593865344541c6dcc433beb6b6b555c8f86a43e9b399993cf  install/share/tela/licenses/CUTLASS-BSD3.txt
+5240e720645145e6954402270874884196f157c66c2ade168b47352cd67a9db2  install/share/tela/licenses/LICENSE
+8912e67bb6e6a9d30bbb4e390c611842a031849a6eac25c7e34a219452363800  install/share/tela/licenses/THIRD_PARTY_NOTICES.txt

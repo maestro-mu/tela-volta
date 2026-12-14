@@ -1,0 +1,182 @@
+{
+  "src/kernels/attn/compat/leaf.cu.o": [
+    {
+      "object": "56757f491f96565f129c84509805c8aba9be733c943b18cc47803ede33c2f494",
+      "functions": 4,
+      "sass": "a84916c1dd1c7f1c08fb0eca027742951e415b6f976e135ab2cec3218bca4b4d"
+    },
+    {
+      "object": "25843f990bcdabcfe73e5d5afa8cdfa8eb2ed9498ceb91ef2df740ba6d7485f9",
+      "functions": 4,
+      "sass": "a84916c1dd1c7f1c08fb0eca027742951e415b6f976e135ab2cec3218bca4b4d"
+    }
+  ],
+  "src/kernels/attn/compat/prepare.cu.o": [
+    {
+      "object": "366529488ea80a3625b0036655bf660327f30e060446d87fd746b71368e41ccb",
+      "functions": 16,
+      "sass": "6db500655dba2cbb9b28b76e3f83e0dfd56bfee34d0ad2edd22d998e9c2273cf"
+    },
+    {
+      "object": "6785886ba0915f4a39626221f20b2adc50cdc01d3d50dd43ec3cc2f6f5f37892",
+      "functions": 16,
+      "sass": "6db500655dba2cbb9b28b76e3f83e0dfd56bfee34d0ad2edd22d998e9c2273cf"
+    }
+  ],
+  "src/kernels/common/l2.cu.o": [
+    {
+      "object": "51310a46a3ab99a92a88abced3d171f85a4dda8b71e7ef3be710b727ac3494a6",
+      "functions": 0,
+      "sass": "612bdd445560b62ff9e50c69f323efa970f43eebfec23f9f74213e80b740039d"
+    },
+    {
+      "object": "e2edcfd04bafb8e5922ce2bac6b8f9f4830d4f1eb089f80289fe362466f80f44",
+      "functions": 0,
+      "sass": "612bdd445560b62ff9e50c69f323efa970f43eebfec23f9f74213e80b740039d"
+    }
+  ],
+  "src/kernels/conv/compat/leaf.cu.o": [
+    {
+      "object": "229f8b7f0b00348015d229818b4eb2ec162529df85927ecf91a2a5ab844becdf",
+      "functions": 2,
+      "sass": "fd603222791712bf9416d133cf2e9e1aec53a3d70084f6e0987aad08d82b9e4e"
+    },
+    {
+      "object": "8fd2ebca421018ba083d0bd89ae5c18a0a5322ed53787e5e9feed85dcf8c7c3b",
+      "functions": 2,
+      "sass": "fd603222791712bf9416d133cf2e9e1aec53a3d70084f6e0987aad08d82b9e4e"
+    }
+  ],
+  "src/kernels/conv/conv1d.cu.o": [
+    {
+      "object": "a85a5e4b5f3b2e0425911de5810af4769a69b93c695aa9bf3da1b9045c3d6bab",
+      "functions": 8,
+      "sass": "a1f99b663a9cfc1080ad7717d67c42d1c8e357aae525b84ea3665ed97a612a4f"
+    },
+    {
+      "object": "9bf31eb934240ec5db55ef0aa79b03409d32ccad4a0db600526e8ae650f48ae8",
+      "functions": 8,
+      "sass": "a1f99b663a9cfc1080ad7717d67c42d1c8e357aae525b84ea3665ed97a612a4f"
+    }
+  ],
+  "src/kernels/conv/packing.cu.o": [
+    {
+      "object": "c6bd0890290db81f7fddbd2f438a14e14c74338923b35fc6dc0e60ed3c4d03f0",
+      "functions": 3,
+      "sass": "e4afa8d92d38ad02b6399578d7a48488f9ec8e6ca773c6040248beb9bc91cd95"
+    },
+    {
+      "object": "daad0974674515467eee4e2d08cf528e1c9e2c4354fa1691ac6146d30a4f0eb8",
+      "functions": 3,
+      "sass": "e4afa8d92d38ad02b6399578d7a48488f9ec8e6ca773c6040248beb9bc91cd95"
+    }
+  ],
+  "src/kernels/conv/prepare.cu.o": [
+    {
+      "object": "402713e98b39c9e922fb16b467db7ee3f8213d5a37519543d62b9d8d995eb47d",
+      "functions": 9,
+      "sass": "fb7567193394f09e96b105074b3bdd68a12677be58d04e9b3204e81e82a0057e"
+    },
+    {
+      "object": "38d7a0228dd91d62443f727280516021b6eb76e638f4d6dc0e766e2ea3b92eab",
+      "functions": 9,
+      "sass": "fb7567193394f09e96b105074b3bdd68a12677be58d04e9b3204e81e82a0057e"
+    }
+  ],
+  "src/kernels/linear/compat/a16.cu.o": [
+    {
+      "object": "e16bf8f011a17f5902d289a7c96509823830e5e6e4ce552405289c6dda23a070",
+      "functions": 13,
+      "sass": "de8b135cfc4eb2303dae069a1c93dce3af082c6a893382d893539ee962010eac"
+    },
+    {
+      "object": "6eb2a2d43645112f4b6118456a0990e03e2465d10e749d8f92f15153f0fceb0b",
+      "functions": 13,
+      "sass": "de8b135cfc4eb2303dae069a1c93dce3af082c6a893382d893539ee962010eac"
+    }
+  ],
+  "src/kernels/norm/f32.cu.o": [
+    {
+      "object": "76a24d0fe2eeea9dffec9bdca14f47188c677218f52b8c835582134353afee8f",
+      "functions": 5,
+      "sass": "9c5402220735fe224fdf03c6fc3429f2c13356e7da5d2b5e04c004ed713ad479"
+    },
+    {
+      "object": "208294caaf5530c57d06a58d60720fe47c9a9ce55132fa2f754c328861bbc054",
+      "functions": 5,
+      "sass": "9c5402220735fe224fdf03c6fc3429f2c13356e7da5d2b5e04c004ed713ad479"
+    }
+  ],
+  "src/kernels/norm/norm.cu.o": [
+    {
+      "object": "17b57e9b7f134959d686f3319ffeb5447d2bea0d52bf72de7652224379125d90",
+      "functions": 100,
+      "sass": "6cb9da5a5c9cb7381b3553146602d6485db1e6266c6aa3f3cd7b35004459dbbd"
+    },
+    {
+      "object": "e33f5605488b84a8fcc33fc546903272390400b6e2f0459cb8d6e1520b9e990b",
+      "functions": 100,
+      "sass": "6cb9da5a5c9cb7381b3553146602d6485db1e6266c6aa3f3cd7b35004459dbbd"
+    }
+  ],
+  "src/models/common/sampler.cu.o": [
+    {
+      "object": "1a5fd1a162deeff31b465cba0c42e67e94f964562aa857b8a39086e1ddf2c981",
+      "functions": 4,
+      "sass": "ac15e5431c209f51bcebf4988fb45cb04a1d9b3afaf94d94ba4f5c3200aae35b"
+    },
+    {
+      "object": "1a5fd1a162deeff31b465cba0c42e67e94f964562aa857b8a39086e1ddf2c981",
+      "functions": 4,
+      "sass": "ac15e5431c209f51bcebf4988fb45cb04a1d9b3afaf94d94ba4f5c3200aae35b"
+    }
+  ],
+  "src/models/h3/kernels/audio_vae_kernels.cu.o": [
+    {
+      "object": "516415e1376aa6f8d91bbcd3e65208449623c33ab1cfa5c8dc90703d49b0929b",
+      "functions": 10,
+      "sass": "f2d86e8061e29966d6ef5a20b73117b07dee4b9f15ffc6056d008e90155eb750"
+    },
+    {
+      "object": "516415e1376aa6f8d91bbcd3e65208449623c33ab1cfa5c8dc90703d49b0929b",
+      "functions": 10,
+      "sass": "f2d86e8061e29966d6ef5a20b73117b07dee4b9f15ffc6056d008e90155eb750"
+    }
+  ],
+  "src/models/h3/kernels/dit_embed.cu.o": [
+    {
+      "object": "0b070a2f689d3026c63e594c9ee227e4728f8556e5da6b64851a608caacc00b2",
+      "functions": 20,
+      "sass": "4c48fd38de2c79cd4235f05dc549f1785dd1db50d4f5bf063075850e1e7f170b"
+    },
+    {
+      "object": "0b070a2f689d3026c63e594c9ee227e4728f8556e5da6b64851a608caacc00b2",
+      "functions": 20,
+      "sass": "4c48fd38de2c79cd4235f05dc549f1785dd1db50d4f5bf063075850e1e7f170b"
+    }
+  ],
+  "src/models/h3/kernels/video_vae_patch.cu.o": [
+    {
+      "object": "946c43f60da027600a5ef21f7113c0891bf3c7f670df65b6a689c3caf1ee7a5f",
+      "functions": 20,
+      "sass": "18f9e5bc02d4556f8cbf7e11a376535dfd4d3c5068d31f37bd952b1099511912"
+    },
+    {
+      "object": "946c43f60da027600a5ef21f7113c0891bf3c7f670df65b6a689c3caf1ee7a5f",
+      "functions": 20,
+      "sass": "18f9e5bc02d4556f8cbf7e11a376535dfd4d3c5068d31f37bd952b1099511912"
+    }
+  ],
+  "src/models/qwen3vl/kernels/vision.cu.o": [
+    {
+      "object": "b8433773dc1c5f3498e4778b5a10a5fb87805d4d3eba0ede78ba1e5ed9a811ed",
+      "functions": 9,
+      "sass": "ca74e4775c215f3a7a494109e7d107bb8adf70b76dc5fd811a669b374efe78e0"
+    },
+    {
+      "object": "b8433773dc1c5f3498e4778b5a10a5fb87805d4d3eba0ede78ba1e5ed9a811ed",
+      "functions": 9,
+      "sass": "ca74e4775c215f3a7a494109e7d107bb8adf70b76dc5fd811a669b374efe78e0"
+    }
+  ]
+}

@@ -16,9 +16,11 @@
 | `forward_batch` | conv_in、6段×2残差 block、4 downsample、conv_out、quant_conv。3個の 1×1 shortcut を含む。観測は `EncodeTap` |
 | `run_conv` | 必要時に `stats → prepare`、その後 `convolve`。この1か所で実行用 workspace を渡せる |
 
-[通常 CMake](../../../native/CMakeLists.txt) は SM70-only と CUDA 12.x を検査し [Volta.cmake](../../../native/cmake/Volta.cmake) を読んで return する。modern はその後の `tela_kernels` に `convolve.cu` と `prepare.cu` を含め、`tela_h3_video_vae` で Encoder をビルドする。
+以下は Phase 4 時点のビルド構成。現在は [8D](phase-3b.3-8d-report.md) の共有 `tela_h3_video_vae` が両方の Encoder を構成する。
 
-SM70 では `tela_core` が RAII、PinnedUploader、Safetensors、`tela_volta` が profile/capability、BLAS、Norm、`tela_volta_nn` が bounds 等を供給する。`tela_volta_codecs` に `models/common/tile.cpp`、`video_vae_patch.cu`、blend、FP16 Decoder、FP32 Audio が既にある。[VoltaDense.cmake](../../../native/cmake/VoltaDense.cmake) は固定 1Cat/CUTLASS と clean tree を確認し Attention を追加する。[VoltaPipeline.cmake](../../../native/cmake/VoltaPipeline.cmake) は現行の pipeline、CLI、C API を構成する。いずれの製品 target にも今回の Encoder は入らない。
+[当時の CMake](https://github.com/maestro-mu/tela-volta/blob/cb5415ec6e0c1a85f01128ae2ab96a272dcde162/native/CMakeLists.txt) は SM70-only と CUDA 12.x を検査し [Volta.cmake](https://github.com/maestro-mu/tela-volta/blob/cb5415ec6e0c1a85f01128ae2ab96a272dcde162/native/cmake/Volta.cmake) を読んで return する。modern はその後の `tela_kernels` に `convolve.cu` と `prepare.cu` を含め、`tela_h3_video_vae` で Encoder をビルドする。
+
+SM70 では `tela_core` が RAII、PinnedUploader、Safetensors、`tela_volta` が profile/capability、BLAS、Norm、`tela_volta_nn` が bounds 等を供給する。`tela_volta_codecs` に `models/common/tile.cpp`、`video_vae_patch.cu`、blend、FP16 Decoder、FP32 Audio が既にある。[VoltaDense.cmake](https://github.com/maestro-mu/tela-volta/blob/cb5415ec6e0c1a85f01128ae2ab96a272dcde162/native/cmake/VoltaDense.cmake) は固定 1Cat/CUTLASS と clean tree を確認し Attention を追加する。[VoltaPipeline.cmake](https://github.com/maestro-mu/tela-volta/blob/cb5415ec6e0c1a85f01128ae2ab96a272dcde162/native/cmake/VoltaPipeline.cmake) は現行の pipeline、CLI、C API を構成する。いずれの製品 target にも今回の Encoder は入らない。
 
 `TELA_TESTS` のときだけ `tela_volta_encoder_check` が共有 Encoder と `prepare.cu` を静的アーカイブにする。`test_volta_video_plan` と `test_kernels_conv_prepare` が前処理オブジェクトだけを取り出す。Encoder オブジェクトを強制的に足した[負のリンク試験](evidence/phase-3b.3-4/expected-link-failure.log)で未解決だったのは `weight_bytes`、`weight_at`、`prepare_weight`、`convolve` の4関数。成功を返す代用品、実行時 fallback、未実装機能の capability は追加していない。
 
