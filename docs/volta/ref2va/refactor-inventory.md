@@ -20,7 +20,7 @@
 | ビルド | [CMakeLists.txt](../../../native/CMakeLists.txt) でライブラリ、Engine、CLI、登録関数と配布を一度定義 | [VoltaDense.cmake](../../../native/cmake/VoltaDense.cmake) は Attention の依存検査、[Volta.cmake](../../../native/cmake/Volta.cmake) は診断と追加テスト |
 | 製品の依存 | [SM70](evidence/phase-3b.3-8d/after-70.json) は17 target、105単位・103パス。[SM86](evidence/phase-3b.3-8d/after-86.json) は21 target、187単位・185パス | [統合前との比較](evidence/phase-3b.3-8d/dependencies.md) で両構成のパス集合を維持。70 の engine.cpp の重複コンパイルを解消 |
 
-`DensePipeline`、`DenseCodecs`、`pipeline_dense.cpp`、`registry_dense.cpp`、`TrajectoryResult`、`run_trajectory`、`carve_weights`、`MappedEmbeds` は廃止した。以下は 8A の比較時点の記録。表の B と C1〜C6 は承認済み。D の実装はレビュー待ち。
+`DensePipeline`、`DenseCodecs`、`pipeline_dense.cpp`、`registry_dense.cpp`、`TrajectoryResult`、`run_trajectory`、`carve_weights`、`MappedEmbeds` は廃止した。以下は 8A の比較時点の記録。表の B、C1〜C6、D はいずれも[依頼者承認済み](completion-report.md)。
 
 ## 8A 調査時の構造
 

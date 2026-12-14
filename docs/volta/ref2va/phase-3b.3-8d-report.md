@@ -1,11 +1,11 @@
 # Phase 3B.3-8D　ビルドの統合と最終回帰
 
-2026年12月14日 JST　`maestro-mu/tela-volta` / `feature/volta-ref2va`　**依頼者レビュー待ち**
+2026年12月14日 JST　`maestro-mu/tela-volta` / `feature/volta-ref2va`　**依頼者が 8D と v0.1.0 の正式リリースを承認**
 
 SM70 と Modern のライブラリ、Engine、CLI、テスト登録、配布を一つの CMake 構成に統合した。H3Pipeline の修正を両方のビルド定義に反映する手間がなくなった。ビルド先は引き続き構成ごとに分ける。SM70 には引き続き FP32 状態、A16 演算、固定の Attention 実装と VAE の精度別処理が必要である。今回変更した C++ はビルド済み backend の宣言だけ。数値処理、モデル制御、入力、許容誤差を変更していない。
 
 - [開始](https://github.com/maestro-mu/tela-volta/commit/84680f06f3e5b5ea6efcc2d6008bb9b4473067fd) は `84680f06f3e5b5ea6efcc2d6008bb9b4473067fd`。C4〜C6 の承認を `cffb73a` で記録した。直接の比較基準は [8C 後半](phase-3b.3-8c-back-report.md) の製品 `69346adb7ee32b67b9f0e6d394817492e0b094e3`。
-- [製品終端](https://github.com/maestro-mu/tela-volta/commit/855a8e992c907f2329560e6a34036cf938c6c580) は `855a8e992c907f2329560e6a34036cf938c6c580`。[製品ハッシュ](evidence/phase-3b.3-8d/production.sha256)は両ホストのソースと照合。ビルド検査と手順の終端は `b61b933312dca8fd79fd44811df936116cd39404`。最終回帰の証拠と本報告・[全体総括](completion-report.md)を加えたコミットが提出終端。リポジトリ直下で `git log -1 --diff-filter=A --format=%H -- docs/volta/ref2va/phase-3b.3-8d-report.md` から取得できる。製品終端以降の native 差分はない。
+- [製品終端](https://github.com/maestro-mu/tela-volta/commit/855a8e992c907f2329560e6a34036cf938c6c580) は `855a8e992c907f2329560e6a34036cf938c6c580`。[製品ハッシュ](evidence/phase-3b.3-8d/production.sha256)は両ホストのソースと照合。ビルド検査と手順の終端は `b61b933312dca8fd79fd44811df936116cd39404`。最終回帰の証拠と本報告・[全体総括](completion-report.md)を含む[承認対象](https://github.com/maestro-mu/tela-volta/commit/8a6b4a87026af7604c0939021d6ee3783700ad1e)は `8a6b4a8`。製品終端以降の native 差分はない。
 - [再現手順](evidence/phase-3b.3-8d/README.md)に、既存 fixture の参照先、手元で実行できる記録検査、実機でのコマンドを記載した。過去の比較媒体は上書きせず、媒体・テンソル・モデルは提出物に含めない。
 
 ## D1〜D6 の変更と切り戻し
@@ -172,12 +172,12 @@ Phase 8 開始時の `6343e85` と製品終端を比較した。設計時は Sim
 
 [ローカルの merge-tree](evidence/phase-3b.3-8d/upstream.json) は本家の固定基準 `f4f5c6826248d4812e9b5c1dc8a3da10e865e13b` と共通祖先 `857a995` を使用。両側の変更パスの重なりと競合は、8開始時が53件と15件、8D 開始時が59件と20件、製品終端が59件と21件。8D で加わった競合は native/CMakeLists.txt。標準の所有者に変更を集めると上流と同じファイルを触るため、競合数が減るとは限らない。
 
-本家の `tela_cli_support`、Ideogram4、任意の Roofline、SM75 用 BLAS を取り込む際は CLI の二重コンパイルを避け、選択した family、capability、Engine 依存と登録を揃える。既存の Conv・Video Encoder、Qwen、DiT、Pipeline、保存 Request とテストは、機械的にマージできる場合も型、寿命、未対応の拒否を再確認する。この比較は端点同士の三方向解析であり、マージ後ビルドや rebase の再現ではない。実ブランチへの取り込み、本家 PR、main・tag の操作は行っていない。
+本家の `tela_cli_support`、Ideogram4、任意の Roofline、SM75 用 BLAS を取り込む際は CLI の二重コンパイルを避け、選択した family、capability、Engine 依存と登録を揃える。既存の Conv・Video Encoder、Qwen、DiT、Pipeline、保存 Request とテストは、機械的にマージできる場合も型、寿命、未対応の拒否を再確認する。この比較は端点同士の三方向解析であり、マージ後ビルドや rebase の再現ではない。8D の比較作業では実ブランチへの取り込み、本家 PR、main・tag の操作は行っていない。
 
 ## 8D の判定と保留事項
 
-**8D はアーキテクチャ整理の完了候補として提出する。** 重複していたビルド定義を廃止し、両構成で既存の製品ソースと ABI を保った。短尺・全尺の基準出力と一致し、V100 32 GiB で性能と資源の条件を満たした。8D の承認と Ref2VA 全体の正式な完了判断は依頼者に残る。
+**2026年12月14日、依頼者は 8D を正式に承認した。** 短尺・全尺で Native の基準出力と一致し、V100 32 GiB で最終数値回帰、性能、メモリ管理の各条件に合格した。これにより Ref2VA の機能実装とアーキテクチャ整理がともに完了し、Tela Volta v0.1.0 の正式リリースが承認された。以下の保留事項と判定基準は維持する。
 
 - 数値面では Refiner strict、Block 49 の raw / row / LSE、Video VAE Encoder の対 ComfyUI 相対 L2（0.00264715、上限 0.002）が未達。Qwen Vision / LM の外部互換性基準は未設定。Official golden も未取得。[既存の課題と参照先](completion-report.md)を引き継ぐ。今回の一致は同じ Native 実装の再現性に限る。
 - SM86 の既存 hot spill 5件は別途調査が必要。Modern の全テストのビルド・実行、Modern GPU と Windows の実機、実際の CUDA 13 での拒否、全 Pipeline の完全な sanitizer は未検証。構成とリンクで確認できる範囲を超えて合格とはしていない。
-- 最終生成品質、特に音声の聴感は依頼者の評価待ち。出力の外部公開、main への統合、リリースは行っていない。
+- 音声の最終聴感評価は依頼者の確認待ち。生成した映像・音声はソースリリースに含めない。

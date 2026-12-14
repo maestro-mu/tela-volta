@@ -1,6 +1,6 @@
 # 8B〜8D　移行順と削除条件
 
-8A で [対象と所有者](refactor-inventory.md) と [採用設計](refactor-design.md) を固定した。8A・[8B](phase-3b.3-8b-report.md) は承認済み。**2026-12-14 に [8C 前半](phase-3b.3-8c-front-report.md)が承認された。[8C 後半](phase-3b.3-8c-back-report.md)も承認され、[8D](phase-3b.3-8d-report.md) に進んだ。8D はレビュー待ち。** 順序は B → C → D を保つ。先に CMake の早期 return を消すと、両方の family 定義、標準 kernel と未対応モデルが同じ構成へ入る。一方、Registry と H3 のソース選択だけは B で切替と同時に行う。C では標準 loader に BF16 固定箇所があるため、loader の形式を確定してから実行側を切り替える。
+8A で [対象と所有者](refactor-inventory.md) と [採用設計](refactor-design.md) を固定した。8A・[8B](phase-3b.3-8b-report.md) は承認済み。**2026-12-14 に依頼者が [8C 前半](phase-3b.3-8c-front-report.md)、[8C 後半](phase-3b.3-8c-back-report.md)、[8D](phase-3b.3-8d-report.md) を順に承認し、[移行が完了した](completion-report.md)。** 実施順は B → C → D。先に CMake の早期 return を消すと、両方の family 定義、標準 kernel と未対応モデルが同じ構成へ入る。一方、Registry と H3 のソース選択だけは B で切替と同時に行う。C では標準 loader に BF16 固定箇所があるため、loader の形式を確定してから実行側を切り替える。
 
 ## 8B　Pipeline、Codecs、Registry の実施記録
 

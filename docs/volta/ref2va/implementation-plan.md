@@ -12,7 +12,7 @@ Phase 3B.3-0（`d240ed5`）の案C、-1 の規約と基準、[-2 の共有状態
 
 **2026-12-14 の依頼者判断**　8A、[8B](phase-3b.3-8b-report.md)、[8C 前半](phase-3b.3-8c-front-report.md)は承認済み。450 秒規模の全尺で約 2 秒（約 0.44%）の増加を許容し、C1〜C3 の速度判定は合格とした。これは時間に限る。不要な評価・転送・同期・確保、stage 単位の劣化、メモリ増加を別に調べ、数値とリークの基準を維持する。
 
-同日、[8C 後半](phase-3b.3-8c-back-report.md)の C4〜C6 も依頼者承認済み。[8D](phase-3b.3-8d-report.md) では [移行計画](refactor-migration-plan.md) に沿ってビルドと配布を統合した。速度は 8C 後半に対する直接差と 8B からの累積を示す。[統合設計](refactor-design.md)と[実装一覧](refactor-inventory.md)に制御、所有関係、ソース選択を記載した。[全体の判定](completion-report.md) は 8D のレビュー待ち。
+同日、[8C 後半](phase-3b.3-8c-back-report.md)の C4〜C6 も依頼者承認済み。[8D](phase-3b.3-8d-report.md) では [移行計画](refactor-migration-plan.md) に沿ってビルドと配布を統合した。速度は 8C 後半に対する直接差と 8B からの累積を示す。[統合設計](refactor-design.md)と[実装一覧](refactor-inventory.md)に制御、所有関係、ソース選択を記載した。**2026年12月14日、依頼者は 8D を承認した。** V100 32 GiB での Native の最終数値回帰、性能、メモリ管理は合格。Ref2VA の機能実装とアーキテクチャ整理が完了し、v0.1.0 の正式リリースが承認された。[完了報告](completion-report.md)に数値の未達、未検証の範囲、音声の最終聴感評価の保留を記録した。
 
 ## 1. 最初の対応範囲
 
@@ -70,7 +70,7 @@ Phase 3B.3-0（`d240ed5`）の案C、-1 の規約と基準、[-2 の共有状態
 | [3B.3-8B（承認済み）](phase-3b.3-8b-report.md) | H3Pipeline と Registry を一本化。精度ごとに Codecs の実装を選択 | 8A 承認済み | 通常・保存入力、cache の成功時確定、中断と解放、短尺・全尺の照合後に旧実装を削除 |
 | [3B.3-8C 前半](phase-3b.3-8c-front-report.md) | C1〜C3 の形式検査、重み所有、配置、FP32 Buffers | 8B 承認済み | 全740件の重みと短尺・全尺が一致。改訂した時間条件を含め依頼者承認済み |
 | [3B.3-8C 後半](phase-3b.3-8c-back-report.md) | C4 の DiT 実行、C5 の sampler・Result、C6 の Qwen | C1〜C3 承認済み | 実行順序と Qwen の配置を共有。未補正音声を復号入力で一度補正。依頼者承認済み |
-| [3B.3-8D](phase-3b.3-8d-report.md) | ISA 別のソース選択、共通 target、install と最終回帰 | 8C 後半承認済み | SM70 早期 return と重複 target を撤去。依頼者レビュー待ち |
+| [3B.3-8D（承認済み）](phase-3b.3-8d-report.md) | ISA 別のソース選択、共通 target、install と最終回帰 | 8C 後半承認済み | SM70 早期 return と重複 target を撤去。最終回帰に合格し、正式リリース承認済み |
 | 後続 | 複数参照/音声/動画、LoRA拡張、residency、W4A16、Spark | 個別の能力・予算・Oracleを追加 | 新Pipeline/新DiTを作らず共有境界へ追加 |
 
 最短の技術検証経路は-2→-3で参照意味処理を先に試すこと。画像全体を使う生成には-5と-6も必須である。画像圧縮と画像の意味抽出は別経路なので、一方だけでRef2VA完成としない。全体規模はL〜XLで、既存独立エンジンを単純に延長してもVision/Conv/行配置の難所は消えない。
@@ -137,12 +137,12 @@ T2VAは同hardware、checkpoint/quant、fixture、resolution/frame数、schedule
 
 fork規約ではcanonicalを推奨し、全4本の生成は一律必須にしない。承認された固定入力で短いfail-fast→必要な全尺・複数場面・strip/native crop・映像音声確認を行い、実施範囲をPhase計画へ固定する。既存cached baselineは再生成しない。生成品質の本人承認は数値gateと分けて記録する。
 
-本家 /gh-check への投稿要求は廃止する。有料GPU、新規モデル取得、外部公開は別途承認が必要で、今回許可された文書commit/pushとは区別する。
+本家 /gh-check への投稿要求は廃止する。v0.1.0 の公開対象はソースコードと文書。有料 GPU、新規モデル取得、生成媒体の公開は承認範囲に含めない。
 
 ## 8. 変更管理とrollback
 
 - 資料/fixture、純粋host抽出、Request形式、loader接続、数値kernel、Codecs/Pipeline接続、build整理、fork README/CIを別の論理commitへ分ける。
-- main/保存branchを変更せず、実装時は作業branchで比較する。既存T2VA tag/commitとbinary/manifestを保持する。履歴のreset/force pushをrollback手段にしない。
+- 実装時は作業ブランチで比較する。正式版では旧 main を `t2va-final` に保存し、承認済みの履歴を fast-forward で main に統合する。保存ブランチは維持する。既存T2VA tag/commitとbinary/manifestを保持する。履歴のreset/force pushをrollback手段にしない。
 - 新形式cacheは新namespace/versionに隔離する。旧binaryへ戻す際は旧cacheだけを読む。共有データを破壊的に上書きしない。
 - 失敗した数値変更はそのcommitをrevertする。古いPipelineは検証中だけ比較用に残し、新機能を増築せず、共有Pipelineが同じgateを通った段階で削除する。
 - license/noticeは常に維持する。依存を削除・更新する場合も対応する根拠と配布noticeを同じ変更単位で扱う。
@@ -167,4 +167,4 @@ Phase 3B.3-7の機能的完了は、通常CLI/C APIからNative Ref2VAをV10032G
 
 Phase 3B.3-8のアーキテクチャ的完了は、T2VA/Ref2VAが共有Pipelineを使い、不要なpipeline_dense/registry_dense、trajectoryの重複モデル制御/sampler/weight管理、Volta CMake早期分岐・重複targetを解消し、VoltaのFP32/A16/Attentionを明示backendへ配置すること。変更単位と所有境界が将来rebaseを考慮していることも確認する。
 
-**Ref2VAプロジェクト全体の完了には両方を要する。** 検証済み Volta 固有 kernel は保持する。8D の承認とプロジェクト全体の正式完了は依頼者が判断する。
+**両方の完了条件を満たし、2026年12月14日に Ref2VA プロジェクトは正式に完了した。** 検証済みの Volta 固有 kernel と既存の数値判定基準を維持する。

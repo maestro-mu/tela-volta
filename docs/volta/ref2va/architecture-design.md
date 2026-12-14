@@ -1,6 +1,6 @@
 # Phase 3B.3-0 アーキテクチャ設計
 
-現行Volta版は、FP32の文章・DiT状態、FP16を使う行列演算、Native映像・音声DecoderでT2VAを実行できる。参照入力を加えるだけで独立Pipelineを伸ばすと、本家の入力処理や新機能を継続して二重実装することになる。採用案は、検証済み演算を残したままRequestとモデル制御を共有し、必要な型拡張を順に入れる案Cである（Phase3B.3-0、d240ed5について依頼者承認済み）。長期的には案Bへ近づけるが、全面書換えやFP32状態の低精度化を前提にしない。Ref2VAの速度・品質・32 GiB適合は今後の実測ゲートであり、今回の設計で保証した値ではない。
+当初の Volta 版は、FP32の文章・DiT状態、FP16を使う行列演算、Native映像・音声DecoderでT2VAを実行できる。参照入力を加えるだけで独立Pipelineを伸ばすと、本家の入力処理や新機能を継続して二重実装することになる。採用案は、検証済み演算を残したままRequestとモデル制御を共有し、必要な型拡張を順に入れる案Cである（Phase3B.3-0、d240ed5について依頼者承認済み）。長期的には案Bへ近づけるが、全面書換えやFP32状態の低精度化を前提にしない。実装後の V100 32 GiB での測定結果と保留事項は[完了報告](completion-report.md)を参照。
 
 対象revisionと関数根拠は[codebase-survey.md](codebase-survey.md)。本書の初版は設計提案である。Phase 3B.3-2では共有`TextStates`、Request/Promptの所有、dtype付き保存/cache、Layout/Modulationのhost処理、現行Volta T2VAへの接続を実装した。実装済みAPIと検証範囲は[Phase 3B.3-2報告](phase-3b.3-2-report.md)を正本とし、後続の共有Pipeline・参照付きGPU演算の提案と区別する。
 
@@ -186,4 +186,4 @@ runtimeでは`gpu::Facts`＋ビルド済みbackend＋要求機能から一度計
 
 **アーキテクチャ的完了（3B.3-8）:** T2VAとRef2VAを共有Pipelineから実行し、不要なpipeline_dense/registry_denseを廃止する。trajectoryの重複モデル制御/sampler/weight管理を共有機構へ移し、Volta CMakeの早期分岐・重複targetを解消する。FP32/A16/Attention固有演算は明示backendへ配置し、将来のrebaseで衝突しにくい所有境界とcommit構造を確認する。
 
-検証済みVolta固有kernelの廃止は要求しない。**3B.3-7だけをもってRef2VA全体の完了とはしない。** 3B.3-1の文書・規約・基準を依頼者がレビュー・承認した後に3B.3-2実装へ進む。
+検証済みの Volta 固有 kernel を保持したまま両条件を満たした。2026年12月14日、依頼者は [8D の最終回帰とアーキテクチャ整理](phase-3b.3-8d-report.md)を承認し、Ref2VA 開発を正式に完了とした。
