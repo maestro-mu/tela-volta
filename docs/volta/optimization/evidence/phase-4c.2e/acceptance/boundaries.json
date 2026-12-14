@@ -1,0 +1,1135 @@
+[
+  {
+    "name": "zero",
+    "reference_hex": [
+      "0x0.0p+0",
+      "-0x0.0p+0"
+    ],
+    "rn32_bits": [
+      0,
+      2147483648
+    ],
+    "output_hex": [
+      "-0x0.0p+0",
+      "0x0.0p+0"
+    ],
+    "lse_hex": "0x0.0p+0",
+    "structure_ok": true,
+    "old": "pass",
+    "kind": "B",
+    "ref_nz": 0,
+    "rn_nz": 0,
+    "out_nz": 0,
+    "peak": 0.0,
+    "rn_peak": 0.0,
+    "out_peak": 0.0,
+    "rel": null,
+    "cos": null,
+    "absolute": 0.0,
+    "lse": 0.0,
+    "new": "pass"
+  },
+  {
+    "name": "false_zero",
+    "reference_hex": [
+      "0x0.0p+0"
+    ],
+    "rn32_bits": [
+      0
+    ],
+    "output_hex": [
+      "0x1.0000000000000p-149"
+    ],
+    "lse_hex": "0x0.0p+0",
+    "structure_ok": true,
+    "old": "fail",
+    "kind": "B",
+    "ref_nz": 0,
+    "rn_nz": 0,
+    "out_nz": 1,
+    "peak": 0.0,
+    "rn_peak": 0.0,
+    "out_peak": 1.401298464324817e-45,
+    "rel": null,
+    "cos": null,
+    "absolute": 1.401298464324817e-45,
+    "lse": 0.0,
+    "new": "fail"
+  },
+  {
+    "name": "plus_below",
+    "reference_hex": [
+      "0x1.fffffffffffffp-151"
+    ],
+    "rn32_bits": [
+      0
+    ],
+    "output_hex": [
+      "0x0.0p+0"
+    ],
+    "lse_hex": "0x0.0p+0",
+    "structure_ok": true,
+    "old": "fail",
+    "kind": "C",
+    "ref_nz": 1,
+    "rn_nz": 0,
+    "out_nz": 0,
+    "peak": 7.0064923216240846e-46,
+    "rn_peak": 0.0,
+    "out_peak": 0.0,
+    "rel": 1.0,
+    "cos": null,
+    "absolute": 7.0064923216240846e-46,
+    "lse": 0.0,
+    "new": "pass"
+  },
+  {
+    "name": "plus_tie",
+    "reference_hex": [
+      "0x1.0000000000000p-150"
+    ],
+    "rn32_bits": [
+      0
+    ],
+    "output_hex": [
+      "0x0.0p+0"
+    ],
+    "lse_hex": "0x0.0p+0",
+    "structure_ok": true,
+    "old": "fail",
+    "kind": "C",
+    "ref_nz": 1,
+    "rn_nz": 0,
+    "out_nz": 0,
+    "peak": 7.006492321624085e-46,
+    "rn_peak": 0.0,
+    "out_peak": 0.0,
+    "rel": 1.0,
+    "cos": null,
+    "absolute": 7.006492321624085e-46,
+    "lse": 0.0,
+    "new": "pass"
+  },
+  {
+    "name": "plus_above",
+    "reference_hex": [
+      "0x1.0000000000001p-150"
+    ],
+    "rn32_bits": [
+      1
+    ],
+    "output_hex": [
+      "0x1.0000000000000p-149"
+    ],
+    "lse_hex": "0x0.0p+0",
+    "structure_ok": true,
+    "old": "fail",
+    "kind": "A",
+    "ref_nz": 1,
+    "rn_nz": 1,
+    "out_nz": 1,
+    "peak": 7.006492321624087e-46,
+    "rn_peak": 1.401298464324817e-45,
+    "out_peak": 1.401298464324817e-45,
+    "rel": 0.9999999999999996,
+    "cos": 1.0,
+    "absolute": 7.006492321624084e-46,
+    "lse": 0.0,
+    "new": "fail"
+  },
+  {
+    "name": "plus_above_lost",
+    "reference_hex": [
+      "0x1.0000000000001p-150"
+    ],
+    "rn32_bits": [
+      1
+    ],
+    "output_hex": [
+      "0x0.0p+0"
+    ],
+    "lse_hex": "0x0.0p+0",
+    "structure_ok": true,
+    "old": "fail",
+    "kind": "D",
+    "ref_nz": 1,
+    "rn_nz": 1,
+    "out_nz": 0,
+    "peak": 7.006492321624087e-46,
+    "rn_peak": 1.401298464324817e-45,
+    "out_peak": 0.0,
+    "rel": 1.0,
+    "cos": null,
+    "absolute": 7.006492321624087e-46,
+    "lse": 0.0,
+    "new": "fail"
+  },
+  {
+    "name": "plus_below_min_sub",
+    "reference_hex": [
+      "0x1.fffffffffffffp-150"
+    ],
+    "rn32_bits": [
+      1
+    ],
+    "output_hex": [
+      "0x1.0000000000000p-149"
+    ],
+    "lse_hex": "0x0.0p+0",
+    "structure_ok": true,
+    "old": "pass",
+    "kind": "A",
+    "ref_nz": 1,
+    "rn_nz": 1,
+    "out_nz": 1,
+    "peak": 1.4012984643248169e-45,
+    "rn_peak": 1.401298464324817e-45,
+    "out_peak": 1.401298464324817e-45,
+    "rel": 1.1102230246251568e-16,
+    "cos": 1.0,
+    "absolute": 1.5557538194652854e-61,
+    "lse": 0.0,
+    "new": "pass"
+  },
+  {
+    "name": "plus_min_sub",
+    "reference_hex": [
+      "0x1.0000000000000p-149"
+    ],
+    "rn32_bits": [
+      1
+    ],
+    "output_hex": [
+      "0x1.0000000000000p-149"
+    ],
+    "lse_hex": "0x0.0p+0",
+    "structure_ok": true,
+    "old": "pass",
+    "kind": "A",
+    "ref_nz": 1,
+    "rn_nz": 1,
+    "out_nz": 1,
+    "peak": 1.401298464324817e-45,
+    "rn_peak": 1.401298464324817e-45,
+    "out_peak": 1.401298464324817e-45,
+    "rel": 0.0,
+    "cos": 1.0,
+    "absolute": 0.0,
+    "lse": 0.0,
+    "new": "pass"
+  },
+  {
+    "name": "plus_min_sub_lost",
+    "reference_hex": [
+      "0x1.0000000000000p-149"
+    ],
+    "rn32_bits": [
+      1
+    ],
+    "output_hex": [
+      "0x0.0p+0"
+    ],
+    "lse_hex": "0x0.0p+0",
+    "structure_ok": true,
+    "old": "fail",
+    "kind": "D",
+    "ref_nz": 1,
+    "rn_nz": 1,
+    "out_nz": 0,
+    "peak": 1.401298464324817e-45,
+    "rn_peak": 1.401298464324817e-45,
+    "out_peak": 0.0,
+    "rel": 1.0,
+    "cos": null,
+    "absolute": 1.401298464324817e-45,
+    "lse": 0.0,
+    "new": "fail"
+  },
+  {
+    "name": "plus_above_min_sub",
+    "reference_hex": [
+      "0x1.0000000000001p-149"
+    ],
+    "rn32_bits": [
+      1
+    ],
+    "output_hex": [
+      "0x1.0000000000000p-149"
+    ],
+    "lse_hex": "0x0.0p+0",
+    "structure_ok": true,
+    "old": "pass",
+    "kind": "A",
+    "ref_nz": 1,
+    "rn_nz": 1,
+    "out_nz": 1,
+    "peak": 1.4012984643248174e-45,
+    "rn_peak": 1.401298464324817e-45,
+    "out_peak": 1.401298464324817e-45,
+    "rel": 2.2204460492503126e-16,
+    "cos": 1.0,
+    "absolute": 3.111507638930571e-61,
+    "lse": 0.0,
+    "new": "pass"
+  },
+  {
+    "name": "plus_odd_tie",
+    "reference_hex": [
+      "0x1.8000000000000p-149"
+    ],
+    "rn32_bits": [
+      2
+    ],
+    "output_hex": [
+      "0x1.0000000000000p-148"
+    ],
+    "lse_hex": "0x0.0p+0",
+    "structure_ok": true,
+    "old": "fail",
+    "kind": "A",
+    "ref_nz": 1,
+    "rn_nz": 1,
+    "out_nz": 1,
+    "peak": 2.1019476964872256e-45,
+    "rn_peak": 2.802596928649634e-45,
+    "out_peak": 2.802596928649634e-45,
+    "rel": 0.3333333333333333,
+    "cos": 1.0,
+    "absolute": 7.006492321624085e-46,
+    "lse": 0.0,
+    "new": "fail"
+  },
+  {
+    "name": "plus_even_tie",
+    "reference_hex": [
+      "0x1.4000000000000p-148"
+    ],
+    "rn32_bits": [
+      2
+    ],
+    "output_hex": [
+      "0x1.0000000000000p-148"
+    ],
+    "lse_hex": "0x0.0p+0",
+    "structure_ok": true,
+    "old": "fail",
+    "kind": "A",
+    "ref_nz": 1,
+    "rn_nz": 1,
+    "out_nz": 1,
+    "peak": 3.5032461608120427e-45,
+    "rn_peak": 2.802596928649634e-45,
+    "out_peak": 2.802596928649634e-45,
+    "rel": 0.2,
+    "cos": 1.0,
+    "absolute": 7.006492321624085e-46,
+    "lse": 0.0,
+    "new": "fail"
+  },
+  {
+    "name": "plus_smallest64",
+    "reference_hex": [
+      "0x0.0000000000001p-1022"
+    ],
+    "rn32_bits": [
+      0
+    ],
+    "output_hex": [
+      "0x0.0p+0"
+    ],
+    "lse_hex": "0x0.0p+0",
+    "structure_ok": true,
+    "old": "fail",
+    "kind": "C",
+    "ref_nz": 1,
+    "rn_nz": 0,
+    "out_nz": 0,
+    "peak": 5e-324,
+    "rn_peak": 0.0,
+    "out_peak": 0.0,
+    "rel": 1.0,
+    "cos": null,
+    "absolute": 5e-324,
+    "lse": 0.0,
+    "new": "pass"
+  },
+  {
+    "name": "minus_below",
+    "reference_hex": [
+      "-0x1.fffffffffffffp-151"
+    ],
+    "rn32_bits": [
+      2147483648
+    ],
+    "output_hex": [
+      "-0x0.0p+0"
+    ],
+    "lse_hex": "0x0.0p+0",
+    "structure_ok": true,
+    "old": "fail",
+    "kind": "C",
+    "ref_nz": 1,
+    "rn_nz": 0,
+    "out_nz": 0,
+    "peak": 7.0064923216240846e-46,
+    "rn_peak": 0.0,
+    "out_peak": 0.0,
+    "rel": 1.0,
+    "cos": null,
+    "absolute": 7.0064923216240846e-46,
+    "lse": 0.0,
+    "new": "pass"
+  },
+  {
+    "name": "minus_tie",
+    "reference_hex": [
+      "-0x1.0000000000000p-150"
+    ],
+    "rn32_bits": [
+      2147483648
+    ],
+    "output_hex": [
+      "-0x0.0p+0"
+    ],
+    "lse_hex": "0x0.0p+0",
+    "structure_ok": true,
+    "old": "fail",
+    "kind": "C",
+    "ref_nz": 1,
+    "rn_nz": 0,
+    "out_nz": 0,
+    "peak": 7.006492321624085e-46,
+    "rn_peak": 0.0,
+    "out_peak": 0.0,
+    "rel": 1.0,
+    "cos": null,
+    "absolute": 7.006492321624085e-46,
+    "lse": 0.0,
+    "new": "pass"
+  },
+  {
+    "name": "minus_above",
+    "reference_hex": [
+      "-0x1.0000000000001p-150"
+    ],
+    "rn32_bits": [
+      2147483649
+    ],
+    "output_hex": [
+      "-0x1.0000000000000p-149"
+    ],
+    "lse_hex": "0x0.0p+0",
+    "structure_ok": true,
+    "old": "fail",
+    "kind": "A",
+    "ref_nz": 1,
+    "rn_nz": 1,
+    "out_nz": 1,
+    "peak": 7.006492321624087e-46,
+    "rn_peak": 1.401298464324817e-45,
+    "out_peak": 1.401298464324817e-45,
+    "rel": 0.9999999999999996,
+    "cos": 1.0,
+    "absolute": 7.006492321624084e-46,
+    "lse": 0.0,
+    "new": "fail"
+  },
+  {
+    "name": "minus_above_lost",
+    "reference_hex": [
+      "-0x1.0000000000001p-150"
+    ],
+    "rn32_bits": [
+      2147483649
+    ],
+    "output_hex": [
+      "-0x0.0p+0"
+    ],
+    "lse_hex": "0x0.0p+0",
+    "structure_ok": true,
+    "old": "fail",
+    "kind": "D",
+    "ref_nz": 1,
+    "rn_nz": 1,
+    "out_nz": 0,
+    "peak": 7.006492321624087e-46,
+    "rn_peak": 1.401298464324817e-45,
+    "out_peak": 0.0,
+    "rel": 1.0,
+    "cos": null,
+    "absolute": 7.006492321624087e-46,
+    "lse": 0.0,
+    "new": "fail"
+  },
+  {
+    "name": "minus_below_min_sub",
+    "reference_hex": [
+      "-0x1.fffffffffffffp-150"
+    ],
+    "rn32_bits": [
+      2147483649
+    ],
+    "output_hex": [
+      "-0x1.0000000000000p-149"
+    ],
+    "lse_hex": "0x0.0p+0",
+    "structure_ok": true,
+    "old": "pass",
+    "kind": "A",
+    "ref_nz": 1,
+    "rn_nz": 1,
+    "out_nz": 1,
+    "peak": 1.4012984643248169e-45,
+    "rn_peak": 1.401298464324817e-45,
+    "out_peak": 1.401298464324817e-45,
+    "rel": 1.1102230246251568e-16,
+    "cos": 1.0,
+    "absolute": 1.5557538194652854e-61,
+    "lse": 0.0,
+    "new": "pass"
+  },
+  {
+    "name": "minus_min_sub",
+    "reference_hex": [
+      "-0x1.0000000000000p-149"
+    ],
+    "rn32_bits": [
+      2147483649
+    ],
+    "output_hex": [
+      "-0x1.0000000000000p-149"
+    ],
+    "lse_hex": "0x0.0p+0",
+    "structure_ok": true,
+    "old": "pass",
+    "kind": "A",
+    "ref_nz": 1,
+    "rn_nz": 1,
+    "out_nz": 1,
+    "peak": 1.401298464324817e-45,
+    "rn_peak": 1.401298464324817e-45,
+    "out_peak": 1.401298464324817e-45,
+    "rel": 0.0,
+    "cos": 1.0,
+    "absolute": 0.0,
+    "lse": 0.0,
+    "new": "pass"
+  },
+  {
+    "name": "minus_min_sub_lost",
+    "reference_hex": [
+      "-0x1.0000000000000p-149"
+    ],
+    "rn32_bits": [
+      2147483649
+    ],
+    "output_hex": [
+      "-0x0.0p+0"
+    ],
+    "lse_hex": "0x0.0p+0",
+    "structure_ok": true,
+    "old": "fail",
+    "kind": "D",
+    "ref_nz": 1,
+    "rn_nz": 1,
+    "out_nz": 0,
+    "peak": 1.401298464324817e-45,
+    "rn_peak": 1.401298464324817e-45,
+    "out_peak": 0.0,
+    "rel": 1.0,
+    "cos": null,
+    "absolute": 1.401298464324817e-45,
+    "lse": 0.0,
+    "new": "fail"
+  },
+  {
+    "name": "minus_above_min_sub",
+    "reference_hex": [
+      "-0x1.0000000000001p-149"
+    ],
+    "rn32_bits": [
+      2147483649
+    ],
+    "output_hex": [
+      "-0x1.0000000000000p-149"
+    ],
+    "lse_hex": "0x0.0p+0",
+    "structure_ok": true,
+    "old": "pass",
+    "kind": "A",
+    "ref_nz": 1,
+    "rn_nz": 1,
+    "out_nz": 1,
+    "peak": 1.4012984643248174e-45,
+    "rn_peak": 1.401298464324817e-45,
+    "out_peak": 1.401298464324817e-45,
+    "rel": 2.2204460492503126e-16,
+    "cos": 1.0,
+    "absolute": 3.111507638930571e-61,
+    "lse": 0.0,
+    "new": "pass"
+  },
+  {
+    "name": "minus_odd_tie",
+    "reference_hex": [
+      "-0x1.8000000000000p-149"
+    ],
+    "rn32_bits": [
+      2147483650
+    ],
+    "output_hex": [
+      "-0x1.0000000000000p-148"
+    ],
+    "lse_hex": "0x0.0p+0",
+    "structure_ok": true,
+    "old": "fail",
+    "kind": "A",
+    "ref_nz": 1,
+    "rn_nz": 1,
+    "out_nz": 1,
+    "peak": 2.1019476964872256e-45,
+    "rn_peak": 2.802596928649634e-45,
+    "out_peak": 2.802596928649634e-45,
+    "rel": 0.3333333333333333,
+    "cos": 1.0,
+    "absolute": 7.006492321624085e-46,
+    "lse": 0.0,
+    "new": "fail"
+  },
+  {
+    "name": "minus_even_tie",
+    "reference_hex": [
+      "-0x1.4000000000000p-148"
+    ],
+    "rn32_bits": [
+      2147483650
+    ],
+    "output_hex": [
+      "-0x1.0000000000000p-148"
+    ],
+    "lse_hex": "0x0.0p+0",
+    "structure_ok": true,
+    "old": "fail",
+    "kind": "A",
+    "ref_nz": 1,
+    "rn_nz": 1,
+    "out_nz": 1,
+    "peak": 3.5032461608120427e-45,
+    "rn_peak": 2.802596928649634e-45,
+    "out_peak": 2.802596928649634e-45,
+    "rel": 0.2,
+    "cos": 1.0,
+    "absolute": 7.006492321624085e-46,
+    "lse": 0.0,
+    "new": "fail"
+  },
+  {
+    "name": "minus_smallest64",
+    "reference_hex": [
+      "-0x0.0000000000001p-1022"
+    ],
+    "rn32_bits": [
+      2147483648
+    ],
+    "output_hex": [
+      "-0x0.0p+0"
+    ],
+    "lse_hex": "0x0.0p+0",
+    "structure_ok": true,
+    "old": "fail",
+    "kind": "C",
+    "ref_nz": 1,
+    "rn_nz": 0,
+    "out_nz": 0,
+    "peak": 5e-324,
+    "rn_peak": 0.0,
+    "out_peak": 0.0,
+    "rel": 1.0,
+    "cos": null,
+    "absolute": 5e-324,
+    "lse": 0.0,
+    "new": "pass"
+  },
+  {
+    "name": "all_round",
+    "reference_hex": [
+      "0x1.fffffffffffffp-151",
+      "-0x1.0000000000000p-150",
+      "0x0.0p+0"
+    ],
+    "rn32_bits": [
+      0,
+      2147483648,
+      0
+    ],
+    "output_hex": [
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x0.0p+0"
+    ],
+    "lse_hex": "0x0.0p+0",
+    "structure_ok": true,
+    "old": "fail",
+    "kind": "C",
+    "ref_nz": 2,
+    "rn_nz": 0,
+    "out_nz": 0,
+    "peak": 7.006492321624085e-46,
+    "rn_peak": 0.0,
+    "out_peak": 0.0,
+    "rel": 1.0,
+    "cos": null,
+    "absolute": 7.006492321624085e-46,
+    "lse": 0.0,
+    "new": "pass"
+  },
+  {
+    "name": "some_round",
+    "reference_hex": [
+      "0x1.fffffffffffffp-151",
+      "-0x1.0000000000000p-150",
+      "0x1.0000000000000p+0"
+    ],
+    "rn32_bits": [
+      0,
+      2147483648,
+      1065353216
+    ],
+    "output_hex": [
+      "0x0.0p+0",
+      "0x0.0p+0",
+      "0x1.0000000000000p+0"
+    ],
+    "lse_hex": "0x0.0p+0",
+    "structure_ok": true,
+    "old": "pass",
+    "kind": "A",
+    "ref_nz": 3,
+    "rn_nz": 1,
+    "out_nz": 1,
+    "peak": 1.0,
+    "rn_peak": 1.0,
+    "out_peak": 1.0,
+    "rel": 9.908676465903734e-46,
+    "cos": 1.0,
+    "absolute": 7.006492321624085e-46,
+    "lse": 0.0,
+    "new": "pass"
+  },
+  {
+    "name": "mixed_lost",
+    "reference_hex": [
+      "0x1.fffffffffffffp-151",
+      "-0x1.0000000000000p-149"
+    ],
+    "rn32_bits": [
+      0,
+      2147483649
+    ],
+    "output_hex": [
+      "0x0.0p+0",
+      "0x0.0p+0"
+    ],
+    "lse_hex": "0x0.0p+0",
+    "structure_ok": true,
+    "old": "fail",
+    "kind": "D",
+    "ref_nz": 2,
+    "rn_nz": 1,
+    "out_nz": 0,
+    "peak": 1.401298464324817e-45,
+    "rn_peak": 1.401298464324817e-45,
+    "out_peak": 0.0,
+    "rel": 1.0,
+    "cos": null,
+    "absolute": 1.401298464324817e-45,
+    "lse": 0.0,
+    "new": "fail"
+  },
+  {
+    "name": "ordinary_lost",
+    "reference_hex": [
+      "0x1.0000000000000p+0"
+    ],
+    "rn32_bits": [
+      1065353216
+    ],
+    "output_hex": [
+      "0x0.0p+0"
+    ],
+    "lse_hex": "0x0.0p+0",
+    "structure_ok": true,
+    "old": "fail",
+    "kind": "D",
+    "ref_nz": 1,
+    "rn_nz": 1,
+    "out_nz": 0,
+    "peak": 1.0,
+    "rn_peak": 1.0,
+    "out_peak": 0.0,
+    "rel": 1.0,
+    "cos": null,
+    "absolute": 1.0,
+    "lse": 0.0,
+    "new": "fail"
+  },
+  {
+    "name": "wrong_nonzero",
+    "reference_hex": [
+      "0x1.0000000000000p-150"
+    ],
+    "rn32_bits": [
+      0
+    ],
+    "output_hex": [
+      "0x1.0000000000000p-149"
+    ],
+    "lse_hex": "0x0.0p+0",
+    "structure_ok": true,
+    "old": "fail",
+    "kind": "C",
+    "ref_nz": 1,
+    "rn_nz": 0,
+    "out_nz": 1,
+    "peak": 7.006492321624085e-46,
+    "rn_peak": 0.0,
+    "out_peak": 1.401298464324817e-45,
+    "rel": 1.0,
+    "cos": 1.0,
+    "absolute": 7.006492321624085e-46,
+    "lse": 0.0,
+    "new": "fail"
+  },
+  {
+    "name": "bad_mask",
+    "reference_hex": [
+      "0x1.0000000000000p-150"
+    ],
+    "rn32_bits": [
+      0
+    ],
+    "output_hex": [
+      "0x0.0p+0"
+    ],
+    "lse_hex": "0x0.0p+0",
+    "structure_ok": false,
+    "old": "fail",
+    "kind": "C",
+    "ref_nz": 1,
+    "rn_nz": 0,
+    "out_nz": 0,
+    "peak": 7.006492321624085e-46,
+    "rn_peak": 0.0,
+    "out_peak": 0.0,
+    "rel": 1.0,
+    "cos": null,
+    "absolute": 7.006492321624085e-46,
+    "lse": 0.0,
+    "new": "fail"
+  },
+  {
+    "name": "bad_lse",
+    "reference_hex": [
+      "0x1.0000000000000p-150"
+    ],
+    "rn32_bits": [
+      0
+    ],
+    "output_hex": [
+      "0x0.0p+0"
+    ],
+    "lse_hex": "0x1.6872b00000000p-7",
+    "structure_ok": true,
+    "old": "fail",
+    "kind": "C",
+    "ref_nz": 1,
+    "rn_nz": 0,
+    "out_nz": 0,
+    "peak": 7.006492321624085e-46,
+    "rn_peak": 0.0,
+    "out_peak": 0.0,
+    "rel": 1.0,
+    "cos": null,
+    "absolute": 7.006492321624085e-46,
+    "lse": 0.010999999940395355,
+    "new": "fail"
+  },
+  {
+    "name": "zero_bad_lse",
+    "reference_hex": [
+      "0x0.0p+0"
+    ],
+    "rn32_bits": [
+      0
+    ],
+    "output_hex": [
+      "0x0.0p+0"
+    ],
+    "lse_hex": "0x1.6872b00000000p-7",
+    "structure_ok": true,
+    "old": "fail",
+    "kind": "B",
+    "ref_nz": 0,
+    "rn_nz": 0,
+    "out_nz": 0,
+    "peak": 0.0,
+    "rn_peak": 0.0,
+    "out_peak": 0.0,
+    "rel": null,
+    "cos": null,
+    "absolute": 0.0,
+    "lse": 0.010999999940395355,
+    "new": "fail"
+  },
+  {
+    "name": "ordinary_bad_lse",
+    "reference_hex": [
+      "0x1.0000000000000p+0"
+    ],
+    "rn32_bits": [
+      1065353216
+    ],
+    "output_hex": [
+      "0x1.0000000000000p+0"
+    ],
+    "lse_hex": "0x1.6872b00000000p-7",
+    "structure_ok": true,
+    "old": "fail",
+    "kind": "A",
+    "ref_nz": 1,
+    "rn_nz": 1,
+    "out_nz": 1,
+    "peak": 1.0,
+    "rn_peak": 1.0,
+    "out_peak": 1.0,
+    "rel": 0.0,
+    "cos": 1.0,
+    "absolute": 0.0,
+    "lse": 0.010999999940395355,
+    "new": "fail"
+  },
+  {
+    "name": "ordinary_error",
+    "reference_hex": [
+      "0x1.0000000000000p+0"
+    ],
+    "rn32_bits": [
+      1065353216
+    ],
+    "output_hex": [
+      "0x1.00c49c0000000p+0"
+    ],
+    "lse_hex": "0x0.0p+0",
+    "structure_ok": true,
+    "old": "fail",
+    "kind": "A",
+    "ref_nz": 1,
+    "rn_nz": 1,
+    "out_nz": 1,
+    "peak": 1.0,
+    "rn_peak": 1.0,
+    "out_peak": 1.003000020980835,
+    "rel": 0.003000020980834961,
+    "cos": 1.0,
+    "absolute": 0.003000020980834961,
+    "lse": 0.0,
+    "new": "fail"
+  },
+  {
+    "name": "max_finite",
+    "reference_hex": [
+      "0x1.fffffe0000000p+127"
+    ],
+    "rn32_bits": [
+      2139095039
+    ],
+    "output_hex": [
+      "0x1.fffffe0000000p+127"
+    ],
+    "lse_hex": "0x0.0p+0",
+    "structure_ok": true,
+    "old": "pass",
+    "kind": "A",
+    "ref_nz": 1,
+    "rn_nz": 1,
+    "out_nz": 1,
+    "peak": 3.4028234663852886e+38,
+    "rn_peak": 3.4028234663852886e+38,
+    "out_peak": 3.4028234663852886e+38,
+    "rel": 0.0,
+    "cos": 1.0,
+    "absolute": 0.0,
+    "lse": 0.0,
+    "new": "pass"
+  },
+  {
+    "name": "overflow",
+    "reference_hex": [
+      "0x1.0000000000000p+128"
+    ],
+    "rn32_bits": [
+      2139095040
+    ],
+    "output_hex": [
+      "0x0.0p+0"
+    ],
+    "lse_hex": "0x0.0p+0",
+    "structure_ok": true,
+    "old": "fail",
+    "kind": "E",
+    "new": "fail"
+  },
+  {
+    "name": "ref_inf",
+    "reference_hex": [
+      "inf"
+    ],
+    "rn32_bits": [
+      2139095040
+    ],
+    "output_hex": [
+      "0x0.0p+0"
+    ],
+    "lse_hex": "0x0.0p+0",
+    "structure_ok": true,
+    "old": "fail",
+    "kind": "E",
+    "new": "fail"
+  },
+  {
+    "name": "out_inf",
+    "reference_hex": [
+      "0x1.0000000000000p-150"
+    ],
+    "rn32_bits": [
+      0
+    ],
+    "output_hex": [
+      "inf"
+    ],
+    "lse_hex": "0x0.0p+0",
+    "structure_ok": true,
+    "old": "fail",
+    "kind": "E",
+    "new": "fail"
+  },
+  {
+    "name": "lse_inf",
+    "reference_hex": [
+      "0x1.0000000000000p-150"
+    ],
+    "rn32_bits": [
+      0
+    ],
+    "output_hex": [
+      "0x0.0p+0"
+    ],
+    "lse_hex": "inf",
+    "structure_ok": true,
+    "old": "fail",
+    "kind": "E",
+    "new": "fail"
+  },
+  {
+    "name": "ref_neg_inf",
+    "reference_hex": [
+      "-inf"
+    ],
+    "rn32_bits": [
+      4286578688
+    ],
+    "output_hex": [
+      "0x0.0p+0"
+    ],
+    "lse_hex": "0x0.0p+0",
+    "structure_ok": true,
+    "old": "fail",
+    "kind": "E",
+    "new": "fail"
+  },
+  {
+    "name": "out_neg_inf",
+    "reference_hex": [
+      "0x1.0000000000000p-150"
+    ],
+    "rn32_bits": [
+      0
+    ],
+    "output_hex": [
+      "-inf"
+    ],
+    "lse_hex": "0x0.0p+0",
+    "structure_ok": true,
+    "old": "fail",
+    "kind": "E",
+    "new": "fail"
+  },
+  {
+    "name": "lse_neg_inf",
+    "reference_hex": [
+      "0x1.0000000000000p-150"
+    ],
+    "rn32_bits": [
+      0
+    ],
+    "output_hex": [
+      "0x0.0p+0"
+    ],
+    "lse_hex": "-inf",
+    "structure_ok": true,
+    "old": "fail",
+    "kind": "E",
+    "new": "fail"
+  },
+  {
+    "name": "ref_nan",
+    "reference_hex": [
+      "nan"
+    ],
+    "rn32_bits": [
+      2143289344
+    ],
+    "output_hex": [
+      "0x0.0p+0"
+    ],
+    "lse_hex": "0x0.0p+0",
+    "structure_ok": true,
+    "old": "fail",
+    "kind": "E",
+    "new": "fail"
+  },
+  {
+    "name": "out_nan",
+    "reference_hex": [
+      "0x1.0000000000000p-150"
+    ],
+    "rn32_bits": [
+      0
+    ],
+    "output_hex": [
+      "nan"
+    ],
+    "lse_hex": "0x0.0p+0",
+    "structure_ok": true,
+    "old": "fail",
+    "kind": "E",
+    "new": "fail"
+  },
+  {
+    "name": "lse_nan",
+    "reference_hex": [
+      "0x1.0000000000000p-150"
+    ],
+    "rn32_bits": [
+      0
+    ],
+    "output_hex": [
+      "0x0.0p+0"
+    ],
+    "lse_hex": "nan",
+    "structure_ok": true,
+    "old": "fail",
+    "kind": "E",
+    "new": "fail"
+  }
+]

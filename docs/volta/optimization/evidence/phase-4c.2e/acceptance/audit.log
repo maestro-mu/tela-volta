@@ -1,0 +1,12 @@
+4C.2D historical FAIL preserved, 13 replay tables identical, CPU 8 + 4 + 13, GPU guard verified
+Independent repeat: six tables and 144 O/LSE files bit-exact
+Boundaries 45 as specified, 29 rejections including 6 deliberate losses
+synth.D_oracle old 1627/1628 new 1628/1628 {'A': 1626, 'B': 1, 'C': 1}
+real.D_oracle old 216/216 new 216/216 {'A': 216}
+real.all_oracle old 216/216 new 216/216 {'A': 216}
+real.dense_oracle old 216/216 new 216/216 {'A': 216}
+tiny/unit old 3/6 new 6/6 {'A': 3, 'C': 3}
+new Attention old 4/12 new 4/12 {'A': 4, 'D': 8}
+72 policy runs verified, including check without unused all-mode representatives
+Evidence integrity PASS
+4C.2E-0 numerical gate FAIL failed groups 8

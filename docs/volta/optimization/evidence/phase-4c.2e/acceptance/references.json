@@ -1,0 +1,177 @@
+{
+  "control.fast_exact.p20": [
+    {
+      "rows": 129,
+      "reference_hex": "0x1.478ad8033db5ep-33",
+      "rn32_bits": 790873452
+    }
+  ],
+  "control.fast_exact.all": [
+    {
+      "rows": 129,
+      "reference_hex": "0x1.478ad8033db5ep-33",
+      "rn32_bits": 790873452
+    }
+  ],
+  "control.fast_summary.p20": [
+    {
+      "rows": 128,
+      "reference_hex": "0x1.478ad8420a549p-27",
+      "rn32_bits": 841205100
+    },
+    {
+      "rows": 1,
+      "reference_hex": "0x1.478ad8033db59p-27",
+      "rn32_bits": 841205100
+    }
+  ],
+  "control.fast_summary.all": [
+    {
+      "rows": 129,
+      "reference_hex": "0x1.478ad8033db59p-27",
+      "rn32_bits": 841205100
+    }
+  ],
+  "control.scaled_exact.p20": [
+    {
+      "rows": 129,
+      "reference_hex": "0x1.478ad8033db5ep-33",
+      "rn32_bits": 790873452
+    }
+  ],
+  "control.scaled_exact.all": [
+    {
+      "rows": 129,
+      "reference_hex": "0x1.478ad8033db5ep-33",
+      "rn32_bits": 790873452
+    }
+  ],
+  "control.scaled_summary.p20": [
+    {
+      "rows": 128,
+      "reference_hex": "0x1.478ad8420a549p-27",
+      "rn32_bits": 841205100
+    },
+    {
+      "rows": 1,
+      "reference_hex": "0x1.478ad8033db59p-27",
+      "rn32_bits": 841205100
+    }
+  ],
+  "control.scaled_summary.all": [
+    {
+      "rows": 129,
+      "reference_hex": "0x1.478ad8033db59p-27",
+      "rn32_bits": 841205100
+    }
+  ],
+  "control.live_exact.p20": [
+    {
+      "rows": 128,
+      "reference_hex": "0x1.3c69126df65dbp-9",
+      "rn32_bits": 991835273
+    },
+    {
+      "rows": 1,
+      "reference_hex": "0x1.3c69127755beep-9",
+      "rn32_bits": 991835273
+    }
+  ],
+  "control.live_exact.all": [
+    {
+      "rows": 129,
+      "reference_hex": "0x1.3c69127755beep-9",
+      "rn32_bits": 991835273
+    }
+  ],
+  "control.live_summary.p20": [
+    {
+      "rows": 128,
+      "reference_hex": "0x1.3c6912aaa09a5p-3",
+      "rn32_bits": 1042166921
+    },
+    {
+      "rows": 1,
+      "reference_hex": "0x1.3c69127755be9p-3",
+      "rn32_bits": 1042166921
+    }
+  ],
+  "control.live_summary.all": [
+    {
+      "rows": 129,
+      "reference_hex": "0x1.3c69127755be9p-3",
+      "rn32_bits": 1042166921
+    }
+  ],
+  "tiny.A.p20": [
+    {
+      "rows": 128,
+      "reference_hex": "0x1.d9fc027d7303dp-256",
+      "rn32_bits": 0
+    },
+    {
+      "rows": 1,
+      "reference_hex": "0x1.d9fc022553a04p-256",
+      "rn32_bits": 0
+    }
+  ],
+  "tiny.D.p20": [
+    {
+      "rows": 128,
+      "reference_hex": "0x1.d9fc027d7303dp-256",
+      "rn32_bits": 0
+    },
+    {
+      "rows": 1,
+      "reference_hex": "0x1.d9fc022553a04p-256",
+      "rn32_bits": 0
+    }
+  ],
+  "tiny.D.all": [
+    {
+      "rows": 129,
+      "reference_hex": "0x1.d9fc022553a04p-256",
+      "rn32_bits": 0
+    }
+  ],
+  "unit.A.p20": [
+    {
+      "rows": 129,
+      "reference_hex": "0x1.0000000000000p+0",
+      "rn32_bits": 1065353216
+    }
+  ],
+  "unit.D.p20": [
+    {
+      "rows": 129,
+      "reference_hex": "0x1.0000000000000p+0",
+      "rn32_bits": 1065353216
+    }
+  ],
+  "unit.D.all": [
+    {
+      "rows": 129,
+      "reference_hex": "0x1.0000000000000p+0",
+      "rn32_bits": 1065353216
+    }
+  ],
+  "zero.0.video.D_oracle": [
+    {
+      "rows": 65,
+      "reference_hex": "0x0.0p+0",
+      "rn32_bits": 0
+    }
+  ],
+  "edge.2.video.D_oracle": [
+    {
+      "rows": 128,
+      "reference_hex": "0x1.d9fc027d7303dp-256",
+      "rn32_bits": 0
+    },
+    {
+      "rows": 1,
+      "reference_hex": "0x1.d9fc022553a04p-256",
+      "rn32_bits": 0
+    }
+  ]
+}
