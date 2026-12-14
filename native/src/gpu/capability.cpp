@@ -5,20 +5,8 @@
 namespace tela::gpu {
 
 Build compiled_backends() noexcept {
-#ifdef TELA_VOLTA_FOUNDATION
 #ifdef TELA_VOLTA_DENSE
-#ifdef TELA_VOLTA_DIT
-#ifdef TELA_VOLTA_PIPELINE
   return {.modern = false, .volta = true, .volta_dense = true, .volta_dit = true, .volta_pipeline = true};
-#else
-  return {.modern = false, .volta = true, .volta_dense = true, .volta_dit = true};
-#endif
-#else
-  return {.modern = false, .volta = true, .volta_dense = true};
-#endif
-#else
-  return {.modern = false, .volta = true};
-#endif
 #else
   static constexpr int cubins[] = {TELA_CUBIN_ARCHS};
   static constexpr int exact[] = {TELA_EXACT_ARCHS}, family[] = {TELA_FAMILY_ARCHS};

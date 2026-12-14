@@ -37,13 +37,13 @@ endif()
 
 find_package(CUDAToolkit REQUIRED)
 
-set(TELA_VOLTA_FOUNDATION OFF)
+set(TELA_SM70 OFF)
 foreach(_arch IN LISTS CMAKE_CUDA_ARCHITECTURES)
   if(_arch MATCHES "^70(-real|-virtual)?$")
-    set(TELA_VOLTA_FOUNDATION ON)
+    set(TELA_SM70 ON)
   endif()
 endforeach()
-if(TELA_VOLTA_FOUNDATION)
+if(TELA_SM70)
   add_compile_options("$<$<COMPILE_LANGUAGE:CUDA>:-Wno-deprecated-gpu-targets>")
   if(CUDAToolkit_VERSION VERSION_GREATER_EQUAL "13")
     message(FATAL_ERROR "Volta requires CUDA 12.x (validated: 12.9); CUDA 13 removed sm70 compilation")
@@ -155,20 +155,35 @@ elseif(WIN32)
   target_link_libraries(tela_core PRIVATE shell32)
 endif()
 
-if(TELA_VOLTA_FOUNDATION)
-  include(cmake/Volta.cmake)
-  return()
+if(TELA_SM70)
+  set(_tela_kernel_sources
+    src/kernels/linear/blas.cpp
+    src/kernels/linear/compat/a16.cu
+    src/kernels/norm/f32.cu
+    src/kernels/norm/norm.cu
+    src/kernels/common/l2.cu
+    src/kernels/conv/conv1d.cpp
+    src/kernels/conv/conv1d.cu
+    src/kernels/conv/prepare.cu
+    src/kernels/conv/packing.cu
+    src/kernels/conv/compat/leaf.cu
+  )
+else()
+  file(GLOB_RECURSE _tela_kernel_sources CONFIGURE_DEPENDS src/kernels/*.cpp src/kernels/*.cu)
+  list(FILTER _tela_kernel_sources EXCLUDE REGEX "(^|/)w4a4_c\\.cu$")
+  list(FILTER _tela_kernel_sources EXCLUDE REGEX "(attn|conv)/compat(\\.(cpp|cu)$|/)")
+  set(_tela_kernel_120a_sources ${_tela_kernel_sources})
+  list(FILTER _tela_kernel_sources EXCLUDE REGEX "_120a\\.cu$")
+  list(FILTER _tela_kernel_120a_sources INCLUDE REGEX "_120a\\.cu$")
 endif()
 
-file(GLOB_RECURSE _tela_kernel_sources CONFIGURE_DEPENDS src/kernels/*.cpp src/kernels/*.cu)
-list(FILTER _tela_kernel_sources EXCLUDE REGEX "(^|/)w4a4_c\\.cu$")
-list(FILTER _tela_kernel_sources EXCLUDE REGEX "(attn|conv)/compat(\\.(cpp|cu)$|/)")
-set(_tela_kernel_120a_sources ${_tela_kernel_sources})
-list(FILTER _tela_kernel_sources EXCLUDE REGEX "_120a\\.cu$")
-list(FILTER _tela_kernel_120a_sources INCLUDE REGEX "_120a\\.cu$")
 add_library(tela_kernels STATIC ${_tela_kernel_sources})
 target_link_libraries(tela_kernels PUBLIC tela_core CUDA::cublasLt)
-target_include_directories(tela_kernels SYSTEM PRIVATE third_party/cutlass/include)
+if(TELA_SM70)
+  include(cmake/VoltaDense.cmake)
+else()
+  target_include_directories(tela_kernels SYSTEM PRIVATE third_party/cutlass/include)
+endif()
 tela_apply_warnings(tela_kernels)
 if(_tela_kernel_120a_sources AND TELA_HAS_SM120A_ENABLED)
   add_library(tela_kernels_120a OBJECT ${_tela_kernel_120a_sources})
@@ -197,63 +212,85 @@ if(_tela_kernel_120a_sources AND TELA_HAS_SM120A_ENABLED)
   target_sources(tela_kernels PRIVATE $<TARGET_OBJECTS:tela_kernels_120a>)
 endif()
 
-file(GLOB tela_spark_sources CONFIGURE_DEPENDS src/kernels/attn/spark/*.cu)
-list(FILTER tela_spark_sources EXCLUDE REGEX "reblock(_project)?\\.cu$")
-set_source_files_properties(${tela_spark_sources} PROPERTIES COMPILE_OPTIONS --use_fast_math)
+if(NOT TELA_SM70)
+  file(GLOB tela_spark_sources CONFIGURE_DEPENDS src/kernels/attn/spark/*.cu)
+  list(FILTER tela_spark_sources EXCLUDE REGEX "reblock(_project)?\\.cu$")
+  set_source_files_properties(${tela_spark_sources} PROPERTIES COMPILE_OPTIONS --use_fast_math)
+endif()
 
 tela_library(tela_gpu src/gpu/*.cpp)
 target_link_libraries(tela_gpu PUBLIC tela_kernels)
-set(_tela_cubins 0)
-set(_tela_ptx 0)
-set(_tela_exact 0)
-set(_tela_family 0)
-set(_tela_backend_archs ${CMAKE_CUDA_ARCHITECTURES})
-foreach(_alias native all all-major)
-  string(TOUPPER "${_alias}" _key)
-  string(REPLACE "-" "_" _key "${_key}")
-  if(_alias IN_LIST _tela_backend_archs)
-    list(REMOVE_ITEM _tela_backend_archs ${_alias})
-    list(APPEND _tela_backend_archs ${CMAKE_CUDA_ARCHITECTURES_${_key}})
-  endif()
-endforeach()
-foreach(_arch IN LISTS _tela_backend_archs)
-  if(_arch MATCHES "^([0-9]+)([af])(-real|-virtual)?$")
-    if(CMAKE_MATCH_2 STREQUAL "a")
-      list(APPEND _tela_exact ${CMAKE_MATCH_1})
-    else()
-      list(APPEND _tela_family ${CMAKE_MATCH_1})
+if(TELA_SM70)
+  target_compile_definitions(tela_gpu PUBLIC TELA_VOLTA_DENSE=1)
+else()
+  set(_tela_cubins 0)
+  set(_tela_ptx 0)
+  set(_tela_exact 0)
+  set(_tela_family 0)
+  set(_tela_backend_archs ${CMAKE_CUDA_ARCHITECTURES})
+  foreach(_alias native all all-major)
+    string(TOUPPER "${_alias}" _key)
+    string(REPLACE "-" "_" _key "${_key}")
+    if(_alias IN_LIST _tela_backend_archs)
+      list(REMOVE_ITEM _tela_backend_archs ${_alias})
+      list(APPEND _tela_backend_archs ${CMAKE_CUDA_ARCHITECTURES_${_key}})
     endif()
-  elseif(_arch MATCHES "^([0-9]+)(-real|-virtual)?$")
-    set(_cc ${CMAKE_MATCH_1})
-    if(NOT _arch MATCHES "-virtual$")
-      list(APPEND _tela_cubins ${_cc})
+  endforeach()
+  foreach(_arch IN LISTS _tela_backend_archs)
+    if(_arch MATCHES "^([0-9]+)([af])(-real|-virtual)?$")
+      if(CMAKE_MATCH_2 STREQUAL "a")
+        list(APPEND _tela_exact ${CMAKE_MATCH_1})
+      else()
+        list(APPEND _tela_family ${CMAKE_MATCH_1})
+      endif()
+    elseif(_arch MATCHES "^([0-9]+)(-real|-virtual)?$")
+      set(_cc ${CMAKE_MATCH_1})
+      if(NOT _arch MATCHES "-virtual$")
+        list(APPEND _tela_cubins ${_cc})
+      endif()
+      if(NOT _arch MATCHES "-real$" AND (_tela_ptx EQUAL 0 OR _cc LESS _tela_ptx))
+        set(_tela_ptx ${_cc})
+      endif()
     endif()
-    if(NOT _arch MATCHES "-real$" AND (_tela_ptx EQUAL 0 OR _cc LESS _tela_ptx))
-      set(_tela_ptx ${_cc})
-    endif()
-  endif()
-endforeach()
-list(JOIN _tela_cubins "," _tela_cubin_list)
-list(JOIN _tela_exact "," _tela_exact_list)
-list(JOIN _tela_family "," _tela_family_list)
-target_compile_definitions(tela_gpu PRIVATE TELA_CUBIN_ARCHS=${_tela_cubin_list} TELA_PTX_ARCH=${_tela_ptx}
-  TELA_EXACT_ARCHS=${_tela_exact_list} TELA_FAMILY_ARCHS=${_tela_family_list})
+  endforeach()
+  list(JOIN _tela_cubins "," _tela_cubin_list)
+  list(JOIN _tela_exact "," _tela_exact_list)
+  list(JOIN _tela_family "," _tela_family_list)
+  target_compile_definitions(tela_gpu PRIVATE TELA_CUBIN_ARCHS=${_tela_cubin_list} TELA_PTX_ARCH=${_tela_ptx}
+    TELA_EXACT_ARCHS=${_tela_exact_list} TELA_FAMILY_ARCHS=${_tela_family_list})
+endif()
 
-tela_library(tela_plan src/plan/*.cpp src/plan/*.cu)
+if(TELA_SM70)
+  set(_tela_plan_sources src/plan/options.cpp)
+else()
+  file(GLOB_RECURSE _tela_plan_sources CONFIGURE_DEPENDS src/plan/*.cpp src/plan/*.cu)
+  tela_library(tela_lora src/lora/*.cpp src/lora/*.cu)
+  target_link_libraries(tela_lora PUBLIC tela_kernels)
+  target_include_directories(tela_lora SYSTEM PRIVATE third_party)
+endif()
+add_library(tela_plan STATIC ${_tela_plan_sources})
 target_link_libraries(tela_plan PUBLIC tela_kernels)
-
-tela_library(tela_lora src/lora/*.cpp src/lora/*.cu)
-target_link_libraries(tela_lora PUBLIC tela_kernels)
-target_include_directories(tela_lora SYSTEM PRIVATE third_party)
+tela_apply_warnings(tela_plan)
 
 add_library(tela_nn STATIC
   src/nn/bounds.cpp
   src/nn/norm_layer.cpp
-  src/nn/norm.cpp
-  src/nn/linear.cpp
-  src/nn/mlp.cpp
 )
-target_link_libraries(tela_nn PUBLIC tela_kernels tela_lora)
+if(TELA_SM70)
+  target_sources(tela_nn PRIVATE
+    src/nn/f32/linear.cpp
+    src/nn/f32/norm.cpp
+    src/nn/f32/mlp.cpp
+  )
+else()
+  target_sources(tela_nn PRIVATE
+    src/nn/norm.cpp
+    src/nn/linear.cpp
+    src/nn/mlp.cpp
+  )
+  target_link_libraries(tela_nn PUBLIC tela_lora)
+endif()
+target_link_libraries(tela_nn PUBLIC tela_kernels)
 tela_apply_warnings(tela_nn)
 
 add_library(tela_vram STATIC
@@ -267,18 +304,22 @@ add_library(tela_common STATIC
   src/models/common/checkpoint.cpp
   src/models/common/blob_store.cpp
   src/models/common/graph.cpp
-  src/models/common/horizon_basis.cu
-  src/models/common/plato_key.cpp
   src/models/common/sampler.cu
   src/models/common/quantize_cache.cpp
-  src/models/common/quantize.cpp
-  src/models/common/hessian.cu
   src/models/common/tokenizer.cpp
   src/models/common/tokenizer_load.cpp
   src/models/common/fit.cpp
   src/models/common/tile.cpp
   src/models/common/resample.cpp
 )
+if(NOT TELA_SM70)
+  target_sources(tela_common PRIVATE
+    src/models/common/horizon_basis.cu
+    src/models/common/plato_key.cpp
+    src/models/common/quantize.cpp
+    src/models/common/hessian.cu
+  )
+endif()
 target_link_libraries(tela_common PUBLIC tela_vram tela_nn tela_gpu tela_plan)
 target_include_directories(tela_common SYSTEM PRIVATE third_party)
 target_compile_definitions(tela_common PRIVATE TELA_ASSETS_DIR="${PROJECT_SOURCE_DIR}/assets")
@@ -297,44 +338,63 @@ tela_apply_warnings(tela_engine_util)
 
 add_library(tela_h3_dit STATIC
   src/models/h3/checkpoint.cpp
-  src/models/h3/controlnet.cpp
   src/models/h3/layout.cpp
-  src/models/h3/lora_policy.cpp
-  src/models/h3/ref_lora.cpp
-  src/models/h3/step_head.cpp
   src/models/h3/timestep.cpp
-  src/models/h3/dit.cpp
   src/models/h3/dit_linears.cpp
   src/models/h3/dit_store.cpp
   src/models/h3/dit_io.cpp
   src/models/h3/dit_step.cpp
-  src/models/h3/dit_branch.cpp
-  src/models/h3/dit_graph.cpp
-  src/models/h3/dit_quantize.cpp
-  src/models/h3/dit_weights.cpp
-  src/models/h3/dit_sampler.cpp
   src/models/h3/dit_window_request.cpp
-  src/models/h3/dit_windowed.cpp
-  src/models/h3/dwd_head.cpp
   src/models/h3/refmod.cpp
   src/models/h3/kernels/dit_embed.cu
-  src/models/h3/kernels/dwd_kernels.cu
 )
+if(TELA_SM70)
+  target_sources(tela_h3_dit PRIVATE
+    src/models/h3/dense.cpp
+    src/models/h3/trajectory.cpp
+    src/models/h3/dit_fp32.cpp
+    src/models/h3/dit_render_fp32.cpp
+  )
+else()
+  target_sources(tela_h3_dit PRIVATE
+    src/models/h3/controlnet.cpp
+    src/models/h3/lora_policy.cpp
+    src/models/h3/ref_lora.cpp
+    src/models/h3/step_head.cpp
+    src/models/h3/dit.cpp
+    src/models/h3/dit_branch.cpp
+    src/models/h3/dit_graph.cpp
+    src/models/h3/dit_quantize.cpp
+    src/models/h3/dit_weights.cpp
+    src/models/h3/dit_sampler.cpp
+    src/models/h3/dit_windowed.cpp
+    src/models/h3/dwd_head.cpp
+    src/models/h3/kernels/dwd_kernels.cu
+  )
+endif()
 target_link_libraries(tela_h3_dit PUBLIC tela_common)
 target_include_directories(tela_h3_dit SYSTEM PRIVATE third_party)
 tela_apply_warnings(tela_h3_dit)
 
 add_library(tela_h3_video_vae STATIC
-  src/models/h3/video_vae.cpp
   src/models/h3/video_vae_blend.cpp
   src/models/h3/video_vae_encode.cpp
-  src/models/h3/image_vae.cpp
-  src/models/h3/kernels/video_vae_attn.cu
   src/models/h3/kernels/video_vae_patch.cu
-  src/models/h3/kernels/video_vae_quant.cu
-  src/models/h3/kernels/video_vae_w4a4.cu
-  src/models/h3/kernels/image_vae_kernels.cu
 )
+if(TELA_SM70)
+  target_sources(tela_h3_video_vae PRIVATE
+    src/models/h3/video_vae_fp16.cpp
+  )
+else()
+  target_sources(tela_h3_video_vae PRIVATE
+    src/models/h3/video_vae.cpp
+    src/models/h3/image_vae.cpp
+    src/models/h3/kernels/video_vae_attn.cu
+    src/models/h3/kernels/video_vae_quant.cu
+    src/models/h3/kernels/video_vae_w4a4.cu
+    src/models/h3/kernels/image_vae_kernels.cu
+  )
+endif()
 target_link_libraries(tela_h3_video_vae PUBLIC tela_common)
 tela_apply_warnings(tela_h3_video_vae)
 
@@ -346,107 +406,130 @@ add_library(tela_h3_audio_vae STATIC
 target_link_libraries(tela_h3_audio_vae PUBLIC tela_common)
 tela_apply_warnings(tela_h3_audio_vae)
 
-add_library(tela_h3_latent_upscaler STATIC
-  src/models/h3/latent_upscaler.cpp
-  src/models/h3/kernels/latent_upscaler_kernels.cu
-)
-target_link_libraries(tela_h3_latent_upscaler PUBLIC tela_common)
-tela_apply_warnings(tela_h3_latent_upscaler)
+if(NOT TELA_SM70)
+  add_library(tela_h3_latent_upscaler STATIC
+    src/models/h3/latent_upscaler.cpp
+    src/models/h3/kernels/latent_upscaler_kernels.cu
+  )
+  target_link_libraries(tela_h3_latent_upscaler PUBLIC tela_common)
+  tela_apply_warnings(tela_h3_latent_upscaler)
+endif()
 
 add_library(tela_qwen3vl STATIC
   src/models/qwen3vl/qwen3vl_config.cpp
   src/models/qwen3vl/embedding.cpp
-  src/models/qwen3vl/qwen3vl.cpp
   src/models/qwen3vl/vision_weights.cpp
   src/models/qwen3vl/kernels/vision.cu
-  src/models/qwen3vl/qwen3vl_weights.cpp
   src/models/qwen3vl/qwen3vl_tokens.cpp
-  src/models/qwen3vl/kernels/qwen3vl_kernels.cu
 )
+if(TELA_SM70)
+  target_sources(tela_qwen3vl PRIVATE
+    src/models/qwen3vl/vision_f32.cpp
+    src/models/qwen3vl/f32.cpp
+  )
+else()
+  target_sources(tela_qwen3vl PRIVATE
+    src/models/qwen3vl/qwen3vl.cpp
+    src/models/qwen3vl/qwen3vl_weights.cpp
+    src/models/qwen3vl/kernels/qwen3vl_kernels.cu
+  )
+endif()
 target_link_libraries(tela_qwen3vl PUBLIC tela_common)
 target_include_directories(tela_qwen3vl SYSTEM PRIVATE third_party)
 tela_apply_warnings(tela_qwen3vl)
 
-add_library(tela_wan_vae STATIC
-  src/models/wan_vae/wan_vae_weights.cpp
-  src/models/wan_vae/wan_vae_encode.cpp
-  src/models/wan_vae/lightvae_decode.cpp
-  src/models/wan_vae/kernels/ops.cu
-)
-target_link_libraries(tela_wan_vae PUBLIC tela_common)
-tela_apply_warnings(tela_wan_vae)
+if(NOT TELA_SM70)
+  add_library(tela_wan_vae STATIC
+    src/models/wan_vae/wan_vae_weights.cpp
+    src/models/wan_vae/wan_vae_encode.cpp
+    src/models/wan_vae/lightvae_decode.cpp
+    src/models/wan_vae/kernels/ops.cu
+  )
+  target_link_libraries(tela_wan_vae PUBLIC tela_common)
+  tela_apply_warnings(tela_wan_vae)
 
-add_library(tela_seedvr2 STATIC
-  src/models/seedvr2/options.cpp
-  src/models/seedvr2/window.cpp
-  src/models/seedvr2/dit_weights.cpp
-  src/models/seedvr2/dit.cpp
-  src/models/seedvr2/vae.cpp
-  src/models/seedvr2/vae_weights.cpp
-  src/models/seedvr2/pipeline.cpp
-  src/models/seedvr2/kernels/ops.cu
-  src/models/seedvr2/kernels/vae_ops.cu
-  src/models/seedvr2/kernels/color_fix.cu
-)
-target_link_libraries(tela_seedvr2 PUBLIC tela_engine_util)
-target_include_directories(tela_seedvr2 SYSTEM PRIVATE third_party)
-target_compile_definitions(tela_seedvr2 PRIVATE TELA_STATIC)
-tela_apply_warnings(tela_seedvr2)
+  add_library(tela_seedvr2 STATIC
+    src/models/seedvr2/options.cpp
+    src/models/seedvr2/window.cpp
+    src/models/seedvr2/dit_weights.cpp
+    src/models/seedvr2/dit.cpp
+    src/models/seedvr2/vae.cpp
+    src/models/seedvr2/vae_weights.cpp
+    src/models/seedvr2/pipeline.cpp
+    src/models/seedvr2/kernels/ops.cu
+    src/models/seedvr2/kernels/vae_ops.cu
+    src/models/seedvr2/kernels/color_fix.cu
+  )
+  target_link_libraries(tela_seedvr2 PUBLIC tela_engine_util)
+  target_include_directories(tela_seedvr2 SYSTEM PRIVATE third_party)
+  target_compile_definitions(tela_seedvr2 PRIVATE TELA_STATIC)
+  tela_apply_warnings(tela_seedvr2)
 
-add_library(tela_relayvsr STATIC
-  src/models/relayvsr/options.cpp
-  src/models/relayvsr/schedule.cpp
-  src/models/relayvsr/dit_weights.cpp
-  src/models/relayvsr/dit.cpp
-  src/models/relayvsr/flash_vae.cpp
-  src/models/relayvsr/pipeline.cpp
-  src/models/relayvsr/kernels/ops.cu
-)
-target_link_libraries(tela_relayvsr PUBLIC tela_engine_util)
-target_include_directories(tela_relayvsr SYSTEM PRIVATE third_party)
-target_compile_definitions(tela_relayvsr PRIVATE TELA_STATIC)
-tela_apply_warnings(tela_relayvsr)
+  add_library(tela_relayvsr STATIC
+    src/models/relayvsr/options.cpp
+    src/models/relayvsr/schedule.cpp
+    src/models/relayvsr/dit_weights.cpp
+    src/models/relayvsr/dit.cpp
+    src/models/relayvsr/flash_vae.cpp
+    src/models/relayvsr/pipeline.cpp
+    src/models/relayvsr/kernels/ops.cu
+  )
+  target_link_libraries(tela_relayvsr PUBLIC tela_engine_util)
+  target_include_directories(tela_relayvsr SYSTEM PRIVATE third_party)
+  target_compile_definitions(tela_relayvsr PRIVATE TELA_STATIC)
+  tela_apply_warnings(tela_relayvsr)
 
-set(TELA_CODEC_GAZER_ROOT "" CACHE PATH "Prefix of patched FFmpeg 5.1 (codec_gazer) libs")
-set(_tela_cg_ext "")
-foreach(_cg_cand "${TELA_CODEC_GAZER_ROOT}" "$ENV{TELA_CODEC_GAZER_ROOT}" "$ENV{H3_CODEC_GAZER_ROOT}" "$ENV{H3_DATA}/tools/codec_gazer")
-  if(_cg_cand AND EXISTS "${_cg_cand}/lib/libavformat${CMAKE_SHARED_LIBRARY_SUFFIX}" AND EXISTS "${_cg_cand}/lib/libavcodec${CMAKE_SHARED_LIBRARY_SUFFIX}" AND EXISTS "${_cg_cand}/lib/libavutil${CMAKE_SHARED_LIBRARY_SUFFIX}")
-    set(_tela_cg_dir "${_cg_cand}")
-    set(_tela_cg_ext "${CMAKE_SHARED_LIBRARY_SUFFIX}")
-    break()
-  elseif(_cg_cand AND EXISTS "${_cg_cand}/lib/libavformat.a" AND EXISTS "${_cg_cand}/lib/libavcodec.a" AND EXISTS "${_cg_cand}/lib/libavutil.a")
-    set(_tela_cg_dir "${_cg_cand}")
-    set(_tela_cg_ext ".a")
-    break()
-  endif()
-endforeach()
+  set(TELA_CODEC_GAZER_ROOT "" CACHE PATH "Prefix of patched FFmpeg 5.1 (codec_gazer) libs")
+  set(_tela_cg_ext "")
+  foreach(_cg_cand "${TELA_CODEC_GAZER_ROOT}" "$ENV{TELA_CODEC_GAZER_ROOT}" "$ENV{H3_CODEC_GAZER_ROOT}" "$ENV{H3_DATA}/tools/codec_gazer")
+    if(_cg_cand AND EXISTS "${_cg_cand}/lib/libavformat${CMAKE_SHARED_LIBRARY_SUFFIX}" AND EXISTS "${_cg_cand}/lib/libavcodec${CMAKE_SHARED_LIBRARY_SUFFIX}" AND EXISTS "${_cg_cand}/lib/libavutil${CMAKE_SHARED_LIBRARY_SUFFIX}")
+      set(_tela_cg_dir "${_cg_cand}")
+      set(_tela_cg_ext "${CMAKE_SHARED_LIBRARY_SUFFIX}")
+      break()
+    elseif(_cg_cand AND EXISTS "${_cg_cand}/lib/libavformat.a" AND EXISTS "${_cg_cand}/lib/libavcodec.a" AND EXISTS "${_cg_cand}/lib/libavutil.a")
+      set(_tela_cg_dir "${_cg_cand}")
+      set(_tela_cg_ext ".a")
+      break()
+    endif()
+  endforeach()
+endif()
 
 add_library(tela_h3_pipeline STATIC
   src/models/h3/options.cpp
-  src/models/h3/options_precision.cpp
   src/models/h3/geometry.cpp
   src/models/h3/pack.cpp
   src/models/h3/request.cpp
   src/models/h3/cache.cpp
   src/models/h3/sheets.cpp
   src/models/h3/audio_splice.cpp
-  src/models/h3/codecs.cpp
   src/models/h3/tokenizer_path.cpp
   src/models/h3/codecopsd.cpp
   src/models/h3/prompt_format.cpp
-  src/models/h3/prompt_encode.cpp
-  src/models/h3/refmod_build.cpp
   src/models/h3/pipeline.cpp
-  src/models/h3/pipeline/modern.cpp
   src/models/h3/pipeline/conditioning.cpp
-  src/models/h3/pipeline/encode.cpp
-  src/models/h3/pipeline/inpaint.cpp
-  src/models/h3/pipeline/upscale.cpp
 )
-target_link_libraries(tela_h3_pipeline PUBLIC tela_h3_dit tela_h3_video_vae tela_h3_audio_vae tela_h3_latent_upscaler tela_qwen3vl tela_engine_util)
+if(TELA_SM70)
+  target_sources(tela_h3_pipeline PRIVATE
+    src/models/h3/codecs_fp32.cpp
+    src/models/h3/pipeline/volta.cpp
+  )
+else()
+  target_sources(tela_h3_pipeline PRIVATE
+    src/models/h3/options_precision.cpp
+    src/models/h3/codecs.cpp
+    src/models/h3/prompt_encode.cpp
+    src/models/h3/refmod_build.cpp
+    src/models/h3/pipeline/modern.cpp
+    src/models/h3/pipeline/encode.cpp
+    src/models/h3/pipeline/inpaint.cpp
+    src/models/h3/pipeline/upscale.cpp
+  )
+  target_link_libraries(tela_h3_pipeline PUBLIC tela_h3_latent_upscaler)
+endif()
+target_link_libraries(tela_h3_pipeline PUBLIC tela_h3_dit tela_h3_video_vae tela_h3_audio_vae tela_qwen3vl tela_engine_util)
 target_include_directories(tela_h3_pipeline SYSTEM PRIVATE third_party)
 target_compile_definitions(tela_h3_pipeline PRIVATE TELA_STATIC TELA_ASSETS_DIR="${PROJECT_SOURCE_DIR}/assets")
-if(_tela_cg_dir)
+if(NOT TELA_SM70 AND _tela_cg_dir)
   target_include_directories(tela_h3_pipeline SYSTEM PRIVATE "${_tela_cg_dir}/include")
   target_compile_definitions(tela_h3_pipeline PRIVATE TELA_HAVE_CODEC_GAZER=1)
   target_link_libraries(tela_h3_pipeline PUBLIC
@@ -462,6 +545,11 @@ if(_tela_cg_dir)
   endif()
 endif()
 tela_apply_warnings(tela_h3_pipeline)
+
+if(TELA_SM70)
+  include(cmake/Volta.cmake)
+  return()
+endif()
 
 add_library(tela_engine_core_obj OBJECT
   src/engine/engine.cpp
