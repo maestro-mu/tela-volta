@@ -1,0 +1,90 @@
+d02a050666497ba88c9c048f656f46ae544fc170 clean
+da5e086dab31d63815acafdac9a9c5893b1c69e2 clean
+Cuda compilation tools, release 12.9, V12.9.86
+14.3.0
+extract.py: OK
+locality.py: OK
+numeric.py: OK
+performance.py: OK
+verify.py: OK
+build.sh: OK
+counters.sh: OK
+gpu.sh: OK
+l0.cu: OK
+mask.cuh: OK
+cpu_time.py: OK
+extract.py: OK
+numeric.py: OK
+pack.py: OK
+performance.py: OK
+quality.py: OK
+relink.py: OK
+rounding.py: OK
+test_summary.py: OK
+verify.py: OK
+build.sh: OK
+capture.sh: OK
+counters.sh: OK
+gpu.sh: OK
+l0.cu: OK
+summary.cuh: OK
+observe.cpp: OK
+93dc4b7aa7e45f765e01887740ea45961cd1966be5cc59a1a128f766015da139  l0.cu
+e7c62fbc0a145ae7bcb924c2b9d074c89530f0348fd7ff6a334c72b0a48bd559  scaled.cuh
+edf27ac3fe2b0b4726b18ba49571cd1ff1ff1625a5fa61e131a462cfa7669955  merge.cuh
+8561e76fad8875914ad6cc44fd25efeba9c1904485803102a5e367447a6bebde  shared.inc
+fde1b8bd7da3cd794be3ac2b71a102a973f1db3ed4e7ec46bd2c86b3db55aa83  <work>/source/docs/volta/optimization/evidence/phase-4c.2a/mask.cuh
+c9254e90d74e9f2d4bfc999ba715a8773873a69e4d7fa89dab0663aa7c732e68  <work>/source/docs/volta/optimization/evidence/phase-4c.2b/summary.cuh
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+ptxas info    : 11 bytes gmem, 88 bytes cmem[4]
+ptxas info    : Compiling entry function '_ZN5spark12check_resultEN4tela4attn6compat9ExecutionENS_7RoutingE' for 'sm_70'
+ptxas info    : Function properties for _ZN5spark12check_resultEN4tela4attn6compat9ExecutionENS_7RoutingE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 20 registers, used 0 barriers, 592 bytes cmem[0]
+ptxas info    : Compile time = 6.376 ms
+ptxas info    : Compiling entry function '_ZN5spark14restore_valuesEN4tela4attn6compat9ExecutionE' for 'sm_70'
+ptxas info    : Function properties for _ZN5spark14restore_valuesEN4tela4attn6compat9ExecutionE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 17 registers, used 0 barriers, 560 bytes cmem[0]
+ptxas info    : Compile time = 3.180 ms
+ptxas info    : Compiling entry function '_ZN5spark4fastEN7cutlass4gemm6kernel12H3FMHAKernelINS2_6H3FMHAINS0_6half_tENS0_4arch4Sm70ELb1ELi64ELi64ELi128ELNS2_17GroupScheduleModeE0EE3MM0EN10experiment7FloatPVES5_fffLb1ELS8_0EE12DirectParamsEN4tela4attn6compat9ExecutionENS_7RoutingE' for 'sm_70'
+ptxas info    : Function properties for _ZN5spark4fastEN7cutlass4gemm6kernel12H3FMHAKernelINS2_6H3FMHAINS0_6half_tENS0_4arch4Sm70ELb1ELi64ELi64ELi128ELNS2_17GroupScheduleModeE0EE3MM0EN10experiment7FloatPVES5_fffLb1ELS8_0EE12DirectParamsEN4tela4attn6compat9ExecutionENS_7RoutingE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 222 registers, used 1 barriers, 672 bytes cmem[0]
+ptxas info    : Compile time = 435.535 ms
+ptxas info    : Compiling entry function '_ZN5spark13verify_shiftsEN4tela4attn6compat9ExecutionENS_15RepresentativesEPKib' for 'sm_70'
+ptxas info    : Function properties for _ZN5spark13verify_shiftsEN4tela4attn6compat9ExecutionENS_15RepresentativesEPKib
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 14 registers, used 0 barriers, 625 bytes cmem[0]
+ptxas info    : Compile time = 4.373 ms
+ptxas info    : Compiling entry function '_ZN5spark14summary_budgetEN4tela4attn6compat9ExecutionENS_15RepresentativesE' for 'sm_70'
+ptxas info    : Function properties for _ZN5spark14summary_budgetEN4tela4attn6compat9ExecutionENS_15RepresentativesE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 32 bytes smem, 616 bytes cmem[0], 32 bytes cmem[2]
+ptxas info    : Compile time = 56.568 ms
+ptxas info    : Compiling entry function '_ZN5spark8validateEPfiPj' for 'sm_70'
+ptxas info    : Function properties for _ZN5spark8validateEPfiPj
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 10 registers, used 0 barriers, 376 bytes cmem[0]
+ptxas info    : Compile time = 1.510 ms
+ptxas info    : Compiling entry function '_ZN10experiment12merge_scaledILb1EEEvPK6__halfNS_7SummaryEPKiPfS7_ifN4tela4attn6compat9ExecutionES6_PKf' for 'sm_70'
+ptxas info    : Function properties for _ZN10experiment12merge_scaledILb1EEEvPK6__halfNS_7SummaryEPKiPfS7_ifN4tela4attn6compat9ExecutionES6_PKf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 224 registers, used 1 barriers, 47744 bytes smem, 656 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compile time = 199.232 ms
+ptxas info    : Compiling entry function '_ZN10experiment12merge_scaledILb0EEEvPK6__halfNS_7SummaryEPKiPfS7_ifN4tela4attn6compat9ExecutionES6_PKf' for 'sm_70'
+ptxas info    : Function properties for _ZN10experiment12merge_scaledILb0EEEvPK6__halfNS_7SummaryEPKiPfS7_ifN4tela4attn6compat9ExecutionES6_PKf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 224 registers, used 1 barriers, 47744 bytes smem, 656 bytes cmem[0]
+ptxas info    : Compile time = 189.176 ms
+ptxas info    : Compiling entry function '_ZN10experiment11add_summaryEPK6__halfNS_7SummaryEPKiPfS6_if' for 'sm_70'
+ptxas info    : Function properties for _ZN10experiment11add_summaryEPK6__halfNS_7SummaryEPKiPfS6_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 224 registers, used 1 barriers, 47744 bytes smem, 432 bytes cmem[0]
+ptxas info    : Compile time = 122.638 ms
+ptxas info    : Compiling entry function '_ZN4tela4attn6compat12error_budgetENS1_9ExecutionE' for 'sm_70'
+ptxas info    : Function properties for _ZN4tela4attn6compat12error_budgetENS1_9ExecutionE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 32 registers, used 1 barriers, 32 bytes smem, 560 bytes cmem[0], 24 bytes cmem[2]
+ptxas info    : Compile time = 23.625 ms
+33f33d2f8fd4404a5c1a1c8eb0d2405f8f170db3865af5707db450d6eed0a88b  faults

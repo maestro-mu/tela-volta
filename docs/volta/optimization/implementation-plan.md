@@ -1,13 +1,13 @@
 # Phase 4C 以降の開発・受入計画案
 
-基準は v0.1.0 `3a664079bd522853fb722d61335f62cb15504358`。[Phase 4A](phase-4a-report.md) の通常 CLI 3回、メディアと latent の hash、[既存数値未達](../ref2va/phase-3b.3-8d-report.md) を固定する。以下は1名の CUDA/C++ 開発者の実作業人日で、レビュー待ち・追加 model 取得・未承認の環境整備を含まない。[4C.1](phase-4c.1-report.md)、[4C.2A の独立試験](phase-4c.2a-report.md) に続き、[4C.2B の Summary 統合と実モデル調査](phase-4c.2b-report.md) を実施。4C.2 は下記の6段階に分ける。分割前の合計見積りは6–10日で、段階ごとの再見積りは未実施。4C.2C 以降の着手は ChatGPT による技術レビューと依頼者の承認を待つ。
+基準は v0.1.0 `3a664079bd522853fb722d61335f62cb15504358`。[Phase 4A](phase-4a-report.md) の通常 CLI 3回、メディアと latent の hash、[既存数値未達](../ref2va/phase-3b.3-8d-report.md) を固定する。以下は1名の CUDA/C++ 開発者の実作業人日で、レビュー待ち・追加 model 取得・未承認の環境整備を含まない。[4C.1](phase-4c.1-report.md)、[4C.2A の独立試験](phase-4c.2a-report.md) に続き、[4C.2B の Summary 統合と実モデル調査](phase-4c.2b-report.md)、[4C.2C の指数補正と数値 policy](phase-4c.2c-report.md) を実施。4C.2 は下記の6段階に分ける。分割前の合計見積りは6–10日で、段階ごとの再見積りは未実施。4C.2D 以降の着手は ChatGPT による技術レビューと依頼者の承認を待つ。
 
 | 段階 | 目的・主な変更箇所（native/src 以下） | 実装・成果物と review gate | 人日・予想効果／切戻し |
 |---|---|---|---|
 | 4C.1 | [Spark](spark-design.md) の CPU reference と mask-only L0。既存 plan/layout、tests/l0 相当の独立 harness | FP64 Gram/Cholesky、置換・tie、sink と端、summary mass を決定論的に出力。固定1Cat H3 sparse＋CUTLASSで選択 tile のみの対照。mask、ID、補集合、行写像と自然対数 LSE を照合 | 3–5日。モデル性能は未定。独立 executable を除外できる |
 | 4C.2A | Mask-only Attention の FP32 出力と自然対数 LSE。独立 SM70 L0 | 同一選択 ID で固定 1Cat K64 の FP32 accumulator を直接出力。指数0の同一 operand で FP64 Oracle、全選択 Dense、従来 FP16 と照合。Event、資源、Sanitizer、可能な範囲で counter を記録 | [測定結果](phase-4c.2a-report.md)。製品は既存 Dense を維持 |
 | 4C.2B | Summary 付き Sparse Attention | 固定 mask と CPU 生成の代表 K/V・質量補正で、未選択 tile を一度だけ同じ online softmax に統合。sink、端、補集合、FP64 Spark の出力と LSE を確認 | [独立試験](phase-4c.2b-report.md)。Mask-only 対照を保持。共有 DiT は Dense のまま |
-| 4C.2C | Dynamic-range scaling と数値 policy。compat の変換・診断境界 | Q/K 行指数、V head 指数、mixed head、非有限・精度損失を strict / diagnostic / normal ごとに照合 | 未対応条件を明示し、既存 Dense に戻せるようにする |
+| 4C.2C | Dynamic-range scaling と数値 policy。compat の変換・診断境界 | Q/K 行指数、V head 指数、mixed head、非有限・精度損失を strict / diagnostic / normal ごとに照合 | [独立試験](phase-4c.2c-report.md)。実モデル normal 36/36、strict 受理 0/36。製品は Dense を維持 |
 | 4C.2D | GPU Routing と Summary 生成。kernels/attn/spark | 同一 score 表現の Top-K、同点、sink、bitmap、代表値と補正項を CPU と照合。partial reduction と scratch を測定 | 生成・選択時間を分離。CPU 固定入力を保持 |
 | 4C.2E | GPU Reblock と再利用。plan/spark.cpp と project | 射影、置換・逆写像、再利用の有効範囲と破棄条件をテスト。head・step・block・layout の混同を検出 | 再計算と再利用の時間・容量を比較。再利用を切れる構造 |
 | 4C.2F | 統合カーネルの性能・数値検証 | 全尺形状、full と mixed head、FP64 比較、段階別 Event、割当・ピーク、SM70 hot spill 0 と L0 Sanitizer。処理性能 P と付帯時間 H を実測 | 共有 DiT 統合の可否を審査。未達時は独立 L0 に留める |
@@ -28,7 +28,7 @@
 
 [4C.2A の追加対照](phase-4c.2a-report.md) では全非 sink query の選択 ID を共通にすると、同じ HMMA 数で 219.598 → 158.710 ms、DRAM 読出し 85.520 → 5.683 GB、L2 hit 38.63 → 98.10%、long scoreboard 44.08 → 12.04% になった。参照する key が変わるので、この対照を製品に採用せず、27.73% を短縮見込みにも含めない。
 
-4C.2F または後続の Attention 最適化で、各 query の選択集合、ID の走査順、各 K tile 内の演算順、sink と補集合を固定したまま次を比較する。今回の 4C.2B は計画まで。
+4C.2F または後続の Attention 最適化で、各 query の選択集合、ID の走査順、各 K tile 内の演算順、sink と補集合を固定したまま次を比較する。4C.2C の selected でも DRAM 読出し増加と L2 hit 低下を観測した。局所性改善は引き続き計画段階。
 
 1. head 内で選択 ID の重なりが大きい query tile を近くに配置する。CTA の論理番号から元 query への写像だけを変更する案と、head を走査する順序の変更を分ける。
 2. 選択 ID 列の格納順、head 別 K/V 配置、共通の sink key、Summary K/V と bias の再利用を個別に試す。ID と物理アドレスを対応付け、元の出力行に戻す。

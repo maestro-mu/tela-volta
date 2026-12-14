@@ -1,0 +1,2 @@
+case,mode,policy,rep,admission,warnings,fast,semantic,fallback,kernels,prepare_ms,exact_ms,summary_ms,restore_ms,check_ms,finish_ms,body_ms,total_ms
+pair,p20,normal,0,0,0,0,56,0,11,30.0052,516.173,48.0778,0,1.46432,3.70176,564.251,599.425

@@ -1,0 +1,4 @@
+case,n,h,modes,checked,bit_equal,padding
+ks_only,129,1,2,258,0,126
+dominance,129,1,2,258,0,126
+positive,30950,56,1,1733200,0,1456

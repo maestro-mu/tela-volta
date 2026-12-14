@@ -1,0 +1,18 @@
+timestamp, name, driver_version, temperature.gpu, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], utilization.gpu [%], memory.free [MiB]
+2026/12/14 23:41:58.376, Tesla V100-PCIE-32GB, 580.196.07, 49, 1230 MHz, 877 MHz, 40.59 W, 0 %, 31759 MiB
+context C SM - memory - MiB 308
+context C SM - memory - MiB 346
+context C SM - memory - MiB 308
+context C SM - memory - MiB 346
+before final
+timestamp, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+2026/12/14 23:42:02.646, 32768 MiB, 736 MiB, 31759 MiB, 0 %
+no experiment process
+end final
+timestamp, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+2026/12/14 23:42:07.747, 32768 MiB, 736 MiB, 31759 MiB, 0 %
+no experiment process
+after final
+timestamp, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+2026/12/14 23:42:10.847, 32768 MiB, 736 MiB, 31759 MiB, 0 %
+no experiment process

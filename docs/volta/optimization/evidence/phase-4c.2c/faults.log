@@ -1,0 +1,20 @@
+timestamp, name, driver_version, temperature.gpu, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], utilization.gpu [%], memory.free [MiB]
+2026/12/14 23:41:50.394, Tesla V100-PCIE-32GB, 580.196.07, 49, 1230 MHz, 877 MHz, 40.69 W, 0 %, 31759 MiB
+context C SM - memory - MiB 308
+context C SM - memory - MiB 346
+context C SM - memory - MiB 308
+context C SM - memory - MiB 346
+before faults
+timestamp, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+2026/12/14 23:41:54.669, 32768 MiB, 736 MiB, 31759 MiB, 0 %
+no experiment process
+========= COMPUTE-SANITIZER
+========= ERROR SUMMARY: 0 errors
+end faults
+timestamp, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+2026/12/14 23:41:55.163, 32768 MiB, 736 MiB, 31759 MiB, 17 %
+no experiment process
+after faults
+timestamp, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+2026/12/14 23:41:58.263, 32768 MiB, 736 MiB, 31759 MiB, 0 %
+no experiment process

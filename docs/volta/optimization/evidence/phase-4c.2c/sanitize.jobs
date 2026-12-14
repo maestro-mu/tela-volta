@@ -1,0 +1,6 @@
+boundary single normal check 1
+boundary single diagnostic check 1
+65 single normal check 1
+test_bad_exp test diagnostic check 1
+test_score test diagnostic check 1
+test_retry test diagnostic retry 1

@@ -1,0 +1,10 @@
+policy,fault,merge_status,final_status,warnings
+normal,denominator,32,32,0
+normal,PV,0,32,0
+normal,retry,0,0,0
+diagnostic,denominator,32,32,0
+diagnostic,PV,0,32,0
+diagnostic,retry,0,0,0
+strict,denominator,32,32,0
+strict,PV,0,32,0
+strict,retry,0,0,0

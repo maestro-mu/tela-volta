@@ -1,0 +1,9 @@
+fast regs=222 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+selected regs=201 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+selected_diag regs=203 static=256 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+add regs=224 static=47744 dynamic=0 blocks_per_sm=2 occupancy=0.125
+merge regs=224 static=47744 dynamic=0 blocks_per_sm=2 occupancy=0.125
+merge_diag regs=224 static=47744 dynamic=0 blocks_per_sm=2 occupancy=0.125
+positive p20 normal requested=5931344600 free_before=32975880192 free_during=27030454272 scratch=2302988336 routing=52583696 summary=16178176 diagnostics=56
+positive p20 diagnostic requested=5994628800 free_before=32975880192 free_during=26965442560 scratch=2366272536 routing=52583696 summary=16178176 diagnostics=63284256
+positive p20 strict requested=5994628800 free_before=32975880192 free_during=26965442560 scratch=2366272536 routing=52583696 summary=16178176 diagnostics=63284256

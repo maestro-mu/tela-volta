@@ -1,0 +1,75 @@
+timestamp, name, driver_version, temperature.gpu, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], utilization.gpu [%], memory.free [MiB]
+2026/12/14 23:32:08.197, Tesla V100-PCIE-32GB, 580.196.07, 51, 1230 MHz, 877 MHz, 40.95 W, 0 %, 31747 MiB
+context C SM - memory - MiB 308
+context C SM - memory - MiB 346
+context C SM - memory - MiB 308
+context C SM - memory - MiB 346
+before counters
+timestamp, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+2026/12/14 23:32:12.463, 32768 MiB, 748 MiB, 31747 MiB, 0 %
+no experiment process
+data/forced/description: OK
+data/forced/fp: OK
+data/forced/p20: OK
+data/forced/p20.bits: OK
+data/forced/expected: OK
+data/forced/kv64: OK
+data/forced/bias64: OK
+data/full/description: OK
+data/full/fp: OK
+data/full/p20: OK
+data/full/p20.bits: OK
+data/full/expected: OK
+data/full/kv64: OK
+data/full/bias64: OK
+data/v/description: OK
+data/v/fp: OK
+data/v/p20: OK
+data/v/p20.bits: OK
+data/v/expected: OK
+data/v/kv64: OK
+data/v/bias64: OK
+data/qk/description: OK
+data/qk/fp: OK
+data/qk/p20: OK
+data/qk/p20.bits: OK
+data/qk/expected: OK
+data/qk/kv64: OK
+data/qk/bias64: OK
+l0: OK
+timestamp, temperature.gpu, clocks.current.sm [MHz], memory.free [MiB], utilization.gpu [%]
+2026/12/14 23:32:24.133, 50, 1230 MHz, 31747 MiB, 0 %
+forced fast sm__ctas_launched.sum
+"0","502606","l0","127.0.0.1","fast(H3FMHAKernel<H3FMHA<half_t, Sm70, 1, 64, 64, 128, 0>::MM0, FloatPV, half_t, float, float, float, 1, 0>::DirectParams, Execution, Routing)","1","7","(128, 1, 1)","(18, 3, 1)","0","7.0","Command line profiler metrics","sm__ctas_launched.sum","block","54"
+l0: OK
+timestamp, temperature.gpu, clocks.current.sm [MHz], memory.free [MiB], utilization.gpu [%]
+2026/12/14 23:32:27.405, 50, 1230 MHz, 31747 MiB, 0 %
+full fast sm__ctas_launched.sum,sm__inst_executed_pipe_tensor_op_hmma.sum,sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed,sm__warps_active.avg.pct_of_peak_sustained_active,smsp__warps_eligible.avg.per_cycle_active,smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct,dram__bytes_read.sum,dram__bytes_write.sum,lts__t_sector_hit_rate.pct,l1tex__data_pipe_lsu_wavefronts_mem_shared.avg.pct_of_peak_sustained_elapsed,l1tex__data_pipe_lsu_wavefronts_mem_shared.sum.per_second,sm__sass_inst_executed_op_local.sum
+l0: OK
+timestamp, temperature.gpu, clocks.current.sm [MHz], memory.free [MiB], utilization.gpu [%]
+2026/12/14 23:32:34.468, 52, 1380 MHz, 31749 MiB, 0 %
+full add_summary sm__ctas_launched.sum,sm__inst_executed_pipe_tensor_op_hmma.sum,sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed,sm__warps_active.avg.pct_of_peak_sustained_active,smsp__warps_eligible.avg.per_cycle_active,smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct,dram__bytes_read.sum,dram__bytes_write.sum,lts__t_sector_hit_rate.pct,l1tex__data_pipe_lsu_wavefronts_mem_shared.avg.pct_of_peak_sustained_elapsed,l1tex__data_pipe_lsu_wavefronts_mem_shared.sum.per_second,sm__sass_inst_executed_op_local.sum
+l0: OK
+timestamp, temperature.gpu, clocks.current.sm [MHz], memory.free [MiB], utilization.gpu [%]
+2026/12/14 23:32:40.900, 51, 1380 MHz, 31751 MiB, 0 %
+v fast sm__ctas_launched.sum,sm__inst_executed_pipe_tensor_op_hmma.sum,sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed,sm__warps_active.avg.pct_of_peak_sustained_active,smsp__warps_eligible.avg.per_cycle_active,smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct,dram__bytes_read.sum,dram__bytes_write.sum,lts__t_sector_hit_rate.pct,l1tex__data_pipe_lsu_wavefronts_mem_shared.avg.pct_of_peak_sustained_elapsed,l1tex__data_pipe_lsu_wavefronts_mem_shared.sum.per_second,sm__sass_inst_executed_op_local.sum
+l0: OK
+timestamp, temperature.gpu, clocks.current.sm [MHz], memory.free [MiB], utilization.gpu [%]
+2026/12/14 23:32:47.932, 52, 1380 MHz, 31753 MiB, 0 %
+v restore_values sm__ctas_launched.sum,sm__inst_executed_pipe_tensor_op_hmma.sum,sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed,sm__warps_active.avg.pct_of_peak_sustained_active,smsp__warps_eligible.avg.per_cycle_active,smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct,dram__bytes_read.sum,dram__bytes_write.sum,lts__t_sector_hit_rate.pct,l1tex__data_pipe_lsu_wavefronts_mem_shared.avg.pct_of_peak_sustained_elapsed,l1tex__data_pipe_lsu_wavefronts_mem_shared.sum.per_second,sm__sass_inst_executed_op_local.sum
+l0: OK
+timestamp, temperature.gpu, clocks.current.sm [MHz], memory.free [MiB], utilization.gpu [%]
+2026/12/14 23:32:54.246, 52, 1380 MHz, 31755 MiB, 0 %
+qk selected sm__ctas_launched.sum,sm__inst_executed_pipe_tensor_op_hmma.sum,sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed,sm__warps_active.avg.pct_of_peak_sustained_active,smsp__warps_eligible.avg.per_cycle_active,smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct,dram__bytes_read.sum,dram__bytes_write.sum,lts__t_sector_hit_rate.pct,l1tex__data_pipe_lsu_wavefronts_mem_shared.avg.pct_of_peak_sustained_elapsed,l1tex__data_pipe_lsu_wavefronts_mem_shared.sum.per_second,sm__sass_inst_executed_op_local.sum
+l0: OK
+timestamp, temperature.gpu, clocks.current.sm [MHz], memory.free [MiB], utilization.gpu [%]
+2026/12/14 23:33:02.414, 53, 1380 MHz, 31757 MiB, 0 %
+qk merge_scaled sm__ctas_launched.sum,sm__inst_executed_pipe_tensor_op_hmma.sum,sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed,sm__warps_active.avg.pct_of_peak_sustained_active,smsp__warps_eligible.avg.per_cycle_active,smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct,dram__bytes_read.sum,dram__bytes_write.sum,lts__t_sector_hit_rate.pct,l1tex__data_pipe_lsu_wavefronts_mem_shared.avg.pct_of_peak_sustained_elapsed,l1tex__data_pipe_lsu_wavefronts_mem_shared.sum.per_second,sm__sass_inst_executed_op_local.sum
+end counters
+timestamp, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+2026/12/14 23:33:09.043, 32768 MiB, 736 MiB, 31759 MiB, 0 %
+no experiment process
+after counters
+timestamp, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+2026/12/14 23:33:12.142, 32768 MiB, 736 MiB, 31759 MiB, 0 %
+no experiment process
