@@ -1,23 +1,29 @@
 # Tela Volta
 
-**Native MiniMax H3 video and audio generation on NVIDIA Tesla V100 (Volta, SM70)**
+**Native MiniMax H3 video and stereo audio generation on NVIDIA Tesla V100 (Volta, SM70)**
 
-[日本語](README.ja.md) · [Build and run on V100](docs/SM70.md) · [Upstream README](README.upstream.md)
+[日本語](README.ja.md) · [Build and run on V100](docs/SM70.md) · [v0.1.0 release notes](RELEASE_NOTES.md) · [Upstream README](README.upstream.md)
 
 Tela Volta is an independent fork of [sfumato-ai/tela](https://github.com/sfumato-ai/tela).
-The V100 build takes a text prompt and an optional still image and produces an MP4 with stereo audio.
-The text, vision and video encoders, denoiser and both decoders run in C++20 and CUDA without a Python or PyTorch runtime.
+In **v0.1.0** and on `main`, you can generate an MP4 from text alone (T2VA) or
+from text and one still image (Ref2VA). Both modes support LCM and `res_multistep`
+through the CLI and the [public C ABI v5](native/include/tela/engine.h).
+Generation runs in native C++20 and CUDA without a Python or PyTorch runtime.
 
 ## Run your first clip
 
-1. Use a V100 with 32 GB of memory. The tested Linux build uses CUDA 12.9, GCC 14, CMake 3.28+ and Ninja. Install FFmpeg and ffprobe for media output.
-2. Follow the [SM70 build instructions](docs/SM70.md#build) to check out the pinned 1Cat-vLLM and CUTLASS sources. Set `FMHA_ROOT` and `CUTLASS_ROOT` to their absolute paths. Build separately with `CMAKE_CUDA_ARCHITECTURES=70`. CUDA 13 cannot compile this target.
-3. Supply the Eros INT8 checkpoint, Qwen3-VL text encoder and video/audio VAEs listed in the [smoke render](docs/SM70.md#reproducible-smoke-render). Run the command there from the repository root. It generates `native-t2va.mp4` from the toy-boat prompt.
+1. Use a Tesla V100 with 32 GiB of memory. The tested Linux toolchain uses CUDA 12.9, GCC 14 and CMake 3.28+. Install Ninja or Make, FFmpeg and ffprobe.
+2. Follow the [SM70 build instructions](docs/SM70.md#build) to obtain the pinned 1Cat-vLLM and CUTLASS sources. Use a separate build directory with `CMAKE_CUDA_ARCHITECTURES=70`. SM70 requires CUDA 12.x. CUDA 13 and mixed SM70/Modern builds are unsupported.
+3. Supply the Eros-Max INT8 checkpoint, Qwen3-VL INT8 encoder and video/audio VAEs listed under [model files](docs/SM70.md#model-files). Run the [T2VA example](docs/SM70.md#reproducible-smoke-render) from the repository root to generate `native-t2va.mp4` from the toy-boat prompt.
+4. To guide the clip with an image, follow the [Ref2VA example](docs/SM70.md#single-image-ref2va). The image guides the whole scene. It does not fix the first frame.
 
 ## Build and install
 
-Both GPU builds use the same CMake targets. Use a separate build directory
-for each. On V100, select SM70 only and supply both [pinned dependencies](docs/SM70.md#build).
+This is a **source release**. Build from the `maestro-mu/tela-volta` tag `v0.1.0`.
+The upstream `install.sh` and `install.ps1` fetch sfumato-ai/tela binaries.
+The CLI retains the upstream version string `0.5.19` and ABI v5.
+
+Volta and Modern use the same CMake targets in separate build directories.
 Modern builds default to SM86, SM89 and SM120 and need neither external checkout.
 
 | Target | Output or purpose |
@@ -27,28 +33,42 @@ Modern builds default to SM86, SM89 and SM120 and need neither external checkout
 | `tela_engine` | The static engine for in-tree clients |
 | `tela_w4a4` | Standalone library included in the Modern installation only |
 
-Install the [complete prefix](docs/SM70.md#build) so the executable can locate
-the tokenizer, presets and notices. See [tests](docs/SM70.md#testing) for the
-CPU suites, GPU checks and diagnostics that require model files.
+With Linux Ninja, build both SM70 products with `cmake --build build-sm70 --parallel 4 --target tela-cli libtela.so`.
+Keep the [complete installation](docs/SM70.md#build) together so the executable can find the tokenizer, presets and notices.
+See [testing](docs/SM70.md#testing) for CPU suites, GPU checks and diagnostics that require model files.
 
 ## V100 support
 
-| Feature | Status |
+| Feature | SM70 behavior |
 | --- | --- |
-| Text to video and audio (T2VA) | Tested with Eros INT8, dense attention, CFG 1 and both LCM and `res_multistep` |
-| CLI and C API | `tela render` and `libtela` with the `tela_*` API |
-| [Single-image Ref2VA](docs/SM70.md#single-image-ref2va) | CLI and C ABI v5 on `feature/volta-ref2va`. Eros INT8, LCM8 or `res_multistep`, CFG1, CUDA Graph off. [Validation and pending listening review](docs/volta/ref2va/completion-report.md) |
-| Multiple images, video or audio references, first/last-frame conditioning | Unsupported on SM70 |
-| I2V, FL2VA, LoRA, Spark, INT4 and partial residency | Unsupported in the SM70 build |
-| SeedVR2, RelayVSR, quantization export, RefMod build and Codec gazer | Unavailable on SM70 |
+| T2VA and single-image Ref2VA | Native Qwen3-VL Vision and LM, Video VAE encoder, video and stereo audio decoders |
+| [Samplers](docs/SM70.md#samplers) | LCM by default or `res_multistep`. Use eight steps for LCM with an image |
+| CLI and C ABI v5 | `tela render`, `libtela`, encoding cache, cancellation and retry. Saved Request replay returns the video latent |
+| Generation settings | Dense attention, CFG 1, shift 12/3, `--spark off --reuse off`. Set `--cuda-graph off` for Ref2VA and for `res_multistep` |
+| Memory | All 50 DiT blocks stay resident during denoising. Tail streaming is diagnostic only. Ordinary generation has no automatic offload |
 
-LCM remains the default. To try `res_multistep`, change the [eight-step command](docs/SM70.md#single-image-ref2va) to `--sampler res_multistep` and keep the same knots and `--cuda-graph off`. The sampler reuses the previous video and audio prediction and draws no extra step noise. [Sampler options and C API](docs/SM70.md#samplers).
+SM70 does not support Spark-H3, INT4/W4A16, LoRA, I2V, FL2VA, multiple images,
+video or audio references, or first/last-frame conditioning. See the [full limits](docs/SM70.md#supported-operation)
+before using upstream examples.
 
-Use `--spark off --reuse off`. All 50 DiT blocks stay resident during denoising. See the [complete limits](docs/SM70.md#supported-operation) before using examples from the upstream project.
+## V100 performance
 
-## Performance baseline
+The [Phase 8D measurements](docs/volta/ref2va/evidence/phase-3b.3-8d/performance.json)
+show **about 7 min 30 s** to generate a 5.875-second clip at 640 × 1152
+(about 0.74 MP), 141 frames and 24 fps. The CLI ran on a Tesla V100 PCIe 32 GiB
+with CUDA 12.9, Eros-Max INT8, Qwen3-VL INT8, FP16 Video VAE and FP32 Audio VAE.
+All runs used eight steps, CFG 1, shift 12/3, dense attention and CUDA Graph off.
 
-The [Phase 3B.2 run](https://github.com/maestro-mu/tela/commit/38a2566ca4577f383fe3019eaaa85592d1e5df2f) on a V100 32 GB took **450.66 s** for 640 × 1152, 141 frames and eight steps with a warm OS cache. Denoising took 413.82 s, text encoding 2.70 s and video/audio decoding 31.97 s. These figures describe the archived build at `38a2566`. The native T2VA base for this branch is `6b3d916`.
+| Mode | Sampler | Process wall time | Peak process VRAM |
+| --- | --- | ---: | ---: |
+| T2VA | LCM | 449.833 s | 27,454 MiB |
+| Ref2VA | LCM | 453.008 s | 27,494 MiB |
+| Ref2VA | `res_multistep` | 453.307 s | 27,494 MiB |
+
+Each Ref2VA time is the mean of two runs. T2VA ran once. Peak Ref2VA process VRAM was about 26.85 GiB.
+These figures apply only to the measured inputs, models, resolution and clip length.
+T2VA with `res_multistep` was checked on a short clip only.
+See the [completion report](docs/volta/ref2va/completion-report.md) for regression coverage, outstanding numerical comparisons and the pending listening review.
 
 ## License and attribution
 
