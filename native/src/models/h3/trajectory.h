@@ -15,6 +15,8 @@ struct TrajectoryOptions {
   std::size_t margin_bytes = std::size_t(1) << 30, cap_bytes = 0;
   bool graph = false, trace = false, stage_refiner = false;
   WeightSource source = WeightSource::staged;
+  std::span<const float> fixture_times;
+  std::span<const std::int32_t> fixture_rows;
   std::function<void(int, int)> on_block;
   std::function<void(int, int)> on_block_done;
   std::function<void(int, const float*, double)> on_step_x0;
@@ -41,23 +43,12 @@ struct TrajectoryStats {
   std::vector<StepTime> steps;
 };
 
-struct TrajectoryInput {
-  int video_t = 0, video_h = 0, video_w = 0, audio_t = 0;
-  std::span<const float> video, audio, text, sigmas, times, step_noise;
-  std::span<const double> positions;
-  std::span<const std::int32_t> row_mod;
-};
-
 inline constexpr int k_max_steps = 1000;
 void check_schedule(Sampler sampler, std::span<const float> sigmas);
 void check_request(const Request& request);
 Result denoise(const std::filesystem::path& checkpoint, const Request& request, int device, cudaStream_t stream,
                TrajectoryStats& stats, TrajectoryOptions options = {},
                const std::filesystem::path& diagnostic_output = {});
-
-TrajectoryStats denoise(const std::filesystem::path& checkpoint, const TrajectoryInput& input,
-                         int device, cudaStream_t stream, TrajectoryOptions options = {},
-                         const std::filesystem::path& diagnostic_output = {});
 
 TrajectoryStats denoise(const std::filesystem::path& checkpoint, const std::filesystem::path& fixture,
                          const std::filesystem::path& output, TrajectoryOptions options = {});
