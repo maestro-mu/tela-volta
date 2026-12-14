@@ -1,6 +1,6 @@
 # Phase 4C 以降の開発・受入計画案
 
-基準は v0.1.0 `3a664079bd522853fb722d61335f62cb15504358`。[Phase 4A](phase-4a-report.md) の通常 CLI 3回、メディアと latent の hash、[既存数値未達](../ref2va/phase-3b.3-8d-report.md) を固定する。以下は1名の CUDA/C++ 開発者の実作業人日で、レビュー待ち・追加 model 取得・未承認の環境整備を含まない。依頼者の Phase 4B 承認が次段階の開始条件。
+基準は v0.1.0 `3a664079bd522853fb722d61335f62cb15504358`。[Phase 4A](phase-4a-report.md) の通常 CLI 3回、メディアと latent の hash、[既存数値未達](../ref2va/phase-3b.3-8d-report.md) を固定する。以下は1名の CUDA/C++ 開発者の実作業人日で、レビュー待ち・追加 model 取得・未承認の環境整備を含まない。4B 承認後の [4C.1 の独立試験](phase-4c.1-report.md) まで実施。4C.2 着手には技術レビューと依頼者の承認が必要。
 
 | 段階 | 目的・主な変更箇所（native/src 以下） | 実装・成果物と review gate | 人日・予想効果／切戻し |
 |---|---|---|---|
@@ -10,12 +10,23 @@
 | 4C.4 | DiT trajectory と実 Ref2VA 全尺の品質・速度評価、docs と evidence | 8 step、全50 block の route/count と score 分布、video/audio latent の error、局所入力・複数 seed、画像／音のレビュー。通常版 wall と sparse breakdown、VRAM の収支を公開 | 5–9日。単独の達成値は未確定。品質・時間が不合格なら opt-in を保留し Dense を既定 |
 | 4D | [Dense](dense-attention-design.md) のタイル再利用・配置。compat/kernel.cuh、leaf.cu | 同じ K 順序で grid 順だけを先に A/B。次に K64/K128 と register の寿命を独立変更。SMEM、spill、全尺 kernel 時間と pack 込み wall、数値 gate | 5–9日。55/65 TFLOP/s の条件なら単独約32.5/63.2秒短縮。元タイルを選んで戻す |
 | 4E | [V 変換](v-quantization-design.md) の製品化。compat/prepare.cu、component.h、workspace の計画 | partial、head reduction、並列 narrow。既存 helper と status を共有し旧出力と bit 比較、全 mode・異常入力・B>1 と端を追加。通常 CLI を比較 | 2–4日。約7.5秒見込み、追加 scratch 約53 KiB/B=1。旧1-CTAに戻す |
-| 4F.1 | [W4A16](w4a16-design.md) の schema/復元、方式A。models/h3/checkpoint.cpp、dit_store.cpp/dit_fp32.cpp、nn/f32/linear.cpp、kernels/linear/compat/a16.cu | header検証→1射影→4 shape→1 block→同一モデル全尺の順。INT4 validation と rank の寿命を共有化。Eros 側の同一重み評価と 4/8/12 GiB の予約試験。追加 checkpoint は必要時に承認 | 8–13日。payload −8.56 GiB、全体 −3.82 GiBの条件付き試算。W8A16＋既存 checkpoint に戻す |
-| 4F.2 | 方式Bの融合または C の固定 CUTLASS iterator | 方式A の group ごとの oracle を使い、方式Bの M=4096/2278、C の layout/ライセンス適合を確認。採用は peak/速度/品質の比較後 | B追加8–15日、C調査2–4日。FP16 展開領域最大294 MiBの区間。方式Aを保持 |
+| 4F.1 | DiT [W4A16](w4a16-design.md) の方式A。models/h3/checkpoint.cpp、dit_store.cpp/dit_fp32.cpp、nn/f32/linear.cpp、kernels/linear/compat/a16.cu | W8A16 経路を再利用し、INT4 を射影単位で FP16 に展開して cuBLASLt へ渡す。header→1射影→4 shape→1 block→同一 Eros 全尺。INT4 検証、rank の寿命と品質を確認 | 8–13日。payload −8.56 GiB、全体 −3.82 GiBの条件付き試算。W8A16＋既存 checkpoint に戻す |
+| 4F.2 | Qwen3-VL 32B INT8 LM の部分常駐・Layer streaming。models/qwen3vl/f32.cpp、qwen3vl.cpp | Vision と LM の既存 Ring を活用。全層常駐と FP32 TextStates、品質、ピーク、処理時間を比較 | 設計時に見積もる。全層常駐に戻す |
+| 4F.3 | DiT W4A16 と LM streaming を併用した他 GPU アプリとの共存評価 | 追加 4 / 6 / 8 / 12 GiB で確保余裕・断片化・同時演算の競合と生成品質を比較 | 設計時に見積もる。各機能を個別に戻して切り分ける |
+| 4F.4 | W4A16 Dequantization fusion | 方式A の実測を基に要否を判断。group 別 oracle で方式Bの M=4096/2278、必要なら C の固定 CUTLASS iterator の layout/ライセンスを確認 | B追加8–15日、C調査2–4日。FP16 展開領域最大294 MiB。方式Aを保持 |
 | 4G | GEMM 入出力 pack/finish。nn/f32/linear.cpp、nn/f32/mlp.cpp、kernels/linear/compat/a16.cu | 合成 FC1/FC2→実4形状。共有する FP32 入力を再利用できる寿命だけで pack を共有、次に finish/bias/gate の中間の往復を減らす。指数・丸め・status の時点、失敗後再試行を照合 | 4–8日。16.044＋11.111秒が当該範囲の理想上限。改善率は未測定。既存 epilogue に切戻し |
 | 4H | Video VAE。models/h3/video_vae_fp16.cpp、video_vae_plan.h、kernels/video_vae_attn.cu | decoder の tile と attention/GEMM 別計時。重複 tile の寿命短縮・layout 変更を個別に検査。境界 frame と overlap blend、FP16 state、RGB/PCM、peak を比較 | 4–8日。31.632秒全消去が上限、decode を1.5倍なら10.54秒短縮。旧 decode plan に戻す |
 
 上から承認済み順位どおりに審査する。4E の小規模さだけを理由に優先順位は変更しない。CUDA Graph は4Aで loop 空白0.155秒、copy/memset 0.037秒。status のタイミングを変える作業をこの計画のクリティカルパスに置く根拠はない。
+
+## 4F の共存目標と判定順
+
+4F は計画だけを更新した。優先順位は上表のまま。常駐重みが減っても Text Encoder にピークが移る場合があるため、単一 stage とプロセス全体の双方を評価する。
+
+1. **4F.1** の受入案は DiT 常駐重みを 8 GiB 以上、プロセス全体のピークを 3 GiB 以上削減し、全体生成時間の増加を 10% 以内に抑えること。追加常駐 4 GiB を最低試験、6 GiB を実用目標、8 GiB を挑戦目標とする。開始前に正式な条件と同一モデルの品質判定を再確認する。
+2. **4F.2** は [Volta の f32.cpp](../../../native/src/models/qwen3vl/f32.cpp) で Vision に使用する Ring と、[qwen3vl.cpp](../../../native/src/models/qwen3vl/qwen3vl.cpp) の LM 用 Ring を参照する。現在の全層常駐から一部を転送に切り替え、既存 uploader、先読み、解放時の drain を共有する。同じ 32B INT8 重み、FP32 TextStates、既存生成品質を維持し、原則 bit-exact。Text Encoder の合計時間が約10秒まで延びることは許容候補。正式な速度と VRAM 目標は設計時に決める。
+3. **4F.3** は他アプリに約 12 GiB を残せるかを調べる。予約なし、4 / 6 / 8 / 12 GiB の予約、許可された同時実行を区別し、各 stage の live allocation、Scratch、最大確保可能量、断片化、再試行時の戻り、双方の処理時間を記録する。各単独構成と併用を同一条件で比べる。
+4. **4F.4** は方式A の展開時間とピーク寄与が融合の費用に見合う場合に検討する。Qwen3-VL 32B 自体の W4A16 化と Plato Keys による小型 Text Encoder 対応は将来研究に残す。
 
 ## 精度の受入案
 
@@ -33,4 +44,4 @@
 
 SM70-only、CUDA12.9/GCC14、build≤4、GPU lock は開始から cleanup まで保持。対象 L0 の memcheck/initcheck/racecheck/synccheck、hot spill 0、CPU tests、policy・中断／解放／再試行。数値処理、入力形式、配置、各機能 toggle を別 commit にし、失敗した段階で有効化を戻す。強制 push や本家全体 merge は不要。review packet は commit、binary/入力識別子、結果 JSON/CSV、固定 Oracle 閾値、A/B 差分表、未達と次段判断で構成する。
 
-300/225秒、W4 の許容速度低下、4/8/12 GiB 常駐、近似品質基準と対象モデルは依頼者が実装前に決定する。候補の例として、W4 は単独 wall +10%以内（≤498.7秒）、同一 Eros の品質 gate、4 GiB 予約で3回完走・解放後再試行を一次目標にし、8 GiB は探索条件とする。これらは正式 gate ではない。環境導入と権限、モデル実体の取得、実アプリとの同時実行はそれぞれ必要になった段階で個別承認。製品コード着手は 4B review 後とする。
+4C.1 の局所数値条件は事前承認どおりに適用した。300/225秒、全尺最終 latent の近似品質基準、4F の数値目標と対象モデルは暫定であり、各段階の着手前に依頼者が決定する。追加の環境変更、モデル実体の取得、実アプリとの同時実行は必要になった段階で個別承認を得る。
