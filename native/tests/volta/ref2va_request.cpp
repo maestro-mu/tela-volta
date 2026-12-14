@@ -58,9 +58,11 @@ int main(int argc, char** argv) {
       check::require(int(previews.size()) == steps && int(result.step_ms.size()) == steps, "X0 count and step times");
       for (int i = 0; i < steps; ++i) {
         const auto prediction = read_as<float>(Safetensors(out / ("prediction-" + std::to_string(i) + ".safetensors")), "packed");
+        check::require(prediction.size() == result.video.size() + result.audio.size(), "packed prediction length");
         check::require(same_bits(previews[i], std::span(prediction).first(request.video.size())), "borrowed X0 prediction");
       }
       const auto final = read_as<float>(Safetensors(out / ("latent-" + std::to_string(steps - 1) + ".safetensors")), "packed");
+      check::require(final.size() == result.video.size() + result.audio.size(), "packed latent length");
       check::require(same_bits(result.video, std::span(final).first(request.video.size())) &&
                      same_bits(result.audio, std::span(final).subspan(request.video.size())), "unscaled result");
       const auto audio = read_as<float>(Safetensors(out / "audio.safetensors"), "latent");
