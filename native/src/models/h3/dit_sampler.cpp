@@ -889,7 +889,7 @@ void prepare_dit_plan(Model& model, const Request& request, const plan::Settings
       model.buffers.head_groups, model.buffers.branch_streamed ? "on" : "off", peak_mib));
 }
 
-void run_denoise_loop(Model& model, const Request& request, const plan::Settings& attention,
+void denoise(Model& model, const Request& request, const plan::Settings& attention,
                       std::span<const EvalPoint> evals, bool has_cfg, bool has_dwd, CfgState& cfg, Arena& dwd_cap_arena,
                       DwdCapture& dwd_capture, Result& result, const TimerEvents& timer, cudaStream_t stream) {
   if (has_dwd && has_cfg)
@@ -908,7 +908,6 @@ void run_denoise_loop(Model& model, const Request& request, const plan::Settings
 
   StepCacheRunner cache;
   cache.init(model, request, attention);
-  detail::StepHistory hist{b.res_prev, b.res_prev2};
   StepNoiseStage noise_stage;
   if (b.latents.step_noise != nullptr && noise_count(request.sampler, request.sigmas) > 0) noise_stage.init(floats);
 
@@ -948,67 +947,47 @@ void run_denoise_loop(Model& model, const Request& request, const plan::Settings
     mask_output(request, b.latents, ev.step, b.denoised, stream);
   };
 
-  auto run_one_step = [&](int step, int eval_idx, bool sub, bool skip) {
-    if (skip) {
-      cache.run_cached_step(attention, request, b, hist, step, steps, &noise_stage, stream);
-      return;
-    }
-    const bool stop_here = early_stop && (step == run_steps - 1);
-    eval_model(eval_idx, evals[std::size_t(eval_idx)], b.x, !stop_here && !sub && step == steps - 1);
-    if (sub) {
-      CUDA_CHECK(cudaMemcpyAsync(b.res_prev, b.denoised, floats * sizeof(float), cudaMemcpyDeviceToDevice, stream));
-      const StepCoeffs sc = substep_coeffs(request.sampler, request.sigmas, step);
-      steps::linear(b.denoised, b.x, nullptr, nullptr, nullptr, floats, {sc.w0, sc.c_x, 0.f, 0.f, 0.f}, stream);
-      eval_model(eval_idx + 1, evals[std::size_t(eval_idx + 1)], b.denoised, !stop_here && step == steps - 1);
-      if (!stop_here)
-        step_sampler(request, b.latents, step, b.denoised, b.res_prev, nullptr, b.x, stream, &noise_stage);
-    } else if (!stop_here) {
-      if (step + 1 < run_steps) cache.snapshot(b, stream);
-      step_sampler(request, b.latents, step, b.denoised, hist.d1(step), hist.d2(step), b.x, stream, &noise_stage);
-      if (step + 1 < run_steps && history_count(request.sampler) > 0) hist.push(b.denoised, floats, stream);
-    }
-    cache.consec_skips = 0;
-  };
-
   const bool defer_sync = run_steps > 1 && !cache.active && request.layout_no_kf.rows == 0 &&
                           !(model.progress && model.progress->on_step_x0) && !gpu::is_paced();
+  std::vector<gpu::Event> marks;
   if (defer_sync) {
-    std::vector<gpu::Event> marks;
     marks.reserve(std::size_t(run_steps + 1));
     for (int i = 0; i <= run_steps; ++i) marks.push_back(gpu::Event::create(0));
     marks[0].record(stream);
-    int eval_idx = 0;
-    for (int step = 0; step < run_steps; ++step) {
-      perf::Range nvtx_step("dit_step");
-      const bool sub = has_substep(request.sampler, request.sigmas, step);
-      run_one_step(step, eval_idx, sub, false);
-      eval_idx += sub ? 2 : 1;
-      marks[std::size_t(step + 1)].record(stream);
-    }
-    marks[std::size_t(run_steps)].sync();
-    result.step_ms.reserve(std::size_t(run_steps));
-    for (int step = 0; step < run_steps; ++step) {
-      float ms = 0.f;
-      CUDA_CHECK(cudaEventElapsedTime(&ms, marks[std::size_t(step)], marks[std::size_t(step + 1)]));
-      result.step_ms.push_back(double(ms));
-    }
-    return;
   }
-
-  int eval_idx = 0;
-  for (int step = 0; step < run_steps; ++step) {
+  result.step_ms.reserve(std::size_t(run_steps));
+  const auto with_step = [&](int step, int done_eval, detail::StepHistory& history, const auto& advance) {
     perf::Range nvtx_step("dit_step");
-    const bool sub = has_substep(request.sampler, request.sigmas, step);
-    const bool skip = (step + 1 < run_steps) && cache.should_skip(attention, step, steps);
-    result.step_ms.push_back(timer.elapsed_ms(stream, [&] { run_one_step(step, eval_idx, sub, skip); }));
-    const int done_eval = eval_idx + (sub ? 1 : 0);
-    eval_idx += sub ? 2 : 1;
+    if (defer_sync) {
+      advance();
+      marks[std::size_t(step + 1)].record(stream);
+      return;
+    }
+    const bool skip = step + 1 < run_steps && cache.should_skip(attention, step, steps);
+    result.step_ms.push_back(timer.elapsed_ms(stream, [&] {
+      if (skip) {
+        cache.run_cached_step(attention, request, b, history, step, steps, &noise_stage, stream);
+      } else {
+        advance();
+        cache.consec_skips = 0;
+      }
+    }));
     cache.finish_snapshot();
     if (model.progress && model.progress->on_step_x0) {
       model.progress->on_step_x0(model.progress->ctx, done_eval, run_eval_count, b.denoised, true,
                                  request.video_t, request.video_h, request.video_w, result.step_ms.back(), stream);
     }
     cache.log_step(attention, step, steps, skip, result.step_ms.back());
+  };
+  detail::run_denoise_loop(request, b, evals, run_steps, &noise_stage, stream, eval_model,
+                           [&] { cache.snapshot(b, stream); }, with_step);
+  if (defer_sync) {
+    marks[std::size_t(run_steps)].sync();
+    for (int step = 0; step < run_steps; ++step) {
+      float ms = 0.f;
+      CUDA_CHECK(cudaEventElapsedTime(&ms, marks[std::size_t(step)], marks[std::size_t(step + 1)]));
+      result.step_ms.push_back(double(ms));
+    }
   }
 }
 
@@ -1092,7 +1071,7 @@ Result render(Model& model, const Request& request, const plan::Settings& attent
 
   Arena dwd_cap_arena;
   DwdCapture dwd_capture{};
-  run_denoise_loop(model, request, eff_attn, evals, has_cfg, has_dwd, cfg, dwd_cap_arena, dwd_capture, result, timer,
+  denoise(model, request, eff_attn, evals, has_cfg, has_dwd, cfg, dwd_cap_arena, dwd_capture, result, timer,
                    stream);
 
   const float* out_src = (request.stop_after_step > 0) ? b.denoised : b.x;

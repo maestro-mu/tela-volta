@@ -264,8 +264,6 @@ static TrajectoryResult run_trajectory(const std::filesystem::path& checkpoint_p
   result.rows = rows; result.text_rows = text; result.video_rows = vr; result.audio_rows = ar;
   auto model = dense::load(checkpoint_path, options, std::move(slots), steps, result, stream, dims);
   const auto& b = model->buffers;
-  detail::StepHistory history{b.res_prev, b.res_prev2};
-  const auto& latents = b.latents;
   auto* const h = b.h;
   auto* const refined = b.text;
   auto* const x = b.x;
@@ -356,11 +354,10 @@ static TrajectoryResult run_trajectory(const std::filesystem::path& checkpoint_p
   result.steps.reserve(steps);
   const auto begin = Clock::now();
   gpu::PaceWindow pace_window;
-  for (int step = 0; step < steps; ++step) {
-    const auto step_begin = Clock::now();
-    events.record(0, stream);
+  Clock::time_point step_begin;
+  double lease_wall_ms = 0;
+  const auto eval_model = [&](int step, const EvalPoint& eval, const float* x_in, bool) {
     const auto& mod = step_mods[step];
-    double lease_wall_ms = 0;
     Clock::time_point lease_begin;
     Trace trace;
     const auto begin_block = [&](int i) {
@@ -396,7 +393,7 @@ static TrajectoryResult run_trajectory(const std::filesystem::path& checkpoint_p
     };
     const HeadTrace capture{head_events, stream, head_rows,
                             options.trace ? head_values + std::size_t(step) * 2 * 17 * video_in : nullptr, vr, ar};
-    detail::evaluate(*model, *canonical, step, count, evals[step], mod, x, prediction, &capture, stream, [&] {
+    detail::evaluate(*model, *canonical, step, count, eval, mod, x_in, prediction, &capture, stream, [&] {
       if (options.trace && step == 0) sample_outputs(embed_samples, h);
       events.record(1, stream);
       detail::run_dit_blocks_eager(*model, canonical->layout, step, count, ring.get(), step * tail_blocks,
@@ -412,8 +409,12 @@ static TrajectoryResult run_trajectory(const std::filesystem::path& checkpoint_p
     if (!workspace->finish().ok()) throw std::runtime_error("trajectory: fatal head status at step " + std::to_string(step));
     events.record(3, stream);
     if (options.on_step_x0) options.on_step_x0(step,prediction,milliseconds(step_begin));
-    step_sampler(*canonical, latents, step, prediction, history.d1(step), history.d2(step), x, stream);
-    if (step + 1 < steps) history.push(prediction, floats, stream);
+  };
+  const auto with_step = [&](int step, int, const detail::StepHistory& history, const auto& advance) {
+    step_begin = Clock::now();
+    lease_wall_ms = 0;
+    events.record(0, stream);
+    advance();
     norm::f32::check_finite(x, floats, workspace->status() + 2, stream);
     events.record(4, stream); events.values.back().sync();
     if (!workspace->finish().ok()) throw std::runtime_error("trajectory: fatal scheduler status at step " + std::to_string(step));
@@ -447,7 +448,8 @@ static TrajectoryResult run_trajectory(const std::filesystem::path& checkpoint_p
                     {std::int64_t(canonical->cond_video.size()/video_in),video_in}, stream);
     }
     result.output_ms += milliseconds(archive_begin);
-  }
+  };
+  detail::run_denoise_loop(*canonical, b, evals, steps, nullptr, stream, eval_model, [] {}, with_step);
   result.wall_ms = milliseconds(begin) - result.output_ms;
   const auto output_begin = Clock::now();
   if (!output.empty()) save_tensor(output / "video.safetensors", "latent", x, vshape, stream);

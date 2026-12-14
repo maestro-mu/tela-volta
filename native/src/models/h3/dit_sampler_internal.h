@@ -157,6 +157,38 @@ struct StepHistory {
   }
 };
 
+template<class State, class Evaluate, class Snapshot, class Step>
+void run_denoise_loop(const Request& request, const DitBuffers<State>& b, std::span<const EvalPoint> evals,
+                      int run_steps, StepNoiseStage* noise_stage, cudaStream_t stream, Evaluate eval_model,
+                      Snapshot snapshot, Step with_step) {
+  const int steps = int(request.sigmas.size()) - 1;
+  const auto floats = b.latents.floats;
+  StepHistory history{b.res_prev, b.res_prev2};
+  int eval_idx = 0;
+  for (int step = 0; step < run_steps; ++step) {
+    const bool sub = has_substep(request.sampler, request.sigmas, step);
+    const bool stop_here = request.stop_after_step > 0 && step + 1 == run_steps;
+    const int done_eval = eval_idx + int(sub);
+    const auto advance = [&] {
+      eval_model(eval_idx, evals[eval_idx], b.x, !stop_here && !sub && step + 1 == steps);
+      if (sub) {
+        CUDA_CHECK(cudaMemcpyAsync(b.res_prev, b.denoised, floats * sizeof(float), cudaMemcpyDeviceToDevice, stream));
+        const StepCoeffs sc = substep_coeffs(request.sampler, request.sigmas, step);
+        steps::linear(b.denoised, b.x, nullptr, nullptr, nullptr, floats, {sc.w0, sc.c_x, 0.f, 0.f, 0.f}, stream);
+        eval_model(done_eval, evals[done_eval], b.denoised, !stop_here && step + 1 == steps);
+      }
+      if (stop_here) return;
+      if (!sub && step + 1 < run_steps) snapshot();
+      step_sampler(request, b.latents, step, b.denoised, sub ? b.res_prev : history.d1(step),
+                   sub ? nullptr : history.d2(step), b.x, stream, noise_stage);
+      if (!sub && step + 1 < run_steps && history_count(request.sampler) > 0)
+        history.push(b.denoised, floats, stream);
+    };
+    with_step(step, done_eval, history, advance);
+    eval_idx = done_eval + 1;
+  }
+}
+
 void mask_input_at(const Request& request, const Latents& latents, const EvalPoint& eval, const float* x, float* x_in,
                    cudaStream_t stream);
 
