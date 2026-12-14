@@ -1,0 +1,17 @@
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN34_GLOBAL__N__666fc298_6_ids_cu_main6expandEPKtPi' for 'sm_70'
+ptxas info    : Function properties for _ZN34_GLOBAL__N__666fc298_6_ids_cu_main6expandEPKtPi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 8 registers, used 0 barriers, 368 bytes cmem[0]
+ptxas info    : Compile time = 1.624 ms
+9a9309ee562358c5afb197400bf7fa99ce9debacf78ed45653cd4227603769fa  ids
+ELF file    1: ids.1.sm_70.cubin
+ELF file    2: ids.2.sm_70.cubin
+## Law 4 Zero-Spill Audit (`cuobjdump`) — 1 target(s), 1 kernel-arch entries (sm_70)
+
+| Status | Arch | Kernel | File | REGS | SMEM (B) | STACK (B) | LOCAL (B) | STL | LDL |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| PASS | `sm_70` | `expand` | `ids` | 8 | 0 | **0** | **0** | **0** | **0** |
+
+Summary: **0** hot spill(s), **0** allowlisted cold spill(s), **1** total kernel-arch entries checked.

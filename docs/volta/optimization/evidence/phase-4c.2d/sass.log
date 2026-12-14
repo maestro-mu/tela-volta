@@ -1,0 +1,28 @@
+_ZN8generate6scoresIfEEviPKdS2_Pi HMMA.884 0 LDL/STL 0
+_ZN5spark14restore_valuesEN4tela4attn6compat9ExecutionE HMMA.884 0 LDL/STL 0
+_ZN5spark8selectedILb1EEEvN4tela4attn6compat9ExecutionENS_7RoutingEPf HMMA.884 384 LDL/STL 0         /*1530*/                   HMMA.884.F32.F32.STEP0 R4, R100.reuse.ROW, R104.reuse.COL, R4 ;      /* 0x0000006864047236 */
+_ZN10experiment11add_summaryEPK6__halfNS_7SummaryEPKiPfS6_if HMMA.884 544 LDL/STL 0         /*0830*/                   HMMA.884.F32.F32.STEP0 R148, R4.reuse.ROW, R8.reuse.COL, RZ ;        /* 0x0000000804947236 */
+_ZN10experiment12merge_scaledILb0EEEvPK6__halfNS_7SummaryEPKiPfS7_ifN4tela4attn6compat9ExecutionES6_PKf HMMA.884 544 LDL/STL 0         /*0830*/                   HMMA.884.F32.F32.STEP0 R148, R4.reuse.ROW, R8.reuse.COL, RZ ;        /* 0x0000000804947236 */
+_ZN4tela4attn6compat13quantize_rowsILb0EEEvNS1_9ExecutionEb HMMA.884 0 LDL/STL 0
+_ZN5spark8validateEPfiPj HMMA.884 0 LDL/STL 0
+_ZN5spark7convertILb1EEEvN4tela4attn6compat9ExecutionENS_15RepresentativesE HMMA.884 0 LDL/STL 0
+_ZN8generate11select_keysENS_9ShapeInfoEPiS1_Pj HMMA.884 0 LDL/STL 0
+_ZN8generate7combineEPj HMMA.884 0 LDL/STL 0
+_ZN8generate7corruptEPiS0_i HMMA.884 0 LDL/STL 0
+_ZN8generate6scoresIdEEviPKdS2_Pi HMMA.884 0 LDL/STL 0
+_ZN4tela4attn6compat13quantize_rowsILb1EEEvNS1_9ExecutionEb HMMA.884 0 LDL/STL 0
+_ZN4tela4attn6compat15quantize_valuesILb0EEEvNS1_9ExecutionE HMMA.884 0 LDL/STL 0
+_ZN4tela4attn6compat6finishIfEEvNS1_9ExecutionENS1_4ViewIT_EE HMMA.884 0 LDL/STL 0
+_ZN10experiment12merge_scaledILb1EEEvPK6__halfNS_7SummaryEPKiPfS7_ifN4tela4attn6compat9ExecutionES6_PKf HMMA.884 544 LDL/STL 0         /*0830*/                   HMMA.884.F32.F32.STEP0 R148, R4.reuse.ROW, R8.reuse.COL, RZ ;        /* 0x0000000804947236 */
+_ZN5spark12check_resultEN4tela4attn6compat9ExecutionENS_7RoutingE HMMA.884 0 LDL/STL 0
+_ZN5spark8selectedILb0EEEvN4tela4attn6compat9ExecutionENS_7RoutingEPf HMMA.884 384 LDL/STL 0         /*14f0*/                   HMMA.884.F32.F32.STEP0 R4, R100.reuse.ROW, R104.reuse.COL, R4 ;      /* 0x0000006864047236 */
+_ZN4tela4attn6compat12error_budgetENS1_9ExecutionE HMMA.884 0 LDL/STL 0
+_ZN4tela4attn6compat15quantize_valuesILb1EEEvNS1_9ExecutionE HMMA.884 0 LDL/STL 0
+_ZN5spark4fastEN7cutlass4gemm6kernel12H3FMHAKernelINS2_6H3FMHAINS0_6half_tENS0_4arch4Sm70ELb1ELi64ELi64ELi128ELNS2_17GroupScheduleModeE0EE3MM0EN10experiment7FloatPVES5_fffLb1ELS8_0EE12DirectParamsEN4tela4attn6compat9ExecutionENS_7RoutingE HMMA.884 384 LDL/STL 0         /*1c00*/                   HMMA.884.F32.F32.STEP0 R4, R100.reuse.ROW, R104.reuse.COL, R4 ;      /* 0x0000006864047236 */
+_ZN5spark7convertILb0EEEvN4tela4attn6compat9ExecutionENS_15RepresentativesE HMMA.884 0 LDL/STL 0
+_ZN8generate6anchorENS_9ShapeInfoEPKdPdPj HMMA.884 0 LDL/STL 0
+_ZN8generate10complementENS_9ShapeInfoEPiS1_PjS2_ HMMA.884 0 LDL/STL 0
+_ZN8generate9summarizeENS_9ShapeInfoEPKdPKfS4_iPdS5_Pj HMMA.884 0 LDL/STL 0
+_ZN8generate5meansENS_9ShapeInfoEPKfPdPj HMMA.884 0 LDL/STL 0
+_ZN5spark13verify_shiftsEN4tela4attn6compat9ExecutionENS_15RepresentativesEPKib HMMA.884 0 LDL/STL 0
+_ZN5spark14summary_budgetEN4tela4attn6compat9ExecutionENS_15RepresentativesE HMMA.884 0 LDL/STL 0

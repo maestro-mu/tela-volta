@@ -1,0 +1,88 @@
+timestamp, name, driver_version, temperature.gpu, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], utilization.gpu [%], memory.free [MiB]
+2026/12/15 00:27:25.341, Tesla V100-PCIE-32GB, 580.196.07, 58, 1380 MHz, 877 MHz, 51.35 W, 0 %, 31775 MiB
+context C SM - memory - MiB 308
+context C SM - memory - MiB 346
+context C SM - memory - MiB 308
+context C SM - memory - MiB 346
+before sanitize
+timestamp, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+2026/12/15 00:27:29.606, 32768 MiB, 720 MiB, 31775 MiB, 0 %
+7611 llama-server 346 MiB
+7610 python 308 MiB
+no experiment process
+memcheck
+========= COMPUTE-SANITIZER
+case,path,mode,policy,rep,admission,warnings,fast,semantic,input,statistics,selection,summary,q,k,v,qk_budget,conversion,ks_budget,exact,merge,result,init_ms,centroid_ms,pool_ms,anchor_ms,score_ms,select_ms,bitmap_ms,summary_ms,qkv_ms,convert_ms,exact_ms,merge_ms,restore_ms,check_ms,finish_ms,route_ms,generate_ms,body_ms,total_ms,float_ms,cpu_load_ms,alloc_ms,h2d_ms,wait_ms,status_ms
+boundary D diagnostic requested=4779176 free_before=32891994112 free_during=32885702656 scratch=2403348 routing=57836 summary=329728 diagnostics=41280
+boundary,D,p20,diagnostic,0,0,80,4,4,0,0,0,0,0,0,80,64,64,64,64,64,0,6.22285,1.43053,0.226304,0.361472,0.692224,1.39059,0.34816,1.13254,2.944,0.969728,3.54918,1.19296,0.672768,0.4864,2.00602,4.44928,5.58182,4.74214,23.6257,0.003872,1.39078,116.319,0.39679,0.220451,0.467194
+65 D normal requested=752984 free_before=32889896960 free_during=32887799808 scratch=421568 routing=10312 summary=82432 diagnostics=56
+65,D,all,normal,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.088064,0.218112,0.211968,0.03072,0.374784,0.0512,0.041984,0.728064,1.63123,0.462848,1.75923,0.002048,0.043008,0.054272,0.25088,0.928768,1.65683,1.76128,5.94842,0.9088,0.050493,0.293505,0.091734,0.20038,0.39747
+negative D normal requested=11616060 free_before=32887799808 free_during=32873119744 scratch=4815292 routing=118056 summary=247296 diagnostics=56
+negative,D,p20,normal,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.61952,0.229376,0.226304,0.08192,0.371712,0.828416,0.048128,0.835584,11.2548,0.054272,5.46918,2.24563,0.19968,0.210944,0.55808,1.78586,2.62144,7.71482,23.2335,0.003296,6.71951,0.736727,0.539477,1.93908,0.415291
+bad3 D normal requested=1184632 free_before=32887799808 free_during=32885702656 scratch=590588 routing=14468 summary=82432 diagnostics=56
+bad3,D,p20,normal,0,1,0,2,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0.11264,0.214016,0.211968,0.031744,0.371712,0.84992,0.746496,0.736256,1.13971,0.054272,1.0281,0.390144,0.034816,0.04096,0.253952,2.42586,3.16211,1.41824,6.2167,0.00336,1.77601,0.283434,0.114596,3.24376,0.430011
+nonfinite0 D normal requested=592412 free_before=32887799808 free_during=32885702656 scratch=295332 routing=7240 summary=41216 diagnostics=56
+nonfinite0,D,p20,normal,0,4,0,1,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0.08704,0.219136,0.206848,0.029696,0.36352,1.00864,0.037888,0.733184,1.09978,0.048128,0.9728,0.39424,0.027648,0.04096,0.242688,1.86573,2.59891,1.36704,5.51219,0.003392,1.6249,0.263373,0.096155,4.76635,0.408771
+range D normal requested=592412 free_before=32887799808 free_during=32885702656 scratch=295332 routing=7240 summary=41216 diagnostics=56
+range,D,p20,normal,0,32,0,0,1,0,0,32,0,0,0,0,0,0,0,32,32,0,0.080896,0.222208,0.206848,0.026624,0.362496,0.050176,0.038912,0.718848,1.13664,0.0512,1.14995,0.41472,0.03072,0.039936,0.243712,0.907264,1.62611,1.56467,4.77389,0.003072,0.034791,0.261294,0.084065,4.03985,0.39973
+========= ERROR SUMMARY: 0 errors
+initcheck
+========= COMPUTE-SANITIZER
+case,path,mode,policy,rep,admission,warnings,fast,semantic,input,statistics,selection,summary,q,k,v,qk_budget,conversion,ks_budget,exact,merge,result,init_ms,centroid_ms,pool_ms,anchor_ms,score_ms,select_ms,bitmap_ms,summary_ms,qkv_ms,convert_ms,exact_ms,merge_ms,restore_ms,check_ms,finish_ms,route_ms,generate_ms,body_ms,total_ms,float_ms,cpu_load_ms,alloc_ms,h2d_ms,wait_ms,status_ms
+boundary D diagnostic requested=4779176 free_before=32910868480 free_during=32904577024 scratch=2403348 routing=57836 summary=329728 diagnostics=41280
+boundary,D,p20,diagnostic,0,0,80,4,4,0,0,0,0,0,0,80,64,64,64,64,64,0,6.50445,1.46637,0.218112,0.340992,0.423936,0.351232,0.311296,1.00352,2.59584,0.91136,1.8985,0.924672,0.438272,0.423936,1.01786,3.11194,4.11546,2.82317,18.8303,0.002816,1.30246,129.715,6.02619,0.246532,0.387649
+65 D normal requested=752984 free_before=32908771328 free_during=32906674176 scratch=421568 routing=10312 summary=82432 diagnostics=56
+65,D,all,normal,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.100352,0.152576,0.159744,0.0256,0.072704,0.063488,0.0256,0.59904,1.56365,0.39936,0.889856,0.002048,0.024576,0.034816,0.227328,0.499712,1.09875,0.891904,4.34074,0.686432,0.049232,0.40466,0.130517,0.206741,0.323366
+negative D normal requested=11616060 free_before=32908771328 free_during=32894091264 scratch=4815292 routing=118056 summary=247296 diagnostics=56
+negative,D,p20,normal,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.661504,0.223232,0.219136,0.069632,0.094208,0.058368,0.034816,0.71168,9.40749,0.0512,1.49094,2.68698,0.210944,0.2304,0.618496,0.699392,1.41107,4.17792,16.769,0.002432,2.93626,0.926757,0.614701,1.88712,0.352138
+bad3 D normal requested=1184632 free_before=32908771328 free_during=32906674176 scratch=590588 routing=14468 summary=82432 diagnostics=56
+bad3,D,p20,normal,0,1,0,2,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0.130048,0.19968,0.202752,0.031744,0.070656,0.057344,0.662528,0.649216,1.0752,0.041984,0.331776,0.289792,0.027648,0.043008,0.236544,1.2247,1.87392,0.621568,4.04992,0.002848,0.068673,0.405011,0.157998,2.46316,0.350398
+nonfinite0 D normal requested=592412 free_before=32908771328 free_during=32906674176 scratch=295332 routing=7240 summary=41216 diagnostics=56
+nonfinite0,D,p20,normal,0,4,0,1,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0.099328,0.15872,0.154624,0.022528,0.069632,0.065536,0.03584,0.612352,1.02605,0.04608,0.287744,0.288768,0.022528,0.04096,0.224256,0.50688,1.11923,0.576512,3.15494,0.002464,0.046713,0.368198,0.125016,2.6998,0.330736
+range D normal requested=592412 free_before=32908771328 free_during=32906674176 scratch=295332 routing=7240 summary=41216 diagnostics=56
+range,D,p20,normal,0,32,0,0,1,0,0,32,0,0,0,0,0,0,0,32,32,0,0.094208,0.1536,0.152576,0.026624,0.065536,0.036864,0.034816,0.60928,1.04141,0.044032,0.591872,0.30208,0.026624,0.038912,0.227328,0.470016,1.0793,0.893952,3.44576,0.002464,0.038452,0.349957,0.124246,2.98708,0.332647
+========= ERROR SUMMARY: 0 errors
+racecheck
+========= COMPUTE-SANITIZER
+case,path,mode,policy,rep,admission,warnings,fast,semantic,input,statistics,selection,summary,q,k,v,qk_budget,conversion,ks_budget,exact,merge,result,init_ms,centroid_ms,pool_ms,anchor_ms,score_ms,select_ms,bitmap_ms,summary_ms,qkv_ms,convert_ms,exact_ms,merge_ms,restore_ms,check_ms,finish_ms,route_ms,generate_ms,body_ms,total_ms,float_ms,cpu_load_ms,alloc_ms,h2d_ms,wait_ms,status_ms
+boundary D diagnostic requested=4779176 free_before=32912965632 free_during=32906674176 scratch=2403348 routing=57836 summary=329728 diagnostics=41280
+boundary,D,p20,diagnostic,0,0,80,4,4,0,0,0,0,0,0,80,64,64,64,64,64,0,16.6144,1.62816,0.323584,0.447488,68.394,51.2952,8.41523,13.9059,181.205,14.2653,223.514,51.2963,6.04467,10.9486,12.3197,130.504,144.41,274.81,660.617,0.003744,0.976579,539.988,0.316766,10.5417,26.4445
+65 D normal requested=752984 free_before=32910868480 free_during=32908771328 scratch=421568 routing=10312 summary=82432 diagnostics=56
+65,D,all,normal,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10.5923,0.139264,0.132096,0.131072,65.9149,7.48032,5.07802,8.09062,22.826,5.07802,69.5706,0.002048,0.761856,10.3199,10.6117,78.8756,86.9663,69.5726,216.729,55.4669,0.039292,0.302945,0.093745,21.6287,2.56623
+negative D normal requested=11616060 free_before=32910868480 free_during=32896188416 scratch=4815292 routing=118056 summary=247296 diagnostics=56
+negative,D,p20,normal,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,11.3869,0.401408,0.591872,0.132096,86.8393,81.8739,11.9951,27.0623,213.425,7.20589,692.314,105.938,16.3615,10.5892,10.6066,181.834,208.896,798.252,1276.72,0.00384,3.04824,0.717126,0.555048,141.47,58.6457
+bad3 D normal requested=1184632 free_before=32908771328 free_during=32906674176 scratch=590588 routing=14468 summary=82432 diagnostics=56
+bad3,D,p20,normal,0,1,0,2,0,0,0,1,0,0,0,0,0,0,0,0,0,0,10.6803,0.208896,0.228352,0.131072,66.8047,33.5974,5.07904,8.02611,27.9736,5.07904,108.71,19.6577,1.39776,10.2267,10.2994,106.05,114.076,128.368,308.1,0.002976,0.069204,0.313165,0.124667,195.157,2.94665
+nonfinite0 D normal requested=592412 free_before=32908771328 free_during=32906674176 scratch=295332 routing=7240 summary=41216 diagnostics=56
+nonfinite0,D,p20,normal,0,4,0,1,0,4,0,0,0,0,0,0,0,0,0,0,0,0,10.494,0.135168,0.2048,0.132096,64.9748,35.969,5.0903,8.1408,20.3233,5.08314,92.0566,16.9544,0.745472,10.4079,10.4458,106.506,114.647,109.011,281.158,0.0024,0.050672,0.268024,0.084055,280.593,2.49605
+range D normal requested=592412 free_before=32908771328 free_during=32906674176 scratch=295332 routing=7240 summary=41216 diagnostics=56
+range,D,p20,normal,0,32,0,0,1,0,0,32,0,0,0,0,0,0,0,32,32,0,10.4847,0.205824,0.205824,0.130048,66.0142,7.47315,5.08314,8.05171,20.3356,5.08621,86.3775,14.8132,0.77312,10.4468,10.4776,79.1122,87.1639,101.191,245.959,0.00224,0.035252,0.233361,0.083074,245.392,2.51733
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+synccheck
+========= COMPUTE-SANITIZER
+case,path,mode,policy,rep,admission,warnings,fast,semantic,input,statistics,selection,summary,q,k,v,qk_budget,conversion,ks_budget,exact,merge,result,init_ms,centroid_ms,pool_ms,anchor_ms,score_ms,select_ms,bitmap_ms,summary_ms,qkv_ms,convert_ms,exact_ms,merge_ms,restore_ms,check_ms,finish_ms,route_ms,generate_ms,body_ms,total_ms,float_ms,cpu_load_ms,alloc_ms,h2d_ms,wait_ms,status_ms
+boundary D diagnostic requested=4779176 free_before=32933937152 free_during=32927645696 scratch=2403348 routing=57836 summary=329728 diagnostics=41280
+boundary,D,p20,diagnostic,0,0,80,4,4,0,0,0,0,0,0,80,64,64,64,64,64,0,6.25562,1.26771,0.0256,0.326656,0.576512,0.872448,0.388096,0.514048,5.77126,0.934912,2.53645,0.605184,0.374784,0.431104,0.733184,3.45702,3.97107,3.14163,21.6136,0.002848,1.35756,117.268,0.461783,0.082124,0.342558
+65 D normal requested=752984 free_before=32931840000 free_during=32929742848 scratch=421568 routing=10312 summary=82432 diagnostics=56
+65,D,all,normal,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.144384,0.027648,0.022528,0.013312,0.22016,0.079872,0.06656,0.129024,1.13254,0.381952,1.08544,0.002048,0.023552,0.1024,0.115712,0.43008,0.559104,1.08749,3.54714,0.673504,0.041252,0.306056,0.094184,0.163118,0.312726
+negative D normal requested=11616060 free_before=32931840000 free_during=32917159936 scratch=4815292 routing=118056 summary=247296 diagnostics=56
+negative,D,p20,normal,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.456704,0.029696,0.027648,0.023552,0.300032,1.09978,0.173056,0.224256,4.98176,0.082944,4.26496,1.90464,0.144384,0.21504,0.123904,1.65376,1.87802,6.1696,14.0524,0.002464,3.03514,0.699215,0.544777,0.726887,0.320426
+bad3 D normal requested=1184632 free_before=32931840000 free_during=32929742848 scratch=590588 routing=14468 summary=82432 diagnostics=56
+bad3,D,p20,normal,0,1,0,2,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0.156672,0.026624,0.023552,0.022528,0.2304,0.321536,0.627712,0.118784,0.54272,0.052224,0.71168,0.096256,0.0256,0.111616,0.111616,1.25235,1.37114,0.807936,3.17952,0.002848,0.079004,0.277384,0.108906,1.56451,0.349778
+nonfinite0 D normal requested=592412 free_before=32931840000 free_during=32929742848 scratch=295332 routing=7240 summary=41216 diagnostics=56
+nonfinite0,D,p20,normal,0,4,0,1,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0.136192,0.028672,0.022528,0.019456,0.208896,0.29184,0.064512,0.166912,0.334848,0.048128,0.685056,0.09728,0.02048,0.099328,0.114688,0.635904,0.802816,0.782336,2.33882,0.002464,0.038772,0.251083,0.079194,1.90202,0.314866
+range D normal requested=592412 free_before=32931840000 free_during=32929742848 scratch=295332 routing=7240 summary=41216 diagnostics=56
+range,D,p20,normal,0,32,0,0,1,0,0,32,0,0,0,0,0,0,0,32,32,0,0.152576,0.017408,0.02048,0.02048,0.206848,0.07168,0.064512,0.128,0.346112,0.047104,0.602112,0.096256,0.023552,0.10752,0.116736,0.401408,0.529408,0.698368,2.02138,0.002464,0.033472,0.238502,0.077164,1.5982,0.313276
+========= ERROR SUMMARY: 0 errors
+end sanitize
+timestamp, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+2026/12/15 00:27:35.191, 32768 MiB, 720 MiB, 31775 MiB, 28 %
+7611 llama-server 346 MiB
+7610 python 308 MiB
+no experiment process
+after sanitize
+timestamp, memory.total [MiB], memory.used [MiB], memory.free [MiB], utilization.gpu [%]
+2026/12/15 00:27:38.284, 32768 MiB, 720 MiB, 31775 MiB, 0 %
+7611 llama-server 346 MiB
+7610 python 308 MiB
+no experiment process

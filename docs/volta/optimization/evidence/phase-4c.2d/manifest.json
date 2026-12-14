@@ -1,0 +1,425 @@
+[
+  {
+    "name": "hand",
+    "n": 3,
+    "h": 1,
+    "sparse": 3,
+    "base": "hand"
+  },
+  {
+    "name": "63",
+    "n": 63,
+    "h": 2,
+    "sparse": 63,
+    "base": "63"
+  },
+  {
+    "name": "64",
+    "n": 64,
+    "h": 2,
+    "sparse": 64,
+    "base": "64"
+  },
+  {
+    "name": "65",
+    "n": 65,
+    "h": 2,
+    "sparse": 65,
+    "base": "65"
+  },
+  {
+    "name": "127",
+    "n": 127,
+    "h": 2,
+    "sparse": 127,
+    "base": "127"
+  },
+  {
+    "name": "128",
+    "n": 128,
+    "h": 2,
+    "sparse": 128,
+    "base": "128"
+  },
+  {
+    "name": "129",
+    "n": 129,
+    "h": 2,
+    "sparse": 129,
+    "base": "129"
+  },
+  {
+    "name": "zero",
+    "n": 65,
+    "h": 1,
+    "sparse": 65,
+    "base": "zero"
+  },
+  {
+    "name": "short",
+    "n": 734,
+    "h": 4,
+    "sparse": 420,
+    "base": "short"
+  },
+  {
+    "name": "forced",
+    "n": 1140,
+    "h": 3,
+    "sparse": 1121,
+    "base": "forced"
+  },
+  {
+    "name": "full",
+    "n": 30950,
+    "h": 56,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "anchor",
+    "n": 4097,
+    "h": 1,
+    "sparse": 4097,
+    "base": "anchor"
+  },
+  {
+    "name": "v",
+    "n": 30950,
+    "h": 56,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "qk",
+    "n": 30950,
+    "h": 56,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "mixed",
+    "n": 30950,
+    "h": 56,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "clean",
+    "n": 30950,
+    "h": 56,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "boundary",
+    "n": 129,
+    "h": 8,
+    "sparse": 129,
+    "base": "129"
+  },
+  {
+    "name": "2-0-0",
+    "n": 30950,
+    "h": 1,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "2-0-27",
+    "n": 30950,
+    "h": 1,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "2-0-55",
+    "n": 30950,
+    "h": 1,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "2-24-0",
+    "n": 30950,
+    "h": 1,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "2-24-27",
+    "n": 30950,
+    "h": 1,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "2-24-55",
+    "n": 30950,
+    "h": 1,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "2-40-0",
+    "n": 30950,
+    "h": 1,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "2-40-27",
+    "n": 30950,
+    "h": 1,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "2-40-55",
+    "n": 30950,
+    "h": 1,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "2-45-0",
+    "n": 30950,
+    "h": 1,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "2-45-27",
+    "n": 30950,
+    "h": 1,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "2-45-55",
+    "n": 30950,
+    "h": 1,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "2-48-0",
+    "n": 30950,
+    "h": 1,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "2-48-27",
+    "n": 30950,
+    "h": 1,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "2-48-55",
+    "n": 30950,
+    "h": 1,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "2-49-0",
+    "n": 30950,
+    "h": 1,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "2-49-27",
+    "n": 30950,
+    "h": 1,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "2-49-55",
+    "n": 30950,
+    "h": 1,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "7-0-0",
+    "n": 30950,
+    "h": 1,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "7-0-27",
+    "n": 30950,
+    "h": 1,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "7-0-55",
+    "n": 30950,
+    "h": 1,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "7-24-0",
+    "n": 30950,
+    "h": 1,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "7-24-27",
+    "n": 30950,
+    "h": 1,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "7-24-55",
+    "n": 30950,
+    "h": 1,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "7-40-0",
+    "n": 30950,
+    "h": 1,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "7-40-27",
+    "n": 30950,
+    "h": 1,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "7-40-55",
+    "n": 30950,
+    "h": 1,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "7-45-0",
+    "n": 30950,
+    "h": 1,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "7-45-27",
+    "n": 30950,
+    "h": 1,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "7-45-55",
+    "n": 30950,
+    "h": 1,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "7-48-0",
+    "n": 30950,
+    "h": 1,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "7-48-27",
+    "n": 30950,
+    "h": 1,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "7-48-55",
+    "n": 30950,
+    "h": 1,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "7-49-0",
+    "n": 30950,
+    "h": 1,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "7-49-27",
+    "n": 30950,
+    "h": 1,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "7-49-55",
+    "n": 30950,
+    "h": 1,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "ks_only",
+    "n": 129,
+    "h": 1,
+    "sparse": 129,
+    "base": "129"
+  },
+  {
+    "name": "dominance",
+    "n": 129,
+    "h": 1,
+    "sparse": 129,
+    "base": "129"
+  },
+  {
+    "name": "positive",
+    "n": 30950,
+    "h": 56,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "pair",
+    "n": 30950,
+    "h": 56,
+    "sparse": 30240,
+    "base": "full"
+  },
+  {
+    "name": "edge",
+    "n": 129,
+    "h": 4,
+    "sparse": 129,
+    "base": null,
+    "stats": false
+  },
+  {
+    "name": "negative",
+    "n": 1089,
+    "h": 3,
+    "sparse": 1089,
+    "base": null,
+    "stats": false
+  },
+  {
+    "name": "cancellation",
+    "n": 129,
+    "h": 1,
+    "sparse": 129,
+    "base": null,
+    "stats": true
+  }
+]

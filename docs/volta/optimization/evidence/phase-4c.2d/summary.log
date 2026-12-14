@@ -1,0 +1,9 @@
+test_bad_partition (__main__.SummaryTests.test_bad_partition) ... ok
+test_merge_empty_and_extreme (__main__.SummaryTests.test_merge_empty_and_extreme) ... ok
+test_near_zero (__main__.SummaryTests.test_near_zero) ... ok
+test_partial_group (__main__.SummaryTests.test_partial_group) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.475s
+
+OK

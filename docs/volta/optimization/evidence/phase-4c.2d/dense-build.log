@@ -1,0 +1,21 @@
+d6f937c8bc83868ba60fb6fde41abe7820b36b8e7250f8ea12d786dd402a2ec8  /home/mune/tela-phase4c2c.9olzmqmy/source/native/src/kernels/attn/compat.h
+5a5601c75a8e111399929f9b1b18c192742fd9cfebfec5f1003e3dc89fce14b9  /home/mune/tela-phase4c2c.9olzmqmy/source/native/src/kernels/attn/compat/component.cpp
+51822f07816d752dec3f267c13a53ec955a55de42c0f6aea4a07781fdd088edf  /home/mune/tela-phase4c2c.9olzmqmy/source/native/src/kernels/attn/compat/prepare.cu
+788895e5a996c16616ae21d97ee6b9c56b33d5806fb3dc9768dc1c163fef0310  /home/mune/tela-phase4c2c.9olzmqmy/source/native/src/kernels/attn/compat/leaf.cu
+e703b9041fab835a4fdc6f9d617a093d7e58cd4b1dca8d9e9454d2d948644e07  /home/mune/tela-phase4c2c.9olzmqmy/source/native/src/kernels/attn/compat/numeric.cuh
+45b21565b7c33e0af5767620bd7c55dbae3e5b5c6d8692c00a6a89a399530160  /home/mune/tela-phase4c2c.9olzmqmy/source/native/src/kernels/attn/compat/component.h
+1de063351d72c39e09eb6696b1d1625694b826b9835c09d6be5c3dc2fecc1790  /home/mune/tela-phase4c2c.9olzmqmy/source/native/src/kernels/attn/compat/kernel.cuh
+bb491f32617a395f137de68c467532a00392e5726bc6857f892975e78dcff9e3  /home/mune/tela-phase4c2b.OlL673gl/tests70/libtela_kernels.a
+acab1ff513439e3d009b6c9d5bdc9615ebf2c964578defec6cc1ab61a941fe41  /home/mune/tela-phase4c2b.OlL673gl/tests70/libtela_core.a
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+7b49dcd8fb8e37597d59d1534f6e9ce718a45f23b41ed4104897c4174bfe5fce  dense
+dense.1.sm_70.cubin
+dense.2.sm_70.cubin
+dense.3.sm_70.cubin
+dense.4.sm_70.cubin
+	linux-vdso.so.1 (0x000074c5d61f1000)
+	libstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6 (0x000074c5d5c00000)
+	libm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x000074c5d5eba000)
+	libgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 (0x000074c5d5bd2000)
+	libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x000074c5d5800000)
+	/lib64/ld-linux-x86-64.so.2 (0x000074c5d61f3000)

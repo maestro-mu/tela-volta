@@ -1,0 +1,47 @@
+54d992bddce89e775839737f718a39cdef38c3ac9be719506552b072d4347bca  l0
+a44ff2c735c4dcf66c78f3f430155805d6a0b1f74f26331f98ecec03bfbf3f1a  /usr/local/bin/ncu
+
+Dynamic section at offset 0x28ad60 contains 31 entries:
+  タグ        タイプ                       名前/値
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [ld-linux-x86-64.so.2]
+ 0x000000000000000c (INIT)               0x9000
+ 0x000000000000000d (FINI)               0x9bdb4
+ 0x0000000000000019 (INIT_ARRAY)         0x287000
+ 0x000000000000001b (INIT_ARRAYSZ)       32 (バイト)
+ 0x000000000000001a (FINI_ARRAY)         0x287020
+ 0x000000000000001c (FINI_ARRAYSZ)       16 (バイト)
+ 0x000000006ffffef5 (GNU_HASH)           0x3c8
+ 0x0000000000000005 (STRTAB)             0x18b8
+ 0x0000000000000006 (SYMTAB)             0x430
+ 0x000000000000000a (STRSZ)              3979 (バイト)
+ 0x000000000000000b (SYMENT)             24 (バイト)
+ 0x0000000000000015 (DEBUG)              0x0
+ 0x0000000000000003 (PLTGOT)             0x28af90
+ 0x0000000000000002 (PLTRELSZ)           4536 (バイト)
+ 0x0000000000000014 (PLTREL)             RELA
+ 0x0000000000000017 (JMPREL)             0x76c8
+ 0x0000000000000007 (RELA)               0x2b80
+ 0x0000000000000008 (RELASZ)             19272 (バイト)
+ 0x0000000000000009 (RELAENT)            24 (バイト)
+ 0x000000000000001e (FLAGS)              BIND_NOW
+ 0x000000006ffffffb (FLAGS_1)            フラグ: NOW PIE
+ 0x000000006ffffffe (VERNEED)            0x2a00
+ 0x000000006fffffff (VERNEEDNUM)         5
+ 0x000000006ffffff0 (VERSYM)             0x2844
+ 0x000000006ffffff9 (RELACOUNT)          776
+ 0x0000000000000000 (NULL)               0x0
+	linux-vdso.so.1 (0x00007cb9ccb94000)
+	libstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007cb9cc400000)
+	libm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x00007cb9cc6da000)
+	libgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007cb9ccb42000)
+	libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x00007cb9cc000000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007cb9ccb96000)
+nsight-compute-2025.2.1: /opt/nvidia/nsight-compute/2025.2.1/ncu
+NVIDIA (R) Nsight Compute Command Line Profiler
+Copyright (c) 2018-2025 NVIDIA Corporation
+Version 2025.2.1.0 (build 35987062) (public-release)
+l0: OK

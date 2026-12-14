@@ -1,0 +1,34 @@
+Test project /home/mune/tela-phase4c2b.OlL673gl/tests70
+      Start  1: text_precision
+ 1/13 Test  #1: text_precision ...................   Passed    0.07 sec
+      Start  2: text_states
+ 2/13 Test  #2: text_states ......................   Passed    0.00 sec
+      Start  3: engine_cache
+ 3/13 Test  #3: engine_cache .....................   Passed    0.43 sec
+      Start  4: engine_geometry
+ 4/13 Test  #4: engine_geometry ..................   Passed    0.20 sec
+      Start  5: sampler_oracle
+ 5/13 Test  #5: sampler_oracle ...................   Passed    0.01 sec
+      Start  6: engine_pack
+ 6/13 Test  #6: engine_pack ......................   Passed    5.10 sec
+      Start  7: engine_request
+ 7/13 Test  #7: engine_request ...................   Passed    0.14 sec
+      Start  8: volta_contract
+ 8/13 Test  #8: volta_contract ...................   Passed    0.12 sec
+      Start  9: layout_regroup
+ 9/13 Test  #9: layout_regroup ...................   Passed    0.01 sec
+      Start 10: model_blob_store
+10/13 Test #10: model_blob_store .................   Passed    0.10 sec
+      Start 11: model_modulation
+11/13 Test #11: model_modulation .................   Passed    0.02 sec
+      Start 13: volta_vision_tokens
+12/13 Test #13: volta_vision_tokens ..............   Passed    0.13 sec
+      Start 14: volta_video_plan
+13/13 Test #14: volta_video_plan .................   Passed    0.10 sec
+
+100% tests passed, 0 tests failed out of 13
+
+Label Time Summary:
+cpu    =   6.43 sec*proc (13 tests)
+
+Total Test time (real) =   6.44 sec

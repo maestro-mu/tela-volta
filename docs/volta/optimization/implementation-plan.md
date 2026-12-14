@@ -1,6 +1,6 @@
 # Phase 4C 以降の開発・受入計画案
 
-基準は v0.1.0 `3a664079bd522853fb722d61335f62cb15504358`。[Phase 4A](phase-4a-report.md) の通常 CLI 3回、メディアと latent の hash、[既存数値未達](../ref2va/phase-3b.3-8d-report.md) を固定する。以下は1名の CUDA/C++ 開発者の実作業人日で、レビュー待ち・追加 model 取得・未承認の環境整備を含まない。[4C.1](phase-4c.1-report.md)、[4C.2A の独立試験](phase-4c.2a-report.md) に続き、[4C.2B の Summary 統合と実モデル調査](phase-4c.2b-report.md)、[4C.2C の指数補正と数値 policy](phase-4c.2c-report.md) を実施。4C.2 は下記の6段階に分ける。分割前の合計見積りは6–10日で、段階ごとの再見積りは未実施。4C.2D 以降の着手は ChatGPT による技術レビューと依頼者の承認を待つ。
+基準は v0.1.0 `3a664079bd522853fb722d61335f62cb15504358`。[Phase 4A](phase-4a-report.md) の通常 CLI 3回、メディアと latent の hash、[既存数値未達](../ref2va/phase-3b.3-8d-report.md) を固定する。以下は1名の CUDA/C++ 開発者の実作業人日で、レビュー待ち・追加 model 取得・未承認の環境整備を含まない。[4C.1](phase-4c.1-report.md)、[4C.2A の独立試験](phase-4c.2a-report.md) に続き、[4C.2B の Summary 統合と実モデル調査](phase-4c.2b-report.md)、[4C.2C の指数補正と数値 policy](phase-4c.2c-report.md)、[4C.2D の GPU Routing と Summary 生成](phase-4c.2d-report.md) を独立経路で実施。4C.2 は下記の6段階に分ける。分割前の合計見積りは6–10日で、段階ごとの再見積りは未実施。4C.2E 以降の着手は ChatGPT による技術レビューと依頼者の承認を待つ。
 
 | 段階 | 目的・主な変更箇所（native/src 以下） | 実装・成果物と review gate | 人日・予想効果／切戻し |
 |---|---|---|---|
@@ -8,7 +8,7 @@
 | 4C.2A | Mask-only Attention の FP32 出力と自然対数 LSE。独立 SM70 L0 | 同一選択 ID で固定 1Cat K64 の FP32 accumulator を直接出力。指数0の同一 operand で FP64 Oracle、全選択 Dense、従来 FP16 と照合。Event、資源、Sanitizer、可能な範囲で counter を記録 | [測定結果](phase-4c.2a-report.md)。製品は既存 Dense を維持 |
 | 4C.2B | Summary 付き Sparse Attention | 固定 mask と CPU 生成の代表 K/V・質量補正で、未選択 tile を一度だけ同じ online softmax に統合。sink、端、補集合、FP64 Spark の出力と LSE を確認 | [独立試験](phase-4c.2b-report.md)。Mask-only 対照を保持。共有 DiT は Dense のまま |
 | 4C.2C | Dynamic-range scaling と数値 policy。compat の変換・診断境界 | Q/K 行指数、V head 指数、mixed head、非有限・精度損失を strict / diagnostic / normal ごとに照合 | [独立試験](phase-4c.2c-report.md)。実モデル normal 36/36、strict 受理 0/36。製品は Dense を維持 |
-| 4C.2D | GPU Routing と Summary 生成。kernels/attn/spark | 同一 score 表現の Top-K、同点、sink、bitmap、代表値と補正項を CPU と照合。partial reduction と scratch を測定 | 生成・選択時間を分離。CPU 固定入力を保持 |
+| 4C.2D | GPU Routing と Summary 生成。固定 permutation の独立 SM70 経路 | CPU/GPU 生成の4経路、同一 score 選択、代表、指数、既存 Dense との policy 比較 | [実測](phase-4c.2d-report.md)。指数0で Routing 5.937 ms、代表生成 3.481 ms。実モデルでは Dense と Spark 3条件とも strict 0/36。製品は Dense を維持 |
 | 4C.2E | GPU Reblock と再利用。plan/spark.cpp と project | 射影、置換・逆写像、再利用の有効範囲と破棄条件をテスト。head・step・block・layout の混同を検出 | 再計算と再利用の時間・容量を比較。再利用を切れる構造 |
 | 4C.2F | 統合カーネルの性能・数値検証 | 全尺形状、full と mixed head、FP64 比較、段階別 Event、割当・ピーク、SM70 hot spill 0 と L0 Sanitizer。処理性能 P と付帯時間 H を実測 | 共有 DiT 統合の可否を審査。未達時は独立 L0 に留める |
 | 4C.3 | 既存 models/h3/dense.cpp の Block、pipeline/volta.cpp の check_options、plan/make.cpp、dit_fp32.cpp の scratch/residency | 同じ sampler/loop に step・block・layout を渡し、明示指定時のみ Sparse に dispatch。fork は既に plan と Spark ファイルを持ち、旧版では reblock reuse を flag で切れない。必要な upstream 差分のみ移す。cancel/retry、旧入力、予算、再計画の検査 | 4–7日。新規上位 Engine なし。Spark off で同じ出力へ |
@@ -23,6 +23,14 @@
 | 4H | Video VAE。models/h3/video_vae_fp16.cpp、video_vae_plan.h、kernels/video_vae_attn.cu | decoder の tile と attention/GEMM 別計時。重複 tile の寿命短縮・layout 変更を個別に検査。境界 frame と overlap blend、FP16 state、RGB/PCM、peak を比較 | 4–8日。31.632秒全消去が上限、decode を1.5倍なら10.54秒短縮。旧 decode plan に戻す |
 
 上から承認済み順位どおりに審査する。4E の小規模さだけを理由に優先順位は変更しない。CUDA Graph は4Aで loop 空白0.155秒、copy/memset 0.037秒。status のタイミングを変える作業をこの計画のクリティカルパスに置く根拠はない。
+
+## 4C.2D の判断と後続の比較条件
+
+実モデル同一 operand は全216群が合格。合成は1,628群のうち1群で FP64 参照の非ゼロ出力が FP32 の表現下限を下回り、相対 L2 と cosine が未達。CPU 生成と全選択でも再現し、strict は検出しない。しきい値を変更せず、極小出力の診断・表現方法をレビュー課題とする。
+
+実モデル36組の normal と diagnostic は既存 Dense、全選択、CPU と GPU が各々生成した20%の全条件で受理。strict は各36組を拒否した。V の変換に加え Q/K の誤差上限、代表変換と確率丸めの診断を個別に扱う。しきい値を維持し、strict の改善を別途審査する。4C.2E は承認後に固定 permutation を対照とし、置換に伴う FP32 行、指数、逆写像と cache の同一性、寿命、再利用しない場合の時間を測定する。Routing で同一 score 表現の選択一致と、FP64 に対する境界の順位差を分ける。
+
+4C.2F 以降の最適化では、少数の非ゼロ Q/K 行に対する tile 単位の指数補正、指数 metadata の先読みと共有、Exact と Summary 適用の融合、診断時の Attention 再計算の削減を個別に比較する。GPU 生成の追加 scratch は FP64 中間値の寿命から見直す。出力担当の排他、自然対数 LSE、V 復元1回、異常時の拒否と局所数値条件を守る。以下の局所性改善と合わせて全区間の実測で判断する。
 
 ## 4C.2F 以降で比較するメモリアクセス局所性
 

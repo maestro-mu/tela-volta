@@ -1,0 +1,26 @@
+{
+  "targets": 1,
+  "arches": [
+    "sm_70"
+  ],
+  "total_entries": 1,
+  "hot_spill_count": 0,
+  "cold_spill_count": 0,
+  "spills": [],
+  "all": [
+    {
+      "file": "ids",
+      "arch": "sm_70",
+      "mangled": "_ZN34_GLOBAL__N__666fc298_6_ids_cu_main6expandEPKtPi",
+      "name": "expand",
+      "regs": 8,
+      "smem": 0,
+      "stack": 0,
+      "local": 0,
+      "stl": 0,
+      "ldl": 0,
+      "hot": true,
+      "allowlisted": false
+    }
+  ]
+}

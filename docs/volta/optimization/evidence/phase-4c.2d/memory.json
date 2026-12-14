@@ -1,0 +1,71 @@
+{
+  "bytes": {
+    "centroid": 27754496,
+    "pool": 27754496,
+    "anchor": 57344,
+    "score_or_id": 52473344,
+    "count": 108416,
+    "length": 1936,
+    "bitmap": 1734656,
+    "raw_kv": 56885248,
+    "bias64": 222208,
+    "half_kv": 14221312,
+    "bias32": 111104,
+    "ks": 111104,
+    "half_qkv": 1332215808,
+    "exponent": 13865824,
+    "flags": 456,
+    "owners": 448,
+    "stage": 888143872
+  },
+  "cases": [
+    {
+      "case": "full",
+      "policy": "normal",
+      "allocated": 5972934116,
+      "scratch": 2415662128,
+      "diagnostics": 56,
+      "observed": 5989466112
+    },
+    {
+      "case": "v",
+      "policy": "normal",
+      "allocated": 5972934116,
+      "scratch": 2415662128,
+      "diagnostics": 56,
+      "observed": 5989466112
+    },
+    {
+      "case": "qk",
+      "policy": "normal",
+      "allocated": 5972934116,
+      "scratch": 2415662128,
+      "diagnostics": 56,
+      "observed": 5989466112
+    },
+    {
+      "case": "pair",
+      "policy": "normal",
+      "allocated": 5972934116,
+      "scratch": 2415662128,
+      "diagnostics": 56,
+      "observed": 5989466112
+    },
+    {
+      "case": "mixed",
+      "policy": "normal",
+      "allocated": 5972934116,
+      "scratch": 2415662128,
+      "diagnostics": 56,
+      "observed": 5989466112
+    },
+    {
+      "case": "mixed",
+      "policy": "diagnostic",
+      "allocated": 6036218316,
+      "scratch": 2478946328,
+      "diagnostics": 63284256,
+      "observed": 6054477824
+    }
+  ]
+}

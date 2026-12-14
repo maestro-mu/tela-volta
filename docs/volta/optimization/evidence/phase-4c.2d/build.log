@@ -1,0 +1,246 @@
+d02a050666497ba88c9c048f656f46ae544fc170 clean
+da5e086dab31d63815acafdac9a9c5893b1c69e2 clean
+Cuda compilation tools, release 12.9, V12.9.86
+14.3.0
+extract.py: OK
+locality.py: OK
+numeric.py: OK
+performance.py: OK
+verify.py: OK
+build.sh: OK
+counters.sh: OK
+gpu.sh: OK
+l0.cu: OK
+mask.cuh: OK
+cpu_time.py: OK
+extract.py: OK
+numeric.py: OK
+pack.py: OK
+performance.py: OK
+quality.py: OK
+relink.py: OK
+rounding.py: OK
+test_summary.py: OK
+verify.py: OK
+build.sh: OK
+capture.sh: OK
+counters.sh: OK
+gpu.sh: OK
+l0.cu: OK
+summary.cuh: OK
+observe.cpp: OK
+faults.cu: OK
+l0.cu: OK
+merge.cuh: OK
+scaled.cuh: OK
+collect.py: OK
+compare_scaled.py: OK
+controls.py: OK
+diagnostics.py: OK
+extract.py: OK
+fixtures_scaled.py: OK
+jobs.py: OK
+pair.py: OK
+share.py: OK
+verify.py: OK
+build.sh: OK
+counters.sh: OK
+gpu.sh: OK
+profile_inputs.sh: OK
+a5e6eedbaa1f9034c9ad7e4f809d79c2143716a7ce653074f4364c64e5ca6ac9  l0.cu
+599fae79241189a8483e31145f73fe7aaccc6870c288506aebaea928a1765cc4  generate.cuh
+e7c62fbc0a145ae7bcb924c2b9d074c89530f0348fd7ff6a334c72b0a48bd559  scaled.cuh
+edf27ac3fe2b0b4726b18ba49571cd1ff1ff1625a5fa61e131a462cfa7669955  merge.cuh
+8561e76fad8875914ad6cc44fd25efeba9c1904485803102a5e367447a6bebde  shared.inc
+fde1b8bd7da3cd794be3ac2b71a102a973f1db3ed4e7ec46bd2c86b3db55aa83  /home/mune/tela-phase4c2c.9olzmqmy/source/docs/volta/optimization/evidence/phase-4c.2a/mask.cuh
+c9254e90d74e9f2d4bfc999ba715a8773873a69e4d7fa89dab0663aa7c732e68  /home/mune/tela-phase4c2c.9olzmqmy/source/docs/volta/optimization/evidence/phase-4c.2b/summary.cuh
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+ptxas info    : 11 bytes gmem, 88 bytes cmem[4]
+ptxas info    : Compiling entry function '_ZN8generate6scoresIfEEviPKdS2_Pi' for 'sm_70'
+ptxas info    : Function properties for _ZN8generate6scoresIfEEviPKdS2_Pi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 32 registers, used 1 barriers, 2176 bytes smem, 384 bytes cmem[0]
+ptxas info    : Compile time = 5.245 ms
+ptxas info    : Compiling entry function '_ZN8generate6scoresIdEEviPKdS2_Pi' for 'sm_70'
+ptxas info    : Function properties for _ZN8generate6scoresIdEEviPKdS2_Pi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 32 registers, used 1 barriers, 4352 bytes smem, 384 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compile time = 4.359 ms
+ptxas info    : Compiling entry function '_ZN8generate7corruptEPiS0_i' for 'sm_70'
+ptxas info    : Function properties for _ZN8generate7corruptEPiS0_i
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 8 registers, used 0 barriers, 372 bytes cmem[0], 24 bytes cmem[2]
+ptxas info    : Compile time = 1.207 ms
+ptxas info    : Compiling entry function '_ZN8generate7combineEPj' for 'sm_70'
+ptxas info    : Function properties for _ZN8generate7combineEPj
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 29 registers, used 0 barriers, 360 bytes cmem[0]
+ptxas info    : Compile time = 1.547 ms
+ptxas info    : Compiling entry function '_ZN8generate9summarizeENS_9ShapeInfoEPKdPKfS4_iPdS5_Pj' for 'sm_70'
+ptxas info    : Function properties for _ZN8generate9summarizeENS_9ShapeInfoEPKdPKfS4_iPdS5_Pj
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, used 1 barriers, 1056 bytes smem, 432 bytes cmem[0], 176 bytes cmem[2]
+ptxas info    : Compile time = 41.007 ms
+ptxas info    : Compiling entry function '_ZN8generate10complementENS_9ShapeInfoEPiS1_PjS2_' for 'sm_70'
+ptxas info    : Function properties for _ZN8generate10complementENS_9ShapeInfoEPiS1_PjS2_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 19 registers, used 1 barriers, 64 bytes smem, 408 bytes cmem[0]
+ptxas info    : Compile time = 3.191 ms
+ptxas info    : Compiling entry function '_ZN8generate11select_keysENS_9ShapeInfoEPiS1_Pj' for 'sm_70'
+ptxas info    : Function properties for _ZN8generate11select_keysENS_9ShapeInfoEPiS1_Pj
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 30 registers, used 1 barriers, 1104 bytes smem, 400 bytes cmem[0]
+ptxas info    : Compile time = 19.738 ms
+ptxas info    : Compiling entry function '_ZN8generate6anchorENS_9ShapeInfoEPKdPdPj' for 'sm_70'
+ptxas info    : Function properties for _ZN8generate6anchorENS_9ShapeInfoEPKdPdPj
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 28 registers, used 0 barriers, 400 bytes cmem[0]
+ptxas info    : Compile time = 8.089 ms
+ptxas info    : Compiling entry function '_ZN8generate5meansENS_9ShapeInfoEPKfPdPj' for 'sm_70'
+ptxas info    : Function properties for _ZN8generate5meansENS_9ShapeInfoEPKfPdPj
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 32 registers, used 0 barriers, 400 bytes cmem[0]
+ptxas info    : Compile time = 8.125 ms
+ptxas info    : Compiling entry function '_ZN5spark8selectedILb0EEEvN4tela4attn6compat9ExecutionENS_7RoutingEPf' for 'sm_70'
+ptxas info    : Function properties for _ZN5spark8selectedILb0EEEvN4tela4attn6compat9ExecutionENS_7RoutingEPf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 201 registers, used 1 barriers, 600 bytes cmem[0]
+ptxas info    : Compile time = 654.333 ms
+ptxas info    : Compiling entry function '_ZN5spark8selectedILb1EEEvN4tela4attn6compat9ExecutionENS_7RoutingEPf' for 'sm_70'
+ptxas info    : Function properties for _ZN5spark8selectedILb1EEEvN4tela4attn6compat9ExecutionENS_7RoutingEPf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 203 registers, used 1 barriers, 256 bytes smem, 600 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compile time = 718.727 ms
+ptxas info    : Compiling entry function '_ZN5spark7convertILb0EEEvN4tela4attn6compat9ExecutionENS_15RepresentativesE' for 'sm_70'
+ptxas info    : Function properties for _ZN5spark7convertILb0EEEvN4tela4attn6compat9ExecutionENS_15RepresentativesE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 30 registers, used 1 barriers, 32 bytes smem, 616 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compile time = 14.969 ms
+ptxas info    : Compiling entry function '_ZN5spark7convertILb1EEEvN4tela4attn6compat9ExecutionENS_15RepresentativesE' for 'sm_70'
+ptxas info    : Function properties for _ZN5spark7convertILb1EEEvN4tela4attn6compat9ExecutionENS_15RepresentativesE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 32 registers, used 1 barriers, 32 bytes smem, 616 bytes cmem[0], 16 bytes cmem[2]
+ptxas info    : Compile time = 35.837 ms
+ptxas info    : Compiling entry function '_ZN5spark12check_resultEN4tela4attn6compat9ExecutionENS_7RoutingE' for 'sm_70'
+ptxas info    : Function properties for _ZN5spark12check_resultEN4tela4attn6compat9ExecutionENS_7RoutingE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 20 registers, used 0 barriers, 592 bytes cmem[0]
+ptxas info    : Compile time = 4.991 ms
+ptxas info    : Compiling entry function '_ZN5spark14restore_valuesEN4tela4attn6compat9ExecutionE' for 'sm_70'
+ptxas info    : Function properties for _ZN5spark14restore_valuesEN4tela4attn6compat9ExecutionE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 17 registers, used 0 barriers, 560 bytes cmem[0]
+ptxas info    : Compile time = 2.900 ms
+ptxas info    : Compiling entry function '_ZN5spark4fastEN7cutlass4gemm6kernel12H3FMHAKernelINS2_6H3FMHAINS0_6half_tENS0_4arch4Sm70ELb1ELi64ELi64ELi128ELNS2_17GroupScheduleModeE0EE3MM0EN10experiment7FloatPVES5_fffLb1ELS8_0EE12DirectParamsEN4tela4attn6compat9ExecutionENS_7RoutingE' for 'sm_70'
+ptxas info    : Function properties for _ZN5spark4fastEN7cutlass4gemm6kernel12H3FMHAKernelINS2_6H3FMHAINS0_6half_tENS0_4arch4Sm70ELb1ELi64ELi64ELi128ELNS2_17GroupScheduleModeE0EE3MM0EN10experiment7FloatPVES5_fffLb1ELS8_0EE12DirectParamsEN4tela4attn6compat9ExecutionENS_7RoutingE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 222 registers, used 1 barriers, 672 bytes cmem[0]
+ptxas info    : Compile time = 426.623 ms
+ptxas info    : Compiling entry function '_ZN5spark13verify_shiftsEN4tela4attn6compat9ExecutionENS_15RepresentativesEPKib' for 'sm_70'
+ptxas info    : Function properties for _ZN5spark13verify_shiftsEN4tela4attn6compat9ExecutionENS_15RepresentativesEPKib
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 14 registers, used 0 barriers, 625 bytes cmem[0]
+ptxas info    : Compile time = 4.300 ms
+ptxas info    : Compiling entry function '_ZN5spark14summary_budgetEN4tela4attn6compat9ExecutionENS_15RepresentativesE' for 'sm_70'
+ptxas info    : Function properties for _ZN5spark14summary_budgetEN4tela4attn6compat9ExecutionENS_15RepresentativesE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 32 bytes smem, 616 bytes cmem[0], 32 bytes cmem[2]
+ptxas info    : Compile time = 56.198 ms
+ptxas info    : Compiling entry function '_ZN5spark8validateEPfiPj' for 'sm_70'
+ptxas info    : Function properties for _ZN5spark8validateEPfiPj
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 10 registers, used 0 barriers, 376 bytes cmem[0]
+ptxas info    : Compile time = 1.528 ms
+ptxas info    : Compiling entry function '_ZN10experiment12merge_scaledILb0EEEvPK6__halfNS_7SummaryEPKiPfS7_ifN4tela4attn6compat9ExecutionES6_PKf' for 'sm_70'
+ptxas info    : Function properties for _ZN10experiment12merge_scaledILb0EEEvPK6__halfNS_7SummaryEPKiPfS7_ifN4tela4attn6compat9ExecutionES6_PKf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 224 registers, used 1 barriers, 47744 bytes smem, 656 bytes cmem[0]
+ptxas info    : Compile time = 180.746 ms
+ptxas info    : Compiling entry function '_ZN10experiment12merge_scaledILb1EEEvPK6__halfNS_7SummaryEPKiPfS7_ifN4tela4attn6compat9ExecutionES6_PKf' for 'sm_70'
+ptxas info    : Function properties for _ZN10experiment12merge_scaledILb1EEEvPK6__halfNS_7SummaryEPKiPfS7_ifN4tela4attn6compat9ExecutionES6_PKf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 224 registers, used 1 barriers, 47744 bytes smem, 656 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compile time = 192.488 ms
+ptxas info    : Compiling entry function '_ZN10experiment11add_summaryEPK6__halfNS_7SummaryEPKiPfS6_if' for 'sm_70'
+ptxas info    : Function properties for _ZN10experiment11add_summaryEPK6__halfNS_7SummaryEPKiPfS6_if
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 224 registers, used 1 barriers, 47744 bytes smem, 432 bytes cmem[0]
+ptxas info    : Compile time = 117.228 ms
+ptxas info    : Compiling entry function '_ZN4tela4attn6compat6finishIfEEvNS1_9ExecutionENS1_4ViewIT_EE' for 'sm_70'
+ptxas info    : Function properties for _ZN4tela4attn6compat6finishIfEEvNS1_9ExecutionENS1_4ViewIT_EE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 36 registers, used 0 barriers, 592 bytes cmem[0]
+ptxas info    : Compile time = 14.921 ms
+ptxas info    : Compiling entry function '_ZN4tela4attn6compat15quantize_valuesILb0EEEvNS1_9ExecutionE' for 'sm_70'
+ptxas info    : Function properties for _ZN4tela4attn6compat15quantize_valuesILb0EEEvNS1_9ExecutionE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 32 registers, used 1 barriers, 16 bytes smem, 560 bytes cmem[0]
+ptxas info    : Compile time = 22.387 ms
+ptxas info    : Compiling entry function '_ZN4tela4attn6compat13quantize_rowsILb0EEEvNS1_9ExecutionEb' for 'sm_70'
+ptxas info    : Function properties for _ZN4tela4attn6compat13quantize_rowsILb0EEEvNS1_9ExecutionEb
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 28 registers, used 1 barriers, 16 bytes smem, 561 bytes cmem[0]
+ptxas info    : Compile time = 13.762 ms
+ptxas info    : Compiling entry function '_ZN4tela4attn6compat15quantize_valuesILb1EEEvNS1_9ExecutionE' for 'sm_70'
+ptxas info    : Function properties for _ZN4tela4attn6compat15quantize_valuesILb1EEEvNS1_9ExecutionE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 56 registers, used 1 barriers, 48 bytes smem, 560 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compile time = 33.768 ms
+ptxas info    : Compiling entry function '_ZN4tela4attn6compat13quantize_rowsILb1EEEvNS1_9ExecutionEb' for 'sm_70'
+ptxas info    : Function properties for _ZN4tela4attn6compat13quantize_rowsILb1EEEvNS1_9ExecutionEb
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 32 registers, used 1 barriers, 48 bytes smem, 561 bytes cmem[0]
+ptxas info    : Compile time = 29.023 ms
+ptxas info    : Compiling entry function '_ZN4tela4attn6compat12error_budgetENS1_9ExecutionE' for 'sm_70'
+ptxas info    : Function properties for _ZN4tela4attn6compat12error_budgetENS1_9ExecutionE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 32 registers, used 1 barriers, 32 bytes smem, 560 bytes cmem[0], 24 bytes cmem[2]
+ptxas info    : Compile time = 22.428 ms
+54d992bddce89e775839737f718a39cdef38c3ac9be719506552b072d4347bca  l0
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libm.so.6]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [ld-linux-x86-64.so.2]
+	linux-vdso.so.1 (0x000079f537ed4000)
+	libstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6 (0x000079f537800000)
+	libm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (0x000079f537ada000)
+	libgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 (0x000079f537aac000)
+	libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (0x000079f537400000)
+	/lib64/ld-linux-x86-64.so.2 (0x000079f537ed6000)
+ELF file    1: l0.sm_70.cubin
+ELF file    2: l0.sm_70.cubin
+## Law 4 Zero-Spill Audit (`cuobjdump`) — 1 target(s), 28 kernel-arch entries (sm_70)
+
+| Status | Arch | Kernel | File | REGS | SMEM (B) | STACK (B) | LOCAL (B) | STL | LDL |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| PASS | `sm_70` | `experiment::add_summary` | `l0` | 224 | 47744 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `experiment::merge_scaled<false>` | `l0` | 224 | 47744 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `experiment::merge_scaled<true>` | `l0` | 224 | 47744 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `generate::anchor` | `l0` | 28 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `generate::combine` | `l0` | 29 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `generate::complement` | `l0` | 19 | 64 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `generate::corrupt` | `l0` | 8 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `generate::means` | `l0` | 32 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `generate::scores<double>` | `l0` | 32 | 4352 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `generate::scores<float>` | `l0` | 32 | 2176 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `generate::select_keys` | `l0` | 30 | 1104 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `generate::summarize` | `l0` | 38 | 1056 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `spark::check_result` | `l0` | 20 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `spark::convert<false>` | `l0` | 30 | 32 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `spark::convert<true>` | `l0` | 32 | 32 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `spark::fast` | `l0` | 222 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `spark::restore_values` | `l0` | 17 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `spark::selected<false>` | `l0` | 201 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `spark::selected<true>` | `l0` | 203 | 256 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `spark::summary_budget` | `l0` | 40 | 32 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `spark::validate` | `l0` | 10 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `spark::verify_shifts` | `l0` | 14 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::error_budget` | `l0` | 32 | 32 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::finish<float>` | `l0` | 36 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::quantize_rows<false>` | `l0` | 28 | 16 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::quantize_rows<true>` | `l0` | 32 | 48 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::quantize_values<false>` | `l0` | 32 | 16 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::quantize_values<true>` | `l0` | 56 | 48 | **0** | **0** | **0** | **0** |
+
+Summary: **0** hot spill(s), **0** allowlisted cold spill(s), **28** total kernel-arch entries checked.
