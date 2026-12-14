@@ -1,6 +1,6 @@
 # Phase 4C 以降の開発・受入計画案
 
-基準は v0.1.0 `3a664079bd522853fb722d61335f62cb15504358`。[Phase 4A](phase-4a-report.md) の通常 CLI 3回、メディアと latent の hash、[既存数値未達](../ref2va/phase-3b.3-8d-report.md) を固定する。以下は1名の CUDA/C++ 開発者の実作業人日で、レビュー待ち・追加 model 取得・未承認の環境整備を含まない。[4C.1](phase-4c.1-report.md)、[4C.2A の独立試験](phase-4c.2a-report.md) に続き、[4C.2B の Summary 統合と実モデル調査](phase-4c.2b-report.md)、[4C.2C の指数補正と数値 policy](phase-4c.2c-report.md)、[4C.2D の GPU Routing と Summary 生成](phase-4c.2d-report.md) を独立経路で実施。4C.2 は下記の6段階に分ける。分割前の合計見積りは6–10日で、段階ごとの再見積りは未実施。[4C.2E-0](phase-4c.2e-report.md) の追加対照で数値未達を確認し、4C.2E-1 以降は保留。ChatGPT による技術レビューと依頼者の承認を待つ。
+基準は v0.1.0 `3a664079bd522853fb722d61335f62cb15504358`。[Phase 4A](phase-4a-report.md) の通常 CLI 3回、メディアと latent の hash、[既存数値未達](../ref2va/phase-3b.3-8d-report.md) を固定する。以下は1名の CUDA/C++ 開発者の実作業人日で、レビュー待ち・追加 model 取得・未承認の環境整備を含まない。[4C.1](phase-4c.1-report.md)、[4C.2A の独立試験](phase-4c.2a-report.md) に続き、[4C.2B の Summary 統合と実モデル調査](phase-4c.2b-report.md)、[4C.2C の指数補正と数値 policy](phase-4c.2c-report.md)、[4C.2D の GPU Routing と Summary 生成](phase-4c.2d-report.md) を独立経路で実施。4C.2 は下記の6段階に分ける。分割前の合計見積りは6–10日で、段階ごとの再見積りは未実施。[4C.2E-0](phase-4c.2e-report.md) の追加対照に続き、[4C.2E-0B](phase-4c.2e-0b-report.md) で PV を独立検証した。追加12条件は回復したが、広域試験で未達が残るため GPU Reblock と 4C.2E-1 以降は引き続き保留。ChatGPT による技術レビューと依頼者の承認を待つ。
 
 | 段階 | 目的・主な変更箇所（native/src 以下） | 実装・成果物と review gate | 人日・予想効果／切戻し |
 |---|---|---|---|
@@ -9,7 +9,7 @@
 | 4C.2B | Summary 付き Sparse Attention | 固定 mask と CPU 生成の代表 K/V・質量補正で、未選択 tile を一度だけ同じ online softmax に統合。sink、端、補集合、FP64 Spark の出力と LSE を確認 | [独立試験](phase-4c.2b-report.md)。Mask-only 対照を保持。共有 DiT は Dense のまま |
 | 4C.2C | Dynamic-range scaling と数値 policy。compat の変換・診断境界 | Q/K 行指数、V head 指数、mixed head、非有限・精度損失を strict / diagnostic / normal ごとに照合 | [独立試験](phase-4c.2c-report.md)。実モデル normal 36/36、strict 受理 0/36。製品は Dense を維持 |
 | 4C.2D | GPU Routing と Summary 生成。固定 permutation の独立 SM70 経路 | CPU/GPU 生成の4経路、同一 score 選択、代表、指数、既存 Dense との policy 比較 | [実測](phase-4c.2d-report.md)。指数0で Routing 5.937 ms、代表生成 3.481 ms。実モデルでは Dense と Spark 3条件とも strict 0/36。製品は Dense を維持 |
-| 4C.2E | FP32 判定の追加検証後、GPU Reblock と再利用。plan/spark.cpp と project | [4C.2D 追補](phase-4c.2d-acceptance-addendum.md)。旧合成主表 1,628/1,628、新規実機対照 4/12。射影、置換・逆写像、Cache と接続試験は未着手 | 表現可能な出力の消失を解消してから再計算・再利用の時間と容量を比較する |
+| 4C.2E | FP32 判定の追加検証後、GPU Reblock と再利用。plan/spark.cpp と project | [4C.2D 追補](phase-4c.2d-acceptance-addendum.md)。旧合成主表 1,628/1,628、新規実機対照は従来 4/12、[固定倍率と FP32 対照](phase-4c.2e-0b-report.md) は k=14、15、FP32 とも 12/12。射影、置換・逆写像、Cache と接続試験は未着手 | 表現可能な出力の消失を解消してから再計算・再利用の時間と容量を比較する |
 | 4C.2F | 統合カーネルの性能・数値検証 | 全尺形状、full と mixed head、FP64 比較、段階別 Event、割当・ピーク、SM70 hot spill 0 と L0 Sanitizer。処理性能 P と付帯時間 H を実測 | 共有 DiT 統合の可否を審査。未達時は独立 L0 に留める |
 | 4C.3 | 既存 models/h3/dense.cpp の Block、pipeline/volta.cpp の check_options、plan/make.cpp、dit_fp32.cpp の scratch/residency | 同じ sampler/loop に step・block・layout を渡し、明示指定時のみ Sparse に dispatch。fork は既に plan と Spark ファイルを持ち、旧版では reblock reuse を flag で切れない。必要な upstream 差分のみ移す。cancel/retry、旧入力、予算、再計画の検査 | 4–7日。新規上位 Engine なし。Spark off で同じ出力へ |
 | 4C.4 | DiT trajectory と実 Ref2VA 全尺の品質・速度評価、docs と evidence | 8 step、全50 block の route/count と score 分布、video/audio latent の error、局所入力・複数 seed、画像／音のレビュー。通常版 wall と sparse breakdown、VRAM の収支を公開 | 5–9日。単独の達成値は未確定。品質・時間が不合格なら opt-in を保留し Dense を既定 |
@@ -28,7 +28,9 @@
 
 実モデル同一 operand は全216群が合格。旧合成の未達 1 群と別表 tiny の 3 条件は、[承認済みの独立 Oracle 判定](phase-4c.2d-acceptance-addendum.md)で FP32 表現限界に分類。非ゼロの FP64 参照を最近接・偶数丸めで FP32 へ変換して全成分がゼロとなる場合に限り、出力全零、有限性、構造、最大絶対誤差と LSE を要求し、相対 L2 と cosine は観測値とする。数学的全零は別分類。通常域は元の FP64 参照と従来の全条件を維持する。
 
-[境界試験](evidence/phase-4c.2e/acceptance/boundaries.json) は 45 件すべて期待どおり。[実機対照](evidence/phase-4c.2e/acceptance/attention.csv) は 12 条件中 8 条件で FP32 に残る非ゼロ出力を消失した。FP16 確率丸めの影響を Exact と Summary の両方で測定した。まず PV の重みを FP32 で保持する独立対照をレビューし、局所条件と旧回帰を満たす方法を選ぶ。今回の製品 policy 変更はない。
+[境界試験](evidence/phase-4c.2e/acceptance/boundaries.json) は 45 件すべて期待どおり。[実機対照](evidence/phase-4c.2e/acceptance/attention.csv) は 12 条件中 8 条件で FP32 に残る非ゼロ出力を消失した。FP16 確率丸めの影響を Exact と Summary の両方で測定した。この記録と判定器を保全した。
+
+[4C.2E-0B](phase-4c.2e-0b-report.md) では Dense でも同じ消失を再現した。Spark の固定 2¹⁵ 倍は 12/12、合成 1,628/1,628、実モデル 36 組の 20% と全選択で各 216/216。指数0の本体は従来 262.752 ms、固定 263.454 ms、FP32 PV 874.821 ms。広域 334 条件では FP64 の相殺も別途検算すると k=15 が 123 件、FP32 が 14 件未達。strict の受理と数値合格は個別に扱う。[先行研究](pv-precision-research.md) と [独立対照](evidence/phase-4c.2e-0b/README.md) をもとに、k=15 を基準に補正範囲、相殺、FP32 の指数限界をレビューする。製品 Dense、policy、閾値、走査順は変更しない。方式決定と GPU Reblock 再開には ChatGPT の技術レビューと依頼者の承認が必要。
 
 実モデル36組の normal と diagnostic は既存 Dense、全選択、CPU と GPU が各々生成した20%の全条件で受理。strict は各36組を拒否した。V の変換に加え Q/K の誤差上限、代表変換と確率丸めの診断を個別に扱う。しきい値を維持し、strict の改善を別途審査する。
 
