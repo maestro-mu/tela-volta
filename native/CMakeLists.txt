@@ -546,11 +546,6 @@ if(NOT TELA_SM70 AND _tela_cg_dir)
 endif()
 tela_apply_warnings(tela_h3_pipeline)
 
-if(TELA_SM70)
-  include(cmake/Volta.cmake)
-  return()
-endif()
-
 add_library(tela_engine_core_obj OBJECT
   src/engine/engine.cpp
 )
@@ -564,7 +559,12 @@ target_compile_definitions(tela_engine_core PUBLIC TELA_STATIC)
 tela_apply_warnings(tela_engine_core)
 
 add_library(tela_engine_deps INTERFACE)
-target_link_libraries(tela_engine_deps INTERFACE tela_h3_pipeline tela_seedvr2 tela_relayvsr tela_engine_util)
+target_link_libraries(tela_engine_deps INTERFACE tela_h3_pipeline tela_engine_util)
+if(TELA_SM70)
+  set_property(SOURCE src/engine/registry.cpp APPEND PROPERTY COMPILE_DEFINITIONS TELA_H3_ONLY=1)
+else()
+  target_link_libraries(tela_engine_deps INTERFACE tela_seedvr2 tela_relayvsr)
+endif()
 
 add_library(tela_engine STATIC $<TARGET_OBJECTS:tela_engine_core_obj> src/engine/registry.cpp src/engine/c_api.cpp)
 target_link_libraries(tela_engine PUBLIC tela_engine_deps)
@@ -578,39 +578,41 @@ target_compile_definitions(tela PRIVATE TELA_BUILDING_SHARED)
 tela_apply_warnings(tela)
 if(UNIX AND NOT APPLE)
   file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/tela.map" "{\n  global: tela_*;\n  local: *;\n};\n")
-  target_link_options(tela PRIVATE "-Wl,--version-script=${CMAKE_CURRENT_BINARY_DIR}/tela.map")
+  target_link_options(tela PRIVATE "-Wl,--version-script=${CMAKE_CURRENT_BINARY_DIR}/tela.map" "-Wl,--no-undefined")
   set_target_properties(tela PROPERTIES BUILD_RPATH "$ORIGIN" INSTALL_RPATH "$ORIGIN")
 endif()
 
-add_library(tela_w4a4 SHARED
-  src/core/check.cpp
-  ${_tela_os_sources}
-  src/kernels/linear/int4_quant.cu
-  src/kernels/linear/int4_gemm.cu
-  src/kernels/linear/w4a8_gemm.cu
-  src/kernels/linear/blas.cpp
-  src/kernels/linear/w4a4_c.cu
-)
-target_compile_definitions(tela_w4a4 PRIVATE TELA_W4A4_BUILDING_SHARED)
-target_include_directories(tela_w4a4
-  PUBLIC $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include> $<INSTALL_INTERFACE:include>
-  PRIVATE src ${CUDAToolkit_INCLUDE_DIRS}
-)
-target_link_libraries(tela_w4a4 PRIVATE CUDA::cublasLt)
-if(WIN32)
-  target_link_libraries(tela_w4a4 PRIVATE shell32)
-endif()
-tela_apply_warnings(tela_w4a4)
-set_target_properties(tela_w4a4 PROPERTIES
-  CUDA_RUNTIME_LIBRARY Static
-  CXX_VISIBILITY_PRESET hidden
-  CUDA_VISIBILITY_PRESET hidden
-  VISIBILITY_INLINES_HIDDEN ON
-)
-if(UNIX AND NOT APPLE)
-  file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/tela_w4a4.map" "{\n  global: tela_w4a4_*; tela_w4a8_*;\n  local: *;\n};\n")
-  target_link_options(tela_w4a4 PRIVATE "-Wl,--version-script=${CMAKE_CURRENT_BINARY_DIR}/tela_w4a4.map")
-  set_target_properties(tela_w4a4 PROPERTIES BUILD_RPATH "$ORIGIN" INSTALL_RPATH "$ORIGIN")
+if(NOT TELA_SM70)
+  add_library(tela_w4a4 SHARED
+    src/core/check.cpp
+    ${_tela_os_sources}
+    src/kernels/linear/int4_quant.cu
+    src/kernels/linear/int4_gemm.cu
+    src/kernels/linear/w4a8_gemm.cu
+    src/kernels/linear/blas.cpp
+    src/kernels/linear/w4a4_c.cu
+  )
+  target_compile_definitions(tela_w4a4 PRIVATE TELA_W4A4_BUILDING_SHARED)
+  target_include_directories(tela_w4a4
+    PUBLIC $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include> $<INSTALL_INTERFACE:include>
+    PRIVATE src ${CUDAToolkit_INCLUDE_DIRS}
+  )
+  target_link_libraries(tela_w4a4 PRIVATE CUDA::cublasLt)
+  if(WIN32)
+    target_link_libraries(tela_w4a4 PRIVATE shell32)
+  endif()
+  tela_apply_warnings(tela_w4a4)
+  set_target_properties(tela_w4a4 PROPERTIES
+    CUDA_RUNTIME_LIBRARY Static
+    CXX_VISIBILITY_PRESET hidden
+    CUDA_VISIBILITY_PRESET hidden
+    VISIBILITY_INLINES_HIDDEN ON
+  )
+  if(UNIX AND NOT APPLE)
+    file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/tela_w4a4.map" "{\n  global: tela_w4a4_*; tela_w4a8_*;\n  local: *;\n};\n")
+    target_link_options(tela_w4a4 PRIVATE "-Wl,--version-script=${CMAKE_CURRENT_BINARY_DIR}/tela_w4a4.map")
+    set_target_properties(tela_w4a4 PROPERTIES BUILD_RPATH "$ORIGIN" INSTALL_RPATH "$ORIGIN")
+  endif()
 endif()
 
 set(_tela_serve_sources
@@ -636,10 +638,13 @@ if(MSVC)
   target_sources(tela-cli PRIVATE apps/tela/tela.manifest)
 endif()
 
-add_executable(tela-validate apps/validate/main.cpp)
-set(_tela_apps tela-cli tela-validate)
+set(_tela_apps tela-cli)
+if(NOT TELA_SM70)
+  add_executable(tela-validate apps/validate/main.cpp)
+  list(APPEND _tela_apps tela-validate)
+endif()
 
-if(TARGET CUDA::nvml)
+if(NOT TELA_SM70 AND TARGET CUDA::nvml)
   add_executable(tela-bench apps/bench/main.cpp)
   target_link_libraries(tela-bench PRIVATE CUDA::nvml)
   file(GLOB_RECURSE tela_vendored CONFIGURE_DEPENDS RELATIVE ${PROJECT_SOURCE_DIR}
@@ -662,6 +667,11 @@ foreach(app ${_tela_apps})
     set_target_properties(${app} PROPERTIES BUILD_RPATH "$ORIGIN" INSTALL_RPATH "$ORIGIN/../lib;$ORIGIN")
   endif()
 endforeach()
+
+if(TELA_SM70)
+  include(cmake/Volta.cmake)
+  return()
+endif()
 
 if(NOT WIN32 AND EXISTS "${PROJECT_SOURCE_DIR}/../tools/vram_balloon.cu")
   add_executable(vram_balloon "${PROJECT_SOURCE_DIR}/../tools/vram_balloon.cu")
