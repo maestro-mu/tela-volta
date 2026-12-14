@@ -1,6 +1,7 @@
 #include "models/h3/trajectory.h"
 #include "models/h3/dit_sampler_internal.h"
 #include "models/h3/dit_io.h"
+#include "models/h3/dit_execution.h"
 #include "models/h3/dit_fp32.h"
 
 #include "core/duty.h"
@@ -264,15 +265,19 @@ static TrajectoryResult run_trajectory(const std::filesystem::path& checkpoint_p
     CUDA_CHECK(cudaMemcpyAsync(b.text_states, text_input.data(), text_input.size() * sizeof(float), cudaMemcpyHostToDevice, stream));
     const auto status = workspace->status();
     nn::f32::Execution exec{{1, 1, device_id, stream}, options.policy, status, status + 3, status + 4, status + 5};
-    nn::f32::Linear{w.condition, w.formats.condition, options.chunk_rows}.forward(c,
-        nn::Tensor<const float>{b.text_states, text, text_dim}, {h, text, hidden}, exec);
-    for (int i = 0; i < refiner_block_count; ++i) {
+    auto project = [&](const linear::Weight& condition, linear::Format format) {
+      nn::f32::Linear{condition, format, options.chunk_rows}.forward(c,
+          nn::Tensor<const float>{b.text_states, text, text_dim}, {h, text, hidden}, exec);
+    };
+    auto refine = [&](const RefinerBlock& block, linear::Format format) {
       Input in{h, ref_table, {nullptr, nullptr, 0, 1, 6 * hidden}, nullptr, 1, 1, 1};
-      refiner_bound.push_back(std::make_unique<Block>(Shape{text, hidden, heads, ffn, options.chunk_rows}, w.refiner[i],
-          gpu::pick_block(gpu::read(device_id), gpu::compiled_backends(), {.storage = w.formats.refiner[i]}), options.policy, in, device_id, stream, workspace));
+      refiner_bound.push_back(std::make_unique<Block>(Shape{text, hidden, heads, ffn, options.chunk_rows}, block,
+          gpu::pick_block(gpu::read(device_id), gpu::compiled_backends(), {.storage = format}), options.policy, in, device_id, stream, workspace));
       refiner_bound.back()->run(1, 1, 1);
-    }
-    linear::compat::a16::rms_norm(h, w.refiner_norm, refined, text, hidden, eps, stream);
+    };
+    detail::run_refiner(w, project, refine, [&](const __nv_bfloat16* weight) {
+      linear::compat::a16::rms_norm(h, weight, refined, text, hidden, eps, stream);
+    });
   }
   refiner_events.record(1, stream);
   result.refiner_status=workspace->finish();

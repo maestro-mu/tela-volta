@@ -1,6 +1,7 @@
 #include "models/h3/dit_graph.h"
 #include "models/h3/dit.h"
 #include "models/h3/dit_io.h"
+#include "models/h3/dit_execution.h"
 #include "models/h3/controlnet.h"
 #include "models/h3/hessian_h3.h"
 #include "models/h3/dit_sampler.h"
@@ -769,7 +770,6 @@ void run_refiner(Model& model, const __nv_bfloat16* states, int rows, __nv_bfloa
   using bf16 = __nv_bfloat16;
   const Weights& w = model.weights;
   const Buffers& b = model.buffers;
-  constexpr linear::Format format = linear::Format::bf16;
   const linear::Path path = model.profile.precision.linear;
 
   const bool offloaded = model.refiner_pinned != nullptr;
@@ -818,17 +818,16 @@ void run_refiner(Model& model, const __nv_bfloat16* states, int rows, __nv_bfloa
   };
   auto stage_w = [&](const linear::Weight& hw, std::byte* dst) {
     if (!offloaded) return hw;
-    CUDA_CHECK(cudaMemcpyAsync(dst, hw.codes, linear::weight_bytes(format, hw.rows, hw.cols), cudaMemcpyHostToDevice, stream));
+    CUDA_CHECK(cudaMemcpyAsync(dst, hw.codes, linear::weight_bytes(linear::Format::bf16, hw.rows, hw.cols), cudaMemcpyHostToDevice, stream));
     linear::Weight dw = hw;
     dw.codes = dst;
     return dw;
   };
-  {
+  auto project = [&](const linear::Weight& condition, linear::Format format) {
     auto s = ac.scope();
-    make_linear(stage_w(w.condition, d_lin), format, path, w.condition_branch).forward(ac, {states, rows, text_dim}, x);
-  }
-
-  for (const RefinerBlock& block : w.refiner) {
+    make_linear(stage_w(condition, d_lin), format, path, w.condition_branch).forward(ac, {states, rows, text_dim}, x);
+  };
+  auto refine = [&](const RefinerBlock& block, linear::Format format) {
     const nn::AdaNorm n1 = refiner_norm(stage_vec(d_norm1, block.norm1, hidden), b);
     const nn::AdaNorm n2 = refiner_norm(stage_vec(d_norm2, block.norm2, hidden), b);
     const bf16* q_norm = stage_vec(d_q_norm, block.q_norm, head_dim);
@@ -869,8 +868,10 @@ void run_refiner(Model& model, const __nv_bfloat16* states, int rows, __nv_bfloa
       }
     }
     nn::add_gated(mc, g_one, y_t);
-  }
-  refiner_norm(w.refiner_norm, b).forward(ac, x, {text, rows, hidden});
+  };
+  detail::run_refiner(w, project, refine, [&](const bf16* weight) {
+    refiner_norm(weight, b).forward(ac, x, {text, rows, hidden});
+  });
 }
 
 void evaluate(Model& model, const Request& request, int step, const plan::Settings& attention, const float* x_in,
