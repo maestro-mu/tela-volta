@@ -38,6 +38,31 @@ struct Events {
   }
 };
 
+void sample_rows(float* dst, const float* src, int rows, int width, int stride, cudaStream_t stream) {
+  for (int r = 0; r < 17; ++r) {
+    auto* row = dst + std::size_t(r) * stride;
+    if (stride > width) CUDA_CHECK(cudaMemsetAsync(row, 0, std::size_t(stride) * sizeof(float), stream));
+    CUDA_CHECK(cudaMemcpyAsync(row, src + std::size_t(r * (rows - 1) / 16) * width,
+                               std::size_t(width) * sizeof(float), cudaMemcpyDeviceToDevice, stream));
+  }
+}
+
+struct HeadTrace {
+  Events& events;
+  cudaStream_t stream;
+  const float* rows;
+  float* samples;
+  int video_rows, audio_rows;
+
+  void video_done() const { events.record(1, stream); }
+
+  void projected(layout::Kind kind) const {
+    if (!samples) return;
+    if (kind == layout::Kind::video) sample_rows(samples, rows, video_rows, video_in, video_in, stream);
+    else sample_rows(samples + 17 * video_in, rows, audio_rows, audio_in, video_in, stream);
+  }
+};
+
 void save_tensor(const std::filesystem::path& path, const std::string& name, const float* data,
                   std::vector<std::int64_t> shape, cudaStream_t stream) {
   const std::uint64_t bytes = std::accumulate(shape.begin(), shape.end(), std::uint64_t(sizeof(float)), std::multiplies<>());
@@ -184,11 +209,14 @@ static TrajectoryResult run_trajectory(const std::filesystem::path& checkpoint_p
     legacy.layout=layout::regroup(segments,input.positions,std::vector<std::uint8_t>(text,1));
     canonical=&legacy;
   }
+  const auto evals = eval_schedule(canonical->sampler, sigmas);
+  if (int(evals.size()) != count || nfe_count(canonical->sampler, sigmas) != count)
+    throw std::logic_error("Volta native: expected one evaluation per step");
   std::vector<Modulation> step_mods;
   step_mods.reserve(count);
   int max_timesteps=1;
   for (int step=0;step<count;++step) {
-    auto mod=assign_modulation(*canonical,sigmas[step]);
+    auto mod = detail::modulation_at(*canonical, evals[step]);
     if (!input.times.empty()) {
       const float first=input.times[2*step], last=input.times[2*step+1];
       if (mod.timesteps.size()>2 || !std::isfinite(first) || !std::isfinite(last) || first<0.f || last>1.f || first>last ||
@@ -205,7 +233,10 @@ static TrajectoryResult run_trajectory(const std::filesystem::path& checkpoint_p
   }
   const auto video_segment=layout::output_segment(canonical->layout,layout::Kind::video);
   const auto audio_segment=layout::output_segment(canonical->layout,layout::Kind::audio);
-  const int video_begin=video_segment.begin, audio_begin=audio_segment.begin;
+  const auto sample_outputs = [&](float* dst, const float* h) {
+    sample_rows(dst, h + std::size_t(video_segment.begin) * hidden, vr, hidden, hidden, stream);
+    sample_rows(dst + 17 * hidden, h + std::size_t(audio_segment.begin) * hidden, ar, hidden, hidden, stream);
+  };
   const auto initial_v = input.video, initial_a = input.audio;
   std::vector<float> identity(6 * hidden);
   std::fill(identity.begin() + 2 * hidden, identity.begin() + 3 * hidden, 1.f);
@@ -323,86 +354,59 @@ static TrajectoryResult run_trajectory(const std::filesystem::path& checkpoint_p
       Ring::Trace{copy_begin.handles, copy_end.handles});
   result.plan_ms = milliseconds(plan_begin);
   result.steps.reserve(steps);
-  const InputBuffers input_buffers{h, refined, cond_video, static_cast<const float*>(nullptr), b.video_rows, b.audio_rows, nv};
   const auto begin = Clock::now();
   gpu::PaceWindow pace_window;
   for (int step = 0; step < steps; ++step) {
     const auto step_begin = Clock::now();
     events.record(0, stream);
-    const float sigma = sigmas[step], sigma_a = shift_sigma(sigma, shift_video, shift_audio);
-    const auto& mod=step_mods[step];
-    const int timestep_count=int(mod.timesteps.size());
-    CUDA_CHECK(cudaMemcpyAsync(b.row_mod, mod.row_mod.data(),
-                               std::size_t(rows) * sizeof(std::int32_t), cudaMemcpyHostToDevice, stream));
-    CUDA_CHECK(cudaMemcpyAsync(b.curve_t, mod.timesteps.data(), mod.timesteps.size() * sizeof(float), cudaMemcpyHostToDevice, stream));
-    embed::sample_curve(w.curve_table, b.curve_t, timestep_count, b.curve, stream);
-    embed_layout_inputs(w.io, input_buffers, *canonical, sigma, x, stream);
-    if (options.trace && step == 0)
-      for (int modality = 0; modality < 2; ++modality) for (int r = 0; r < 17; ++r) {
-        const int first = modality == 0 ? video_begin : audio_begin, count_rows = modality == 0 ? vr : ar;
-        CUDA_CHECK(cudaMemcpyAsync(embed_samples + std::size_t(modality * 17 + r) * hidden,
-          h + std::size_t(first + r * (count_rows - 1) / 16) * hidden, std::size_t(hidden) * sizeof(float), cudaMemcpyDeviceToDevice, stream));
-      }
-    events.record(1, stream);
-    if (ring && step == 0) ring->prefetch();
+    const auto& mod = step_mods[step];
     double lease_wall_ms = 0;
-    for (int i = 0; i < block_count; ++i) {
+    Clock::time_point lease_begin;
+    Trace trace;
+    const auto begin_block = [&](int i) {
       if (options.on_block) options.on_block(step, i);
       block_events.record(i, stream);
-      norm::project_adaln(b.curve, timestep_count, w.blocks[i].adaln, w.blocks[i].adaln_bias, modalities * 6 * hidden, b.adaln, stream);
-      Trace trace;
+      norm::project_adaln(b.curve, int(mod.timesteps.size()), w.blocks[i].adaln, w.blocks[i].adaln_bias, modalities * 6 * hidden, b.adaln, stream);
       if (options.trace) {
         trace.scales = {scales + std::size_t(step * block_count + i) * 9 * heads, std::size_t(9 * heads)};
         trace.normalized=layer_events.handles[5*i]; trace.qkv=layer_events.handles[5*i+1];
         trace.attention=layer_events.handles[5*i+2]; trace.out=layer_events.handles[5*i+3];
         trace.mlp=layer_events.handles[5*i+4];
       }
-      if (i < options.resident) bound[i]->run(i + 1, 1, 1, options.graph && step > 0, trace);
-      else {
-        const int piece = step * tail_blocks + i - options.resident;
-        const auto lease_begin = Clock::now();
-        auto lease = ring->lease(piece);
+      if (i >= options.resident) lease_begin = Clock::now();
+    };
+    const auto run = [&](const plan::Position& at, const std::byte* base, int piece) {
+      const int i = at.block;
+      if (base) {
         if (piece == 0 && uploader && !uploader->ready()) throw std::runtime_error("trajectory: requested pinned staging is unavailable");
         lease_wall_ms += milliseconds(lease_begin);
         streamed[(i - options.resident) * options.slots + piece % options.slots]->run(i + 1, 1, 1, false, trace);
+      } else {
+        bound[i]->run(i + 1, 1, 1, options.graph && step > 0, trace);
       }
-      if (options.on_block_done) options.on_block_done(step,i);
-      gpu::pace(stream);
+    };
+    const auto finish = [&](const plan::Position& at) {
+      if (options.on_block_done) options.on_block_done(step, at.block);
+    };
+    const auto sample = [&](int i) {
       if (options.trace && (i == 0 || i == 24 || i == 49)) {
-        const int selected_block = i == 0 ? 0 : i == 24 ? 1 : 2;
-        for (int r = 0; r < 17; ++r)
-          CUDA_CHECK(cudaMemcpyAsync(samples + std::size_t((step * 3 + selected_block) * 17 + r) * hidden,
-              h + std::size_t(r * (rows - 1) / 16) * hidden, std::size_t(hidden) * sizeof(float), cudaMemcpyDeviceToDevice, stream));
+        const int selected = i == 0 ? 0 : i == 24 ? 1 : 2;
+        sample_rows(samples + std::size_t(step * 3 + selected) * 17 * hidden, h, rows, hidden, hidden, stream);
       }
-    }
-    block_events.record(block_count, stream);
-    events.record(2, stream);
-
-    if (!workspace->finish().ok()) throw std::runtime_error("trajectory: fatal block status at step " + std::to_string(step));
-    head_events.record(0, stream);
-    norm::project_adaln(b.curve, timestep_count, w.io.head_adaln, w.io.head_adaln_bias, 2 * hidden, b.head_adaln, stream);
-    if (options.trace)
-      for (int modality = 0; modality < 2; ++modality) for (int r = 0; r < 17; ++r) {
-        const int first = modality == 0 ? video_begin : audio_begin, count_rows = modality == 0 ? vr : ar;
-        CUDA_CHECK(cudaMemcpyAsync(head_samples + std::size_t((step * 2 + modality) * 17 + r) * hidden,
-          h + std::size_t(first + r * (count_rows - 1) / 16) * hidden, std::size_t(hidden) * sizeof(float), cudaMemcpyDeviceToDevice, stream));
-      }
-    project_output(*canonical, sigma, layout::Kind::video, h, w.head_norm, b.head_adaln, mod.video_t,
-                    {w.head.video_w,w.head.video_b}, head_rows, stream);
-    if (options.trace) for (int r = 0; r < 17; ++r)
-      CUDA_CHECK(cudaMemcpyAsync(head_values + std::size_t(step * 2 * 17 + r) * video_in,
-        head_rows + std::size_t(r * (vr - 1) / 16) * video_in, std::size_t(video_in) * sizeof(float), cudaMemcpyDeviceToDevice, stream));
-    embed::denoise(head_rows, vt, vh, vw, x, sigma, prediction, stream, nullptr, false);
-    head_events.record(1, stream);
-    project_output(*canonical, sigma, layout::Kind::audio, h, w.head_norm, b.head_adaln, mod.audio_t,
-                    {w.head.audio_w,w.head.audio_b}, head_rows, stream);
-    if (options.trace) for (int r = 0; r < 17; ++r) {
-      auto* destination = head_values + std::size_t((step * 2 + 1) * 17 + r) * video_in;
-      CUDA_CHECK(cudaMemsetAsync(destination, 0, std::size_t(video_in) * sizeof(float), stream));
-      CUDA_CHECK(cudaMemcpyAsync(destination, head_rows + std::size_t(r * (ar - 1) / 16) * audio_in,
-                                 std::size_t(audio_in) * sizeof(float), cudaMemcpyDeviceToDevice, stream));
-    }
-    embed::denoise_audio(head_rows, at, x + nv, sigma, sigma_a, shift_video / shift_audio, prediction + nv, stream, false);
+    };
+    const HeadTrace capture{head_events, stream, head_rows,
+                            options.trace ? head_values + std::size_t(step) * 2 * 17 * video_in : nullptr, vr, ar};
+    detail::evaluate(*model, *canonical, step, count, evals[step], mod, x, prediction, &capture, stream, [&] {
+      if (options.trace && step == 0) sample_outputs(embed_samples, h);
+      events.record(1, stream);
+      detail::run_dit_blocks_eager(*model, canonical->layout, step, count, ring.get(), step * tail_blocks,
+                                   RingMode::block, stream, begin_block, run, finish, sample);
+      block_events.record(block_count, stream);
+      events.record(2, stream);
+      if (!workspace->finish().ok()) throw std::runtime_error("trajectory: fatal block status at step " + std::to_string(step));
+      head_events.record(0, stream);
+      if (options.trace) sample_outputs(head_samples + std::size_t(step) * 2 * 17 * hidden, h);
+    });
     head_events.record(2, stream);
     norm::f32::check_finite(prediction, floats, workspace->status() + 2, stream);
     if (!workspace->finish().ok()) throw std::runtime_error("trajectory: fatal head status at step " + std::to_string(step));
