@@ -1,0 +1,12 @@
+timestamp, name, driver_version, temperature.gpu, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], utilization.gpu [%], memory.free [MiB]
+2026/12/14 20:06:03.636, Tesla V100-PCIE-32GB, 580.196.07, 49, 1230 MHz, 877 MHz, 39.05 W, 0 %, 31837 MiB
+case,rows,heads,mode,rep,ms,blocks,valid_pairs
+empty mask
+case,rows,heads,mode,rep,ms,blocks,valid_pairs
+forced before_free=33059766272 after_free=33051377664 requested=5307840 sparse_workspace=4176 dense_smem=34304 sparse_smem=26112
+forced,1140,3,p20,0,0.717824,258,974256
+case,rows,heads,mode,rep,ms,blocks,valid_pairs
+65 before_free=33059766272 after_free=33057669120 requested=329280 sparse_workspace=56 dense_smem=34304 sparse_smem=26112
+65,65,2,dense,0,0.567328,4,8450
+timestamp, name, driver_version, temperature.gpu, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], utilization.gpu [%], memory.free [MiB]
+2026/12/14 20:06:09.128, Tesla V100-PCIE-32GB, 580.196.07, 49, 1230 MHz, 877 MHz, 39.15 W, 0 %, 31837 MiB

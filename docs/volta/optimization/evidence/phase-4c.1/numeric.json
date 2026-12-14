@@ -1,0 +1,166 @@
+{
+  "summary": {
+    "B_vs_A": {
+      "groups": 252,
+      "failed": 0,
+      "max_rel": 1.8465478635625543,
+      "min_cos": 0.45485439055315746,
+      "max_abs": 0.691969115397661,
+      "max_lse": 1.9324442819504197
+    },
+    "all_vs_dense_gpu": {
+      "groups": 266,
+      "failed": 0,
+      "max_rel": 0.00024122636900101901,
+      "min_cos": 0.9999999709166159,
+      "max_abs": 0.0004137754440307617,
+      "max_lse": null
+    },
+    "dense_gpu": {
+      "groups": 266,
+      "failed": 0,
+      "max_rel": 0.00023215349298303005,
+      "min_cos": 0.9999999730528042,
+      "max_abs": 0.00015337769479584207,
+      "max_lse": 1.8313736411812442e-06
+    },
+    "fp32_control": {
+      "groups": 252,
+      "failed": 0,
+      "max_rel": 1.1545003031226206e-06,
+      "min_cos": 0.9999999999993341,
+      "max_abs": 6.501620851695478e-07,
+      "max_lse": 8.162450910731422e-07
+    },
+    "gpu_vs_rounded": {
+      "groups": 1547,
+      "failed": 0,
+      "max_rel": 0.000365436571538054,
+      "min_cos": 0.9999999337586869,
+      "max_abs": 0.0009765625,
+      "max_lse": null
+    },
+    "mask_gpu": {
+      "groups": 1547,
+      "failed": 0,
+      "max_rel": 0.0003265370849481599,
+      "min_cos": 0.9999999470032069,
+      "max_abs": 0.0005149443386529562,
+      "max_lse": null
+    },
+    "operand": {
+      "groups": 518,
+      "failed": 0,
+      "max_rel": 0.0004195876896375682,
+      "min_cos": 0.9999999120838924,
+      "max_abs": 0.000731100489202885,
+      "max_lse": 0.00025204229127329114
+    },
+    "round_only": {
+      "groups": 1547,
+      "failed": 0,
+      "max_rel": 0.00023304318197176329,
+      "min_cos": 0.9999999728638665,
+      "max_abs": 0.00047423403843160905,
+      "max_lse": null
+    },
+    "spark_vs_A": {
+      "groups": 252,
+      "failed": 0,
+      "max_rel": 0.7147475369634041,
+      "min_cos": 0.7100055409111647,
+      "max_abs": 0.35202638372271966,
+      "max_lse": 0.5778637843486729
+    }
+  },
+  "anchors": [
+    {
+      "case": "hand",
+      "sampled_queries": 3,
+      "tile_count": 1,
+      "mass_max_relative": 2.220446049250313e-16,
+      "p20_anchor_max_abs": null,
+      "p20_anchor_max_lse": null
+    },
+    {
+      "case": "63",
+      "sampled_queries": 126,
+      "tile_count": 2,
+      "mass_max_relative": 8.881784197001256e-16,
+      "p20_anchor_max_abs": null,
+      "p20_anchor_max_lse": null
+    },
+    {
+      "case": "64",
+      "sampled_queries": 128,
+      "tile_count": 2,
+      "mass_max_relative": 8.881784197001248e-16,
+      "p20_anchor_max_abs": null,
+      "p20_anchor_max_lse": null
+    },
+    {
+      "case": "65",
+      "sampled_queries": 130,
+      "tile_count": 4,
+      "mass_max_relative": 8.881784197001248e-16,
+      "p20_anchor_max_abs": null,
+      "p20_anchor_max_lse": null
+    },
+    {
+      "case": "127",
+      "sampled_queries": 254,
+      "tile_count": 4,
+      "mass_max_relative": 1.7763568394002489e-15,
+      "p20_anchor_max_abs": null,
+      "p20_anchor_max_lse": null
+    },
+    {
+      "case": "128",
+      "sampled_queries": 256,
+      "tile_count": 4,
+      "mass_max_relative": 1.7763568394002489e-15,
+      "p20_anchor_max_abs": null,
+      "p20_anchor_max_lse": null
+    },
+    {
+      "case": "129",
+      "sampled_queries": 258,
+      "tile_count": 6,
+      "mass_max_relative": 1.776356839400252e-15,
+      "p20_anchor_max_abs": null,
+      "p20_anchor_max_lse": null
+    },
+    {
+      "case": "zero",
+      "sampled_queries": 65,
+      "tile_count": 2,
+      "mass_max_relative": 0.0,
+      "p20_anchor_max_abs": null,
+      "p20_anchor_max_lse": null
+    },
+    {
+      "case": "short",
+      "sampled_queries": 2936,
+      "tile_count": 48,
+      "mass_max_relative": 1.776356839400252e-15,
+      "p20_anchor_max_abs": 9.71445146547012e-17,
+      "p20_anchor_max_lse": 8.881784197001252e-16
+    },
+    {
+      "case": "forced",
+      "sampled_queries": 3420,
+      "tile_count": 54,
+      "mass_max_relative": 1.776356839400252e-15,
+      "p20_anchor_max_abs": 8.326672684688674e-17,
+      "p20_anchor_max_lse": 8.881784197001252e-16
+    },
+    {
+      "case": "full",
+      "sampled_queries": 1344,
+      "tile_count": 27104,
+      "mass_max_relative": 3.552713678800507e-15,
+      "p20_anchor_max_abs": 1.196959198423997e-16,
+      "p20_anchor_max_lse": 1.7763568394002505e-15
+    }
+  ]
+}

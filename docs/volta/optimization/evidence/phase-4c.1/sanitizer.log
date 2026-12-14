@@ -1,0 +1,64 @@
+timestamp, name, driver_version, temperature.gpu, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], utilization.gpu [%], memory.free [MiB]
+2026/12/14 20:06:47.829, Tesla V100-PCIE-32GB, 580.196.07, 58, 1380 MHz, 877 MHz, 48.60 W, 0 %, 31837 MiB
+========= COMPUTE-SANITIZER
+case,rows,heads,mode,rep,ms,blocks,valid_pairs
+129 before_free=32957005824 after_free=32954908672 requested=526452 sparse_workspace=108 dense_smem=34304 sparse_smem=26112
+129,129,2,all,0,5.12819,18,33282
+========= ERROR SUMMARY: 0 errors
+========= COMPUTE-SANITIZER
+case,rows,heads,mode,rep,ms,blocks,valid_pairs
+forced before_free=32957005824 after_free=32948617216 requested=5307840 sparse_workspace=4176 dense_smem=34304 sparse_smem=26112
+forced,1140,3,p20,0,9.6553,258,974256
+========= ERROR SUMMARY: 0 errors
+========= COMPUTE-SANITIZER
+case,rows,heads,mode,rep,ms,blocks,valid_pairs
+65 before_free=32957005824 after_free=32954908672 requested=329280 sparse_workspace=56 dense_smem=34304 sparse_smem=26112
+65,65,2,dense,0,4.75238,4,8450
+========= ERROR SUMMARY: 0 errors
+========= COMPUTE-SANITIZER
+case,rows,heads,mode,rep,ms,blocks,valid_pairs
+129 before_free=32975880192 after_free=32973783040 requested=526452 sparse_workspace=108 dense_smem=34304 sparse_smem=26112
+129,129,2,all,0,2.39002,18,33282
+========= ERROR SUMMARY: 0 errors
+========= COMPUTE-SANITIZER
+case,rows,heads,mode,rep,ms,blocks,valid_pairs
+forced before_free=32975880192 after_free=32967491584 requested=5307840 sparse_workspace=4176 dense_smem=34304 sparse_smem=26112
+forced,1140,3,p20,0,3.70688,258,974256
+========= ERROR SUMMARY: 0 errors
+========= COMPUTE-SANITIZER
+case,rows,heads,mode,rep,ms,blocks,valid_pairs
+65 before_free=32975880192 after_free=32973783040 requested=329280 sparse_workspace=56 dense_smem=34304 sparse_smem=26112
+65,65,2,dense,0,3.26758,4,8450
+========= ERROR SUMMARY: 0 errors
+========= COMPUTE-SANITIZER
+case,rows,heads,mode,rep,ms,blocks,valid_pairs
+129 before_free=32977977344 after_free=32975880192 requested=526452 sparse_workspace=108 dense_smem=34304 sparse_smem=26112
+129,129,2,all,0,88.6712,18,33282
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+========= COMPUTE-SANITIZER
+case,rows,heads,mode,rep,ms,blocks,valid_pairs
+forced before_free=32977977344 after_free=32969588736 requested=5307840 sparse_workspace=4176 dense_smem=34304 sparse_smem=26112
+forced,1140,3,p20,0,720.498,258,974256
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+========= COMPUTE-SANITIZER
+case,rows,heads,mode,rep,ms,blocks,valid_pairs
+65 before_free=32977977344 after_free=32975880192 requested=329280 sparse_workspace=56 dense_smem=34304 sparse_smem=26112
+65,65,2,dense,0,54.87,4,8450
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+========= COMPUTE-SANITIZER
+case,rows,heads,mode,rep,ms,blocks,valid_pairs
+129 before_free=32998948864 after_free=32996851712 requested=526452 sparse_workspace=108 dense_smem=34304 sparse_smem=26112
+129,129,2,all,0,3.76218,18,33282
+========= ERROR SUMMARY: 0 errors
+========= COMPUTE-SANITIZER
+case,rows,heads,mode,rep,ms,blocks,valid_pairs
+forced before_free=32998948864 after_free=32990560256 requested=5307840 sparse_workspace=4176 dense_smem=34304 sparse_smem=26112
+forced,1140,3,p20,0,7.18541,258,974256
+========= ERROR SUMMARY: 0 errors
+========= COMPUTE-SANITIZER
+case,rows,heads,mode,rep,ms,blocks,valid_pairs
+65 before_free=32998948864 after_free=32996851712 requested=329280 sparse_workspace=56 dense_smem=34304 sparse_smem=26112
+65,65,2,dense,0,3.4048,4,8450
+========= ERROR SUMMARY: 0 errors
+timestamp, name, driver_version, temperature.gpu, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], utilization.gpu [%], memory.free [MiB]
+2026/12/14 20:07:00.173, Tesla V100-PCIE-32GB, 580.196.07, 55, 1380 MHz, 877 MHz, 47.82 W, 0 %, 31837 MiB

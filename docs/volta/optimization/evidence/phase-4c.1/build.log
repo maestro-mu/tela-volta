@@ -1,0 +1,28 @@
+d02a050666497ba88c9c048f656f46ae544fc170 clean
+da5e086dab31d63815acafdac9a9c5893b1c69e2 clean
+Cuda compilation tools, release 12.9, V12.9.86
+14.3.0
+4548bd4017bf2a2e8e899270b9e32ed54c7d4cd540347e98df6b6c3d49d97576  l0.cu
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+ptxas info    : 11 bytes gmem, 88 bytes cmem[4]
+ptxas info    : Compiling entry function '_ZN33_GLOBAL__N__b799c043_5_l0_cu_main10dense_bodyEN7cutlass4gemm6kernel12H3FMHAKernelINS2_6H3FMHAINS0_6half_tENS0_4arch4Sm70ELb1ELi64ELi128ELi128ELNS2_17GroupScheduleModeE0EE3MM0EN4tela4attn6compat10TileOutputES5_fffLb1ELS8_0EE12DirectParamsEPf' for 'sm_70'
+ptxas info    : Function properties for _ZN33_GLOBAL__N__b799c043_5_l0_cu_main10dense_bodyEN7cutlass4gemm6kernel12H3FMHAKernelINS2_6H3FMHAINS0_6half_tENS0_4arch4Sm70ELb1ELi64ELi128ELi128ELNS2_17GroupScheduleModeE0EE3MM0EN4tela4attn6compat10TileOutputES5_fffLb1ELS8_0EE12DirectParamsEPf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 440 bytes cmem[0]
+ptxas info    : Compile time = 516.355 ms
+ptxas info    : Compiling entry function '_ZN33_GLOBAL__N__b799c043_5_l0_cu_main9mask_onlyEN7cutlass4gemm6kernel12H3FMHAKernelINS2_6H3FMHAINS0_6half_tENS0_4arch4Sm70ELb1ELi64ELi64ELi128ELNS2_17GroupScheduleModeE0EE3MM0ENS9_3MM1ES5_fS5_fLb1ELS8_0EE12DirectParamsE' for 'sm_70'
+ptxas info    : Function properties for _ZN33_GLOBAL__N__b799c043_5_l0_cu_main9mask_onlyEN7cutlass4gemm6kernel12H3FMHAKernelINS2_6H3FMHAINS0_6half_tENS0_4arch4Sm70ELb1ELi64ELi64ELi128ELNS2_17GroupScheduleModeE0EE3MM0ENS9_3MM1ES5_fS5_fLb1ELS8_0EE12DirectParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 216 registers, used 1 barriers, 432 bytes cmem[0]
+ptxas info    : Compile time = 422.730 ms
+66098ed4f5f385474e19b052b9e3c686942ffe30e81d8fabb44a54b5bbfb4baf  l0
+ELF file    1: l0.sm_70.cubin
+ELF file    2: l0.sm_70.cubin
+## Law 4 Zero-Spill Audit (`cuobjdump`) — 1 target(s), 2 kernel-arch entries (sm_70)
+
+| Status | Arch | Kernel | File | REGS | SMEM (B) | STACK (B) | LOCAL (B) | STL | LDL |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| PASS | `sm_70` | `dense_body` | `l0` | 255 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `mask_only` | `l0` | 216 | 0 | **0** | **0** | **0** | **0** |
+
+Summary: **0** hot spill(s), **0** allowlisted cold spill(s), **2** total kernel-arch entries checked.

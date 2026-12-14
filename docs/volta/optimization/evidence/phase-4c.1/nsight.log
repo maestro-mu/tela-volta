@@ -1,0 +1,18 @@
+afa4b2b354f93fcbefbb6c0ab7a83223d7f9d6852d8b8868253757562049fc8d  nsight-compute-2025.2.1_2025.2.1.3-1_amd64.deb
+77290633afb63a119d53a9f11e2c64cfcc2c3b79a2fb5b4b4e673e1de1dd6836  nsight-systems-2025.1.3_2025.1.3.140-1_amd64.deb
+nsight-compute-2025.2.1	2025.2.1.3-1
+nsight-systems-2025.1.3	2025.1.3.140-251335620677v0
+/usr/local/bin/nsys
+/usr/local/bin/ncu
+NVIDIA Nsight Systems version 2025.1.3.140-251335620677v0
+NVIDIA (R) Nsight Compute Command Line Profiler
+Copyright (c) 2018-2025 NVIDIA Corporation
+Version 2025.2.1.0 (build 35987062) (public-release)
+---------- --------------------------------------------------------------------------- ------- -----------------
+Identifier Sections                                                                    Enabled Estimated Metrics
+---------- --------------------------------------------------------------------------- ------- -----------------
+basic      LaunchStats, Occupancy, SpeedOfLight, WorkloadDistribution                  yes     191
+detailed   ComputeWorkloadAnalysis, LaunchStats, MemoryWorkloadAnalysis, MemoryWorkloa no      560
+           dAnalysis_Chart, Occupancy, SourceCounters, SpeedOfLight, SpeedOfLight_Roof
+RmProfilingAdminOnly: 1
+kernel.perf_event_paranoid = 4

@@ -1,0 +1,7 @@
+Device Tesla V100-PCIE-32GB (GV100)
+==ERROR== ERR_NVGPUCTRPERM - The user does not have permission to access NVIDIA GPU Performance Counters on the target device 0. For instructions on enabling permissions and to get more information see https://developer.nvidia.com/ERR_NVGPUCTRPERM
+Device Tesla V100-PCIE-32GB (GV100)
+dram__bytes_read                                                            Counter         byte            # of bytes read from DRAM
+sm__ctas_launched                                                           Counter         block           # of CTAs launched
+sm__inst_executed_pipe_tensor_op_hmma                                       Counter         inst            # of warp instructions executed by tensor pipe (HMMA ops)
+==ERROR== ERR_NVGPUCTRPERM - The user does not have permission to access NVIDIA GPU Performance Counters on the target device 0. For instructions on enabling permissions and to get more information see https://developer.nvidia.com/ERR_NVGPUCTRPERM

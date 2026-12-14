@@ -1,0 +1,11 @@
+hand before_free=33059766272 after_free=33057669120 requested=67096 sparse_workspace=12 dense_smem=34304 sparse_smem=26112
+63 before_free=33057669120 after_free=33055571968 requested=196108 sparse_workspace=20 dense_smem=34304 sparse_smem=26112
+64 before_free=33057669120 after_free=33055571968 requested=197140 sparse_workspace=20 dense_smem=34304 sparse_smem=26112
+65 before_free=33057669120 after_free=33055571968 requested=329280 sparse_workspace=56 dense_smem=34304 sparse_smem=26112
+127 before_free=33057669120 after_free=33055571968 requested=393264 sparse_workspace=56 dense_smem=34304 sparse_smem=26112
+128 before_free=33057669120 after_free=33055571968 requested=394296 sparse_workspace=56 dense_smem=34304 sparse_smem=26112
+129 before_free=33057669120 after_free=33055571968 requested=526452 sparse_workspace=108 dense_smem=34304 sparse_smem=26112
+zero before_free=33057669120 after_free=33055571968 requested=164644 sparse_workspace=32 dense_smem=34304 sparse_smem=26112
+short before_free=33057669120 after_free=33049280512 requested=4663248 sparse_workspace=2544 dense_smem=34304 sparse_smem=26112
+forced before_free=33057669120 after_free=33049280512 requested=5307840 sparse_workspace=4176 dense_smem=34304 sparse_smem=26112
+full before_free=33057669120 after_free=30325080064 requested=2723202640 sparse_workspace=52583696 dense_smem=34304 sparse_smem=26112
