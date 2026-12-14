@@ -1,0 +1,124 @@
+{
+  "attention": {
+    "dense_flops": 10985992192000000,
+    "exact_ratio": 0.23877235939983454,
+    "fixed_s": 221.41169420781384,
+    "goal_effective_core_speed": {
+      "225": 64.63393011187208,
+      "300": 2.9511554353325433
+    },
+    "mixed_flops": 4846898117017600,
+    "normal_core_s": 231.92630579218618,
+    "scenarios": [
+      {
+        "added_s": 0,
+        "sparse_TF_s": 30,
+        "wall_s": 349.291
+      },
+      {
+        "added_s": 10,
+        "sparse_TF_s": 30,
+        "wall_s": 359.291
+      },
+      {
+        "added_s": 25,
+        "sparse_TF_s": 30,
+        "wall_s": 374.291
+      },
+      {
+        "added_s": 0,
+        "sparse_TF_s": 47.29,
+        "wall_s": 323.735
+      },
+      {
+        "added_s": 10,
+        "sparse_TF_s": 47.29,
+        "wall_s": 333.735
+      },
+      {
+        "added_s": 25,
+        "sparse_TF_s": 47.29,
+        "wall_s": 348.735
+      },
+      {
+        "added_s": 0,
+        "sparse_TF_s": 65,
+        "wall_s": 311.654
+      },
+      {
+        "added_s": 10,
+        "sparse_TF_s": 65,
+        "wall_s": 321.654
+      },
+      {
+        "added_s": 25,
+        "sparse_TF_s": 65,
+        "wall_s": 336.654
+      }
+    ],
+    "sink_tiles": 12,
+    "sparse_ratio": 0.25491857052257405,
+    "summary_padded_ratio": 0.016146211122739527,
+    "tiles": 484,
+    "top": 94,
+    "video_tiles": 472,
+    "warmup_floor_s": 279.39327065586036
+  },
+  "sampled_device_MiB": {
+    "denoise": [
+      28425.75,
+      28425.75,
+      28425.75
+    ],
+    "prompt": [
+      24513.75,
+      24513.75,
+      24513.75
+    ],
+    "video_decode": [
+      7027.75,
+      7027.75,
+      7027.75
+    ]
+  },
+  "weights": {
+    "dit_peak_process_GiB": 18.286996841430664,
+    "eros": {
+      "condition/other": [
+        2,
+        55060992
+      ],
+      "dit/code": [
+        200,
+        19267584000
+      ],
+      "dit/other": [
+        300,
+        97868800
+      ],
+      "dit/scale": [
+        200,
+        12185600
+      ],
+      "other/other": [
+        13,
+        3054688
+      ],
+      "refiner/code": [
+        8,
+        770703360
+      ],
+      "refiner/other": [
+        9,
+        54784
+      ],
+      "refiner/scale": [
+        8,
+        487424
+      ]
+    },
+    "hybrid_payload_GiB": 10.256622403860092,
+    "replaced_bytes": 10085734400,
+    "savings_bytes": 9194035200
+  }
+}

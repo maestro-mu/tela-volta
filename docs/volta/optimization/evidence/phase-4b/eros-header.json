@@ -1,0 +1,59 @@
+{
+  "groups": {
+    "main/bias/BF16": [
+      50,
+      9676800
+    ],
+    "main/comfy_quant/U8": [
+      200,
+      14400
+    ],
+    "main/weight/BF16": [
+      250,
+      78515200
+    ],
+    "main/weight/I8": [
+      200,
+      19267584000
+    ],
+    "main/weight_scale/F32": [
+      200,
+      12185600
+    ],
+    "other/adaln_t_table/BF16": [
+      1,
+      16400
+    ],
+    "other/bias/BF16": [
+      6,
+      54016
+    ],
+    "other/inv_freq/BF16": [
+      1,
+      32
+    ],
+    "other/weight/BF16": [
+      7,
+      57985536
+    ],
+    "refiner/comfy_quant/U8": [
+      8,
+      576
+    ],
+    "refiner/weight/BF16": [
+      9,
+      54784
+    ],
+    "refiner/weight/I8": [
+      8,
+      770703360
+    ],
+    "refiner/weight_scale/F32": [
+      8,
+      487424
+    ]
+  },
+  "header_bytes": 97496,
+  "header_sha256": "19e6cc1ab8f0bf0cc397d271aa58d75dd611c5ed320da3295824d4a4025f7bf3",
+  "tensors": 948
+}

@@ -1,0 +1,82 @@
+{
+  "groups": {
+    "block/bias/F16": [
+      50,
+      9676800
+    ],
+    "block/lora_down/BF16": [
+      200,
+      103219200
+    ],
+    "block/lora_up/BF16": [
+      200,
+      194969600
+    ],
+    "block/q_weight/U8": [
+      200,
+      9633792000
+    ],
+    "block/smooth_scale/BF16": [
+      200,
+      3225600
+    ],
+    "block/w_scale/F16": [
+      200,
+      150528000
+    ],
+    "block/weight/BF16": [
+      250,
+      78515200
+    ],
+    "other/adaln_t_table/F32": [
+      1,
+      32800
+    ],
+    "other/bias/BF16": [
+      1,
+      10752
+    ],
+    "other/bias/F16": [
+      1,
+      21504
+    ],
+    "other/bias/F32": [
+      4,
+      43520
+    ],
+    "other/inv_freq/F32": [
+      1,
+      64
+    ],
+    "other/weight/BF16": [
+      7,
+      57985536
+    ],
+    "refiner/weight/BF16": [
+      17,
+      1541461504
+    ]
+  },
+  "header_bytes": 146368,
+  "header_sha256": "f1a4f2bb004caaa0b6d6c37b3cb6d5ba60a3b83811000944d9beef4c5fe83a4d",
+  "payload_bytes": 11773482080,
+  "quant_metadata": {
+    "clip_w": "0.9",
+    "format": "tela_w4a4_v1",
+    "group_size": "256",
+    "hadamard": "walsh",
+    "rank": "32",
+    "self_contained": "true",
+    "smooth_alpha": "0.5",
+    "smooth_stat": "rms",
+    "symmetric_7": "False"
+  },
+  "revision": "7b3aca37f1a8447cf60e64108a0e6ae12a5cec2b",
+  "tensors": 1332,
+  "w4_N_K_group_rank": {
+    "(21504, 5376, 256, 32)": 50,
+    "(28672, 5376, 256, 32)": 50,
+    "(5376, 14336, 256, 32)": 50,
+    "(5376, 7168, 256, 32)": 50
+  }
+}
