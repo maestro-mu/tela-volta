@@ -1,6 +1,6 @@
 # Phase 3B.3-8C 後半　DiT の実行制御、sampler と Qwen Loader の共通化
 
-2026年12月14日。**C4〜C6 を実装し、依頼者レビュー待ち。** 既存の H3Pipeline から、Modern と SM70 が同じ Refiner・評価・反復制御を使う。SM70 の文章と DiT は FP32 を保ち、Audio VAE の入力を作る位置で倍率を補正する。Qwen の重み配置と埋込行の読取りも共有した。固定短尺4条件の診断126件と全尺5本の全フレーム、音声、MP4 が一致した。前半比の最大増加は 0.347 秒。ピーク VRAM は前半と同じで、最大 27,494 MiB。**8D は未着手。** 8C 後半のレビュー・承認後に、ビルドの統合と最終回帰を行う。
+2026年12月14日。**C4〜C6 は依頼者承認済み。** 既存の H3Pipeline から、Modern と SM70 が同じ Refiner・評価・反復制御を使う。SM70 の文章と DiT は FP32 を保ち、Audio VAE の入力を作る位置で倍率を補正する。Qwen の重み配置と埋込行の読取りも共有した。固定短尺4条件の診断126件と全尺5本の全フレーム、音声、MP4 が一致した。前半比の最大増加は 0.347 秒。ピーク VRAM は前半と同じで、最大 27,494 MiB。2026年12月14日の依頼で後半の承認を受け、8D のビルド統合と最終回帰に進む。
 
 - 対象は `maestro-mu/tela-volta` の `feature/volta-ref2va`。[開始](https://github.com/maestro-mu/tela-volta/commit/72aaeed76b6181a11f379565acbf15290f7bba41) は `72aaeed76b6181a11f379565acbf15290f7bba41`、[製品終端](https://github.com/maestro-mu/tela-volta/commit/69346adb7ee32b67b9f0e6d394817492e0b094e3) は `69346adb7ee32b67b9f0e6d394817492e0b094e3`。[差分](https://github.com/maestro-mu/tela-volta/compare/72aaeed...69346ad)と[再現手順・証拠](evidence/phase-3b.3-8c-back/README.md)を参照。
 - [検証記録の終端](https://github.com/maestro-mu/tela-volta/commit/680f16e45334f18ec970803662f2c5002ae1f632)は `680f16e45334f18ec970803662f2c5002ae1f632`。この報告書、前半の承認追記と計画・設計4件の更新を含む次の文書コミットが提出終端。検証後の製品変更はない。
