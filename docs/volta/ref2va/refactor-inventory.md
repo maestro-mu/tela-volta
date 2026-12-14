@@ -1,6 +1,6 @@
 # H3 の実装と統合対象
 
-## 8B 統合後の所有関係
+## 8C 前半の所有関係
 
 [検証結果と差分](phase-3b.3-8b-report.md)に対応する現行の経路を示す。通常入力と保存 Request の双方で CLI と C API が同じ family と H3Pipeline を使う。
 
@@ -10,10 +10,13 @@
 | configure と render | [H3Pipeline](../../../native/src/models/h3/pipeline.cpp)、[RenderState](../../../native/src/models/h3/pipeline/internal.h) | 設定候補と確定、進捗、復号判定、結果、解放を共有。SM70 は DiT を render 内に限定。標準の設定計画・export は [modern.cpp](../../../native/src/models/h3/pipeline/modern.cpp) |
 | 検査、キャッシュ、packing | [conditioning.cpp](../../../native/src/models/h3/pipeline/conditioning.cpp)、[request.cpp](../../../native/src/models/h3/request.cpp)、既存 Cache と pack | [volta.cpp](../../../native/src/models/h3/pipeline/volta.cpp) で制限を検査。候補 Cache を成功時だけ公開。保存時は読み取り後に sampler と内容を再検査 |
 | Codecs と stage の寿命 | [stages.h](../../../native/src/models/h3/stages.h) の Codecs、Encoders、Decoded | [codecs_fp32.cpp](../../../native/src/models/h3/codecs_fp32.cpp) が FP32 Qwen、FP16 映像、FP32 音声を順次実行。標準は [codecs.cpp](../../../native/src/models/h3/codecs.cpp) で先読み・保持を制御 |
-| DiT と音声 | 同じ Request の後で型別に呼び出す | `dense::denoise` の補正済み音声は直接復号。8C に loader、配置、Block / Step、未補正 Result と復号側の一回補正が残る |
+| 投影とファイル | [H3Linears](../../../native/src/models/h3/dit_linears.cpp)、[checkpoint](../../../native/src/models/common/checkpoint.cpp)、detail::Load | [stored_formats](../../../native/src/models/h3/checkpoint.cpp) で主200本、Refiner 4本ずつ、condition 1本を区別。保存形式を転送から forward まで維持 |
+| 重みと配置 | [WeightStorage、Weights、DitModel](../../../native/src/models/h3/dit.h)、[stored linear と Ring 供給](../../../native/src/models/h3/dit_store.cpp) | [dit_fp32.cpp](../../../native/src/models/h3/dit_fp32.cpp) が固定常駐数と pin 予算を検査。Heap に本体、診断時に限り tail と Refiner を退避。旧 Upload、WeightOffset、BlockData は削除 |
+| 活性と一時領域 | [DitBuffers と Slots の配置](../../../native/src/models/h3/dit_sampler_internal.h) | `DitModel<float>` と FP32 Workspace を render 内で保持。標準の BF16 Model と状態の二重確保なし |
+| DiT と音声 | 同じ Request の後で型別に呼び出す | `dense::denoise` の補正済み音声は直接復号。C4 に Block、C5 に Step と未補正 Result、C6 に Qwen の統合が残る |
 | ビルド | [VoltaPipeline.cmake](../../../native/cmake/VoltaPipeline.cmake) と [標準構成](../../../native/CMakeLists.txt) で共通ソースを選択 | 8D に早期 return、重複 target と配布構成の統合が残る |
 
-`DensePipeline`、`DenseCodecs`、`pipeline_dense.cpp`、`registry_dense.cpp` は廃止した。以下は 8A の比較時点の記録。表の B は実施済み、C と D は未着手。
+`DensePipeline`、`DenseCodecs`、`pipeline_dense.cpp`、`registry_dense.cpp` は廃止した。以下は 8A の比較時点の記録。表の B は承認済み。C の重み管理と Buffers は [C1〜C3 の結果](phase-3b.3-8c-front-report.md)を参照。C4〜C6 と D は未着手。
 
 ## 8A 調査時の構造
 

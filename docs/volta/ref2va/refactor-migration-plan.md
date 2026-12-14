@@ -1,6 +1,6 @@
 # 8B〜8D　移行順と削除条件
 
-8A で [対象と所有者](refactor-inventory.md) と [採用設計](refactor-design.md) を固定した。8A は承認済み。[8B の実装と検証](phase-3b.3-8b-report.md)は完了候補。**8C は依頼者の 8B 成果物レビュー・承認待ち**。順序は B → C → D を保つ。先に CMake の早期 return を消すと、両方の family 定義、標準 kernel と未対応モデルが同じ構成へ入る。一方、Registry と H3 のソース選択だけは B で切替と同時に行う。C では標準 loader に BF16 固定箇所があるため、loader の形式を確定してから実行側を切り替える。
+8A で [対象と所有者](refactor-inventory.md) と [採用設計](refactor-design.md) を固定した。8A・[8B](phase-3b.3-8b-report.md) は承認済み。**[8C 前半](phase-3b.3-8c-front-report.md)のレビュー・承認後に C4〜C6 を開始する。** 順序は B → C → D を保つ。先に CMake の早期 return を消すと、両方の family 定義、標準 kernel と未対応モデルが同じ構成へ入る。一方、Registry と H3 のソース選択だけは B で切替と同時に行う。C では標準 loader に BF16 固定箇所があるため、loader の形式を確定してから実行側を切り替える。
 
 ## 8B　Pipeline、Codecs、Registry の実施記録
 
@@ -16,6 +16,8 @@
 
 ## 8C　DiT、Model、Loader、Residency
 
+C1〜C3 では検査、形式計画、所有、配置、実行への接続、状態と scratch、旧実装の削除を分けた。旧版と別プロセスで GPU 上の全740 view を比較し、診断用の退避も検査した。通常の50ブロック常駐を維持するために、自動退避の選択は Modern に限定した。短尺・全尺の出力とメモリ条件は確認済み。全尺 wall の差の判定は保留。以下の C4〜C6 は未着手。
+
 | 順 | 変更単位と依存 | 次へ進む条件 |
 | --- | --- | --- |
 | C1 | B の Request 境界の内側で `linears_for`、root、shape、保存形式を照合。pipeline/volta.cpp の check_weights 内の4投影の再定義を解消する | 全50×4＋2×4＋condition の形式、I8 codes、正かつ有限な F32 scale、各 bias の丸めを照合。余分な block、別 schema、混在、不正値を拒否 |
@@ -25,7 +27,7 @@
 | C5 | C4 後に `run_denoise_loop` へ LCM / res の進行を集約。既存 step 更新と履歴を使う。X0 通知は既存の更新前を維持。音声の受け渡しを下記の契約へ統一 | 初回・途中・終端、NFE、履歴と noise の組数、全段データ、返却 latent と復号を確認。診断 overload も既存 Request から同じ進行へ接続し、独立した trajectory 制御を削除 |
 | C6 | B3 と C1〜C3 の配置規則を使い、Qwen の `carve_weights` と埋込行取得を共通 loader へ接続 | 埋込行と RoPE、Vision 特徴、DeepStack 注入、全 LM 層、出力 TextStates、同時常駐量を照合。prefix、saliency、異なる embedding を無断で有効化しない |
 
-**C5 の音声受入条件**　8B では `dense::TrajectoryResult::audio` が補正済みで、SM70 の `Codecs::decode` は直接その値を渡す。8C では共有 `model::Result` が未補正の音声を返し、復号入力を作る共有処理で `Request::audio_scale` に従って一度だけ補正する。trajectory 内の補正と補正済み専用の overload を同時に撤去する。固定値を埋め込まない。旧・新の比較点は補正後のデコーダー入力、圧縮前 PCM、復号 PCM、MP4。未補正の返却値は補正位置の移動を考慮して検査する。SM70 の `tela_get_audio_latent` 非公開契約と標準の公開契約はそれぞれ保持する。
+**C5 の音声受入条件**　8B と C1〜C3 では `dense::TrajectoryResult::audio` が補正済みで、SM70 の `Codecs::decode` は直接その値を渡す。C5 では共有 `model::Result` が未補正の音声を返し、復号入力を作る共有処理で `Request::audio_scale` に従って一度だけ補正する。trajectory 内の補正と補正済み専用の overload を同時に撤去する。固定値を埋め込まない。旧・新の比較点は補正後のデコーダー入力、圧縮前 PCM、復号 PCM、MP4。未補正の返却値は補正位置の移動を考慮して検査する。SM70 の `tela_get_audio_latent` 非公開契約と標準の公開契約はそれぞれ保持する。
 
 **C の終了**　既存 Model / Weights を中心に同じ計画でロードと実行を行い、専用の step loop、重み管理、層順序を残さない。診断 CLI に必要な fixture 変換は製品の進行と分ける。各単位を直前の固定入力で照合し、違いが出た単位で切替を戻す。ゼロから別の sampler や GPU kernel を作らない。
 

@@ -55,23 +55,27 @@ flowchart TD
 
 [承認済みモデルのヘッダー集計](evidence/phase-3b.3-8a/metadata.json)は [入力ハッシュ](evidence/phase-3b.3-7/inputs.log) の Eros-Max と Qwen を対象に、値を読まず形式と寸法を分類した。
 
-| 群 | 固定モデルの保存形式 | [標準 loader](../../../native/src/models/h3/dit_weights.cpp) にそのまま渡す場合 | 8C の契約 |
+| 群 | 固定モデルの保存形式 | [標準 loader](../../../native/src/models/h3/dit_weights.cpp) の実行形式 | 8C の契約 |
 | --- | --- | --- | --- |
 | 主50層の4投影 | 200本 I8、各行 F32 scale | `plan_dit_residency → stream_dit_blocks → load_linear`。保存と target が一致し fold がなければ copy、条件付きで borrow 可能。異形式や fold では変換があり得る | 保存バイトと scale をそのまま使用。全ブロックの形式一致を検査 |
-| Refiner 2層の4投影 | 8本 I8、計770,703,360要素 | 見積りは BF16。常駐時 `load_linear(..., Format::bf16)`、退避時 `load_refiner_pinned → materialize_bf16_linear` で BF16 化 | 各ブロックの `storage` と scale を保持。codes だけで 735 MiB → 1,470 MiB となる変換を回避。差は配置・scale・scratch を除く算術値 |
-| condition_proj | BF16 5376×5120 | 同じ BF16 固定。今回の重みに I8→BF16 変換はない。別の I8 入力では変換対象 | `condition_format` を独立して渡し、FP32 文章を W16A16 へ。状態型は維持 |
+| Refiner 2層の4投影 | 8本 I8、計770,703,360要素 | Modern の計画は既定の BF16。常駐時 `load_linear`、退避時 `load_refiner_pinned → materialize_bf16_linear` で BF16 化 | 各ブロックの `formats.refiner[i]` と scale を保持。codes だけで 735 MiB → 1,470 MiB となる変換を回避。差は配置・scale・scratch を除く算術値 |
+| condition_proj | BF16 5376×5120 | 同じ BF16 固定。今回の重みに I8→BF16 変換はない。別の I8 入力では変換対象 | `formats.condition` を独立して渡し、FP32 文章を W16A16 へ。状態型は維持 |
 | LM と embedding | Q 投影50本 I8、埋込は BF16 151936×5120 | 標準の `load_host_layers` と `run_pass` は prefix、tap、readback の寿命も持つ | `MappedEmbeds` はファイルを借りて必要行を読む。投影群の codes、scale、融合順を `carve_weights` と照合。全埋込の FP32 複製を作らない |
 
-`linear::Weight` はポインタと形状の view。保存形式を一つのグローバルな INT8 指定で代用できない。既存 `H3Linears` を列挙の正本にし、主ブロック・Refiner・condition ごとの検査結果から保存形式、実行形式、サイズ、配置先を決める。同じ結果を見積り・bind・scratch・forward に使う。SM70 の `linear_format` は comfy_quant バイト列を照合し、`Upload::raw` は scale の正値と有限性も要求する。標準の `check_linear` は別の root 解決と `verify_convrot_256` を使う。どちらの受付集合も無断で拡大しない。
+[C1〜C3 の実装](phase-3b.3-8c-front-report.md)では `H3Linears` を列挙の正本とした。共通の `linear_format` と `verify_convrot_256` に加えて、SM70 では裸の root、comfy_quant の既知のバイト列、各行 scale の正値と有限性を要求する。Modern は従来の JSON 検査と overlay 解決を使う。Qwen は C6 の対象で、今回の共通化は DiT に限定した。
 
-[trajectory.cpp](../../../native/src/models/h3/trajectory.cpp) の `Upload` は I8 / scale を mmap から借り、変換分を host に所有する。AdaLN bias は `checkpoint::adaln_bias` で BF16 丸め後の float、Norm と patch/head 重みは BF16、patch/head の出力 bias は float。転送は固定部、Refiner、常駐ブロックの順。通常50常駐、診断の tail は各段で Ring の1〜2 slot を使う。必要量は weight bytes ＋ Slots peak ＋ Workspace scratch ＋ ring bytes。free、外部利用を差し引いた cap、既定1 GiB の余白を適用し、希望常駐数を満たさなければ拒否する。標準 Heap へ移す際は同じ payload と計画値を記録し、ファイル・変換配列・pin の生存を最終転送まで保証する。
+`linear::Weight` はポインタと形状の view。[WeightStorage](../../../native/src/models/h3/dit.h) が Heap、Weights、転送元に必要な所有権を保持する。`detail::Load` が I8 / scale をファイルから借り、変換分を転送完了まで host に保持する。AdaLN bias は `checkpoint::adaln_bias` で BF16 丸め後の float、Norm と patch/head 重みは BF16、patch/head の出力 bias は float。失敗時も stream を drain してから一時領域を破棄する。
+
+[共通の配置](../../../native/src/models/h3/dit_weights_internal.h)はブロックごとの必要量を決め、指定した常駐数で view を割り当てる。[SM70 の計画](../../../native/src/models/h3/dit_fp32.cpp)では通常50常駐、診断時の tail は Ring の1〜2 slot。VMM 単位に切り上げた Heap、Slots peak、Workspace scratch、Ring を合計し、free、外部利用を差し引いた cap、既定1 GiB の余白を適用する。希望常駐数を満たさなければ拒否する。Modern の自動退避・graph・LoRA 計画は従来どおり標準の Model に残す。
+
+`DitModel<State>` と `DitBuffers<State>` で hidden、文章の型を分け、[配置関数](../../../native/src/models/h3/dit_sampler_internal.h)を共有する。SM70 での condition 入力は Refiner 出力と領域を再利用する。FP32 Workspace は `nn::Ctx::measure` と主ブロック・Refiner の必要量を確認してから確保する。実行中に不足分を追加確保しない。
 
 ## DiT・Sampler の合流点
 
 - [dit.h](../../../native/src/models/h3/dit.h) の `Buffers::text_states` と `h`、`run_refiner` は BF16 前提。[dit_sampler.cpp](../../../native/src/models/h3/dit_sampler.cpp) の `upload_request_inputs` は `text.bf16()` 固定。旧 BF16 Request を SM70 で一度広げる入口を保ち、FP32 の Request はそのまま `float` view で扱う。state を二重に持たず、既存 `InputBuffers<State>` と同様に実際の2型だけを扱う。
 - `prepare_dit_plan` の前に型・最大行数・時刻数・生成要素数を確定し、`Slots` と `nn::Ctx::measure` で必要量を得る。Refiner、`assign_modulation`、`embed_layout_inputs`、50層の進行、`project_output`、`step_sampler` の順を統合する。参照行は block に参加するが生成 latent と履歴に含めない。SM70 の A16 動的スケーリング、FP32 accumulation、Attention と有限性・strict 検査を残す。
 - LCM と res_multistep は stage_count=1。両方8段で NFE=8。生成部全尺2,918,080要素の1組は11,672,320 B。LCM は途中 noise が host 7組、device 1組、履歴0。res は途中 noise 0、前回予測1組。初回 d1 は null、更新後のみ push、終端コピーなし。初期 noise は両方に要る。追加転送・同期・確保を loop へ入れない。
-- SM70 の `on_step_x0` は更新前、標準の progress は更新後。現在の通知順と借用期間を保持する。音声は SM70 の `run_trajectory` が返却前に4で割る。標準は未補正の Result を復号用と公開用にそれぞれ補正する。8B は既存の補正位置を保ち、8C で共通 Result を使う時に未補正へ揃え、復号入力で1回だけ補正する。SM70 で audio latent は引き続き非公開。PCM 不一致なら切替を戻す。
+- SM70 の `on_step_x0` は更新前、標準の progress は更新後。現在の通知順と借用期間を保持する。音声は SM70 の `run_trajectory` が返却前に4で割る。標準は未補正の Result を復号用と公開用にそれぞれ補正する。8B と 8C 前半は既存の補正位置を保ち、C5 で共通 Result を使う時に未補正へ揃え、復号入力で1回だけ補正する。SM70 で audio latent は引き続き非公開。PCM 不一致なら切替を戻す。
 - `WarmShapeKey` と `GraphKey` に実状態型・演算形式・shape・device・chunk を反映する。後者は stream、実アドレス、重み世代、row mapping と plan の変化も追う。未対応の参照・res Graph は拒否し、既存の対応構成でのみ再計画と eager 一致を調べる。
 
 ## 設計監査
