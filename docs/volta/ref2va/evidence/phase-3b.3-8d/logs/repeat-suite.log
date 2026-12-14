@@ -1,0 +1,6 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock build-sm70/test_volta_trajectory_repeat /home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors /home/mune/tela-phase3a/build-phase3a/safety-fixture run/repeat
+forwards=2+2 free_first=33036697600 free_second=33036697600 pins_first=0 pins_second=0 graph_ms=567.342 stream_ms=628.839
+volta_trajectory_repeat ok
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

@@ -40,8 +40,8 @@ switch_source() {
 
 ```bash
 sm70() {
-  bash "$d/configure.sh" "$1" 70 "$2" "$3" \\
-    -DTELA_VOLTA_FMHA_ROOT="$HOME/tela-phase2c-1cat" \\
+  bash "$d/configure.sh" "$1" 70 "$2" "$3" \
+    -DTELA_VOLTA_FMHA_ROOT="$HOME/tela-phase2c-1cat" \
     -DTELA_VOLTA_CUTLASS_ROOT="$HOME/tela-phase2c-cutlass"
 }
 sm70 old Release ON
@@ -95,9 +95,15 @@ python3 "$d/cuda-objects.py" 86 >logs/cuda-86.json
 ```bash
 cp "$e/phase-3b.3-5/locked.py" .
 sha256sum -c "$e/phase-3b.3-7/inputs.log" >logs/inputs.log
-for name in prepare core short installed full saved api trajectory transfer cancel memcheck sanitizer views qwen; do
+for name in prepare core short installed full saved api trajectory transfer cancel memcheck sanitizer views qwen repeat; do
   bash "$d/gates.sh" "$name" >"logs/$name-suite.log" 2>&1
 done
+for part in audio video; do
+  for dir in result retry; do
+    cmp "run/res1/result/$part.safetensors" "run/mem/$dir/$part.safetensors"
+  done
+  sha256sum run/{res1/result,mem/result,mem/retry}/"$part.safetensors"
+done >logs/checked-latents.sha256
 python3 "$d/short.py" >logs/short-direct.json
 ```
 

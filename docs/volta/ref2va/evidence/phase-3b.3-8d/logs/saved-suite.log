@@ -1,0 +1,37 @@
+[ 12%] Built target tela_core
+[ 14%] Built target tela_vram
+[ 28%] Built target tela_kernels
+[ 30%] Built target tela_plan
+[ 33%] Built target tela_gpu
+[ 39%] Built target tela_nn
+[ 50%] Built target tela_common
+[ 55%] Built target tela_engine_util
+[ 69%] Built target tela_h3_dit
+[ 73%] Built target tela_h3_video_vae
+[ 76%] Built target tela_h3_audio_vae
+[ 83%] Built target tela_qwen3vl
+[ 98%] Built target tela_h3_pipeline
+[100%] Built target test_volta_ref2va_request
+reject
+sigma
+tela: trajectory: explicit full sigma schedule required
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+lcm-read
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+res1-read
+model audio_vae=/home/mune/ComfyUI/models/vae/minimax_h3_audio_vae_fp32.safetensors [explicit]
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+lcm archived request vs direct: video bit-exact
+res1 archived request vs direct: video bit-exact
+request
+reference_sha256=792712e17f9326f91863e721a2b47b611fb3667bd1d79bdf03517b25d6e6beaf
+volta_ref2va_request ok
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+retry: both latent files bit-exact

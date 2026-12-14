@@ -1,0 +1,10 @@
+samplers
+LCM/res_multistep/LCM, block 53 cancel/retry, text repeat ok
+volta_ref2va_api ok
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+lifecycle
+render frames=22 size=320x192 fps=24 samples=29600 rate=32000 hit=0 blocks=400 previews=8 stages=6 peak_bytes=26017136640 rgb=3f78fd90b4849dc5e65e5813160c2b72762d6f5126c8f88ac52061b18fb2f0a2 pcm=496f07e3d2c6f551f536214c60214988bb26d8f04dd823e290c26ca2de65c8aa video=00619dd81a836c226b85ce705463d856d4eda1772d81bb23d0de57347240cf6a
+volta_ref2va_api ok
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

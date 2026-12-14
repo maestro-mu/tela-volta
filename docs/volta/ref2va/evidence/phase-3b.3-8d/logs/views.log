@@ -1,0 +1,42 @@
+invalid
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock build-sm70/views /home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors /home/mune/tela-phase3a/build-phase3a/safety-fixture run/views-invalid 2 50 1
+reject missing /home/mune/tela-phase3b3-8d/tmp/invalid.g76T3E5n/missing: no tensor token_refiner.blocks.1.mlp.fc2.weight
+reject shape /home/mune/tela-phase3b3-8d/tmp/invalid.g76T3E5n/shape: token_refiner.blocks.1.mlp.fc2.weight has shape [5376, 14335], expected [5376, 14336]
+reject bias /home/mune/tela-phase3b3-8d/tmp/invalid.g76T3E5n/bias: condition_proj.bias has shape [1], expected [5376]
+reject head /home/mune/tela-phase3b3-8d/tmp/invalid.g76T3E5n/head: no tensor final_layer.audio_out.bias
+reject scale-shape /home/mune/tela-phase3b3-8d/tmp/invalid.g76T3E5n/scale-shape: token_refiner.blocks.1.mlp.fc2.weight_scale has shape [1], expected [5376, 1]
+reject negative /home/mune/tela-phase3b3-8d/tmp/invalid.g76T3E5n/negative: token_refiner.blocks.1.mlp.fc2.weight_scale contains non-finite or non-positive scale at row 5375
+reject zero /home/mune/tela-phase3b3-8d/tmp/invalid.g76T3E5n/zero: token_refiner.blocks.1.mlp.fc2.weight_scale contains non-finite or non-positive scale at row 5375
+reject nan /home/mune/tela-phase3b3-8d/tmp/invalid.g76T3E5n/nan: token_refiner.blocks.1.mlp.fc2.weight_scale contains non-finite or non-positive scale at row 5375
+reject inf /home/mune/tela-phase3b3-8d/tmp/invalid.g76T3E5n/inf: token_refiner.blocks.1.mlp.fc2.weight_scale contains non-finite or non-positive scale at row 5375
+reject group /home/mune/tela-phase3b3-8d/tmp/invalid.g76T3E5n/group: token_refiner.blocks.1.mlp.fc2.comfy_quant requires convrot_groupsize=256
+reject schema unsupported H3 quantization metadata: token_refiner.blocks.1.mlp.fc2
+reject condition-quant Volta native: unexpected quantization metadata: condition_proj
+reject main Volta native: mixed block projection formats: diffusion_model.blocks.49.mlp.fc2
+reject refiner Volta native: mixed block projection formats: diffusion_model.token_refiner.blocks.1.mlp.fc2
+reject extra Volta native: extra or invalid checkpoint block: blocks.50.norm1.weight
+reject index Volta native: extra or invalid checkpoint block: blocks.00.norm1.weight
+reject extra-refiner Volta native: extra or invalid checkpoint block: token_refiner.blocks.2.norm1.weight
+reject root Volta native: expected unprefixed H3 checkpoint
+reject overlay Volta native: unsupported checkpoint schema: blocks.0.lora_A
+reject late nonfinite checkpoint tensor: blocks.49.norm2.weight
+all 20 rejected, VRAM and pins recovered, retry
+mapped=20208156672 fixed=926129920 stage=0 transfer=20206999648
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+a248921d2ac78333822afb0edce4160e37abd42535c5103cd6d2c8f230ae56a4  invalid.tsv
+resident
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock build-sm70/views /home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors /home/mune/tela-phase3a/build-phase3a/safety-fixture run/views-resident 2 50 1
+mapped=20208156672 fixed=926129920 stage=0 transfer=20206999648
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+a248921d2ac78333822afb0edce4160e37abd42535c5103cd6d2c8f230ae56a4  resident.tsv
+staged
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock build-sm70/views /home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors /home/mune/tela-phase3a/build-phase3a/safety-fixture run/views-staged 2 50 1
+mapped=19381878784 fixed=99834112 stage=826295808 transfer=20206999648
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+a248921d2ac78333822afb0edce4160e37abd42535c5103cd6d2c8f230ae56a4  staged.tsv
