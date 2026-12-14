@@ -1,0 +1,22 @@
+volta_vision ok
+========= ERROR SUMMARY: 0 errors
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+volta_vision ok
+========= ERROR SUMMARY: 0 errors
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+volta_vision ok
+========= ERROR SUMMARY: 0 errors
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+volta_vision ok
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+text storage=2 relative_l2=0.000112789835 max_abs=0.000554622392
+volta_text ok
+========= LEAK SUMMARY: 0 bytes leaked in 0 allocations
+========= ERROR SUMMARY: 0 errors
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

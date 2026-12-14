@@ -1,0 +1,8 @@
+100% tests passed, 0 tests failed out of 25
+b79872394274db69be71ae33e36b50586f15d78c82c4f3b2ddf513f0e9a4a15b  modern-debug/tela
+a6f509d38254750ea757cbf6dbbe35936ced5f64653340c435616e0e13facb3e  modern-debug/libtela.so
+ec9f08eb242aa60fceca63380507aed17d9dcba62607dc92b2420ddd8e91d685  modern-debug/libtela_engine.a
+100% tests passed, 0 tests failed out of 25
+61f5297adaf3504f671e616a62c6d6bf73abba8d83435fc41dabebb9f239730d  modern/tela
+8cb6b99b4f1ae68133b224db7b39e135c54921cc3194fb639d98bcba21077767  modern/libtela.so
+7ed0718c63cc39213cf12300096adb8e8df0ad5a7e9c3a6b833309436adf1bf9  modern/libtela_engine.a

@@ -1,0 +1,19 @@
+6c047eeba99b93e12aec6d3634704b0c70154f5dae60a914258baa88148e0318  /home/mune/tela-phase3a/build-phase3a/safety-fixture/inputs.safetensors
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock build-sm70/test_volta_trajectory_api /home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors /home/mune/tela-phase3a/build-phase3a/safety-fixture run/adapter-trajectory run/views-old
+baseline free=33057669120 weights=20208156672 upload=20206999648 arena=4972296 scratch=365326592 ring=0 pins=0
+warm-graph free=33036697600 weights=20208156672 upload=20206999648 arena=4972296 scratch=365326592 ring=0 pins=0
+warm-stream free=33036697600 weights=19050528768 upload=21363851872 arena=4972296 scratch=365326592 ring=771234816 pins=0
+retry free=33036697600 weights=20208156672 upload=20206999648 arena=4972296 scratch=365326592 ring=0 pins=0
+graph free=33036697600 weights=20208156672 upload=20206999648 arena=4972296 scratch=365326592 ring=0 pins=0
+stream free=33036697600 weights=19050528768 upload=21363851872 arena=4972296 scratch=365326592 ring=771234816 pins=0
+stream-retry free=33036697600 weights=19050528768 upload=21363851872 arena=4972296 scratch=365326592 ring=771234816 pins=0
+pageable free=33036697600 weights=19822280704 upload=20592617056 arena=4972296 scratch=365326592 ring=385617408 pins=0
+pinned free=33036697600 weights=19822280704 upload=20592617056 arena=4972296 scratch=365326592 ring=771234816 pins=0
+refiner free=33036697600 weights=19381878784 upload=20206999648 arena=830622984 scratch=365326592 ring=0 pins=0
+replanned free=33036697600 weights=20208156672 upload=20206999648 arena=4972296 scratch=365326592 ring=0 pins=0
+memory before=33036697600 after=33036697600 pins_before=0 pins_after=0
+resident/stream/graph/cancel/retry/VRAM/pin gates passed
+volta_trajectory_api ok
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

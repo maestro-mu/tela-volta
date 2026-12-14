@@ -1,0 +1,4 @@
+    inlined from ‘tela::model::{anonymous}::build_h3_modes(const tela::model::Model&, int, const tela::plan::Settings&, bool, bool)::<lambda(int, int, bool, bool, tela::model::RingMode)>’ at /home/mune/tela-8cb-work/base/native/src/models/h3/dit_sampler.cpp:526:20,
+/usr/include/c++/14/bits/stl_construct.h:97:14: error: writing 2 bytes into a region of size 0 [-Werror=stringop-overflow=]
+/usr/include/c++/14/bits/stl_construct.h:97:14: error: writing 1 byte into a region of size 0 [-Werror=stringop-overflow=]
+6bb155e162132931e8bfd77a8d96c64b633ab64f75d918044d43067a0cc12748  sampler-final.o

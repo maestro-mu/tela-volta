@@ -1,0 +1,24 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock bash source/docs/volta/ref2va/evidence/phase-3b.3-7.1/reject.sh
+conflict
+tela: Volta native: --sampler conflicts with saved request
+reverse
+tela: Volta native: --sampler conflicts with saved request
+graph
+tela: Volta native: res_multistep requires INT8 DiT and text, CFG1 and --cuda-graph off
+auto
+tela: Volta native: res_multistep requires INT8 DiT and text, CFG1 and --cuda-graph off
+euler
+tela: Volta native: supported samplers are lcm and res_multistep
+res_2s
+tela: Volta native: supported samplers are lcm and res_multistep
+dpmpp_2m
+tela: Volta native: supported samplers are lcm and res_multistep
+raw
+tela: Volta native: res_multistep requires INT8 DiT and text, CFG1 and --cuda-graph off
+steps
+tela: Volta native: at most 1000 steps
+sigma
+tela: trajectory: explicit full sigma schedule required
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

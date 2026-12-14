@@ -1,0 +1,40 @@
+{
+  "targets": 15,
+  "arches": [
+    "sm_70"
+  ],
+  "total_entries": 223,
+  "hot_spill_count": 0,
+  "cold_spill_count": 2,
+  "spills": [
+    {
+      "file": "CMakeFiles/tela_volta_text.dir/src/models/qwen3vl/kernels/vision.cu.o",
+      "arch": "sm_70",
+      "mangled": "_ZN4tela12text_encoder41_GLOBAL__N__7c667bcf_9_vision_cu_0af68a0617build_rope_kernelEPKiPK4int2iiiP6float2",
+      "name": "tela::text_encoder::build_rope_kernel",
+      "regs": 32,
+      "smem": 0,
+      "stack": 40,
+      "local": 0,
+      "stl": 2,
+      "ldl": 3,
+      "hot": false,
+      "allowlisted": true
+    },
+    {
+      "file": "CMakeFiles/tela_volta_codecs.dir/src/models/h3/kernels/video_vae_patch.cu.o",
+      "arch": "sm_70",
+      "mangled": "_ZN4tela3vae51_GLOBAL__N__a0490084_18_video_vae_patch_cu_76091a1b17build_rope_kernelEiiiiP6float2Pi",
+      "name": "tela::vae::build_rope_kernel",
+      "regs": 30,
+      "smem": 0,
+      "stack": 32,
+      "local": 0,
+      "stl": 48,
+      "ldl": 72,
+      "hot": false,
+      "allowlisted": true
+    }
+  ],
+  "all": null
+}

@@ -1,0 +1,4 @@
+run/lcm/request.safetensors steps=8 rows=734 sha256=9035c9fafd866b7d0c637032d28f9efbf16369c35c16a95122a135a74c2c9079
+run/res1/request.safetensors steps=8 rows=734 sha256=9035c9fafd866b7d0c637032d28f9efbf16369c35c16a95122a135a74c2c9079
+run/toy-lcm/request.safetensors steps=8 rows=585 sha256=9af2a695ac52115771e466b68c05dd08513444dfde2907c3b34ed17147972895
+run/toy-res/request.safetensors steps=8 rows=585 sha256=9af2a695ac52115771e466b68c05dd08513444dfde2907c3b34ed17147972895

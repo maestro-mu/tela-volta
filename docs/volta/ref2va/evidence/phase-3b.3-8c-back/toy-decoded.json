@@ -1,0 +1,15 @@
+{
+  "toy": {
+    "file_sha256": "616809fb4f50028897688a4bbef116862402276e7c1415b4e20119fff2e7db92",
+    "rgb24_sha256": "6605f4ba14a5463067799ce5a15946313f9a63b8de012512dff7adc6af52ed28",
+    "frame_count": 141,
+    "pcm_f32le_sha256": "258c6fec92a6c0176e14aab7288fff63f6c4d3549e2b9393e8c4a2d386124b30",
+    "pcm_floats": 376832,
+    "pcm_finite": true,
+    "max_pts_error_s": {
+      "video": 3.33333333379926e-07,
+      "audio": 0.0
+    },
+    "matching_frame_hashes": 141
+  }
+}

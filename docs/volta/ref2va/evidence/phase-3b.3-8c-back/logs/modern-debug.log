@@ -1,0 +1,19 @@
+-- Configuring done (52.3s)
+-- Generating done (0.2s)
+-- Build files have been written to: /home/mune/tela-8cb-work/modern-debug
+[0/2] Re-checking globbed directories...
+[1/12] Building CXX object CMakeFiles/tela_h3_pipeline.dir/src/models/h3/pipeline.cpp.o
+[2/12] Linking CXX static library libtela_h3_pipeline.a
+[3/12] Linking CXX shared library libtela.so
+[4/12] Linking CXX executable tela
+[5/12] Linking CXX executable test_engine_cache
+[6/12] Linking CXX executable test_engine_geometry
+[7/12] Linking CXX executable test_engine_modalities_samplers
+[8/12] Linking CXX executable test_sampler_oracle
+[9/12] Linking CXX executable test_engine_pack
+[10/12] Linking CXX executable test_engine_request
+[11/12] Linking CXX executable test_engine_registry
+a6f509d38254750ea757cbf6dbbe35936ced5f64653340c435616e0e13facb3e  modern-debug/libtela.so
+b79872394274db69be71ae33e36b50586f15d78c82c4f3b2ddf513f0e9a4a15b  modern-debug/tela
+ec9f08eb242aa60fceca63380507aed17d9dcba62607dc92b2420ddd8e91d685  modern-debug/libtela_engine.a
+100% tests passed, 0 tests failed out of 8

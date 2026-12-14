@@ -1,0 +1,62 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock env CHECK_PAYLOAD=1 tmp/probe /home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors source/native/assets/qwen2-tokenizer /home/mune/tela-phase3b3-3/fixture /home/mune/tela-phase3b3-5/reference/rgb.u8 /home/mune/tela-phase3b3-5/traced/rgb/latent.f32 run/qwen-before trace
+model_ms=17.1231 tokenizer_ms=108.647 before_bytes=1012793344
+matched_lm_tensors=900 bytes=24394777600
+stack rows=180 text=120 vision=60 bf16=353790268e366f79b69b80be40c9e11794b37722d633ab9886a4799c0efa47e0 rope=12fcdce30a5bd39e1be15102b7946749377c526b8d8267dd6fa56afd141fa056 text_rows=9710de889bc197ce76bc743eb81cfcfd194ce36feab54083593257ab41ce9f62
+encode_ms=7328.27 after_bytes=1014890496 pinned=0 text=f91d2d42351ab19a9cd4af1f71b79766cf45e33d3612bc942cf47f050a2fac7c
+multimodal ok
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock env CHECK_PAYLOAD=1 tmp/toy /home/mune/ComfyUI/models/text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors source/native/assets/qwen2-tokenizer source/native/tests/fixtures/volta_t2va.txt run/qwen-before/toy.safetensors
+stack rows=91 text=91 vision=0 bf16=d72cd4d251c03e72c5d183d54abf8841a2220e532ae169406dfecfcb4f3f55fa rope=81e798a1d0fbffab10d82688a30da04a06b524c85c873340c4bd15dc957ecb6d text_rows=0d65afcc1338ff93bdc39f1b9e52279012c0d9bd5b25ab6b829b673f1df6de41
+text_rows=91 encode_ms=2773.102742
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+phase6 attended.f32
+phase6 block0.f32
+phase6 block1.f32
+phase6 block10.f32
+phase6 block11.f32
+phase6 block12.f32
+phase6 block13.f32
+phase6 block14.f32
+phase6 block15.f32
+phase6 block16.f32
+phase6 block17.f32
+phase6 block18.f32
+phase6 block19.f32
+phase6 block2.f32
+phase6 block20.f32
+phase6 block21.f32
+phase6 block22.f32
+phase6 block23.f32
+phase6 block24.f32
+phase6 block25.f32
+phase6 block26.f32
+phase6 block3.f32
+phase6 block4.f32
+phase6 block5.f32
+phase6 block6.f32
+phase6 block7.f32
+phase6 block8.f32
+phase6 block9.f32
+phase6 ds0.f32
+phase6 ds1.f32
+phase6 ds2.f32
+phase6 final.f32
+phase6 initial.f32
+phase6 lm0.f32
+phase6 lm1.f32
+phase6 lm2.f32
+phase6 lm24.f32
+phase6 lm3.f32
+phase6 lm49.f32
+phase6 merged.f32
+phase6 patch.f32
+phase6 pixels.f32
+phase6 positioned.f32
+phase6 post0.f32
+phase6 post1.f32
+phase6 post2.f32
+phase6 qkv.f32

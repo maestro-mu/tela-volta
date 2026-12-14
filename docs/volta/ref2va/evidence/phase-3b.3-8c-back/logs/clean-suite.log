@@ -1,0 +1,64 @@
+build-sm70/tela: OK
+build-sm70/libtela.so: OK
+build-sm70/libtela_engine.a: OK
+100% tests passed, 0 tests failed out of 13
+#define TELA_ABI_VERSION 5u
+tela_abi_version
+tela_audio_ref_bytes
+tela_cancel
+tela_close
+tela_error
+tela_free_vram
+tela_get_audio_latent
+tela_get_output_spec
+tela_inputs_bytes
+tela_open
+tela_open_ex
+tela_output_spec_bytes
+tela_outputs_bytes
+tela_picture_bytes
+tela_preview_mode
+tela_progress_event_bytes
+tela_quantize_checkpoint
+tela_render
+tela_set
+tela_set_progress
+tela_video_bytes
+f5bb48b59e45ad3f1481627d8906448b456ebed0d31a874cdf2a12f1e3a8854f  install/share/tela/licenses/1Cat-FlashAttention-BSD3.txt
+7bc733829f16663593865344541c6dcc433beb6b6b555c8f86a43e9b399993cf  install/share/tela/licenses/CUTLASS-BSD3.txt
+5240e720645145e6954402270874884196f157c66c2ade168b47352cd67a9db2  install/share/tela/licenses/LICENSE
+8912e67bb6e6a9d30bbb4e390c611842a031849a6eac25c7e34a219452363800  install/share/tela/licenses/THIRD_PARTY_NOTICES.txt
+build-sm70/tela: OK
+build-sm70/libtela.so: OK
+build-sm70/libtela_engine.a: OK
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
+ABI 5
+tela_picture 32
+tela_video 64
+tela_audio_ref 24
+tela_inputs 160
+tela_outputs 128
+tela_output_spec 32
+tela_progress_event 200
+000000000023f640 t tela::models::h3::(anonymous namespace)::H3Pipeline::render(tela_inputs const&, CUstream_st*, void (*)(void*, tela_progress_event const*), void*)
+0000000000108640 t tela::models::h3::(anonymous namespace)::H3Pipeline::render(tela_inputs const&, CUstream_st*, void (*)(void*, tela_progress_event const*), void*)
+| Status | Arch | Kernel | File | REGS | SMEM (B) | STACK (B) | LOCAL (B) | STL | LDL |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| ALLOWLIST(cold) | `sm_70` | `tela::text_encoder::build_rope_kernel` | `CMakeFiles/tela_volta_text.dir/src/models/qwen3vl/kernels/vision.cu.o` | 32 | 0 | **40** | **0** | **2** | **3** |
+| ALLOWLIST(cold) | `sm_70` | `tela::vae::build_rope_kernel` | `CMakeFiles/tela_volta_codecs.dir/src/models/h3/kernels/video_vae_patch.cu.o` | 30 | 0 | **32** | **0** | **48** | **72** |
+
+Summary: **0** hot spill(s), **2** allowlisted cold spill(s), **223** total kernel-arch entries checked.
+[ 26%] Built target tela_core
+[ 53%] Built target tela_volta
+[ 65%] Built target tela_volta_nn
+[ 96%] Built target tela_volta_dit
+[ 96%] Building CXX object CMakeFiles/test_volta_trajectory_api.dir/tests/volta/trajectory_api.cpp.o
+[100%] Linking CXX executable test_volta_trajectory_api
+[100%] Built target test_volta_trajectory_api
+[ 26%] Built target tela_core
+[ 53%] Built target tela_volta
+[ 65%] Built target tela_volta_nn
+[ 96%] Built target tela_volta_dit
+[ 96%] Building CXX object CMakeFiles/tela-volta-trajectory.dir/apps/volta/trajectory.cpp.o
+[100%] Linking CXX executable tela-volta-trajectory
+[100%] Built target tela-volta-trajectory

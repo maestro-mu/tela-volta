@@ -1,0 +1,66 @@
+{
+  "qwen": {
+    "stacks": [
+      {
+        "rows": "180",
+        "text": "120",
+        "vision": "60",
+        "bf16": "353790268e366f79b69b80be40c9e11794b37722d633ab9886a4799c0efa47e0",
+        "rope": "12fcdce30a5bd39e1be15102b7946749377c526b8d8267dd6fa56afd141fa056",
+        "text_rows": "9710de889bc197ce76bc743eb81cfcfd194ce36feab54083593257ab41ce9f62"
+      },
+      {
+        "rows": "91",
+        "text": "91",
+        "vision": "0",
+        "bf16": "d72cd4d251c03e72c5d183d54abf8841a2220e532ae169406dfecfcb4f3f55fa",
+        "rope": "81e798a1d0fbffab10d82688a30da04a06b524c85c873340c4bd15dc957ecb6d",
+        "text_rows": "0d65afcc1338ff93bdc39f1b9e52279012c0d9bd5b25ab6b829b673f1df6de41"
+      }
+    ],
+    "mug": "f91d2d42351ab19a9cd4af1f71b79766cf45e33d3612bc942cf47f050a2fac7c",
+    "toy": {
+      "token_ids": "06a9ff5d0425f23dd24ef55e811604635cb4a54d20aa08c6caa21b93325bd6bd",
+      "positions": "4fa24e64f608ddfda3ccb2782c89cffe8894ffbe096708f0d57c3d7b9700d96b",
+      "states": "8992710926bb2ad87c0ce7028633a1c129c2e02f8fe70b14816f0c9d12da7770"
+    }
+  },
+  "short": {
+    "lcm": {
+      "scale": 4.0,
+      "raw_bytes": 9472,
+      "packed_audio": "86bd793494274ca8fc21eec2e025f9f36bc72c0cb448ed85fc4b5167218e846b",
+      "decoder_audio": "5e1605504670b1326f1c2ccb3d063ce0558ddf274405e65016ed3ae257171e92",
+      "pcm": "c8d7df7f559b91c45e6809a36d7003e147282cb5744355ddb690cd4b22ef1196",
+      "aac_f32le": "80432e008c28d0172dd4f96aab98bcee8b17360a3fede8911f78d00c97157ce5",
+      "aac_bytes": 237568
+    },
+    "res1": {
+      "scale": 4.0,
+      "raw_bytes": 9472,
+      "packed_audio": "319cdd6351338cad6149b715be7128baf999199c969b46ff4dfdfea73c56cf29",
+      "decoder_audio": "f6809278a959c7ab9519e9d10a6cf9a35e47044cd2245ccad9bf0441e658b256",
+      "pcm": "456e25e00acaf941d6ddb8db2f32750cdd2b8ed162ff665c9fc8b348d83d0ad1",
+      "aac_f32le": "65adfe5a1ec70338926a5c8cc3985c26a4fc255e1ea1f479e84db7855c99ec77",
+      "aac_bytes": 237568
+    },
+    "toy-lcm": {
+      "scale": 4.0,
+      "raw_bytes": 9472,
+      "packed_audio": "bfc9111645b4357c1e6cd6373e2e1bc20b495c09f1233603b7759e04f2db8898",
+      "decoder_audio": "852a906fd5111b51c81ea9eb833a56591505121a230d1a4acb9199956b8285ea",
+      "pcm": "2bc1f7a4765b5a880a809be800d8b1972461742fc6bd92a26ad908cc2108d5ac",
+      "aac_f32le": "d136bbb8268369cc4160230e5693f1726007c21ed5ce563643f5d54f6b4ba089",
+      "aac_bytes": 237568
+    },
+    "toy-res": {
+      "scale": 4.0,
+      "raw_bytes": 9472,
+      "packed_audio": "5f913eb1fa3d484df156896190697ff351bd7f15143cb1d3b6cb00823425703a",
+      "decoder_audio": "58aa44867de7ecad811540027283130a43be6aa713e69a04fedc771889139c98",
+      "pcm": "26412e3b69b1f57f71cb4cd958be32025d0744159a64cb2c1612ad36fba3afc8",
+      "aac_f32le": "09969a08443a9b3b7084f6f1c153eb2e76b7685a35c1f7678f72e6758d0dcd0e",
+      "aac_bytes": 237568
+    }
+  }
+}

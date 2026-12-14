@@ -1,0 +1,11 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']
+locked /tmp/tela-volta-phase2a.lock compute-sanitizer --error-exitcode 90 --tool memcheck --leak-check full build-sm70/test_volta_text
+========= COMPUTE-SANITIZER
+text storage=0 relative_l2=0.000115510778 max_abs=0.000414131535
+text storage=1 relative_l2=0.000114451616 max_abs=0.000569082435
+text storage=2 relative_l2=0.000112789835 max_abs=0.000554622392
+volta_text ok
+========= LEAK SUMMARY: 0 bytes leaked in 0 allocations
+========= ERROR SUMMARY: 0 errors
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']

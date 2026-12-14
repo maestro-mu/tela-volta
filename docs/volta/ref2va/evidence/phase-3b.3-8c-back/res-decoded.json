@@ -1,0 +1,28 @@
+{
+  "res": {
+    "file_sha256": "3a55915ddf684cb4fa51c72f798f55fc0e7b605700442c4e0f2bc25c07c9f744",
+    "rgb24_sha256": "d92206a5fa2efc9a06df33d68cde5b308c6b159b2f8ecfb2ef451b26e5a18efa",
+    "frame_count": 141,
+    "pcm_f32le_sha256": "29169ee059d8c8d9a1385b350c8db57868a9e9f044db04f7d78c012de055619c",
+    "pcm_floats": 376832,
+    "pcm_finite": true,
+    "max_pts_error_s": {
+      "video": 3.33333333379926e-07,
+      "audio": 0.0
+    },
+    "matching_frame_hashes": 141
+  },
+  "res_00001": {
+    "file_sha256": "3a55915ddf684cb4fa51c72f798f55fc0e7b605700442c4e0f2bc25c07c9f744",
+    "rgb24_sha256": "d92206a5fa2efc9a06df33d68cde5b308c6b159b2f8ecfb2ef451b26e5a18efa",
+    "frame_count": 141,
+    "pcm_f32le_sha256": "29169ee059d8c8d9a1385b350c8db57868a9e9f044db04f7d78c012de055619c",
+    "pcm_floats": 376832,
+    "pcm_finite": true,
+    "max_pts_error_s": {
+      "video": 3.33333333379926e-07,
+      "audio": 0.0
+    },
+    "matching_frame_hashes": 141
+  }
+}
