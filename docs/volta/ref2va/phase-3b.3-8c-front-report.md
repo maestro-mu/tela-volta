@@ -1,6 +1,8 @@
 # Phase 3B.3-8C 前半　H3 の重みと実行領域の共通化
 
-2026年12月14日。8B 承認後の **C1〜C3 がレビュー対象**。通常の CLI と C API から使う H3Pipeline の内側で、重みの検査、配置、所有と状態バッファを共通化した。固定モデルの Refiner は INT8 のまま使い、文章・DiT の状態は FP32 を維持する。短尺と全尺の出力は一致し、[性能の非退行判定](#性能判定)は保留。C4〜C6 は未着手。8C 全体と Ref2VA 全体の完了判定は行わない。
+**2026年12月14日追記**　依頼者は C1〜C3 を承認した。全尺約 450 秒に対する約 2 秒の増加を許容し、[性能判定](#性能判定)は合格とする。後続は [C4〜C6 の報告](phase-3b.3-8c-back-report.md)を参照。以下の判定と引き継ぎは前半の提出時点の記録である。
+
+2026年12月14日。通常の CLI と C API から使う H3Pipeline の内側で、重みの検査、配置、所有と状態バッファを共通化した。固定モデルの Refiner は INT8 のまま使い、文章・DiT の状態は FP32 を維持する。短尺と全尺の出力は一致した。
 
 - 対象は `maestro-mu/tela-volta` の `feature/volta-ref2va`。開始は `b97dea8671e284a3518f3592e634aba8ba48c8f1`、[製品コード終端](https://github.com/maestro-mu/tela-volta/commit/1fc1f08c811e39e767659bb26290aa44a08429c3)は `1fc1f08c811e39e767659bb26290aa44a08429c3`。[差分](https://github.com/maestro-mu/tela-volta/compare/b97dea8...1fc1f08)と[再現手順・証拠](evidence/phase-3b.3-8c-front/README.md)を参照。
 - [検証記録の終端](https://github.com/maestro-mu/tela-volta/commit/25f9f2664243888fe0318d0893cde305fc8f3281)は `25f9f2664243888fe0318d0893cde305fc8f3281`。続く報告書と計画4件の更新が今回の提出終端で、製品の再変更はない。

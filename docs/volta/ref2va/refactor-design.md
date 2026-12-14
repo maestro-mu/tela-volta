@@ -1,6 +1,6 @@
 # 8A　H3 の統合設計
 
-**既存の H3Pipeline に制御を戻す。** 選択はビルドごとに一度、実行可否は実機と checkpoint で確認する。[8A 当時の DensePipeline](https://github.com/maestro-mu/tela-volta/blob/21fb3911294cf699e92474e4b6081590ec9f6165/native/src/models/h3/pipeline_dense.cpp) は移行中の比較に使い、[8B](phase-3b.3-8b-report.md) で廃止した。以下は 8A 時点の設計。各段階の実施状況は[移行計画](refactor-migration-plan.md)を参照。
+**既存の H3Pipeline に制御を戻す。** 選択はビルドごとに一度、実行可否は実機と checkpoint で確認する。[8A 当時の DensePipeline](https://github.com/maestro-mu/tela-volta/blob/21fb3911294cf699e92474e4b6081590ec9f6165/native/src/models/h3/pipeline_dense.cpp) は移行中の比較に使い、[8B](phase-3b.3-8b-report.md) で廃止した。設計の出発点は 8A。8C 前半は全尺約 450 秒に対する約 2 秒の許容を含めて依頼者承認済み。各段階の実施状況は[移行計画](refactor-migration-plan.md)を参照。
 
 ## 選択の根拠
 
@@ -62,7 +62,7 @@ flowchart TD
 | condition_proj | BF16 5376×5120 | 同じ BF16 固定。今回の重みに I8→BF16 変換はない。別の I8 入力では変換対象 | `formats.condition` を独立して渡し、FP32 文章を W16A16 へ。状態型は維持 |
 | LM と embedding | Q 投影50本 I8、埋込は BF16 151936×5120 | 標準の `load_host_layers` と `run_pass` は prefix、tap、readback の寿命も持つ | `MappedEmbeds` はファイルを借りて必要行を読む。投影群の codes、scale、融合順を `carve_weights` と照合。全埋込の FP32 複製を作らない |
 
-[C1〜C3 の実装](phase-3b.3-8c-front-report.md)では `H3Linears` を列挙の正本とした。共通の `linear_format` と `verify_convrot_256` に加えて、SM70 では裸の root、comfy_quant の既知のバイト列、各行 scale の正値と有限性を要求する。Modern は従来の JSON 検査と overlay 解決を使う。Qwen は C6 の対象で、今回の共通化は DiT に限定した。
+[C1〜C3 の実装](phase-3b.3-8c-front-report.md)では `H3Linears` を列挙の正本とした。共通の `linear_format` と `verify_convrot_256` に加えて、SM70 では裸の root、comfy_quant の既知のバイト列、各行 scale の正値と有限性を要求する。Modern は従来の JSON 検査と overlay 解決を使う。C6 の Qwen は下記の配置を使う。
 
 `linear::Weight` はポインタと形状の view。[WeightStorage](../../../native/src/models/h3/dit.h) が Heap、Weights、転送元に必要な所有権を保持する。`detail::Load` が I8 / scale をファイルから借り、変換分を転送完了まで host に保持する。AdaLN bias は `checkpoint::adaln_bias` で BF16 丸め後の float、Norm と patch/head 重みは BF16、patch/head の出力 bias は float。失敗時も stream を drain してから一時領域を破棄する。
 
@@ -70,13 +70,22 @@ flowchart TD
 
 `DitModel<State>` と `DitBuffers<State>` で hidden、文章の型を分け、[配置関数](../../../native/src/models/h3/dit_sampler_internal.h)を共有する。SM70 での condition 入力は Refiner 出力と領域を再利用する。FP32 Workspace は `nn::Ctx::measure` と主ブロック・Refiner の必要量を確認してから確保する。実行中に不足分を追加確保しない。
 
-## DiT・Sampler の合流点
+## 8C 後半の実行制御
 
-- [dit.h](../../../native/src/models/h3/dit.h) の `Buffers::text_states` と `h`、`run_refiner` は BF16 前提。[dit_sampler.cpp](../../../native/src/models/h3/dit_sampler.cpp) の `upload_request_inputs` は `text.bf16()` 固定。旧 BF16 Request を SM70 で一度広げる入口を保ち、FP32 の Request はそのまま `float` view で扱う。state を二重に持たず、既存 `InputBuffers<State>` と同様に実際の2型だけを扱う。
-- `prepare_dit_plan` の前に型・最大行数・時刻数・生成要素数を確定し、`Slots` と `nn::Ctx::measure` で必要量を得る。Refiner、`assign_modulation`、`embed_layout_inputs`、50層の進行、`project_output`、`step_sampler` の順を統合する。参照行は block に参加するが生成 latent と履歴に含めない。SM70 の A16 動的スケーリング、FP32 accumulation、Attention と有限性・strict 検査を残す。
-- LCM と res_multistep は stage_count=1。両方8段で NFE=8。生成部全尺2,918,080要素の1組は11,672,320 B。LCM は途中 noise が host 7組、device 1組、履歴0。res は途中 noise 0、前回予測1組。初回 d1 は null、更新後のみ push、終端コピーなし。初期 noise は両方に要る。追加転送・同期・確保を loop へ入れない。
-- SM70 の `on_step_x0` は更新前、標準の progress は更新後。現在の通知順と借用期間を保持する。音声は SM70 の `run_trajectory` が返却前に4で割る。標準は未補正の Result を復号用と公開用にそれぞれ補正する。8B と 8C 前半は既存の補正位置を保ち、C5 で共通 Result を使う時に未補正へ揃え、復号入力で1回だけ補正する。SM70 で audio latent は引き続き非公開。PCM 不一致なら切替を戻す。
-- `WarmShapeKey` と `GraphKey` に実状態型・演算形式・shape・device・chunk を反映する。後者は stream、実アドレス、重み世代、row mapping と plan の変化も追う。未対応の参照・res Graph は拒否し、既存の対応構成でのみ再計画と eager 一致を調べる。
+[実測の範囲](phase-3b.3-8c-back-report.md)は SM70 の固定条件。Modern の分岐を残し、利用できる機能は従来の検査で決める。
+
+- [共有評価](../../../native/src/models/h3/dit_execution.h)の `run_refiner` が condition、Refiner 各層、最終 Norm の順を決める。FP32 は W16A16、W8A16、動的スケーリング、FP32 accumulation と既存の数値検査を使う。標準の BF16 演算は標準の Model に残す。
+- `modulation_at` は評価点の sigma と step を `assign_modulation` に渡す。FP32 は全 step を先に計画する。`evaluate` が `embed_layout_inputs`、block 群、`project_output` と速度変換を順に呼ぶ。`run_dit_blocks_eager` が50層の順番、常駐と Ring の分岐、lease の寿命と進捗の位置を決める。Modern の Graph、区間実行と capture は既存の経路に限定する。参照行は評価に参加し、生成 latent、noise、history は出力区間だけを使う。
+- [共有 loop](../../../native/src/models/h3/dit_sampler_internal.h) が評価番号、substep、`step_sampler`、`StepHistory` を管理。Modern の CFG、window、cache と更新後通知は従来どおり。SM70 は更新前に同じ stream 上の FP32 X0 を callback 中だけ貸す。中断時は後続の更新と候補 cache の公開を行わず、転送・演算の完了を待って解放する。
+- LCM と res_multistep は各8段で NFE=8。全尺生成部は 2,918,080 要素、1組 11,672,320 B。LCM は途中 noise が host 7組、device 1組、履歴0。res は途中 noise 0、前回予測1組。初回 d1 は null。次の更新に必要な履歴だけを保持する。初期 noise は両方に要る。
+- `download_result` が未補正の映像・音声を [model::Result](../../../native/src/models/h3/dit.h) に戻す。DiT 内の audio sigma・速度変換と復号入力の倍率補正を分け、両 Codecs で `unscale_audio_latent` を1回だけ呼ぶ。倍率は `Request::audio_scale` に従う。標準の公開用コピーと診断ファイルも各自の値を補正し、Result を二重補正しない。SM70 では音声 latent を引き続き公開しない。
+- [trajectory.cpp](../../../native/src/models/h3/trajectory.cpp) は Request の検査と固定 fixture の変換を担当する。診断と製品は同じ [FP32 呼び出し元](../../../native/src/models/h3/dit_render_fp32.cpp) から共有制御に入る。時刻、転送、status は完了後に `TrajectoryStats` として渡す。
+
+## C6 の Qwen 配置と寿命
+
+[weight_layout.h](../../../native/src/models/qwen3vl/weight_layout.h) の `Placer`、`walk_host_layers`、`walk_dense_layer` が投影、codes、scale、bias、Norm と view の並びを決める。FP32 の `LmPlan` は投影群ごとの形式とコピー元・先を保持し、mmap から必要な範囲を `PinnedUploader` で転送する。融合する投影の形式混在は拒否。Modern の prefix、tap、saliency の所有者は変更しない。
+
+[EmbedReader](../../../native/src/models/qwen3vl/sequence.h) は [共通 metadata](../../../native/src/models/qwen3vl/embedding.cpp) を使い、必要行だけを mmap またはファイルから取得する。SM70 では BF16 行を読み、FP32 の演算入力へ広げる。画像特徴と DeepStack は共有の列処理で置換・注入する。画像付きでは Vision 転送と演算を完了し、重みと scratch を解放してから LM を配置。TextStates を読み戻し LM も解放する。文章単独では呼び出し元の解放境界を維持し、DiT と重ねない。
 
 ## 設計監査
 

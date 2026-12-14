@@ -1,6 +1,6 @@
 # 8B〜8D　移行順と削除条件
 
-8A で [対象と所有者](refactor-inventory.md) と [採用設計](refactor-design.md) を固定した。8A・[8B](phase-3b.3-8b-report.md) は承認済み。**[8C 前半](phase-3b.3-8c-front-report.md)のレビュー・承認後に C4〜C6 を開始する。** 順序は B → C → D を保つ。先に CMake の早期 return を消すと、両方の family 定義、標準 kernel と未対応モデルが同じ構成へ入る。一方、Registry と H3 のソース選択だけは B で切替と同時に行う。C では標準 loader に BF16 固定箇所があるため、loader の形式を確定してから実行側を切り替える。
+8A で [対象と所有者](refactor-inventory.md) と [採用設計](refactor-design.md) を固定した。8A・[8B](phase-3b.3-8b-report.md) は承認済み。**2026-12-14 に [8C 前半](phase-3b.3-8c-front-report.md)が承認された。[8C 後半](phase-3b.3-8c-back-report.md)はレビュー待ち。8D は後半の依頼者承認後に開始する。** 順序は B → C → D を保つ。先に CMake の早期 return を消すと、両方の family 定義、標準 kernel と未対応モデルが同じ構成へ入る。一方、Registry と H3 のソース選択だけは B で切替と同時に行う。C では標準 loader に BF16 固定箇所があるため、loader の形式を確定してから実行側を切り替える。
 
 ## 8B　Pipeline、Codecs、Registry の実施記録
 
@@ -16,7 +16,7 @@
 
 ## 8C　DiT、Model、Loader、Residency
 
-C1〜C3 では検査、形式計画、所有、配置、実行への接続、状態と scratch、旧実装の削除を分けた。旧版と別プロセスで GPU 上の全740 view を比較し、診断用の退避も検査した。通常の50ブロック常駐を維持するために、自動退避の選択は Modern に限定した。短尺・全尺の出力とメモリ条件は確認済み。全尺 wall の差の判定は保留。以下の C4〜C6 は未着手。
+C1〜C3 では検査、形式計画、所有、配置、実行への接続、状態と scratch、旧実装の削除を分けた。旧版と別プロセスで GPU 上の全740 view を比較し、診断用の退避も検査した。通常の50ブロック常駐を維持するために、自動退避の選択は Modern に限定した。短尺・全尺の出力とメモリ条件は確認済み。前半の全尺 wall の差は改訂基準で合格。後半の C4〜C6 も実装し、各切替時に短尺4条件を照合した。
 
 | 順 | 変更単位と依存 | 次へ進む条件 |
 | --- | --- | --- |
@@ -27,15 +27,17 @@ C1〜C3 では検査、形式計画、所有、配置、実行への接続、状
 | C5 | C4 後に `run_denoise_loop` へ LCM / res の進行を集約。既存 step 更新と履歴を使う。X0 通知は既存の更新前を維持。音声の受け渡しを下記の契約へ統一 | 初回・途中・終端、NFE、履歴と noise の組数、全段データ、返却 latent と復号を確認。診断 overload も既存 Request から同じ進行へ接続し、独立した trajectory 制御を削除 |
 | C6 | B3 と C1〜C3 の配置規則を使い、Qwen の `carve_weights` と埋込行取得を共通 loader へ接続 | 埋込行と RoPE、Vision 特徴、DeepStack 注入、全 LM 層、出力 TextStates、同時常駐量を照合。prefix、saliency、異なる embedding を無断で有効化しない |
 
-**C5 の音声受入条件**　8B と C1〜C3 では `dense::TrajectoryResult::audio` が補正済みで、SM70 の `Codecs::decode` は直接その値を渡す。C5 では共有 `model::Result` が未補正の音声を返し、復号入力を作る共有処理で `Request::audio_scale` に従って一度だけ補正する。trajectory 内の補正と補正済み専用の overload を同時に撤去する。固定値を埋め込まない。旧・新の比較点は補正後のデコーダー入力、圧縮前 PCM、復号 PCM、MP4。未補正の返却値は補正位置の移動を考慮して検査する。SM70 の `tela_get_audio_latent` 非公開契約と標準の公開契約はそれぞれ保持する。
+**C5 で移行した音声契約**　8B と C1〜C3 では `dense::TrajectoryResult::audio` が補正済みで、SM70 の `Codecs::decode` は直接その値を渡す。C5 では共有 `model::Result` が未補正の音声を返し、復号入力を作る共有処理で `Request::audio_scale` に従って一度だけ補正する。trajectory 内の補正と補正済み専用の overload を同時に撤去した。倍率は Request から取得する。旧・新の比較点は補正後のデコーダー入力、圧縮前 PCM、復号 PCM、MP4。未補正の返却値は補正位置の移動を考慮して検査する。SM70 の `tela_get_audio_latent` 非公開契約と標準の公開契約はそれぞれ保持する。
 
 **C の終了**　既存 Model / Weights を中心に同じ計画でロードと実行を行い、専用の step loop、重み管理、層順序を残さない。診断 CLI に必要な fixture 変換は製品の進行と分ける。各単位を直前の固定入力で照合し、違いが出た単位で切替を戻す。ゼロから別の sampler や GPU kernel を作らない。
 
-## 8D　ビルド、配布、最終回帰
+C4 で Refiner と評価を分けて切り替え、C5 で sampler 進行、Result と音声、旧制御の削除を分離した。C6 は Qwen の配置と埋込管理を統合。変更単位、検証と切り戻しの境界は[後半の報告](phase-3b.3-8c-back-report.md)を参照。
+
+## 8D　ビルド、配布、最終回帰（未着手）
 
 1. B・C 後の CMake File API で `tela` と `tela-cli` の推移依存を抽出し、[8A の一覧](evidence/phase-3b.3-8a/closure.json)から増減理由を説明する。core、vram、common、H3、Qwen、engine、CLI の共通定義と ISA ごとのソースを分ける。SM70 の CUDA 13・混在拒否、1Cat / CUTLASS 固定と clean 検査、静止画制約、capability の定義を保持する。
 2. static / shared の `TELA_STATIC` と `TELA_BUILDING_SHARED`、公開 symbol、RPATH、Windows manifest、assets、presets、BUSL-1.1 と第三者 notices を検査する。共通テストの登録と明示実行を先に移す。
-3. 代替 target で clean build / install / smoke を確認後、重複 target と早期 return を撤去して再検査する。Modern の共有境界を警告設定を変えず検査し、既存の `build_h3_modes` 問題を独立して追跡する。構成だけ成功した target を合格にしない。
+3. 代替 target で clean build / install / smoke を確認後、重複 target と早期 return を撤去して再検査する。Modern の共有境界を警告設定を変えず検査し、`build_h3_modes` の独立修正後の Release ビルドも維持する。構成だけ成功した target を合格にしない。
 
 **D の終了**　共有経路だけで下記を満たし、専用 Pipeline、Registry、DiT 制御、重み管理、CMake の早期分岐への依存がない。演算用の backend は保持する。失敗時は構成単位で戻し、実行可能な直前構成で原因を確認する。最終報告で 7 / 7.1 の機能承認、8 の構造、未達、聴感判断を別々に示す。
 
@@ -43,5 +45,5 @@ C1〜C3 では検査、形式計画、所有、配置、実行への接続、状
 
 - **固定条件**　[基準](evidence/phase-3b.3-8a/baseline.json)と [7.1 の測定](phase-3b.3-7.1-report.md)を使用する。先に 320×192、22 frames の4条件、次に影響する全尺を実行する。最終回帰では 640×1152、141 frames、24 fps のマグ両 sampler と toy boat LCM を照合する。toy boat res は既存短尺を守り、全尺基準が必要な場合は切替前の版で先に固定する。
 - **一致条件**　同じ V100・モデル・prompt・画像・seed・明示列・CFG・shift・Graph・cache で FP32 文章、参照、packed Request、履歴、noise、映像・音声 latent、RGB24、PCM、MP4 を bit-exact 比較する。差分があれば数値変更として分離する。全尺は全 frame と復号 PCM、5枚の strip、等倍 crop、再生と試聴を記録し、本人承認と分ける。
-- **資源と速度**　既存 lock 下で build と重ねず `profile_mem.py --repeat 2`。stage wall、load/転送バイト、評価回数、process/device VRAM、RSS、swap、warm write、残留 pin・GPU、孤児 process を記録する。通常 CLI と trace を分ける。32 GiB に収め、追加同期・再読込み・同時常駐・loop 内確保を導入しない。差が反復間の変動で説明できない場合は原因を調べ、未解決の退行を合格にしない。
+- **資源と速度**　既存 lock 下で build と重ねず `profile_mem.py --repeat 2`。stage wall、load/転送バイト、評価回数、process/device VRAM、RSS、swap、warm write、残留 pin・GPU、孤児 process を記録する。通常 CLI と trace を分ける。32 GiB に収め、追加同期・再読込み・同時常駐・loop 内確保を導入しない。2026-12-14 の依頼者判断により全尺約 450 秒で約 2 秒（約 0.44%）までの増加を許容する。後半は前半を直接の基準とし、8B との差も残す。stage 単位の明らかな劣化や余分な処理はこの範囲でも調査する。数値・品質・メモリの許容値に変更はない。
 - **安全性**　CPU 13 と L0 10 の既存被覆、Encoder、Pipeline、保存・破損・並列 writer、reload、cache、cancel、retry、ABI v5 と21 exports、strict style / perf と差分検査を維持。lifecycle は memcheck、kernel 変更時は独立 Oracle、SM70 strict-hot、focused racecheck / synccheck と対象の memcheck / initcheck を追加する。未実施と従来の FAIL は残す。

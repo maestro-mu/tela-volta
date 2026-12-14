@@ -1,8 +1,8 @@
 # H3 の実装と統合対象
 
-## 8C 前半の所有関係
+## 8C 後半の所有関係
 
-[検証結果と差分](phase-3b.3-8b-report.md)に対応する現行の経路を示す。通常入力と保存 Request の双方で CLI と C API が同じ family と H3Pipeline を使う。
+[8B](phase-3b.3-8b-report.md) と [8C 前半](phase-3b.3-8c-front-report.md)は承認済み。前半の時間差は全尺約 450 秒あたり約 2 秒の許容内。以下は [C4〜C6](phase-3b.3-8c-back-report.md) の現行経路。通常入力と保存 Request の双方で CLI と C API が同じ family と H3Pipeline を使う。
 
 | 入口・資源 | 共有箇所 | SM70 で選ぶ処理と残作業 |
 | --- | --- | --- |
@@ -13,10 +13,13 @@
 | 投影とファイル | [H3Linears](../../../native/src/models/h3/dit_linears.cpp)、[checkpoint](../../../native/src/models/common/checkpoint.cpp)、detail::Load | [stored_formats](../../../native/src/models/h3/checkpoint.cpp) で主200本、Refiner 4本ずつ、condition 1本を区別。保存形式を転送から forward まで維持 |
 | 重みと配置 | [WeightStorage、Weights、DitModel](../../../native/src/models/h3/dit.h)、[stored linear と Ring 供給](../../../native/src/models/h3/dit_store.cpp) | [dit_fp32.cpp](../../../native/src/models/h3/dit_fp32.cpp) が固定常駐数と pin 予算を検査。Heap に本体、診断時に限り tail と Refiner を退避。旧 Upload、WeightOffset、BlockData は削除 |
 | 活性と一時領域 | [DitBuffers と Slots の配置](../../../native/src/models/h3/dit_sampler_internal.h) | `DitModel<float>` と FP32 Workspace を render 内で保持。標準の BF16 Model と状態の二重確保なし |
-| DiT と音声 | 同じ Request の後で型別に呼び出す | `dense::denoise` の補正済み音声は直接復号。C4 に Block、C5 に Step と未補正 Result、C6 に Qwen の統合が残る |
+| Refiner と DiT 評価 | [dit_execution.h](../../../native/src/models/h3/dit_execution.h) で投影、Refiner、埋込、常駐・転送の選択、各 head の行選択と予測を共有 | [dit_render_fp32.cpp](../../../native/src/models/h3/dit_render_fp32.cpp) は FP32 Workspace、数値検査、イベントと trace を管理。標準の Graph・差分評価は従来の対象だけ |
+| sampler と結果 | [run_denoise_loop、download_result](../../../native/src/models/h3/dit_sampler_internal.h) と [Result](../../../native/src/models/h3/dit.h) | 更新前 X0 は callback の間だけ借用。両 backend とも未補正音声を返す。復号時に `unscale_audio_latent` を1回適用。SM70 は音声 latent 非公開 |
+| 診断 | [trajectory.cpp](../../../native/src/models/h3/trajectory.cpp) で固定入力を Request に変換・検査 | 同じ `dense::denoise` を呼ぶ。時間・転送量・数値 status は `TrajectoryStats` に分離。独自の step 進行は廃止 |
+| Qwen | [weight_layout.h](../../../native/src/models/qwen3vl/weight_layout.h) の配置、[embedding.cpp](../../../native/src/models/qwen3vl/embedding.cpp) の metadata、[sequence.h](../../../native/src/models/qwen3vl/sequence.h) の EmbedReader と列処理 | [f32.cpp](../../../native/src/models/qwen3vl/f32.cpp) で BF16 行の必要分を参照。Vision を解放してから LM に切替。FP32 と W8A16、転送の中断・解放を維持 |
 | ビルド | [VoltaPipeline.cmake](../../../native/cmake/VoltaPipeline.cmake) と [標準構成](../../../native/CMakeLists.txt) で共通ソースを選択 | 8D に早期 return、重複 target と配布構成の統合が残る |
 
-`DensePipeline`、`DenseCodecs`、`pipeline_dense.cpp`、`registry_dense.cpp` は廃止した。以下は 8A の比較時点の記録。表の B は承認済み。C の重み管理と Buffers は [C1〜C3 の結果](phase-3b.3-8c-front-report.md)を参照。C4〜C6 と D は未着手。
+`DensePipeline`、`DenseCodecs`、`pipeline_dense.cpp`、`registry_dense.cpp`、`TrajectoryResult`、`run_trajectory`、`carve_weights`、`MappedEmbeds` は廃止した。以下は 8A の比較時点の記録。表の B と C1〜C3 は承認済み。C4〜C6 はレビュー待ち。D は未着手。
 
 ## 8A 調査時の構造
 
