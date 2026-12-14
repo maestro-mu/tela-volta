@@ -1,0 +1,128 @@
+timestamp, name, driver_version, temperature.gpu, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], utilization.gpu [%], memory.free [MiB]
+2026/12/14 20:59:11.909, Tesla V100-PCIE-32GB, 580.196.07, 53, 1230 MHz, 877 MHz, 40.56 W, 0 %, 31837 MiB
+context C SM - memory - MiB 308
+context C SM - memory - MiB 346
+context C SM - memory - MiB 308
+context C SM - memory - MiB 346
+memcheck 129 all C
+========= COMPUTE-SANITIZER
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+B regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+F regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+C regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,blocks,valid_pairs
+129 before_free=32954908672 after_free=32952811520 requested=590964 input=294912 fp16=98304 fp32=196608 lse=1032 scratch=108
+129,129,2,all,C,0,1.2032,18,33282
+========= ERROR SUMMARY: 0 errors
+memcheck forced p20 C
+========= COMPUTE-SANITIZER
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+B regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+F regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+C regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,blocks,valid_pairs
+forced before_free=32954908672 after_free=32946520064 requested=5326272 input=2654208 fp16=884736 fp32=1769472 lse=13680 scratch=4176
+forced,1140,3,p20,C,0,5.80301,258,974256
+========= ERROR SUMMARY: 0 errors
+memcheck 65 single F
+========= COMPUTE-SANITIZER
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+B regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+F regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+C regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,blocks,valid_pairs
+65 before_free=32954908672 after_free=32952811520 requested=393792 input=196608 fp16=65536 fp32=131072 lse=520 scratch=56
+65,65,2,single,F,0,0.626688,4,8194
+========= ERROR SUMMARY: 0 errors
+initcheck 129 all C
+========= COMPUTE-SANITIZER
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+B regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+F regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+C regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,blocks,valid_pairs
+129 before_free=32973783040 after_free=32971685888 requested=590964 input=294912 fp16=98304 fp32=196608 lse=1032 scratch=108
+129,129,2,all,C,0,0.439296,18,33282
+========= ERROR SUMMARY: 0 errors
+initcheck forced p20 C
+========= COMPUTE-SANITIZER
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+B regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+F regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+C regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,blocks,valid_pairs
+forced before_free=32973783040 after_free=32965394432 requested=5326272 input=2654208 fp16=884736 fp32=1769472 lse=13680 scratch=4176
+forced,1140,3,p20,C,0,1.71827,258,974256
+========= ERROR SUMMARY: 0 errors
+initcheck 65 single F
+========= COMPUTE-SANITIZER
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+B regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+F regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+C regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,blocks,valid_pairs
+65 before_free=32973783040 after_free=32971685888 requested=393792 input=196608 fp16=65536 fp32=131072 lse=520 scratch=56
+65,65,2,single,F,0,0.166912,4,8194
+========= ERROR SUMMARY: 0 errors
+racecheck 129 all C
+========= COMPUTE-SANITIZER
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+B regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+F regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+C regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,blocks,valid_pairs
+129 before_free=32975880192 after_free=32973783040 requested=590964 input=294912 fp16=98304 fp32=196608 lse=1032 scratch=108
+129,129,2,all,C,0,89.6911,18,33282
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+racecheck forced p20 C
+========= COMPUTE-SANITIZER
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+B regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+F regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+C regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,blocks,valid_pairs
+forced before_free=32975880192 after_free=32967491584 requested=5326272 input=2654208 fp16=884736 fp32=1769472 lse=13680 scratch=4176
+forced,1140,3,p20,C,0,708.883,258,974256
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+racecheck 65 single F
+========= COMPUTE-SANITIZER
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+B regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+F regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+C regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,blocks,valid_pairs
+65 before_free=32975880192 after_free=32973783040 requested=393792 input=196608 fp16=65536 fp32=131072 lse=520 scratch=56
+65,65,2,single,F,0,38.272,4,8194
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+synccheck 129 all C
+========= COMPUTE-SANITIZER
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+B regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+F regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+C regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,blocks,valid_pairs
+129 before_free=32996851712 after_free=32994754560 requested=590964 input=294912 fp16=98304 fp32=196608 lse=1032 scratch=108
+129,129,2,all,C,0,1.53088,18,33282
+========= ERROR SUMMARY: 0 errors
+synccheck forced p20 C
+========= COMPUTE-SANITIZER
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+B regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+F regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+C regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,blocks,valid_pairs
+forced before_free=32996851712 after_free=32988463104 requested=5326272 input=2654208 fp16=884736 fp32=1769472 lse=13680 scratch=4176
+forced,1140,3,p20,C,0,4.08678,258,974256
+========= ERROR SUMMARY: 0 errors
+synccheck 65 single F
+========= COMPUTE-SANITIZER
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+B regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+F regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+C regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,blocks,valid_pairs
+65 before_free=32996851712 after_free=32994754560 requested=393792 input=196608 fp16=65536 fp32=131072 lse=520 scratch=56
+65,65,2,single,F,0,1.11923,4,8194
+========= ERROR SUMMARY: 0 errors
+timestamp, name, driver_version, temperature.gpu, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], utilization.gpu [%], memory.free [MiB]
+2026/12/14 20:59:25.407, Tesla V100-PCIE-32GB, 580.196.07, 53, 1380 MHz, 877 MHz, 46.84 W, 0 %, 31837 MiB

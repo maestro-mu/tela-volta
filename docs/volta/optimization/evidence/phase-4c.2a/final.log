@@ -1,0 +1,16 @@
+2026-12-14T21:06:24+09:00
+memory.free [MiB], utilization.gpu [%]
+31735 MiB, 0 %
+used_gpu_memory [MiB]
+346 MiB
+308 MiB
+root files remaining: 0
+RmProfilingAdminOnly: 1
+4
+d02a050666497ba88c9c048f656f46ae544fc170 clean
+da5e086dab31d63815acafdac9a9c5893b1c69e2 clean
+events 107 conditions x 11 {'fp32_ms': 3.85299999999998, 'add_lse_ms': -0.14099999999999113, 'C_vs_B': 0.0172073316583381, 'speedup': 2.5936819271398237}
+numeric {'pass': 5165, 'zero_pass': 8}
+p20 locality control ms 219.598
+fixed locality control ms 158.71
+counters 151

@@ -1,0 +1,61 @@
+timestamp, name, driver_version, temperature.gpu, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], utilization.gpu [%], memory.free [MiB]
+2026/12/14 21:01:54.672, Tesla V100-PCIE-32GB, 580.196.07, 49, 1230 MHz, 877 MHz, 40.57 W, 0 %, 31837 MiB
+context C SM - memory - MiB 308
+context C SM - memory - MiB 346
+context C SM - memory - MiB 308
+context C SM - memory - MiB 346
+l0: OK
+timestamp, temperature.gpu, clocks.current.sm [MHz], memory.free [MiB], utilization.gpu [%]
+2026/12/14 21:02:03.747, 49, 1230 MHz, 31837 MiB, 0 %
+tmp/cta.log forced p20 C sm__ctas_launched.sum
+"0","PID","l0","127.0.0.1","void mask_float<1>(H3FMHAKernel<H3FMHA<half_t, Sm70, 1, 64, 64, 128, 0>::MM0, FloatPV, half_t, float, float, float, 1, 0>::DirectParams, float *, int)","1","7","(128, 1, 1)","(18, 3, 1)","0","7.0","Command line profiler metrics","sm__ctas_launched.sum","block","54"
+l0: OK
+timestamp, temperature.gpu, clocks.current.sm [MHz], memory.free [MiB], utilization.gpu [%]
+2026/12/14 21:02:07.041, 49, 1230 MHz, 31837 MiB, 0 %
+tmp/compute-A.log full dense A sm__ctas_launched.sum,sm__inst_executed_pipe_tensor_op_hmma.sum,sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed,sm__throughput.avg.pct_of_peak_sustained_elapsed,sm__warps_active.avg.pct_of_peak_sustained_active,smsp__warps_active.avg.per_cycle_active,smsp__warps_eligible.avg.per_cycle_active,smsp__issue_active.avg.pct_of_peak_sustained_active,smsp__inst_executed.sum
+l0: OK
+timestamp, temperature.gpu, clocks.current.sm [MHz], memory.free [MiB], utilization.gpu [%]
+2026/12/14 21:02:17.650, 53, 1372 MHz, 31711 MiB, 0 %
+tmp/compute-B.log full p20 B sm__ctas_launched.sum,sm__inst_executed_pipe_tensor_op_hmma.sum,sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed,sm__throughput.avg.pct_of_peak_sustained_elapsed,sm__warps_active.avg.pct_of_peak_sustained_active,smsp__warps_active.avg.per_cycle_active,smsp__warps_eligible.avg.per_cycle_active,smsp__issue_active.avg.pct_of_peak_sustained_active,smsp__inst_executed.sum
+l0: OK
+timestamp, temperature.gpu, clocks.current.sm [MHz], memory.free [MiB], utilization.gpu [%]
+2026/12/14 21:02:25.430, 54, 1380 MHz, 31713 MiB, 0 %
+tmp/compute-C.log full p20 C sm__ctas_launched.sum,sm__inst_executed_pipe_tensor_op_hmma.sum,sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed,sm__throughput.avg.pct_of_peak_sustained_elapsed,sm__warps_active.avg.pct_of_peak_sustained_active,smsp__warps_active.avg.per_cycle_active,smsp__warps_eligible.avg.per_cycle_active,smsp__issue_active.avg.pct_of_peak_sustained_active,smsp__inst_executed.sum
+l0: OK
+timestamp, temperature.gpu, clocks.current.sm [MHz], memory.free [MiB], utilization.gpu [%]
+2026/12/14 21:02:33.281, 54, 1380 MHz, 31715 MiB, 0 %
+tmp/compute-all.log full all C sm__ctas_launched.sum,sm__inst_executed_pipe_tensor_op_hmma.sum,sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed,sm__throughput.avg.pct_of_peak_sustained_elapsed,sm__warps_active.avg.pct_of_peak_sustained_active,smsp__warps_active.avg.per_cycle_active,smsp__warps_eligible.avg.per_cycle_active,smsp__issue_active.avg.pct_of_peak_sustained_active,smsp__inst_executed.sum
+l0: OK
+timestamp, temperature.gpu, clocks.current.sm [MHz], memory.free [MiB], utilization.gpu [%]
+2026/12/14 21:02:44.542, 57, 1380 MHz, 31717 MiB, 0 %
+tmp/memory-A.log full dense A dram__bytes_read.sum,dram__bytes_write.sum,dram__throughput.avg.pct_of_peak_sustained_elapsed,lts__t_sector_hit_rate.pct,lts__throughput.avg.pct_of_peak_sustained_elapsed,lts__t_sectors_op_read.sum,l1tex__data_pipe_lsu_wavefronts_mem_shared.avg.pct_of_peak_sustained_elapsed,l1tex__data_pipe_lsu_wavefronts_mem_shared.sum.per_second,sm__sass_inst_executed_op_local.sum
+l0: OK
+timestamp, temperature.gpu, clocks.current.sm [MHz], memory.free [MiB], utilization.gpu [%]
+2026/12/14 21:03:00.898, 59, 1380 MHz, 31719 MiB, 0 %
+tmp/memory-B.log full p20 B dram__bytes_read.sum,dram__bytes_write.sum,dram__throughput.avg.pct_of_peak_sustained_elapsed,lts__t_sector_hit_rate.pct,lts__throughput.avg.pct_of_peak_sustained_elapsed,lts__t_sectors_op_read.sum,l1tex__data_pipe_lsu_wavefronts_mem_shared.avg.pct_of_peak_sustained_elapsed,l1tex__data_pipe_lsu_wavefronts_mem_shared.sum.per_second,sm__sass_inst_executed_op_local.sum
+l0: OK
+timestamp, temperature.gpu, clocks.current.sm [MHz], memory.free [MiB], utilization.gpu [%]
+2026/12/14 21:03:10.830, 59, 1380 MHz, 31721 MiB, 0 %
+tmp/memory-C.log full p20 C dram__bytes_read.sum,dram__bytes_write.sum,dram__throughput.avg.pct_of_peak_sustained_elapsed,lts__t_sector_hit_rate.pct,lts__throughput.avg.pct_of_peak_sustained_elapsed,lts__t_sectors_op_read.sum,l1tex__data_pipe_lsu_wavefronts_mem_shared.avg.pct_of_peak_sustained_elapsed,l1tex__data_pipe_lsu_wavefronts_mem_shared.sum.per_second,sm__sass_inst_executed_op_local.sum
+l0: OK
+timestamp, temperature.gpu, clocks.current.sm [MHz], memory.free [MiB], utilization.gpu [%]
+2026/12/14 21:03:20.819, 59, 1380 MHz, 31723 MiB, 0 %
+tmp/memory-all.log full all C dram__bytes_read.sum,dram__bytes_write.sum,dram__throughput.avg.pct_of_peak_sustained_elapsed,lts__t_sector_hit_rate.pct,lts__throughput.avg.pct_of_peak_sustained_elapsed,lts__t_sectors_op_read.sum,l1tex__data_pipe_lsu_wavefronts_mem_shared.avg.pct_of_peak_sustained_elapsed,l1tex__data_pipe_lsu_wavefronts_mem_shared.sum.per_second,sm__sass_inst_executed_op_local.sum
+l0: OK
+timestamp, temperature.gpu, clocks.current.sm [MHz], memory.free [MiB], utilization.gpu [%]
+2026/12/14 21:03:38.706, 60, 1380 MHz, 31725 MiB, 0 %
+tmp/stalls-A.log full dense A smsp__warp_issue_stalled_barrier_per_warp_active.pct,smsp__warp_issue_stalled_branch_resolving_per_warp_active.pct,smsp__warp_issue_stalled_dispatch_stall_per_warp_active.pct,smsp__warp_issue_stalled_drain_per_warp_active.pct,smsp__warp_issue_stalled_imc_miss_per_warp_active.pct,smsp__warp_issue_stalled_lg_throttle_per_warp_active.pct,smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct,smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct,smsp__warp_issue_stalled_membar_per_warp_active.pct,smsp__warp_issue_stalled_mio_throttle_per_warp_active.pct,smsp__warp_issue_stalled_misc_per_warp_active.pct,smsp__warp_issue_stalled_no_instruction_per_warp_active.pct,smsp__warp_issue_stalled_not_selected_per_warp_active.pct,smsp__warp_issue_stalled_selected_per_warp_active.pct,smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct,smsp__warp_issue_stalled_sleeping_per_warp_active.pct,smsp__warp_issue_stalled_tex_throttle_per_warp_active.pct,smsp__warp_issue_stalled_wait_per_warp_active.pct
+l0: OK
+timestamp, temperature.gpu, clocks.current.sm [MHz], memory.free [MiB], utilization.gpu [%]
+2026/12/14 21:03:48.102, 59, 1380 MHz, 31727 MiB, 0 %
+tmp/stalls-B.log full p20 B smsp__warp_issue_stalled_barrier_per_warp_active.pct,smsp__warp_issue_stalled_branch_resolving_per_warp_active.pct,smsp__warp_issue_stalled_dispatch_stall_per_warp_active.pct,smsp__warp_issue_stalled_drain_per_warp_active.pct,smsp__warp_issue_stalled_imc_miss_per_warp_active.pct,smsp__warp_issue_stalled_lg_throttle_per_warp_active.pct,smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct,smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct,smsp__warp_issue_stalled_membar_per_warp_active.pct,smsp__warp_issue_stalled_mio_throttle_per_warp_active.pct,smsp__warp_issue_stalled_misc_per_warp_active.pct,smsp__warp_issue_stalled_no_instruction_per_warp_active.pct,smsp__warp_issue_stalled_not_selected_per_warp_active.pct,smsp__warp_issue_stalled_selected_per_warp_active.pct,smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct,smsp__warp_issue_stalled_sleeping_per_warp_active.pct,smsp__warp_issue_stalled_tex_throttle_per_warp_active.pct,smsp__warp_issue_stalled_wait_per_warp_active.pct
+l0: OK
+timestamp, temperature.gpu, clocks.current.sm [MHz], memory.free [MiB], utilization.gpu [%]
+2026/12/14 21:03:55.415, 58, 1380 MHz, 31729 MiB, 0 %
+tmp/stalls-C.log full p20 C smsp__warp_issue_stalled_barrier_per_warp_active.pct,smsp__warp_issue_stalled_branch_resolving_per_warp_active.pct,smsp__warp_issue_stalled_dispatch_stall_per_warp_active.pct,smsp__warp_issue_stalled_drain_per_warp_active.pct,smsp__warp_issue_stalled_imc_miss_per_warp_active.pct,smsp__warp_issue_stalled_lg_throttle_per_warp_active.pct,smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct,smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct,smsp__warp_issue_stalled_membar_per_warp_active.pct,smsp__warp_issue_stalled_mio_throttle_per_warp_active.pct,smsp__warp_issue_stalled_misc_per_warp_active.pct,smsp__warp_issue_stalled_no_instruction_per_warp_active.pct,smsp__warp_issue_stalled_not_selected_per_warp_active.pct,smsp__warp_issue_stalled_selected_per_warp_active.pct,smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct,smsp__warp_issue_stalled_sleeping_per_warp_active.pct,smsp__warp_issue_stalled_tex_throttle_per_warp_active.pct,smsp__warp_issue_stalled_wait_per_warp_active.pct
+l0: OK
+timestamp, temperature.gpu, clocks.current.sm [MHz], memory.free [MiB], utilization.gpu [%]
+2026/12/14 21:04:02.784, 57, 1380 MHz, 31731 MiB, 0 %
+tmp/stalls-all.log full all C smsp__warp_issue_stalled_barrier_per_warp_active.pct,smsp__warp_issue_stalled_branch_resolving_per_warp_active.pct,smsp__warp_issue_stalled_dispatch_stall_per_warp_active.pct,smsp__warp_issue_stalled_drain_per_warp_active.pct,smsp__warp_issue_stalled_imc_miss_per_warp_active.pct,smsp__warp_issue_stalled_lg_throttle_per_warp_active.pct,smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct,smsp__warp_issue_stalled_math_pipe_throttle_per_warp_active.pct,smsp__warp_issue_stalled_membar_per_warp_active.pct,smsp__warp_issue_stalled_mio_throttle_per_warp_active.pct,smsp__warp_issue_stalled_misc_per_warp_active.pct,smsp__warp_issue_stalled_no_instruction_per_warp_active.pct,smsp__warp_issue_stalled_not_selected_per_warp_active.pct,smsp__warp_issue_stalled_selected_per_warp_active.pct,smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct,smsp__warp_issue_stalled_sleeping_per_warp_active.pct,smsp__warp_issue_stalled_tex_throttle_per_warp_active.pct,smsp__warp_issue_stalled_wait_per_warp_active.pct
+timestamp, name, driver_version, temperature.gpu, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], utilization.gpu [%], memory.free [MiB]
+2026/12/14 21:04:14.745, Tesla V100-PCIE-32GB, 580.196.07, 57, 1380 MHz, 877 MHz, 50.02 W, 0 %, 31733 MiB

@@ -1,0 +1,12 @@
+numpy 2.5.5 seed 703033
+hand (3, 1, 1) ready
+63 (63, 2, 1) ready
+64 (64, 2, 1) ready
+65 (65, 2, 2) ready
+127 (127, 2, 2) ready
+128 (128, 2, 2) ready
+129 (129, 2, 3) ready
+zero (65, 1, 2) ready
+short (734, 4, 12) ready
+forced (1140, 3, 18) ready
+full (30950, 56, 484) ready

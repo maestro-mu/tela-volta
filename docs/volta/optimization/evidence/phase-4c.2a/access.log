@@ -1,0 +1,30 @@
+nonprivileged single launch
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process PID ($WORK/l0)
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+B regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+F regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+C regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,blocks,valid_pairs
+forced before_free=32965394432 after_free=32957005824 requested=5326272 input=2654208 fp16=884736 fp32=1769472 lse=13680 scratch=4176
+==ERROR== ERR_NVGPUCTRPERM - The user does not have permission to access NVIDIA GPU Performance Counters on the target device 0. For instructions on enabling permissions and to get more information see https://developer.nvidia.com/ERR_NVGPUCTRPERM
+forced,1140,3,p20,C,0,0.603136,258,974256
+==PROF== Disconnected from process 484386
+unprivileged rc=1
+sudo -n single launch
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process PID ($WORK/l0)
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+B regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+F regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+C regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,blocks,valid_pairs
+forced before_free=32965394432 after_free=32957005824 requested=5326272 input=2654208 fp16=884736 fp32=1769472 lse=13680 scratch=4176
+
+==ERROR== Failed to open/create lock file /tmp/nsight-compute-lock. Please check that this process has write permissions on this file. See https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#faq for more details.
+
+==ERROR== InterprocessLockFailed
+==ERROR== Failed to profile "mask_float" in process 484405
+==PROF== Trying to shutdown target application
+==ERROR== The application returned an error code (9).
+sudo rc=9

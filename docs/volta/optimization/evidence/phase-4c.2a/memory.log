@@ -1,0 +1,15 @@
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+B regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+F regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+C regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+hand before_free=33057669120 after_free=33055571968 requested=98328 input=49152 fp16=16384 fp32=32768 lse=12 scratch=12
+63 before_free=33057669120 after_free=33055571968 requested=197132 input=98304 fp16=32768 fp32=65536 lse=504 scratch=20
+64 before_free=33057669120 after_free=33055571968 requested=197140 input=98304 fp16=32768 fp32=65536 lse=512 scratch=20
+65 before_free=33057669120 after_free=33055571968 requested=393792 input=196608 fp16=65536 fp32=131072 lse=520 scratch=56
+127 before_free=33057669120 after_free=33055571968 requested=394288 input=196608 fp16=65536 fp32=131072 lse=1016 scratch=56
+128 before_free=33057669120 after_free=33055571968 requested=394296 input=196608 fp16=65536 fp32=131072 lse=1024 scratch=56
+129 before_free=33057669120 after_free=33055571968 requested=590964 input=294912 fp16=98304 fp32=196608 lse=1032 scratch=108
+zero before_free=33057669120 after_free=33055571968 requested=196900 input=98304 fp16=32768 fp32=65536 lse=260 scratch=32
+short before_free=33057669120 after_free=33049280512 requested=4732880 input=2359296 fp16=786432 fp32=1572864 lse=11744 scratch=2544
+forced before_free=33057669120 after_free=33049280512 requested=5326272 input=2654208 fp16=884736 fp32=1769472 lse=13680 scratch=4176
+full before_free=33057669120 after_free=30325080064 requested=2723948112 input=1332215808 fp16=444071936 fp32=888143872 lse=6932800 scratch=52583696

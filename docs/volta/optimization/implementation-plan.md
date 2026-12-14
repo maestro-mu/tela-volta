@@ -1,11 +1,16 @@
 # Phase 4C 以降の開発・受入計画案
 
-基準は v0.1.0 `3a664079bd522853fb722d61335f62cb15504358`。[Phase 4A](phase-4a-report.md) の通常 CLI 3回、メディアと latent の hash、[既存数値未達](../ref2va/phase-3b.3-8d-report.md) を固定する。以下は1名の CUDA/C++ 開発者の実作業人日で、レビュー待ち・追加 model 取得・未承認の環境整備を含まない。4B 承認後の [4C.1 の独立試験](phase-4c.1-report.md) まで実施。4C.2 着手には技術レビューと依頼者の承認が必要。
+基準は v0.1.0 `3a664079bd522853fb722d61335f62cb15504358`。[Phase 4A](phase-4a-report.md) の通常 CLI 3回、メディアと latent の hash、[既存数値未達](../ref2va/phase-3b.3-8d-report.md) を固定する。以下は1名の CUDA/C++ 開発者の実作業人日で、レビュー待ち・追加 model 取得・未承認の環境整備を含まない。[4C.1](phase-4c.1-report.md) に続き、[4C.2A の独立試験](phase-4c.2a-report.md) を実施。4C.2 は下記の6段階に分ける。分割前の合計見積りは6–10日で、段階ごとの再見積りは未実施。4C.2B 以降の着手は ChatGPT による技術レビューと依頼者の承認を待つ。
 
 | 段階 | 目的・主な変更箇所（native/src 以下） | 実装・成果物と review gate | 人日・予想効果／切戻し |
 |---|---|---|---|
 | 4C.1 | [Spark](spark-design.md) の CPU reference と mask-only L0。既存 plan/layout、tests/l0 相当の独立 harness | FP64 Gram/Cholesky、置換・tie、sink と端、summary mass を決定論的に出力。固定1Cat H3 sparse＋CUTLASSで選択 tile のみの対照。mask、ID、補集合、行写像と自然対数 LSE を照合 | 3–5日。モデル性能は未定。独立 executable を除外できる |
-| 4C.2 | SM70 leaf。kernels/attn/compat と kernels/attn/spark の境界、plan/spark.cpp | 同一 mask の FP16 TC QK/PV＋summary、scale、FP32 出力。SM70 用 score/project、partial reduction。個別 CUDA Event と allocations、full と mixed head の結果。SM70 hot spill 0、L0 sanitizer | 6–10日。全尺形状の P/H を測る。Dense dispatcher を選択して戻す |
+| 4C.2A | Mask-only Attention の FP32 出力と自然対数 LSE。独立 SM70 L0 | 同一選択 ID で固定 1Cat K64 の FP32 accumulator を直接出力。指数0の同一 operand で FP64 Oracle、全選択 Dense、従来 FP16 と照合。Event、資源、Sanitizer、可能な範囲で counter を記録 | [測定結果](phase-4c.2a-report.md)。製品は既存 Dense を維持 |
+| 4C.2B | Summary 付き Sparse Attention | 固定 mask と CPU 生成の代表 K/V・質量補正で、未選択 tile を一度だけ同じ online softmax に統合。sink、端、補集合、FP64 Spark の出力と LSE を確認 | 追加コストを 2A と比較。Mask-only 対照を保持 |
+| 4C.2C | Dynamic-range scaling と数値 policy。compat の変換・診断境界 | Q/K 行指数、V head 指数、mixed head、非有限・精度損失を strict / diagnostic / normal ごとに照合 | 未対応条件を明示し、既存 Dense に戻せるようにする |
+| 4C.2D | GPU Routing と Summary 生成。kernels/attn/spark | 同一 score 表現の Top-K、同点、sink、bitmap、代表値と補正項を CPU と照合。partial reduction と scratch を測定 | 生成・選択時間を分離。CPU 固定入力を保持 |
+| 4C.2E | GPU Reblock と再利用。plan/spark.cpp と project | 射影、置換・逆写像、再利用の有効範囲と破棄条件をテスト。head・step・block・layout の混同を検出 | 再計算と再利用の時間・容量を比較。再利用を切れる構造 |
+| 4C.2F | 統合カーネルの性能・数値検証 | 全尺形状、full と mixed head、FP64 比較、段階別 Event、割当・ピーク、SM70 hot spill 0 と L0 Sanitizer。処理性能 P と付帯時間 H を実測 | 共有 DiT 統合の可否を審査。未達時は独立 L0 に留める |
 | 4C.3 | 既存 models/h3/dense.cpp の Block、pipeline/volta.cpp の check_options、plan/make.cpp、dit_fp32.cpp の scratch/residency | 同じ sampler/loop に step・block・layout を渡し、明示指定時のみ Sparse に dispatch。fork は既に plan と Spark ファイルを持ち、旧版では reblock reuse を flag で切れない。必要な upstream 差分のみ移す。cancel/retry、旧入力、予算、再計画の検査 | 4–7日。新規上位 Engine なし。Spark off で同じ出力へ |
 | 4C.4 | DiT trajectory と実 Ref2VA 全尺の品質・速度評価、docs と evidence | 8 step、全50 block の route/count と score 分布、video/audio latent の error、局所入力・複数 seed、画像／音のレビュー。通常版 wall と sparse breakdown、VRAM の収支を公開 | 5–9日。単独の達成値は未確定。品質・時間が不合格なら opt-in を保留し Dense を既定 |
 | 4D | [Dense](dense-attention-design.md) のタイル再利用・配置。compat/kernel.cuh、leaf.cu | 同じ K 順序で grid 順だけを先に A/B。次に K64/K128 と register の寿命を独立変更。SMEM、spill、全尺 kernel 時間と pack 込み wall、数値 gate | 5–9日。55/65 TFLOP/s の条件なら単独約32.5/63.2秒短縮。元タイルを選んで戻す |
@@ -44,4 +49,4 @@
 
 SM70-only、CUDA12.9/GCC14、build≤4、GPU lock は開始から cleanup まで保持。対象 L0 の memcheck/initcheck/racecheck/synccheck、hot spill 0、CPU tests、policy・中断／解放／再試行。数値処理、入力形式、配置、各機能 toggle を別 commit にし、失敗した段階で有効化を戻す。強制 push や本家全体 merge は不要。review packet は commit、binary/入力識別子、結果 JSON/CSV、固定 Oracle 閾値、A/B 差分表、未達と次段判断で構成する。
 
-4C.1 の局所数値条件は事前承認どおりに適用した。300/225秒、全尺最終 latent の近似品質基準、4F の数値目標と対象モデルは暫定であり、各段階の着手前に依頼者が決定する。追加の環境変更、モデル実体の取得、実アプリとの同時実行は必要になった段階で個別承認を得る。
+4C.1 と 4C.2A の局所数値条件は事前承認どおりに適用した。300/225秒、全尺最終 latent の近似品質基準、4F の数値目標と対象モデルは暫定であり、各段階の着手前に依頼者が決定する。追加の環境変更、モデル実体の取得、実アプリとの同時実行は必要になった段階で個別承認を得る。

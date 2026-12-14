@@ -1,0 +1,17 @@
+timestamp, name, driver_version, temperature.gpu, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], utilization.gpu [%], memory.free [MiB]
+2026/12/14 21:05:20.914, Tesla V100-PCIE-32GB, 580.196.07, 58, 1380 MHz, 877 MHz, 50.22 W, 0 %, 31733 MiB
+context C SM - memory - MiB 308
+context C SM - memory - MiB 346
+context C SM - memory - MiB 308
+context C SM - memory - MiB 346
+l0: OK
+timestamp, temperature.gpu, clocks.current.sm [MHz], memory.free [MiB], utilization.gpu [%]
+2026/12/14 21:05:29.985, 56, 1380 MHz, 31733 MiB, 0 %
+tmp/cta.log forced p20 C sm__ctas_launched.sum
+"0","PID","l0","127.0.0.1","void mask_float<1>(H3FMHAKernel<H3FMHA<half_t, Sm70, 1, 64, 64, 128, 0>::MM0, FloatPV, half_t, float, float, float, 1, 0>::DirectParams, float *, int)","1","7","(128, 1, 1)","(18, 3, 1)","0","7.0","Command line profiler metrics","sm__ctas_launched.sum","block","54"
+l0: OK
+timestamp, temperature.gpu, clocks.current.sm [MHz], memory.free [MiB], utilization.gpu [%]
+2026/12/14 21:05:33.256, 55, 1380 MHz, 31733 MiB, 0 %
+tmp/locality.log locality fixed C sm__ctas_launched.sum,sm__inst_executed_pipe_tensor_op_hmma.sum,sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed,smsp__warps_eligible.avg.per_cycle_active,dram__bytes_read.sum,lts__t_sector_hit_rate.pct,smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct
+timestamp, name, driver_version, temperature.gpu, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], utilization.gpu [%], memory.free [MiB]
+2026/12/14 21:05:41.724, Tesla V100-PCIE-32GB, 580.196.07, 55, 1380 MHz, 877 MHz, 49.35 W, 0 %, 31735 MiB

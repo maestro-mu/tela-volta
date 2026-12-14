@@ -1,0 +1,36 @@
+timestamp, name, driver_version, temperature.gpu, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], utilization.gpu [%], memory.free [MiB]
+2026/12/14 20:57:02.288, Tesla V100-PCIE-32GB, 580.196.07, 52, 1230 MHz, 877 MHz, 40.31 W, 0 %, 31837 MiB
+context C SM - memory - MiB 308
+context C SM - memory - MiB 346
+context C SM - memory - MiB 308
+context C SM - memory - MiB 346
+case,rows,heads,mode,variant,rep,ms,blocks,valid_pairs
+empty mask
+nan
+case,rows,heads,mode,variant,rep,ms,blocks,valid_pairs
+nonfinite or excessive operand
+inf
+case,rows,heads,mode,variant,rep,ms,blocks,valid_pairs
+nonfinite or excessive operand
+-inf
+case,rows,heads,mode,variant,rep,ms,blocks,valid_pairs
+nonfinite or excessive operand
+33
+case,rows,heads,mode,variant,rep,ms,blocks,valid_pairs
+nonfinite or excessive operand
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+B regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+F regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+C regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,blocks,valid_pairs
+forced before_free=33057669120 after_free=33049280512 requested=5326272 input=2654208 fp16=884736 fp32=1769472 lse=13680 scratch=4176
+forced,1140,3,p20,C,0,0.137248,258,974256
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+B regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+F regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+C regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,blocks,valid_pairs
+65 before_free=33057669120 after_free=33055571968 requested=393792 input=196608 fp16=65536 fp32=131072 lse=520 scratch=56
+65,65,2,dense,A,0,0.031776,4,8450
+timestamp, name, driver_version, temperature.gpu, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], utilization.gpu [%], memory.free [MiB]
+2026/12/14 20:57:09.825, Tesla V100-PCIE-32GB, 580.196.07, 52, 1230 MHz, 877 MHz, 40.41 W, 0 %, 31837 MiB

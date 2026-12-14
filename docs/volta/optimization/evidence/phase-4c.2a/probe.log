@@ -1,0 +1,13 @@
+single launch, private TMPDIR, no concurrent profiler
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process PID ($WORK/l0)
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+B regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+F regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+C regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+case,rows,heads,mode,variant,rep,ms,blocks,valid_pairs
+forced before_free=32965394432 after_free=32957005824 requested=5326272 input=2654208 fp16=884736 fp32=1769472 lse=13680 scratch=4176
+forced,1140,3,p20,C,0,245.843,258,974256
+==PROF== Disconnected from process 484749
+"ID","Process ID","Process Name","Host Name","Kernel Name","Context","Stream","Block Size","Grid Size","Device","CC","Section Name","Metric Name","Metric Unit","Metric Value"
+"0","PID","l0","127.0.0.1","void mask_float<1>(H3FMHAKernel<H3FMHA<half_t, Sm70, 1, 64, 64, 128, 0>::MM0, FloatPV, half_t, float, float, float, 1, 0>::DirectParams, float *, int)","1","7","(128, 1, 1)","(18, 3, 1)","0","7.0","Command line profiler metrics","sm__ctas_launched.sum","block","54"

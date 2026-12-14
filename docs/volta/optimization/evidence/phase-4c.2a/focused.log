@@ -1,0 +1,12 @@
+16: component invalid binding_cases=24 scratch_stream_cases=3 async_weight_cases=7 async_length_cases=3 prefix_length_cases=3 prefix_weight_cases=4 query_length_cases=3 graph_transitions=pass
+16: component range_errors policy=1 nonfinite=pass mixed_range_underflow=pass fp32_overflow=pass transform_overflow=pass bf16_cast_overflow=pass
+16: component cancellation_risk qk_conversion=pass qk_accumulation=pass pv_conversion=pass half_p_underflow=pass half_p_rounding=pass output_amplification=pass
+16: component head_selection_replay transitions=8 unique_output_lse=pass full_semantic_oracle=pass
+16: component range_errors policy=0 nonfinite=pass mixed_range_underflow=pass fp32_overflow=pass transform_overflow=pass bf16_cast_overflow=pass
+16: component range_errors policy=2 nonfinite=pass mixed_range_underflow=pass fp32_overflow=pass transform_overflow=pass bf16_cast_overflow=pass
+16: component policy_replay policy=0 transitions=5 warning_fatal_mix=pass reset=pass oracle=pass
+16: component policy_replay policy=1 transitions=5 warning_fatal_mix=pass reset=pass oracle=pass
+16: component policy_replay policy=2 transitions=5 warning_fatal_mix=pass reset=pass oracle=pass
+1/1 Test #16: volta_component ..................   Passed    4.85 sec
+100% tests passed, 0 tests failed out of 1
+Total Test time (real) =   4.85 sec

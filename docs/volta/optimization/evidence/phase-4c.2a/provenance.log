@@ -1,0 +1,28 @@
+RmProfilingAdminOnly: 1
+4
+/opt/nvidia/nsight-compute/2025.2.1/ncu
+755 root root /opt/nvidia/nsight-compute/2025.2.1/ncu
+755 root root /opt/nvidia/nsight-compute/2025.2.1/target/linux-desktop-glibc_2_11_3-x64/ncu
+700 USER GROUP l0
+a44ff2c735c4dcf66c78f3f430155805d6a0b1f74f26331f98ecec03bfbf3f1a  /usr/local/bin/ncu
+da5e94a33c67f820e154da8a633755c44eb08b51a61e6fc3662ae592c5f59c82  /opt/nvidia/nsight-compute/2025.2.1/target/linux-desktop-glibc_2_11_3-x64/ncu
+f291dfe9d75f0abe5ea487f1987dcbb6b1466911f403e9b457b602e13f0a205e  l0
+nsight-compute-2025.2.1: /opt/nvidia/nsight-compute/2025.2.1/target/linux-desktop-glibc_2_11_3-x64/ncu
+libnvidia-compute-580-server:amd64: /usr/lib/x86_64-linux-gnu/libcuda.so.580.196.07
+libc6:amd64: /usr/lib/x86_64-linux-gnu/libc.so.6
+libgcc-s1:amd64: /usr/lib/x86_64-linux-gnu/libgcc_s.so.1
+libstdc++6:amd64: /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.35
+libc6:amd64: /usr/lib/x86_64-linux-gnu/libm.so.6
+libc6:amd64: /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+NVIDIA (R) Nsight Compute Command Line Profiler
+Copyright (c) 2018-2025 NVIDIA Corporation
+Version 2025.2.1.0 (build 35987062) (public-release)
+name, memory.free [MiB], utilization.gpu [%]
+Tesla V100-PCIE-32GB, 31837 MiB, 0 %
+Chip gv100
+--------------------------------------------------------------------------- --------------- --------------- ----------------------------------------------------------------------
+Metric Name                                                                 Metric Type     Metric Unit     Metric Description
+--------------------------------------------------------------------------- --------------- --------------- ----------------------------------------------------------------------
+dram__bytes.avg                                                             Counter         byte            # of bytes accessed in DRAM (This counter metric represents the avg
+                                                                                                            across all sub-unit instances)
+sm__ctas_launched.sum                                                       Counter         block           # of CTAs launched (This counter metric represents the sum across all

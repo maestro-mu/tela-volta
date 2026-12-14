@@ -1,0 +1,15 @@
+cb304a98b959dfc1379e1689868e31755f37a0fe77ccd9ab622d06ffb72fe1e2 adjacent mean common tiles 30.744085532302094
+274d063e97e4c4d6fcfcc6a512a30dfa43346a1c47c0c9dc89e101da0fd22a87 adjacent mean common tiles 106.0
+timestamp, name, driver_version, temperature.gpu, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], utilization.gpu [%], memory.free [MiB]
+2026/12/14 21:04:42.971, Tesla V100-PCIE-32GB, 580.196.07, 53, 1380 MHz, 877 MHz, 48.57 W, 0 %, 31733 MiB
+context C SM - memory - MiB 308
+context C SM - memory - MiB 346
+context C SM - memory - MiB 308
+context C SM - memory - MiB 346
+A regs=255 static=0 dynamic=34304 blocks_per_sm=2 occupancy=0.125
+B regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+F regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+C regs=216 static=0 dynamic=26112 blocks_per_sm=2 occupancy=0.125
+locality before_free=32948617216 after_free=30216028160 requested=2723948112 input=1332215808 fp16=444071936 fp32=888143872 lse=6932800 scratch=52583696
+timestamp, name, driver_version, temperature.gpu, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], utilization.gpu [%], memory.free [MiB]
+2026/12/14 21:05:20.872, Tesla V100-PCIE-32GB, 580.196.07, 58, 1380 MHz, 877 MHz, 50.12 W, 0 %, 31733 MiB

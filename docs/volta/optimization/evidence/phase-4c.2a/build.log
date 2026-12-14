@@ -1,0 +1,51 @@
+d02a050666497ba88c9c048f656f46ae544fc170 clean
+da5e086dab31d63815acafdac9a9c5893b1c69e2 clean
+Cuda compilation tools, release 12.9, V12.9.86
+14.3.0
+235b17575d498bfa39407b270f2d150073a79eeb398e49b4d286baf0b84fd282  l0.cu
+fde1b8bd7da3cd794be3ac2b71a102a973f1db3ed4e7ec46bd2c86b3db55aa83  mask.cuh
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+ptxas info    : 11 bytes gmem, 88 bytes cmem[4]
+ptxas info    : Compiling entry function '_ZN10experiment10mask_floatILb1EEEvN7cutlass4gemm6kernel12H3FMHAKernelINS3_6H3FMHAINS1_6half_tENS1_4arch4Sm70ELb1ELi64ELi64ELi128ELNS3_17GroupScheduleModeE0EE3MM0ENS_7FloatPVES6_fffLb1ELS9_0EE12DirectParamsEPfi' for 'sm_70'
+ptxas info    : Function properties for _ZN10experiment10mask_floatILb1EEEvN7cutlass4gemm6kernel12H3FMHAKernelINS3_6H3FMHAINS1_6half_tENS1_4arch4Sm70ELb1ELi64ELi64ELi128ELNS3_17GroupScheduleModeE0EE3MM0ENS_7FloatPVES6_fffLb1ELS9_0EE12DirectParamsEPfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 216 registers, used 1 barriers, 444 bytes cmem[0]
+ptxas info    : Compile time = 431.473 ms
+ptxas info    : Compiling entry function '_ZN10experiment10mask_floatILb0EEEvN7cutlass4gemm6kernel12H3FMHAKernelINS3_6H3FMHAINS1_6half_tENS1_4arch4Sm70ELb1ELi64ELi64ELi128ELNS3_17GroupScheduleModeE0EE3MM0ENS_7FloatPVES6_fffLb1ELS9_0EE12DirectParamsEPfi' for 'sm_70'
+ptxas info    : Function properties for _ZN10experiment10mask_floatILb0EEEvN7cutlass4gemm6kernel12H3FMHAKernelINS3_6H3FMHAINS1_6half_tENS1_4arch4Sm70ELb1ELi64ELi64ELi128ELNS3_17GroupScheduleModeE0EE3MM0ENS_7FloatPVES6_fffLb1ELS9_0EE12DirectParamsEPfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 216 registers, used 1 barriers, 444 bytes cmem[0]
+ptxas info    : Compile time = 422.396 ms
+ptxas info    : Compiling entry function '_ZN33_GLOBAL__N__27292f59_5_l0_cu_main10dense_bodyEN7cutlass4gemm6kernel12H3FMHAKernelINS2_6H3FMHAINS0_6half_tENS0_4arch4Sm70ELb1ELi64ELi128ELi128ELNS2_17GroupScheduleModeE0EE3MM0EN4tela4attn6compat10TileOutputES5_fffLb1ELS8_0EE12DirectParamsEPf' for 'sm_70'
+ptxas info    : Function properties for _ZN33_GLOBAL__N__27292f59_5_l0_cu_main10dense_bodyEN7cutlass4gemm6kernel12H3FMHAKernelINS2_6H3FMHAINS0_6half_tENS0_4arch4Sm70ELb1ELi64ELi128ELi128ELNS2_17GroupScheduleModeE0EE3MM0EN4tela4attn6compat10TileOutputES5_fffLb1ELS8_0EE12DirectParamsEPf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 440 bytes cmem[0]
+ptxas info    : Compile time = 517.689 ms
+ptxas info    : Compiling entry function '_ZN33_GLOBAL__N__27292f59_5_l0_cu_main9mask_onlyEN7cutlass4gemm6kernel12H3FMHAKernelINS2_6H3FMHAINS0_6half_tENS0_4arch4Sm70ELb1ELi64ELi64ELi128ELNS2_17GroupScheduleModeE0EE3MM0ENS9_3MM1ES5_fS5_fLb1ELS8_0EE12DirectParamsE' for 'sm_70'
+ptxas info    : Function properties for _ZN33_GLOBAL__N__27292f59_5_l0_cu_main9mask_onlyEN7cutlass4gemm6kernel12H3FMHAKernelINS2_6H3FMHAINS0_6half_tENS0_4arch4Sm70ELb1ELi64ELi64ELi128ELNS2_17GroupScheduleModeE0EE3MM0ENS9_3MM1ES5_fS5_fLb1ELS8_0EE12DirectParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 216 registers, used 1 barriers, 432 bytes cmem[0]
+ptxas info    : Compile time = 429.168 ms
+f291dfe9d75f0abe5ea487f1987dcbb6b1466911f403e9b457b602e13f0a205e  l0
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libstdc++.so.6]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libgcc_s.so.1]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             共有ライブラリ: [ld-linux-x86-64.so.2]
+	linux-vdso.so.1 (address)
+	libstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6 (address)
+	libgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 (address)
+	libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6 (address)
+	/lib64/ld-linux-x86-64.so.2 (address)
+	libm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6 (address)
+ELF file    1: l0.sm_70.cubin
+ELF file    2: l0.sm_70.cubin
+## Law 4 Zero-Spill Audit (`cuobjdump`) — 1 target(s), 4 kernel-arch entries (sm_70)
+
+| Status | Arch | Kernel | File | REGS | SMEM (B) | STACK (B) | LOCAL (B) | STL | LDL |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| PASS | `sm_70` | `dense_body` | `l0` | 255 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `experiment::mask_float<false>` | `l0` | 216 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `experiment::mask_float<true>` | `l0` | 216 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `mask_only` | `l0` | 216 | 0 | **0** | **0** | **0** | **0** |
+
+Summary: **0** hot spill(s), **0** allowlisted cold spill(s), **4** total kernel-arch entries checked.
