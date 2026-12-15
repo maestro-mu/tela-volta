@@ -266,7 +266,7 @@ else()
 endif()
 
 if(TELA_SM70)
-  set(_tela_plan_sources src/plan/options.cpp)
+  set(_tela_plan_sources src/plan/options.cpp src/plan/selection.cpp src/plan/cache.cu)
 else()
   file(GLOB_RECURSE _tela_plan_sources CONFIGURE_DEPENDS src/plan/*.cpp src/plan/*.cu)
   tela_library(tela_lora src/lora/*.cpp src/lora/*.cu)

@@ -12,8 +12,6 @@
 namespace tela::plan::spark {
 namespace {
 
-bool is_sparse(const plan::Segment& s) { return s.is_sparse; }
-
 std::vector<std::int32_t> samples(const plan::Layout& layout, bool active_only) {
   if (active_only) {
     const int tail = reusable_begin(layout);
@@ -35,25 +33,6 @@ std::vector<std::int32_t> samples(const plan::Layout& layout, bool active_only) 
   return attn::hilbert_samples({1, 1, sparse_rows(layout)});
 }
 
-}
-
-int sparse_rows(const plan::Layout& layout) {
-  int n = 0;
-  for (const plan::Segment& s : layout.segments)
-    if (is_sparse(s)) n += s.end - s.begin;
-  return n;
-}
-
-SparkOrder order(const plan::Layout& layout) {
-  SparkOrder out;
-  for (const plan::Segment& s : layout.segments)
-    if (is_sparse(s))
-      for (int r = s.begin; r < s.end; ++r) out.rows.push_back(r);
-  out.sparse_rows = int(out.rows.size());
-  for (const plan::Segment& s : layout.segments)
-    if (!is_sparse(s))
-      for (int r = s.begin; r < s.end; ++r) out.rows.push_back(r);
-  return out;
 }
 
 std::size_t state_bytes(const plan::Layout& layout, int heads) {
@@ -126,9 +105,8 @@ attn::Plan make(const Settings& settings, const Position& at, const attn::Rows& 
   if (reblock_cache) reblock_cache->wait_d2h(stream);
   const int warmup = warmup_steps(settings, at.steps);
   const int spark_idx = at.step - warmup;
-  const bool want_reuse = reblock_cache && at.steps >= warmup + 2 && spark_idx > 0 &&
-                          reblock_cache->can_reuse(at.block, at.step, sparse, heads);
-  if (want_reuse) {
+  const bool cached = reblock_cache && reblock_cache->can_reuse(at.block, at.step, sparse, heads);
+  if (reuse_permutation(settings, at, warmup, cached)) {
     reblock_cache->load_async(at.block, at.step, key_permutation, stream);
   } else {
     attn::reblock(src, domain, nullptr, args.workspace, key_permutation, key_permutation, stream);

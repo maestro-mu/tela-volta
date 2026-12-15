@@ -51,18 +51,6 @@ using parse::number;
 
 constexpr double k_ref_cache_auto_ratio = 0.35;
 
-bool spark_rows_in_range(const plan::Layout& layout) {
-  return spark::sparse_rows(layout) >= attn::k_spark_min_sparse_rows &&
-         layout.rows <= attn::k_spark_max_rows;
-}
-
-void log_spark_fallback(const plan::Layout& layout) {
-  log("plan", "spark_fallback=dense sparse_rows=" + std::to_string(spark::sparse_rows(layout)) +
-                  " rows=" + std::to_string(layout.rows) +
-                  " valid_sparse>=" + std::to_string(attn::k_spark_min_sparse_rows) +
-                  " max_rows=" + std::to_string(attn::k_spark_max_rows));
-}
-
 int cached_reuse_blocks(const ReuseCache* cache, int reusable, int max_blocks) {
   if (!cache || reusable <= 0 || cache->heads() <= 0 || cache->head_dim() <= 0 || cache->hidden() <= 0 ||
       max_blocks <= 0)
@@ -101,21 +89,9 @@ int resolve_qkv_chunk(const Settings& settings, int rows, std::size_t) {
   return rows > 32768 ? 4096 : 0;
 }
 
-bool is_dense_step(const Settings& settings, const Position& at) {
-  if (settings.variant == Variant::dense || at.step < warmup_steps(settings, at.steps) || at.layout->rows < settings.min_rows)
-    return true;
-  if (!spark_rows_in_range(*at.layout)) {
-    if (at.block == 0 && at.step == warmup_steps(settings, at.steps)) log_spark_fallback(*at.layout);
-    return true;
-  }
-  return false;
-}
-
 std::size_t dense_state_bytes(const plan::Layout& layout, int heads) {
   return 2 * std::size_t(heads) * layout.rows * sizeof(std::int32_t);
 }
-
-int warmup_steps(const Settings& settings, int steps) { return int(std::ceil(float(steps) * settings.warmup)); }
 
 int reusable_begin(const plan::Layout& layout) { return layout.reusable_begin; }
 
@@ -199,7 +175,7 @@ bool should_skip_step(const Settings& settings, int step, int steps, float last_
 
 Resources open(const Settings& settings) {
   Resources resources;
-  if (settings.variant == Variant::spark) resources.reblock_cache = std::make_unique<ReblockCache>();
+  if (settings.variant == Variant::spark && settings.reblock_reuse) resources.reblock_cache = std::make_unique<ReblockCache>();
   if (settings.reuse_blocks != 0 || settings.ref_cache != RefCache::off) {
     resources.cache = std::make_unique<ReuseCache>();
     if (settings.reuse_adaptive) resources.adaptive_boundaries = std::make_unique<AdaptiveBoundary>();
@@ -249,7 +225,7 @@ void begin(const Settings& settings, const plan::Layout& layout, const ModelDims
   if (settings.variant == Variant::spark) {
     if (spark_rows_in_range(layout)) {
       spark::begin(layout, dims.heads, static_cast<char*>(state) + used, stream, ref_active);
-      if (prepare_reblock) {
+      if (prepare_reblock && settings.reblock_reuse) {
         if (!resources.reblock_cache) resources.reblock_cache = std::make_unique<ReblockCache>();
         resources.reblock_cache->prepare(dims.blocks, spark::sparse_rows(layout), dims.heads);
       }
@@ -340,7 +316,7 @@ attn::Plan make(const Settings& settings, const Position& at, const attn::Rows& 
   }
   attn::Plan plan = is_dense_step(settings, at)
                         ? dense::make(at, args, state)
-                        : spark::make(settings, at, rows, args, resources.reblock_cache.get(),
+                        : spark::make(settings, at, rows, args, settings.reblock_reuse ? resources.reblock_cache.get() : nullptr,
                                       static_cast<char*>(state) + dense_state_bytes(*at.layout, args.heads), scratch,
                                       stream);
   plan.rows = rows;

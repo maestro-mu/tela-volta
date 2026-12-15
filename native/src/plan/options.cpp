@@ -88,6 +88,8 @@ bool set(Settings& settings, std::string_view key, std::string_view value, int m
   };
   if (k == "spark") {
     settings.variant = parse_on_off(key, value) ? Variant::spark : Variant::dense;
+  } else if (k == "spark-reblock-reuse") {
+    settings.reblock_reuse = parse_on_off(key, value);
   } else if (k == "spark-warmup") {
     const float v = number<float>(key, value, value);
     if (!(v >= 0.f && v <= 1.f)) fail(key, value, "must be in [0, 1]");

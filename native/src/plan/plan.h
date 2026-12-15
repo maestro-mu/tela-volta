@@ -42,6 +42,7 @@ struct Settings {
   int min_rows = 12288;
   float topk = 0.2f;
   float tau = 1.f;
+  bool reblock_reuse = true;
   StepCache step_cache = StepCache::off;
   int reuse_blocks = 0;
   int reuse_anchor = 0;
@@ -153,6 +154,7 @@ struct SparkTables {
 
 namespace spark {
 int sparse_rows(const plan::Layout& layout);
+bool reuse_permutation(const Settings& settings, const Position& at, int warmup, bool cache_can_reuse);
 SparkOrder order(const plan::Layout& layout);
 std::size_t state_bytes(const plan::Layout& layout, int heads);
 std::size_t scratch_bytes(const plan::Layout& layout, int heads);
@@ -163,6 +165,8 @@ attn::Plan make(const Settings& settings, const Position& at, const attn::Rows& 
                 ReblockCache* reblock_cache, void* state, void* scratch, cudaStream_t stream);
 }
 
+bool spark_rows_in_range(const Layout& layout);
+void log_spark_fallback(const Layout& layout);
 bool is_dense_step(const Settings& settings, const Position& at);
 std::size_t dense_state_bytes(const plan::Layout& layout, int heads);
 

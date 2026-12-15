@@ -278,7 +278,7 @@ void ReblockCache::invalidate(cudaStream_t compute) {
 }
 
 bool ReblockCache::can_reuse(int block, int step, int sparse, int heads) const {
-  return sparse == sparse_ && heads == heads_ && block >= 0 && block < int(cached_step_.size()) &&
+  return step > 0 && sparse == sparse_ && heads == heads_ && block >= 0 && block < int(cached_step_.size()) &&
          cached_step_[block] == step - 1;
 }
 
