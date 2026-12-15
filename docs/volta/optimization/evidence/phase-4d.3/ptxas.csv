@@ -1,0 +1,15 @@
+variant,kernel,linked,regs,stack,spill_stores,spill_loads
+current,diagnostic,1,250,0,0,0
+current,plain,1,247,0,0,0
+current,mixed_full,1,255,0,0,0
+current,full,1,255,0,0,0
+demand,mixed_full,1,255,0,0,0
+demand,full,1,255,0,0,0
+head_k,mixed_full,1,254,0,0,0
+head_k,full,1,255,0,0,0
+head_v,mixed_full,1,255,0,0,0
+head_v,full,1,255,0,0,0
+head_kv,mixed_full,1,255,0,0,0
+head_kv,full,1,255,0,0,0
+pack,check_rows,1,28,0,0,0
+pack,pack_rows,1,14,0,0,0

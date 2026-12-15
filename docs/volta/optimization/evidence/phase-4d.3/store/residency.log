@@ -1,0 +1,6 @@
+before residency
+2026/12/15 20:58:23.866, Tesla V100-PCIE-32GB, 580.196.07, 53, 1230 MHz, 877 MHz, 41.64 W, 0 %, 764 MiB
+SwapFree:        8387540 kB
+after residency
+2026/12/15 20:59:01.266, Tesla V100-PCIE-32GB, 580.196.07, 53, 1380 MHz, 877 MHz, 48.48 W, 0 %, 764 MiB
+SwapFree:        8387540 kB

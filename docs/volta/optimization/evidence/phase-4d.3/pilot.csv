@@ -1,0 +1,9 @@
+stride_index,kernel,regs,stack,spill_stores,spill_loads
+constant64,mixed_full,255,32,28,28
+constant64,full,255,32,28,28
+constant32,mixed_full,255,32,28,28
+constant32,full,255,32,28,28
+iterator_only,mixed_full,255,56,52,52
+iterator_only,full,255,56,52,52
+runtime,mixed_full,255,0,0,0
+runtime,full,255,0,0,0

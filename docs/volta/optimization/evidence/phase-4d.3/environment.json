@@ -1,0 +1,70 @@
+{
+  "build": {
+    "arch": "sm_70",
+    "checked": 34,
+    "hot_spills": 0,
+    "pins": [
+      "d02a050666497ba88c9c048f656f46ae544fc170 clean",
+      "da5e086dab31d63815acafdac9a9c5893b1c69e2 clean",
+      "Cuda compilation tools, release 12.9, V12.9.86",
+      "14.3.0"
+    ],
+    "sha256": {
+      "core": "4f81b229069fc221e60706ed0ee3426853b7642bbdc826ddfac278e03f3d3e11",
+      "current.cu": "adefdb2c24e0b37907accaefa28904fc66b9e43695229a11a2f631c91a7f74f3",
+      "demand.cu": "741baaa7312c1f80b883c931880016f70f02cacae9ee829fafdf210c71f3e161",
+      "demand_fmha.h": "86971d7651b02ecf9e767e2457b62470f9856f5914b689837f7e62b27cc959bd",
+      "head_k.cu": "cf65fe0c33edb4d7fc622986f01529196e0f6f02800d56e87284a959c7925fbd",
+      "head_k_fmha.h": "4461bfaef8ba59320e1de033a83e739c1b98b9d52cfe71f2e0463e3220f6485c",
+      "head_kv.cu": "7e9147e6bd0bc02a7858e6fa15be089f317edbf6898323bd9531c0a5f120ec69",
+      "head_kv_fmha.h": "13b6adcb5279691cb38f1cbdc121bd183ca749d790d6dee72e2be5fdb7edc1ac",
+      "head_v.cu": "2b79e500890ddd0f8f3ed5a20eae8e77dc5eab2ab8c0e22ca0fd0a82e6e1dedd",
+      "head_v_fmha.h": "c2ce21f414ab6cb7ef530e73361196177ca681d8989f1f8cd55490897c15321b",
+      "l0": "c0ef47428947966af762ac9e3042d8ada5941736ae9a5ff6c272340717b27000",
+      "oracle": "0e280bace1e26e624c8a901e9ca78ce921c5e8daf4c3984d7072cd32b227548f",
+      "pack.cu": "5a5004580747c2aa38131a64ef710ad52e669fa379f1b0c23e70dca95f401a6b"
+    }
+  },
+  "component_sha256": {
+    "current": "a350a8172771b44937fd36dfad72eebd42b8ed512157798dba9cbb91d3b47703",
+    "demand": "a350a8172771b44937fd36dfad72eebd42b8ed512157798dba9cbb91d3b47703",
+    "head_k": "a350a8172771b44937fd36dfad72eebd42b8ed512157798dba9cbb91d3b47703",
+    "head_kv": "a350a8172771b44937fd36dfad72eebd42b8ed512157798dba9cbb91d3b47703",
+    "head_v": "a350a8172771b44937fd36dfad72eebd42b8ed512157798dba9cbb91d3b47703"
+  },
+  "timing": {
+    "busy_pct": {
+      "max": 100.0,
+      "mean": 96.0795847750865,
+      "min": 0.0
+    },
+    "driver": "580.196.07",
+    "gpu": "Tesla V100-PCIE-32GB",
+    "memory_MHz": {
+      "max": 877.0,
+      "mean": 877.0,
+      "min": 877.0
+    },
+    "power_W": {
+      "max": 273.06,
+      "mean": 198.86096885813149,
+      "min": 42.24
+    },
+    "samples": 289,
+    "sm_MHz": {
+      "max": 1380.0,
+      "mean": 1343.096885813149,
+      "min": 1230.0
+    },
+    "temperature_C": {
+      "max": 73.0,
+      "mean": 67.60553633217994,
+      "min": 55.0
+    },
+    "used_MiB": {
+      "max": 9070.0,
+      "mean": 8811.584775086505,
+      "min": 700.0
+    }
+  }
+}

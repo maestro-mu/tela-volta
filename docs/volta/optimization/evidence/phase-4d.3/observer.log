@@ -1,0 +1,10 @@
+packed
+volta_component FAILED: unique full LSE owner
+64cab46fe43c0e8fef28b7a87f431253cf2cb06c5d7fade7c2d49e5015571913  suite.cpp
+8d07535062a6b343cbcdc9058d90e45d68fdec3dfd9b057b22f527205ef9e213  observed.cpp
+0e280bace1e26e624c8a901e9ca78ce921c5e8daf4c3984d7072cd32b227548f  oracle
+store
+volta_component FAILED: LSE oracle bar
+1dfc0b7465e69b08cd697726ca39823605f90a4c0d6b0300de672b99966e1ddf  suite.cpp
+d1ccd8f5746ed1391b1057ded5639cba6ca68e6bb4fe9603a2f44d6fe7cbdfde  observed.cpp
+379f5d134eaac94ce1a03476ac888d10d3deaa118d2c23d850dee441a6609c47  oracle

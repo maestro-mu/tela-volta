@@ -1,0 +1,68 @@
+{
+  "build": {
+    "arch": "sm_70",
+    "checked": 39,
+    "hot_spills": 0,
+    "pins": [
+      "d02a050666497ba88c9c048f656f46ae544fc170 clean",
+      "da5e086dab31d63815acafdac9a9c5893b1c69e2 clean",
+      "Cuda compilation tools, release 12.9, V12.9.86",
+      "14.3.0"
+    ],
+    "sha256": {
+      "core": "4f81b229069fc221e60706ed0ee3426853b7642bbdc826ddfac278e03f3d3e11",
+      "current.cu": "395c9714171254f54927a15a953eb34302fd2ba4cb701003d3981ee79379323a",
+      "demand.cu": "741baaa7312c1f80b883c931880016f70f02cacae9ee829fafdf210c71f3e161",
+      "demand_fmha.h": "86971d7651b02ecf9e767e2457b62470f9856f5914b689837f7e62b27cc959bd",
+      "head_k.cu": "cf65fe0c33edb4d7fc622986f01529196e0f6f02800d56e87284a959c7925fbd",
+      "head_k_fmha.h": "4461bfaef8ba59320e1de033a83e739c1b98b9d52cfe71f2e0463e3220f6485c",
+      "head_kv.cu": "7e9147e6bd0bc02a7858e6fa15be089f317edbf6898323bd9531c0a5f120ec69",
+      "head_kv_fmha.h": "13b6adcb5279691cb38f1cbdc121bd183ca749d790d6dee72e2be5fdb7edc1ac",
+      "l0": "3c94b3f7291d760061a9d2c857f99bbd37c8ba7d99738ea63283b58128159d1a",
+      "oracle": "379f5d134eaac94ce1a03476ac888d10d3deaa118d2c23d850dee441a6609c47",
+      "pack.cu": "4fb37547957eddb699bda5386761ce6e680130201b06a6b4e1d09d3e95e008bf",
+      "prepare.cu": "5346b55ac93ab626476bf2744772256fc744efb06abd189295599ad41e21ccd0"
+    }
+  },
+  "component_sha256": {
+    "current": "a350a8172771b44937fd36dfad72eebd42b8ed512157798dba9cbb91d3b47703",
+    "demand": "a350a8172771b44937fd36dfad72eebd42b8ed512157798dba9cbb91d3b47703",
+    "head_k": "a350a8172771b44937fd36dfad72eebd42b8ed512157798dba9cbb91d3b47703",
+    "head_kv": "a350a8172771b44937fd36dfad72eebd42b8ed512157798dba9cbb91d3b47703"
+  },
+  "timing": {
+    "busy_pct": {
+      "max": 100.0,
+      "mean": 95.32618025751073,
+      "min": 0.0
+    },
+    "driver": "580.196.07",
+    "gpu": "Tesla V100-PCIE-32GB",
+    "memory_MHz": {
+      "max": 877.0,
+      "mean": 877.0,
+      "min": 877.0
+    },
+    "power_W": {
+      "max": 271.47,
+      "mean": 198.09978540772534,
+      "min": 48.88
+    },
+    "samples": 233,
+    "sm_MHz": {
+      "max": 1380.0,
+      "mean": 1343.4849785407725,
+      "min": 1297.0
+    },
+    "temperature_C": {
+      "max": 72.0,
+      "mean": 67.07296137339056,
+      "min": 54.0
+    },
+    "used_MiB": {
+      "max": 8222.0,
+      "mean": 7948.789699570815,
+      "min": 700.0
+    }
+  }
+}
