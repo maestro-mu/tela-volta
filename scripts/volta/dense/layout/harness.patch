@@ -1,0 +1,431 @@
+diff --git a/bench.cpp b/bench.cpp
+index 37e7dff..83b9674 100644
+--- a/bench.cpp
++++ b/bench.cpp
+@@ -2,6 +2,9 @@
+ #include "core/arena.h"
+ #include "core/cuda_raii.h"
+ #include "variants.h"
++#ifdef LAYOUT
++#include "pack.h"
++#endif
+
+ #include <algorithm>
+ #include <array>
+@@ -49,7 +52,7 @@ void challenge(const Input& c, unsigned seed, std::vector<float>& data) {
+
+ #include "fixture.inc"
+   for (int i = 1; i < count; ++i) {
+-#ifdef PAIRS
++#if defined(PAIRS) || defined(LAYOUT)
+     constexpr bool k64 = false;
+ #else
+     const bool k64 = i == count - 1;
+@@ -74,14 +77,23 @@ void challenge(const Input& c, unsigned seed, std::vector<float>& data) {
+       scratch(0, at);
+       scratch(at + baseline.out.bytes(), baseline.scratch.capacity());
+     } else scratch(0, baseline.scratch.capacity());
++#ifdef LAYOUT
++    TELA_CHECK(workspace.mask == (fast ? packing::planes(i) : 0u), "unexpected packing route");
++    workspace.check(s, baseline.buffers, diff.ptr() + 5, stream);
++#else
+     if (rounded && corrected)
+       compare_scaled(s, baseline.trace.ptr(), baseline.out.ptr(), test.out.ptr(), baseline.lse.ptr(),
+                      test.lse.ptr(), diff.ptr() + 5, stream);
++#endif
+     gpu::sync_download(stream);
+     const auto d = diff.get();
+-    std::printf("%s,%d,%d,%d,%d,%s,%s,%u,%u,%d,%zu,%zu,%u,%u,%u,%u,%u,%u\n",
++    std::printf("%s,%d,%d,%d,%d,%s,%s,%u,%u,%d,%zu,%zu,%u,%u,%u,%u,%u,%u",
+         f.c.name.c_str(), s.queries, s.batches, s.heads, s.kv_heads, policies[int(policy)], layouts[i],
+         state[0], state[1], corrected, baseline.out.size, baseline.lse.size, d[0], d[1], d[2], d[3], d[4], d[5]);
++#ifdef LAYOUT
++    std::printf(",%u,%u", d[6], workspace.mask);
++#endif
++    std::puts("");
+     TELA_CHECK(std::all_of(d.begin() + (rounded ? 2 : 0), d.end(), [](unsigned n) { return n == 0; }),
+                "unexpected bit mismatch");
+   }
+@@ -92,6 +104,9 @@ void challenge(const Input& c, unsigned seed, std::vector<float>& data) {
+ #include "quality.h"
+ #endif
+
++#ifdef LAYOUT
++#include "layout_bench.h"
++#else
+ void timing(Case c, int only = -1) {
+   Fixture f(c);
+   gpu::Stream stream(true, true);
+@@ -117,6 +132,8 @@ void timing(Case c, int only = -1) {
+   }
+ }
+
++#endif
++
+ int run(int argc, char** argv) {
+   const std::string action = argc > 1 ? argv[1] : "";
+   if (action == "resources") {
+@@ -127,9 +144,16 @@ int run(int argc, char** argv) {
+   ac::setup(false);
+ #ifdef QUALITY
+   if (action == "quality" && argc == 3) return quality(argv[2]);
++#endif
++#ifdef LAYOUT
++  if (action == "memory") return memory();
+ #endif
+   if (action == "timing") {
++#ifdef LAYOUT
++    std::puts("case,rows,round,position,variant,ms,total_ms,scratch_B,pack_ms,extra_B,prepare_ms,finish_ms");
++#else
+     std::puts("case,rows,round,position,variant,ms,total_ms,scratch_B");
++#endif
+     for (int r : {short_rows, full})
+       for (bool m : {false, true}) timing(workload(r, m));
+     return 0;
+@@ -144,7 +168,17 @@ int run(int argc, char** argv) {
+           }
+     return 2;
+   }
+-  std::puts("case,rows,batches,heads,kv_heads,policy,variant,admission,warnings,corrected_heads,out_words,lse_words,out_diff,lse_diff,status_diff,scale_diff,scratch_diff,semantic_diff");
++  std::printf("case,rows,batches,heads,kv_heads,policy,variant,admission,warnings,corrected_heads,"
++              "out_words,lse_words,out_diff,lse_diff,status_diff,scale_diff,scratch_diff,");
++#ifdef LAYOUT
++  std::puts("k_diff,v_diff,packed_mask");
++  if (action == "edges") {
++    check_case({"gqa", 129, 6, 2, 2});
++    for (auto name : {"causal", "weighted"}) check_case({name, 129, 4, 2});
++  }
++#else
++  std::puts("semantic_diff");
++#endif
+   if (action == "edges")
+     for (auto name : stress) check_case({name, 129, 1});
+ #include "actions.inc"
+diff --git a/build.sh b/build.sh
+index 6350398..b5602a3 100644
+--- a/build.sh
++++ b/build.sh
+@@ -38,8 +38,11 @@ compile() {
+     tail -40 "tmp/$name.log"; return 1;
+   }
+ }
++extra=late
++if [[ ${SERIES:-} == layout ]]; then extra=pack; fi
++objects=("${variants[@]}" prepare compare "$extra")
+ if [[ ${1:-} != host ]]; then
+-  queue=("${variants[@]}" prepare compare late)
++  queue=("${objects[@]}")
+   if [[ ${SERIES:-} == pairs && -n ${ORIGINAL:-} ]]; then
+     for name in current demand prepare compare late; do
+       cmp "$name.cu" "$ORIGINAL/$name.cu" 2>/dev/null || test "$name" = prepare
+@@ -59,13 +62,18 @@ if [[ ${1:-} != host ]]; then
+   done
+   "${host[@]}" -c "$compat/component.cpp" -o component.o
+ fi
+-for name in "${variants[@]}" prepare compare late; do cat "tmp/$name.log"; done
++for name in "${objects[@]}"; do cat "tmp/$name.log"; done
+ sha256sum *_fmha.h *.cu "$core"
+ if [[ ${1:-} == objects ]]; then exit 0; fi
+-compile scaled
++if [[ $extra == pack ]]; then
++  support=pack.o
++else
++  compile scaled
++  support=scaled.o
++fi
+ symbol=$(nm prepare.o | awk '/ U .*compat8dispatch/ {print $2}')
+ test -n "$symbol"
+-libs=(-Wl,--wrap="$symbol" component.o prepare.o scaled.o "${variants[@]/%/.o}" "$core" -L/usr/local/cuda-12.9/lib64
++libs=(-Wl,--wrap="$symbol" component.o prepare.o "$support" "${variants[@]/%/.o}" "$core" -L/usr/local/cuda-12.9/lib64
+   -Wl,-rpath,/usr/local/cuda-12.9/lib64 -lcudart -lpthread -ldl)
+ "${host[@]}" -DSYMBOL="\"$symbol\"" -c route.cpp -o route.o
+ "${host[@]}" -c bench.cpp -o main.o
+diff --git a/collect.py b/collect.py
+index 9b7cb54..d98bbee 100644
+--- a/collect.py
++++ b/collect.py
+@@ -11,6 +11,7 @@ public = Path("public")
+ public.mkdir(exist_ok=True)
+ variants = Path("variants").read_text().split()
+ primary = "k64" in variants
++layout_series = "head_kv" in variants
+ kernels = ["full", "mixed_full", "semantic"]
+ fields = {
+     "duration_ns": "gpu__time_duration.sum",
+@@ -38,10 +39,17 @@ fields = {
+ }
+
+
+-def counters(rep):
++if layout_series:
++    for op in ("ld", "st"):
++        for item in ("requests", "sectors"):
++            fields[f"{op}_{item}"] = f"l1tex__t_{item}_pipe_lsu_mem_global_op_{op}.sum"
++
++
++def counters(rep, rows=30950):
+     suffix = f"-{rep}"
+-    rows = 30950
+     for layout in variants:
++        planes = layout.removeprefix("head_") if layout.startswith("head_") else ""
++        launches = ["pack_" + p for p in planes] + kernels
+         for case in (("ordinary", "mixed") if rep == 1 else ("ordinary",)):
+             path = Path(f"tmp/{rows}-{case}-{layout}{suffix}.log")
+             lines = path.read_text().splitlines()
+@@ -50,10 +58,13 @@ def counters(rep):
+             for row in csv.DictReader(lines[start:]):
+                 if not row["ID"].isdigit():
+                     continue
+-                name = kernels[int(row["ID"])]
++                name = launches[int(row["ID"])]
+                 expected = ("" if layout == "current" or name == "semantic" else layout + "_") + name
++                block = "(128, 1, 1)"
++                if name.startswith("pack_"):
++                    expected, block = "pack_rows", "(256, 1, 1)"
+                 if (row["Process Name"] != "l0" or row["CC"] != "7.0" or
+-                        row["Block Size"] != "(128, 1, 1)" or
++                        row["Block Size"] != block or
+                         not re.search(rf"\b{expected}\b", row["Kernel Name"])):
+                     raise ValueError(row)
+                 dims = tuple(map(int, re.findall(r"\d+", row["Grid Size"])))
+@@ -62,7 +73,7 @@ def counters(rep):
+                 if metric in item or (metric == fields["duration_ns"] and row["Metric Unit"] not in ("ns", "nsecond")):
+                     raise ValueError(row)
+                 item[metric] = float(row["Metric Value"].replace(",", ""))
+-            for k in kernels:
++            for k in launches:
+                 v = values[k]
+                 if set(v) != set(fields.values()) | {"grid"}:
+                     raise ValueError(v)
+@@ -85,7 +96,7 @@ def build_info():
+         raise ValueError("unexpected arch or spill")
+     hashes = {}
+     logs = Path("build.log").read_text()
+-    for name in ["l0", "oracle", *(v + ".cu" for v in variants), *map(str, Path(".").glob("*_fmha.h"))]:
++    for name in ["l0", "oracle", *(["pack.cu"] if layout_series else []), *(v + ".cu" for v in variants), *map(str, Path(".").glob("*_fmha.h"))]:
+         digest = hashlib.sha256(Path(name).read_bytes()).hexdigest()
+         if f"{digest}  {name}" not in logs:
+             raise ValueError(name)
+@@ -96,12 +107,14 @@ def build_info():
+     with (public / "ptxas.csv").open("w", newline="") as f:
+         writer = csv.writer(f, lineterminator="\n")
+         writer.writerow("variant,kernel,linked,regs,stack,spill_stores,spill_loads".split(","))
+-        for name in [*variants, "late"]:
++        for name in [*variants, "pack" if layout_series else "late"]:
+             text = Path(f"tmp/{name}.log").read_text()
+             for block in text.split("Compiling entry function ")[1:]:
+                 symbol = block.split("'")[1]
+                 kind = ("diagnostic" if "ILb1E" in symbol else "plain") if "semantic" in symbol else (
+                     "mixed_full" if "mixed_full" in symbol else "full")
++                if name == "pack":
++                    kind = "pack_rows" if "pack_rows" in symbol else "check_rows"
+                 regs = re.search(r"Used (\d+) registers", block)[1]
+                 sizes = re.search(r"(\d+) bytes stack frame, (\d+) bytes spill stores, (\d+) bytes spill loads", block)
+                 if name != "late":
+@@ -130,9 +143,12 @@ def export():
+     with (public / "counters.csv").open("w", newline="") as f:
+         writer = csv.writer(f, lineterminator="\n")
+         writer.writerow(["rep", "rows", "case", "variant", "kernel", "grid", *fields])
++        if layout_series:
++            writer.writerows(counters(1, 734))
+         for rep in (1, 2, 3):
+             writer.writerows(counters(rep))
+-    for file in ("samples", "edges", "shapes", "real", "occupancy", "storage", "live"):
++    extra = ["focus", "memory"] if layout_series else ["live"]
++    for file in ("samples", "edges", "shapes", "real", "occupancy", "storage", *extra):
+         shutil.copyfile(f"{file}.csv", public / f"{file}.csv")
+     if primary:
+         # Only FP32 outputs are subject to the A-E acceptance tests.
+@@ -150,10 +166,12 @@ def export():
+                 if line.startswith("audit,"):
+                     print(line[6:], file=f)
+     stages = "resources focus edges shapes timing real oracle sanitize profile".split()
++    if layout_series:
++        stages.insert(-1, "memory")
+     if primary:
+         stages.append("quality")
+     with (public / "checks.log").open("w") as log:
+-        if primary:
++        if primary or layout_series:
+             for line in Path("cpu.log").read_text().splitlines():
+                 if " Passed " in line or "tests passed" in line:
+                     print(line.rstrip(), file=log)
+diff --git a/generate.py b/generate.py
+index ca2d940..55253d0 100644
+--- a/generate.py
++++ b/generate.py
+@@ -33,19 +33,35 @@ if hashlib.sha256(fmha.encode()).hexdigest() != "c3b88f0a080c88f56622e0a4490aee2
+     raise ValueError("unexpected 1Cat header")
+
+
++layouts = {"head_k": "k", "head_v": "v", "head_kv": "kv"}
++
++
+ def specialize(name):
+     code = edit(fmha, "H3FMHAKernel", f"Dense_{name}", 2)
+     code = code.replace("atomicMaxFloat", f"atomicMax_{name}")
+     begin = code.index("        typename MM1::Mma::FragmentB prefetched_v;")
+     end = code.index("        // Update " + chr(96) + "mi", begin)
+     prefetch = code[begin:end]
+-    if name in ("late", "demand", "direct"):
++    if name in ("late", "demand", "direct") or name in layouts:
+         code = edit(code, prefetch, "")
+         if name == "late":
+             at = code.index("        // Output results to shared-memory", begin)
+             code = code[:at] + prefetch + code[at:]
+         else:
+             code = edit(code, "iterator_V, accum_o,\n                 &prefetched_v", "iterator_V, accum_o")
++    # group = b * H + h. Keep Q, output, key iteration and arithmetic unchanged.
++    for plane in layouts.get(name, ""):
++        n = 1 if plane == "k" else 2
++        layout = "MM0::MmaCore" if plane == "k" else "MM1"
++        stride = "128"
++        if name == "head_v":
++            # The literal stride spills on SM70 when only V is packed.
++            field = "    int blocks = 0;"
++            code = edit(code, field, field + "\n    int v_stride = 128;")
++            stride = "params.v_stride"
++        code = edit(code, layout + "::LayoutB(stride)", f"{layout}::LayoutB({stride})", n)
++        code = edit(code, f"(params.{plane} + kv_offset) + iter_key_start * stride",
++                    f"params.{plane} + (int64_t(group) * params.keys + iter_key_start) * {stride}", n)
+     if name == "slim":
+         start = code.index("    const int* block_indices = nullptr;", code.index("struct DirectParams"))
+         stop = code.index("    static constexpr bool causal", start)
+@@ -131,7 +147,10 @@ Path("current.cu").write_text(base)
+ variants = "slim demand reuse compact sync joint k64".split()
+ if os.environ.get("SERIES") == "pairs":
+     variants = ["demand", "direct", "shared"]
+-for name in [*variants, "late"]:
++layout_series = os.environ.get("SERIES") == "layout"
++if layout_series:
++    variants = ["demand", *layouts]
++for name in (variants if layout_series else [*variants, "late"]):
+     tag = name + "_"
+     Path(tag + "fmha.h").write_text(specialize(name))
+     spec = edit(kernel, "H3FMHAKernel", f"Dense_{name}")
+@@ -151,7 +170,8 @@ for name in [*variants, "late"]:
+     code = re.sub(r"\b(Base|Kernel|TileOutput|full_attention)\b", tag + r"\1", code)
+     Path(name + ".cu").write_text(code)
+
+-Path("variants.h").write_text("#pragma once\n" + ("#define PAIRS\n" if "direct" in variants else "") +
++Path("variants.h").write_text("#pragma once\n" + ("#define LAYOUT\n" if layout_series else
++                              "#define PAIRS\n" if "direct" in variants else "") +
+                               "#define VARIANTS(X) " +
+                               " ".join(f"X({v})" for v in variants) + "\n")
+ Path("variants").write_text("current " + " ".join(variants) + "\n")
+@@ -162,6 +182,10 @@ fixture = suite[suite.index("using Policy"):suite.index("void validate_mapping")
+ fixture += suite[suite.index("struct Case"):suite.index("  for (int i = 1; i < count; ++i)")]
+ fixture = edit(fixture, "    a.set(data);", "    challenge(c, seed, data);\n    a.set(data);")
+ fixture = edit(fixture, "Array<unsigned> diff(5)", "Array<unsigned> diff(6)")
++if layout_series:
++    fixture = edit(fixture, "Array<unsigned> diff(6)", "Array<unsigned> diff(7)")
++    guard = "  gpu::StreamSyncGuard guard(stream);"
++    fixture = edit(fixture, guard, "  packing::Workspace workspace(f.k.bytes());\n" + guard)
+ Path("fixture.inc").write_text(fixture)
+ cases = suite[suite.index("void check_case"):suite.index("void timing")]
+ cases += suite[suite.index("Case workload"):suite.index("int run(")]
+diff --git a/gpu.sh b/gpu.sh
+index 77790ea..e51e31a 100644
+--- a/gpu.sh
++++ b/gpu.sh
+@@ -30,7 +30,7 @@ case "$1" in
+     ./l0 resources >occupancy.csv 2>>storage.csv ;;
+   quality)
+     ./quality quality "${CAPTURES:?4C.2B capture directory}" >quality.csv ;;
+-  edges|shapes|focus) ./l0 "$1" >"$1.csv" ;;
++  edges|shapes|focus|memory) ./l0 "$1" >"$1.csv" ;;
+   real) ./l0 real "${CAPTURES:?4C.2B capture directory}" >real.csv ;;
+   timing)
+     nvidia-smi -i 0 --query-gpu="$query" --format=csv,noheader,nounits -lms 500 >telemetry.csv 9>&- &
+diff --git a/profile.sh b/profile.sh
+index 21357b4..0429c84 100644
+--- a/profile.sh
++++ b/profile.sh
+@@ -30,6 +30,10 @@ metrics=(gpu__time_duration.sum sm__ctas_launched.sum sm__inst_executed_pipe_ten
+   l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_atom.sum
+   dram__bytes_read.sum dram__bytes_write.sum lts__t_sector_hit_rate.pct
+   sm__sass_inst_executed_op_local.sum smsp__inst_executed.sum smsp__inst_executed_pipe_alu.sum)
++if [[ " ${variants[*]} " == *" head_kv "* ]]; then
++  metrics+=(l1tex__t_requests_pipe_lsu_mem_global_op_ld.sum l1tex__t_requests_pipe_lsu_mem_global_op_st.sum
++    l1tex__t_sectors_pipe_lsu_mem_global_op_ld.sum l1tex__t_sectors_pipe_lsu_mem_global_op_st.sum)
++fi
+ for metric in "${metrics[@]}"; do grep -Fxq "$metric" tmp/names || { echo "missing $metric"; exit 1; }; done
+ metrics+=(launch__registers_per_thread launch__shared_mem_per_block_dynamic launch__shared_mem_per_block_static launch__shared_mem_config_size)
+ group=$(IFS=,; echo "${metrics[*]}")
+@@ -47,13 +51,18 @@ profile() {
+   if pgrep -x 'ncu|ncu-ui' >/dev/null; then exit 2; fi
+   if lslocks -n -o PATH | grep -F nsight-compute-lock; then exit 2; fi
+   echo "$BENCH_SHA256  l0" | sha256sum -c -
++  local launches=3
++  case "$index" in
++    head_k|head_v) launches=4 ;;
++    head_kv) launches=5 ;;
++  esac
+   echo "$rows $case_name $index"
+   # Same restricted sudo scope as 4C.2D. No input files or real captures.
+   sudo -n TMPDIR="$work" /usr/local/bin/ncu --config-file off --clock-control none --cache-control all \
+-    --replay-mode kernel --launch-count 3 --csv --print-units base --kernel-name-base function \
+-    --kernel-name 'regex:^((slim|demand|reuse|compact|sync|joint|k64|direct|shared)_)?(full|mixed_full|semantic)(<.*>)?$' --metrics "$counters" \
++    --replay-mode kernel --launch-count "$launches" --csv --print-units base --kernel-name-base function \
++    --kernel-name 'regex:^((slim|demand|reuse|compact|sync|joint|k64|direct|shared|head_k|head_v|head_kv)_)?(full|mixed_full|semantic|pack_rows)(<.*>)?$' --metrics "$counters" \
+     "$PWD/l0" profile "$rows" "$case_name" "$index" >"$path" 2>&1 || { tail -15 "$path"; exit 1; }
+-  test "$(grep -c '"sm__ctas_launched.sum"' "$path")" = 3 || { tail -10 "$path"; exit 1; }
++  test "$(grep -c '"sm__ctas_launched.sum"' "$path")" = "$launches" || { tail -10 "$path"; exit 1; }
+   if grep -Eq '==ERROR==|"n/a"' "$path"; then tail -15 "$path"; exit 1; fi
+ }
+ profile 734 ordinary current sm__ctas_launched.sum tmp/probe.log
+@@ -65,9 +74,16 @@ for rep in 1 2 3; do
+     order=(current demand direct shared)
+     if (( rep == 2 )); then order=(shared direct demand current); fi
+   fi
++  if [[ ${#variants[@]} == 5 ]]; then
++    order=(current demand head_k head_v head_kv)
++    if (( rep == 2 )); then order=(head_kv head_v head_k demand current); fi
++  fi
+   for index in "${order[@]}"; do
+     for case_name in ordinary mixed; do
+       if (( rep > 1 )) && [[ $case_name == mixed ]]; then continue; fi
++      if [[ ${#variants[@]} == 5 && $rep == 1 ]]; then
++        profile 734 "$case_name" "$index" "$group" "tmp/734-$case_name-$index-$rep.log"
++      fi
+       profile 30950 "$case_name" "$index" "$group" "tmp/30950-$case_name-$index-$rep.log"
+     done
+   done
+diff --git a/route.cpp b/route.cpp
+index 864a181..80798b8 100644
+--- a/route.cpp
++++ b/route.cpp
+@@ -1,6 +1,9 @@
+ #include "kernels/attn/compat/component.h"
+ #include "variants.h"
+ #include <string_view>
++#ifdef LAYOUT
++#include "pack.h"
++#endif
+
+ namespace ac = tela::attn::compat;
+ using Dispatch = decltype(ac::dispatch);
+@@ -36,7 +39,12 @@ void selected(ac::Execution e, ac::Segment s, int prefix, int rows, bool causal,
+ #define ENTRY(v) ac::launch_##v,
+   static constexpr Dispatch* paths[] = {reference, VARIANTS(ENTRY)};
+ #undef ENTRY
+-  paths[layout_index](e, s, prefix, rows, causal, stream);
++#ifdef LAYOUT
++  const auto fast = packing::convert(e, layout_index, stream);
++#else
++  const auto& fast = e;
++#endif
++  paths[layout_index](fast, s, prefix, rows, causal, stream);
+   if (layout_index) ac::fallback(e, s, prefix, rows, causal, stream);
+ }
+
+@@ -51,6 +59,9 @@ int main(int argc, char** argv) {
+     if (std::string_view(argv[1]) == names[i]) {
+       layout_index = i;
+       ac::setup(false);
++#ifdef LAYOUT
++      packing::Workspace workspace(8 * 1024 * 1024);
++#endif
+       return component_suite();
+     }
+   }

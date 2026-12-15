@@ -1,0 +1,325 @@
+diff --git a/bench.cpp b/bench.cpp
+index 83b9674..eace466 100644
+--- a/bench.cpp
++++ b/bench.cpp
+@@ -68,9 +68,24 @@ void challenge(const Input& c, unsigned seed, std::vector<float>& data) {
+     compare(baseline.lse, test.lse, 1);
+     compare(baseline.status, test.status, 2);
+     compare(baseline.trace, test.trace, 3);
+-    auto scratch = [&](std::size_t begin, std::size_t end) {
++    auto range = [&](std::size_t begin, std::size_t end) {
+       compare_words(baseline.scratch.at(begin), test.scratch.at(begin), end - begin, diff.ptr() + 4, stream);
+     };
++    auto scratch = [&](std::size_t begin, std::size_t end) {
++#ifdef STORE
++      // The direct stores occupy the original allocations. Check those
++      // elements by logical coordinates instead of their physical bytes.
++      if (workspace.mask) {
++        const auto* k = reinterpret_cast<const std::byte*>(baseline.buffers.half_k);
++        const auto first = std::size_t(k - baseline.scratch.at(0));
++        const auto last = first + f.k.size * sizeof(__half) * (workspace.mask == 3 ? 2 : 1);
++        if (begin < first) range(begin, std::min(first, end));
++        if (end > last) range(std::max(begin, last), end);
++        return;
++      }
++#endif
++      range(begin, end);
++    };
+     const bool rounded = fast && k64 && !state[0];
+     if (state[0] || rounded) {
+       const auto at = reinterpret_cast<std::byte*>(baseline.buffers.out) - baseline.scratch.at(0);
+diff --git a/build.sh b/build.sh
+index b5602a3..dea6181 100644
+--- a/build.sh
++++ b/build.sh
+@@ -33,7 +33,7 @@ host=(ccache g++-14 "${flags[@]}" -fno-fast-math -ffp-contract=off -Wall -Wextra
+ read -ra variants <variants
+ compile() {
+   local name=$1 file=$1.cu
+-  if [[ $name == prepare ]]; then file=$compat/prepare.cu; fi
++  if [[ $name == prepare && ${STORE:-0} != 1 ]]; then file=$compat/prepare.cu; fi
+   "${cuda[@]}" --keep --keep-dir tmp -c "$file" -o "$name.o" >"tmp/$name.log" 2>&1 || {
+     tail -40 "tmp/$name.log"; return 1;
+   }
+diff --git a/collect.py b/collect.py
+index d98bbee..8be0ce1 100644
+--- a/collect.py
++++ b/collect.py
+@@ -12,6 +12,7 @@ public.mkdir(exist_ok=True)
+ variants = Path("variants").read_text().split()
+ primary = "k64" in variants
+ layout_series = "head_kv" in variants
++store = layout_series and Path("prepare.cu").exists()
+ kernels = ["full", "mixed_full", "semantic"]
+ fields = {
+     "duration_ns": "gpu__time_duration.sum",
+@@ -48,7 +49,7 @@ if layout_series:
+ def counters(rep, rows=30950):
+     suffix = f"-{rep}"
+     for layout in variants:
+-        planes = layout.removeprefix("head_") if layout.startswith("head_") else ""
++        planes = layout.removeprefix("head_") if layout.startswith("head_") and not store else ""
+         launches = ["pack_" + p for p in planes] + kernels
+         for case in (("ordinary", "mixed") if rep == 1 else ("ordinary",)):
+             path = Path(f"tmp/{rows}-{case}-{layout}{suffix}.log")
+@@ -60,6 +61,8 @@ def counters(rep, rows=30950):
+                     continue
+                 name = launches[int(row["ID"])]
+                 expected = ("" if layout == "current" or name == "semantic" else layout + "_") + name
++                if store and layout.startswith("head_") and name == "semantic":
++                    expected = "stored_semantic"
+                 block = "(128, 1, 1)"
+                 if name.startswith("pack_"):
+                     expected, block = "pack_rows", "(256, 1, 1)"
+@@ -96,7 +99,7 @@ def build_info():
+         raise ValueError("unexpected arch or spill")
+     hashes = {}
+     logs = Path("build.log").read_text()
+-    for name in ["l0", "oracle", *(["pack.cu"] if layout_series else []), *(v + ".cu" for v in variants), *map(str, Path(".").glob("*_fmha.h"))]:
++    for name in ["l0", "oracle", *(["pack.cu"] if layout_series else []), *(["prepare.cu"] if store else []), *(v + ".cu" for v in variants), *map(str, Path(".").glob("*_fmha.h"))]:
+         digest = hashlib.sha256(Path(name).read_bytes()).hexdigest()
+         if f"{digest}  {name}" not in logs:
+             raise ValueError(name)
+@@ -121,7 +124,10 @@ def build_info():
+                     entry, = [e for e in check["all"] if e["mangled"] == symbol]
+                     if entry["regs"] != int(regs) or any(entry[k] for k in ("stl", "ldl", "local", "stack")):
+                         raise ValueError(entry)
+-                writer.writerow([name, kind, int(name != "late"), regs, *sizes.groups()])
++                owner = name
++                if "stored_semantic" in symbol:
++                    owner = "head_kv" if "ELb1EEE" in symbol else "head_k"
++                writer.writerow([owner, kind, int(name != "late"), regs, *sizes.groups()])
+     return dict(pins=logs.splitlines()[:4], sha256=hashes, arch="sm_70", checked=check["total_entries"],
+                 hot_spills=check["hot_spill_count"])
+
+diff --git a/generate.py b/generate.py
+index 55253d0..f188aa8 100644
+--- a/generate.py
++++ b/generate.py
+@@ -148,8 +148,13 @@ variants = "slim demand reuse compact sync joint k64".split()
+ if os.environ.get("SERIES") == "pairs":
+     variants = ["demand", "direct", "shared"]
+ layout_series = os.environ.get("SERIES") == "layout"
++store = layout_series and os.environ.get("STORE") == "1"
+ if layout_series:
+     variants = ["demand", *layouts]
++if store:
++    import store_layout
++    store_layout.generate(edit, compat, leaf, semantic)
++    variants.remove("head_v")
+ for name in (variants if layout_series else [*variants, "late"]):
+     tag = name + "_"
+     Path(tag + "fmha.h").write_text(specialize(name))
+@@ -170,7 +175,7 @@ for name in (variants if layout_series else [*variants, "late"]):
+     code = re.sub(r"\b(Base|Kernel|TileOutput|full_attention)\b", tag + r"\1", code)
+     Path(name + ".cu").write_text(code)
+
+-Path("variants.h").write_text("#pragma once\n" + ("#define LAYOUT\n" if layout_series else
++Path("variants.h").write_text("#pragma once\n" + ("#define STORE\n" if store else "") + ("#define LAYOUT\n" if layout_series else
+                               "#define PAIRS\n" if "direct" in variants else "") +
+                               "#define VARIANTS(X) " +
+                               " ".join(f"X({v})" for v in variants) + "\n")
+@@ -186,6 +191,8 @@ if layout_series:
+     fixture = edit(fixture, "Array<unsigned> diff(6)", "Array<unsigned> diff(7)")
+     guard = "  gpu::StreamSyncGuard guard(stream);"
+     fixture = edit(fixture, guard, "  packing::Workspace workspace(f.k.bytes());\n" + guard)
++if store:
++    fixture = edit(fixture, "packing::Workspace workspace(f.k.bytes());", "packing::Workspace workspace(0);")
+ Path("fixture.inc").write_text(fixture)
+ cases = suite[suite.index("void check_case"):suite.index("void timing")]
+ cases += suite[suite.index("Case workload"):suite.index("int run(")]
+diff --git a/profile.sh b/profile.sh
+index 0429c84..98769d1 100644
+--- a/profile.sh
++++ b/profile.sh
+@@ -52,15 +52,17 @@ profile() {
+   if lslocks -n -o PATH | grep -F nsight-compute-lock; then exit 2; fi
+   echo "$BENCH_SHA256  l0" | sha256sum -c -
+   local launches=3
++  if [[ ! -f prepare.cu ]]; then
+   case "$index" in
+     head_k|head_v) launches=4 ;;
+     head_kv) launches=5 ;;
+   esac
++  fi
+   echo "$rows $case_name $index"
+   # Same restricted sudo scope as 4C.2D. No input files or real captures.
+   sudo -n TMPDIR="$work" /usr/local/bin/ncu --config-file off --clock-control none --cache-control all \
+     --replay-mode kernel --launch-count "$launches" --csv --print-units base --kernel-name-base function \
+-    --kernel-name 'regex:^((slim|demand|reuse|compact|sync|joint|k64|direct|shared|head_k|head_v|head_kv)_)?(full|mixed_full|semantic|pack_rows)(<.*>)?$' --metrics "$counters" \
++    --kernel-name 'regex:^((slim|demand|reuse|compact|sync|joint|k64|direct|shared|head_k|head_v|head_kv)_)?(full|mixed_full|semantic|stored_semantic|pack_rows)(<.*>)?$' --metrics "$counters" \
+     "$PWD/l0" profile "$rows" "$case_name" "$index" >"$path" 2>&1 || { tail -15 "$path"; exit 1; }
+   test "$(grep -c '"sm__ctas_launched.sum"' "$path")" = "$launches" || { tail -10 "$path"; exit 1; }
+   if grep -Eq '==ERROR==|"n/a"' "$path"; then tail -15 "$path"; exit 1; fi
+@@ -74,14 +76,17 @@ for rep in 1 2 3; do
+     order=(current demand direct shared)
+     if (( rep == 2 )); then order=(shared direct demand current); fi
+   fi
+-  if [[ ${#variants[@]} == 5 ]]; then
++  if [[ -f prepare.cu ]]; then
++    order=(current demand head_k head_kv)
++    if (( rep == 2 )); then order=(head_kv head_k demand current); fi
++  elif [[ ${#variants[@]} == 5 ]]; then
+     order=(current demand head_k head_v head_kv)
+     if (( rep == 2 )); then order=(head_kv head_v head_k demand current); fi
+   fi
+   for index in "${order[@]}"; do
+     for case_name in ordinary mixed; do
+       if (( rep > 1 )) && [[ $case_name == mixed ]]; then continue; fi
+-      if [[ ${#variants[@]} == 5 && $rep == 1 ]]; then
++      if [[ " ${variants[*]} " == *" head_kv "* && $rep == 1 ]]; then
+         profile 734 "$case_name" "$index" "$group" "tmp/734-$case_name-$index-$rep.log"
+       fi
+       profile 30950 "$case_name" "$index" "$group" "tmp/30950-$case_name-$index-$rep.log"
+diff --git a/route.cpp b/route.cpp
+index 80798b8..c598e79 100644
+--- a/route.cpp
++++ b/route.cpp
+@@ -16,6 +16,10 @@ namespace tela::attn::compat {
+ void inspect_current();
+ void inspect_semantic();
+ Dispatch fallback;
++#ifdef STORE
++Dispatch fallback_head_k;
++Dispatch fallback_head_kv;
++#endif
+ #define DECLARE(v) Dispatch launch_##v; void configure_##v(); void inspect_##v();
+ VARIANTS(DECLARE)
+ #undef DECLARE
+@@ -45,6 +49,10 @@ void selected(ac::Execution e, ac::Segment s, int prefix, int rows, bool causal,
+   const auto& fast = e;
+ #endif
+   paths[layout_index](fast, s, prefix, rows, causal, stream);
++#ifdef STORE
++  if (e.fast && layout_index == 2) return ac::fallback_head_k(e, s, prefix, rows, causal, stream);
++  if (e.fast && layout_index == 3) return ac::fallback_head_kv(e, s, prefix, rows, causal, stream);
++#endif
+   if (layout_index) ac::fallback(e, s, prefix, rows, causal, stream);
+ }
+
+@@ -60,7 +68,7 @@ int main(int argc, char** argv) {
+       layout_index = i;
+       ac::setup(false);
+ #ifdef LAYOUT
+-      packing::Workspace workspace(8 * 1024 * 1024);
++      packing::Workspace workspace(packing::extra(i, 2 * 1024 * 1024));
+ #endif
+       return component_suite();
+     }
+diff --git a/pack.cu b/pack.cu
+index a2c1ab2..29317bf 100644
+--- a/pack.cu
++++ b/pack.cu
+@@ -5,6 +5,7 @@ namespace packing {
+ namespace {
+ Workspace* active = nullptr;
+
++#ifndef STORE
+ // A contiguous 256 B head row = 16 vector transfers. The y coordinate
+ // selects a single (batch, head). Adjacent rows are adjacent on write.
+ __global__ void pack_rows(const uint4* __restrict__ src, uint4* __restrict__ dst, int rows, int heads) {
+@@ -15,6 +16,8 @@ __global__ void pack_rows(const uint4* __restrict__ src, uint4* __restrict__ dst
+   dst[(std::size_t(g) * rows + r) * 16 + lane] = src[from * 16 + lane];
+ }
+
++#endif
++
+ // Separate inverse mapping, scalar bit patterns, linear traversal of the
+ // original operand. Compare every FP16 element, even on rejected requests.
+ __global__ void check_rows(const unsigned short* src, const unsigned short* dst, int rows, int heads,
+@@ -41,6 +44,7 @@ ac::Execution convert(ac::Execution e, int index, cudaStream_t stream) {
+   auto& w = *active;
+   w.mask = e.fast ? planes(index) : 0;
+   if (!w.mask) return e;
++#ifndef STORE
+   const auto groups = e.shape.batches * e.shape.kv_heads;
+   const auto elements = std::size_t(groups) * e.keys * 128;
+   TELA_CHECK(groups <= 65535 && extra(index, elements) <= w.arena.capacity(), "invalid pack extent");
+@@ -56,6 +60,8 @@ ac::Execution convert(ac::Execution e, int index, cudaStream_t stream) {
+   if (w.mask & 1) copy(e.memory.half_k);
+   if (w.mask & 2) copy(e.memory.half_v);
+   if (w.ready) CUDA_CHECK(cudaEventRecord(w.ready, stream));
++#endif
++  w.memory = e.memory;
+   return e;
+ }
+
+@@ -65,7 +71,7 @@ void Workspace::check(ac::Shape s, ac::Buffers reference, unsigned* diff, cudaSt
+   for (unsigned p = 0; p < 2; ++p) {
+     if (!(mask & (1u << p))) continue;
+     const auto* from = p ? reference.half_v : reference.half_k;
+-    const auto* to = arena.at(p && (mask & 1) ? n * sizeof(__half) : 0);
++    const auto* to = p ? memory.half_v : memory.half_k;
+     check_rows<<<1024, 256, 0, stream>>>(reinterpret_cast<const unsigned short*>(from),
+         reinterpret_cast<const unsigned short*>(to), s.keys, s.kv_heads, n, diff + p);
+     CUDA_CHECK(cudaGetLastError());
+diff --git a/pack.h b/pack.h
+index c386eab..b711827 100644
+--- a/pack.h
++++ b/pack.h
+@@ -1,5 +1,6 @@
+ #pragma once
+
++#include "variants.h"
+ #include "core/arena.h"
+ #include "kernels/attn/compat/component.h"
+
+@@ -12,6 +13,7 @@ struct Workspace {
+   tela::Arena arena;
+   cudaEvent_t ready;
+   unsigned mask = 0;
++  ac::Buffers memory{};
+
+   explicit Workspace(std::size_t bytes, cudaEvent_t after_pack = nullptr);
+   ~Workspace();
+@@ -19,13 +21,21 @@ struct Workspace {
+ };
+
+ constexpr unsigned planes(int index) {
++#ifdef STORE
++  return index == 3 ? 3u : index == 2 ? 1u : 0u;
++#else
+   // current, demand, head_k, head_v, head_kv (generated in that order)
+   return index < 2 ? 0u : unsigned(index - 1);
++#endif
+ }
+
+ constexpr std::size_t extra(int index, std::size_t elements) {
++#ifdef STORE
++  return 0;
++#else
+   const auto mask = planes(index);
+   return ((mask & 1u) + (mask >> 1)) * elements * sizeof(__half);
++#endif
+ }
+
+ ac::Execution convert(ac::Execution e, int index, cudaStream_t stream);
+diff --git a/layout_bench.h b/layout_bench.h
+index 94093b7..d62a3ca 100644
+--- a/layout_bench.h
++++ b/layout_bench.h
+@@ -13,7 +13,7 @@ void timing(Case c, int only = -1) {
+   Run run(f, Policy::normal, true, stream);
+   gpu::Event start(cudaEventDefault), prepared(cudaEventDefault), packed(cudaEventDefault);
+   gpu::Event end(cudaEventDefault), finish(cudaEventDefault);
+-  packing::Workspace workspace(only < 0 ? f.k.bytes() : packing::extra(only, f.k.size), packed);
++  packing::Workspace workspace(packing::extra(only < 0 ? count - 1 : only, f.k.size), packed);
+   gpu::StreamSyncGuard guard(stream);
+   const int rounds = only < 0 ? 16 : 1;
+   for (int round = only < 0 ? -2 : 0; round < rounds; ++round) {
+@@ -24,11 +24,12 @@ void timing(Case c, int only = -1) {
+       gpu::sync_download(stream);
+       const auto state = run.status.get();
+       TELA_CHECK(!state[0] && !state[1] && workspace.mask == packing::planes(i), "timing status");
+-      const cudaEvent_t begin = workspace.mask ? packed : prepared;
++      const auto extra = packing::extra(i, f.k.size);
++      const cudaEvent_t begin = extra ? packed : prepared;
+       if (round >= 0) std::printf("%s,%d,%d,%d,%s,%.9g,%.9g,%zu,%.9g,%zu,%.9g,%.9g\n",
+           c.name.c_str(), c.rows, round, j, layouts[i], elapsed(begin, end), elapsed(start, finish),
+-          run.plan.scratch_bytes(), workspace.mask ? elapsed(prepared, packed) : 0.f,
+-          packing::extra(i, f.k.size), elapsed(start, prepared), elapsed(end, finish));
++          run.plan.scratch_bytes(), extra ? elapsed(prepared, packed) : 0.f,
++          extra, elapsed(start, prepared), elapsed(end, finish));
+     }
+     std::fflush(stdout);
+   }
