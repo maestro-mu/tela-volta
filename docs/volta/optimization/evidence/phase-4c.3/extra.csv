@@ -1,0 +1,15 @@
+case,scope,result
+extra_floor_0,product-bits,fail
+extra_hidden_0,product-bits,fail
+extra_exact_24,product-bits,fail
+extra_exact_60,product-bits,fail
+extra_exact_126,product-bits,fail
+extra_tiles_24,product-bits,fail
+extra_tiles_60,product-bits,fail
+extra_tiles_126,product-bits,fail
+extra_summary_24,fixed-mask-only,fail
+extra_summary_60,fixed-mask-only,fail
+extra_summary_126,fixed-mask-only,fail
+extra_bridge_24,fixed-mask-only,fail
+extra_bridge_60,fixed-mask-only,fail
+extra_bridge_126,fixed-mask-only,fail

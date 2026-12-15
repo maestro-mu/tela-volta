@@ -1,0 +1,14 @@
+=== SOURCE 0-TOKEN STYLE & DUPLICATE PRE-SCAN ===
+  1_kernels           :   0 / 121 dirty files (skip 121 clean files!)
+  2_models_nn         :   0 / 228 dirty files (skip 228 clean files!)
+  3_core_engine_cli   :   0 /  73 dirty files (skip 73 clean files!)
+  4_tests_build_docs  :   0 / 215 dirty files (skip 215 clean files!)
+
+Rule hit counts:
+
+perf-lint OK (0 violations; {'h3_dit_files': 23, 'nn_files': 17, 'kernel_files': 121, 'common_files': 28, 'hot_files': 349, 'pin_files': 230, 'codecs_files': 1})
+src/plan/selection.cpp ok
+src/plan/make.cpp ok
+src/plan/spark.cpp ok
+src/kernels/attn/spark/ordering.cpp ok
+src/models/h3/dit_windowed.cpp ok

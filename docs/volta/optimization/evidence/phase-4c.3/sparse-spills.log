@@ -1,0 +1,42 @@
+## Law 4 Zero-Spill Audit (`cuobjdump`) — 1 target(s), 36 kernel-arch entries (sm_70)
+
+| Status | Arch | Kernel | File | REGS | SMEM (B) | STACK (B) | LOCAL (B) | STL | LDL |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| PASS | `sm_70` | `tela::attn::compat::generate::anchor` | `sparse.cu.o` | 28 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::generate::complement` | `sparse.cu.o` | 19 | 64 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::generate::means` | `sparse.cu.o` | 32 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::generate::scores<double>` | `sparse.cu.o` | 32 | 4352 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::generate::select_keys` | `sparse.cu.o` | 30 | 1120 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::generate::summarize` | `sparse.cu.o` | 38 | 1056 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::rb::center_q` | `sparse.cu.o` | 31 | 2048 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::rb::cholesky` | `sparse.cu.o` | 34 | 32 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::rb::dual<double>` | `sparse.cu.o` | 40 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::rb::invalidate` | `sparse.cu.o` | 16 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::rb::landmarks<512, double>` | `sparse.cu.o` | 47 | 36960 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::rb::mapping` | `sparse.cu.o` | 15 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::rb::norms<double>` | `sparse.cu.o` | 22 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::rb::pack_k<double>` | `sparse.cu.o` | 14 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::rb::pack_v<false>` | `sparse.cu.o` | 16 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::rb::pack_v<true>` | `sparse.cu.o` | 29 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::rb::restore_scatter` | `sparse.cu.o` | 18 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::rb::reuse_scores` | `sparse.cu.o` | 17 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::rb::route<false>` | `sparse.cu.o` | 39 | 1120 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::rb::route<true>` | `sparse.cu.o` | 34 | 1120 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::rb::row_scores<double>` | `sparse.cu.o` | 27 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::rb::sample_q` | `sparse.cu.o` | 14 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::rb::value_peaks` | `sparse.cu.o` | 14 | 32 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::rb::value_scale<false>` | `sparse.cu.o` | 14 | 32 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::rb::value_scale<true>` | `sparse.cu.o` | 16 | 32 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::sparse::apply<false, false>` | `sparse.cu.o` | 128 | 128 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::sparse::apply<true, false>` | `sparse.cu.o` | 128 | 128 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::sparse::check_result` | `sparse.cu.o` | 20 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::sparse::cluster` | `sparse.cu.o` | 32 | 2048 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::sparse::convert<false>` | `sparse.cu.o` | 30 | 32 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::sparse::convert<true>` | `sparse.cu.o` | 32 | 32 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::sparse::fast` | `sparse.cu.o` | 222 | 2048 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::sparse::fused` | `sparse.cu.o` | 254 | 4160 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::sparse::selected<false>` | `sparse.cu.o` | 202 | 544 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::sparse::selected<true>` | `sparse.cu.o` | 216 | 800 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::attn::compat::sparse::summary_budget` | `sparse.cu.o` | 40 | 32 | **0** | **0** | **0** | **0** |
+
+Summary: **0** hot spill(s), **0** allowlisted cold spill(s), **36** total kernel-arch entries checked.

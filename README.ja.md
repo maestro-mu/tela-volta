@@ -42,10 +42,11 @@ Linux の Ninja では `cmake --build build-sm70 --parallel 4 --target tela-cli 
 | T2VA と静止画1枚の Ref2VA | Qwen3-VL Vision・LM、Video VAE エンコーダー、映像・ステレオ音声デコーダーをネイティブで実行 |
 | [サンプラー](docs/SM70.md#samplers) | 既定の LCM または `res_multistep`。画像付き LCM は8ステップ |
 | CLI と C ABI v5 | `tela render`、`libtela`、エンコードキャッシュ、中断・再試行に対応。保存済み Request の再実行では映像の潜在表現を出力 |
-| 生成条件 | Dense Attention、CFG 1、shift 12/3、`--spark off --reuse off`。Ref2VA と `res_multistep` では `--cuda-graph off` が必須 |
+| 生成条件 | 既定は Dense Attention、CFG 1、shift 12/3、`--spark off --reuse off`。Ref2VA と `res_multistep` では `--cuda-graph off` が必須 |
+| [実験版 Spark Attention](docs/SM70.md#experimental-spark-attention) | `--spark on --cuda-graph off --reuse off` で有効化。局所数値と短尺動作を検証済み。全尺の生成品質は未評価 |
 | メモリ | デノイズ中は DiT 全50ブロックが GPU に常駐。末尾ブロックの転送（tail streaming）は診断専用で、通常生成時の自動オフロードは未対応 |
 
-Spark-H3、INT4 / W4A16、LoRA、I2V、FL2VA、複数画像、参照動画・音声、先頭・末尾フレーム固定には対応していません。本家の実行例を試す前に [SM70 版の制約](docs/SM70.md#supported-operation)を確認してください。
+INT4 / W4A16、LoRA、I2V、FL2VA、複数画像、参照動画・音声、先頭・末尾フレーム固定には対応していません。本家の実行例を試す前に [SM70 版の制約](docs/SM70.md#supported-operation)を確認してください。
 
 ## V100 での性能
 

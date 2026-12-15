@@ -1,0 +1,105 @@
+
+[red]
+accepted invalid Spark plan
+
+[cpu]
+100% tests passed, 0 tests failed out of 13
+
+[first]
+insufficient host pin budget rejected, independent disable ok
+16: direct permutation slots, dimensions, replan and invalidation ok
+16: interleaved Q/K RMS and matrix RoPE, V bitwise ok
+16: dense=100 miss=150 hit=150
+16: budget, warmup=0, no reuse, stale layout, mask, alias, cancellation, NaN ok
+1/5 Test #16: volta_spark ......................   Passed    0.61 sec
+2/5 Test #17: volta_component ..................   Passed    4.85 sec
+3/5 Test #23: volta_ref2va .....................   Passed    0.31 sec
+4/5 Test #24: volta_trajectory .................   Passed    0.76 sec
+5/5 Test #25: volta_integration ................   Passed    0.93 sec
+100% tests passed, 0 tests failed out of 5
+
+[bench-before]
+bench sparse_rows=0 block_workspace=7564058112 allocation_ms=0.659181
+bench sparse_rows=30240 block_workspace=7564058112 allocation_ms=0.620819
+bench workspace=3509911808 state=11125504 io_arena=7077563912
+rms sparse_rows=0 block_workspace=7564058112 allocation_ms=0.63122
+rms sparse_rows=30240 block_workspace=7564058112 allocation_ms=0.609828
+rms workspace=3509911808 state=11125504 io_arena=7077563912
+
+[bench]
+bench sparse_rows=0 block_workspace=7564058112 allocation_ms=0.65021
+bench sparse_rows=30240 block_workspace=7564058112 allocation_ms=0.593288
+bench workspace=3509911808 state=11125504 io_arena=7077563912
+rms sparse_rows=0 block_workspace=7564058112 allocation_ms=0.63243
+rms sparse_rows=30240 block_workspace=7564058112 allocation_ms=0.602798
+rms workspace=3509911808 state=11125504 io_arena=7077563912
+
+[api]
+volta_pipeline ok
+[tela:perf] pack_ms=7.651 dit_load_ms=2587.123 dit_upload_ms=1824.900 denoise_ms=5320.515 video_decode_ms=1293.480 audio_decode_ms=635.624
+volta_ref2va_api ok
+e60092db71d5b92160b7b56f49738c7cbf7fc859480284dc9fd4f0467f50504f  run-final/api.mp4
+
+[dense]
+[tela:perf] pack_ms=5.181 dit_load_ms=2797.646 dit_upload_ms=1828.424 denoise_ms=4432.873 video_decode_ms=1300.093 audio_decode_ms=611.804
+f97b7f3ced4a50563c93bc1fd0b4fa6373a9c4b81597c3f9533be41556c53d9e  run-final/toy-lcm.mp4
+[tela:perf] pack_ms=6.976 dit_load_ms=2604.713 dit_upload_ms=1827.545 denoise_ms=5331.857 video_decode_ms=1299.877 audio_decode_ms=615.240
+e60092db71d5b92160b7b56f49738c7cbf7fc859480284dc9fd4f0467f50504f  run-final/lcm.mp4
+[tela:perf] spark=dense reason=min_rows rows=734 warmup=2 topk=0.2 reblock_reuse=true
+[tela:perf] pack_ms=6.636 dit_load_ms=2588.774 dit_upload_ms=1823.673 denoise_ms=5338.606 video_decode_ms=1309.244 audio_decode_ms=617.155
+e60092db71d5b92160b7b56f49738c7cbf7fc859480284dc9fd4f0467f50504f  run-final/short.mp4
+
+[spark]
+[tela:perf] spark=eager reason=active rows=1546 warmup=2 topk=0.2 reblock_reuse=true
+[tela:perf] spark_misses=150 spark_hits=150 weights=20208156672 arena=44863756 workspace=691382016 ring=0
+[tela:perf] pack_ms=15.552 dit_load_ms=2583.036 dit_upload_ms=1819.879 denoise_ms=10581.546 video_decode_ms=2361.991 audio_decode_ms=630.604
+fddf5659a49efd06f59d1e054f1b1c9eb7705e92dec32f132233f81c49c70ac6  run-final/spark.mp4
+short Spark MP4 bytewise equal across builds
+
+[sanitize]
+memcheck
+dense=1 miss=1 hit=1
+budget, warmup=0, no reuse, stale layout, mask, alias, cancellation, NaN ok
+========= ERROR SUMMARY: 0 errors
+initcheck
+dense=1 miss=1 hit=1
+budget, warmup=0, no reuse, stale layout, mask, alias, cancellation, NaN ok
+========= ERROR SUMMARY: 0 errors
+synccheck
+dense=1 miss=1 hit=1
+budget, warmup=0, no reuse, stale layout, mask, alias, cancellation, NaN ok
+========= ERROR SUMMARY: 0 errors
+racecheck
+dense=1 miss=1 hit=1
+budget, warmup=0, no reuse, stale layout, mask, alias, cancellation, NaN ok
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+
+[wide]
+6 Dense + 12 k15 controls, 4 unmasked limits unchanged
+Dense both buffers bitwise equal, FP64 216/216
+
+[numeric]
+negative 2060
+
+[project]
+bench: permutation, map, O, LSE all bits identical
+7-49-55 216
+
+[spills]
+Summary: **0** hot spill(s), **2** allowlisted cold spill(s), **264** total kernel-arch entries checked.
+
+[environment]
+timestamp, name, driver_version, temperature.gpu, clocks.current.sm [MHz], clocks.current.memory [MHz], power.draw [W], utilization.gpu [%], memory.free [MiB]
+first 2026/12/15 10:10:35.070, Tesla V100-PCIE-32GB, 580.196.07, 49, 1230 MHz, 877 MHz, 40.49 W, 0 %, 31755 MiB
+bench 2026/12/15 10:11:30.047, Tesla V100-PCIE-32GB, 580.196.07, 49, 1380 MHz, 877 MHz, 47.26 W, 0 %, 31755 MiB
+api 2026/12/15 10:04:57.349, Tesla V100-PCIE-32GB, 580.196.07, 55, 1380 MHz, 877 MHz, 49.08 W, 0 %, 31755 MiB
+dense 2026/12/15 10:05:32.900, Tesla V100-PCIE-32GB, 580.196.07, 54, 1372 MHz, 877 MHz, 48.99 W, 0 %, 31755 MiB
+spark 2026/12/15 10:04:31.031, Tesla V100-PCIE-32GB, 580.196.07, 49, 1380 MHz, 877 MHz, 47.45 W, 0 %, 31755 MiB
+sanitize 2026/12/15 10:10:49.364, Tesla V100-PCIE-32GB, 580.196.07, 49, 1380 MHz, 877 MHz, 47.35 W, 0 %, 31755 MiB
+wide 2026/12/15 10:13:06.438, Tesla V100-PCIE-32GB, 580.196.07, 51, 1380 MHz, 877 MHz, 48.01 W, 0 %, 31755 MiB
+extra 2026/12/15 10:00:42.935, Tesla V100-PCIE-32GB, 580.196.07, 49, 1380 MHz, 877 MHz, 47.27 W, 0 %, 31755 MiB
+memory 2026/12/15 10:11:21.909, Tesla V100-PCIE-32GB, 580.196.07, 49, 1380 MHz, 877 MHz, 47.26 W, 0 %, 31755 MiB
+numeric 2026/12/15 10:13:40.471, Tesla V100-PCIE-32GB, 580.196.07, 50, 1380 MHz, 877 MHz, 47.63 W, 0 %, 31755 MiB
+project 2026/12/15 10:12:26.417, Tesla V100-PCIE-32GB, 580.196.07, 56, 1230 MHz, 877 MHz, 42.91 W, 0 %, 31755 MiB
+baseline 2026/12/15 10:09:42.011, Tesla V100-PCIE-32GB, 580.196.07, 51, 1380 MHz, 877 MHz, 47.83 W, 0 %, 31755 MiB
+fixed-mask baseline identical (extra, attention, limits, policy)
