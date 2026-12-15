@@ -49,7 +49,8 @@ struct Fixture {
   std::vector<float> host;
   std::array<unsigned,2> result{};
 
-  Fixture(SparseShape shape, std::size_t persistent) : d(shape), host(std::size_t(items)*3*128) {
+  Fixture(SparseShape shape, std::size_t persistent, bool shared = false) : d(shape), host(std::size_t(items)*3*128) {
+    if (shared) bytes = std::max(bytes, scratch_bytes({d.rows,d.rows,d.heads,1,d.heads,128,128},d.policy));
     Slots slots;
     slots.add(qkv,host.size(),0,1);
     slots.add(out,items*128,0,1);
@@ -243,19 +244,27 @@ void small(bool quick) {
   const int steps = quick ? 3 : 8, blocks = quick ? 1 : 50;
   gpu::Stream stream = gpu::Stream::create(true);
   Sparse probe(d,.2f,0,stream);
-  Fixture f(d,probe.state_bytes());
+  Fixture f(d,probe.state_bytes(),true);
+  f.request.kernel = DenseKernel::demand_k;
   const auto component = f.component();
   const auto at = [&](int step,int block) { return plan::Position{step,steps,block,blocks,&l}; };
-  for (int r = 0; r < d.rows; ++r) for (int j = 0; j < f.width; ++j)
+  for (int r = 0; r < d.rows; ++r) for (int j = 0; j < f.width; ++j) {
+    f.host[(3*r+1)*f.width+j] = float((r + j) % 17) / 32;
     f.host[(3*r+2)*f.width+j] = float(1+(j%7));
+  }
   f.upload();
   {
     dense::Spark run(s,l,steps,blocks,d.heads,d.policy,0,f.stream);
     run.bind(f.state,run.state_bytes());
     int dense_count = 0;
     for (int i = 0; i < steps; ++i) for (int b = 0; b < blocks; ++b) {
-      if (!run.active(at(i,b))) { ++dense_count; continue; }
-      run.attend(at(i,b),component,f.qkv,f.scratch,f.bytes);
+      if (!run.active(at(i,b))) {
+        ++dense_count;
+        attend(component,f.scratch,f.bytes,f.stream);
+      } else {
+        if (run.misses() == 0) f.upload();
+        run.attend(at(i,b),component,f.qkv,f.scratch,f.bytes);
+      }
       f.finish();
       require(!f.result[0] && !f.result[1],"zero logits");
     }

@@ -748,9 +748,10 @@ void default_policy() {
   Reference(f.s, f.host).compare(f.output.download(f.stream), std::get<dense::View<float>>(f.host.output), f.lse.download(f.stream), {0, 1, 2}, false);
 }
 
-void head_selection_replay() {
+void head_selection_replay(dense::DenseKernel kernel) {
   Fixture<float, float> f({"head-selection", {129, 257, 4, 2, 4, 128, 128}});
   auto a = f.upload(); a.policy = dense::NumericPolicy::normal; a.reuse_staged_q = false;
+  a.kernel = kernel;
   auto component = dense::plan(f.s, a, 0, f.stream);
   Arena scratch; scratch.resize(component.scratch_bytes());
   auto bump = Bump::over(scratch.at(0), scratch.capacity());
@@ -809,7 +810,7 @@ void head_selection_replay() {
     std::vector<int> rows(129); std::iota(rows.begin(), rows.end(), 0);
     Reference(f.s, f.host).compare(out, std::get<dense::View<float>>(f.host.output), lse, rows, false);
   }
-  std::printf("component head_selection_replay transitions=8 unique_output_lse=pass full_semantic_oracle=pass\n");
+  std::printf("component head_selection_replay kernel=%d transitions=8 unique_output_lse=pass full_semantic_oracle=pass\n", int(kernel));
 }
 
 void value_probability_diagnostic(int kind) {
@@ -926,7 +927,8 @@ int main() {
     ranges();
     cancellation_risk();
     default_policy();
-    head_selection_replay();
+    for (auto kernel : {dense::DenseKernel::legacy, dense::DenseKernel::demand, dense::DenseKernel::demand_k})
+      head_selection_replay(kernel);
     value_probability_diagnostic(0);
     value_probability_diagnostic(1);
     for (auto policy : {dense::NumericPolicy::normal, dense::NumericPolicy::diagnostic}) {
