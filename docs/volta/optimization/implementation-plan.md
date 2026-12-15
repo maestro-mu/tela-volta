@@ -1,6 +1,6 @@
-# Phase 4C 以降の開発・受入計画案
+# Phase 4C 以降の開発・受入計画
 
-基準は v0.1.0 `3a664079bd522853fb722d61335f62cb15504358`。[Phase 4A](phase-4a-report.md) の通常 CLI 3回、メディアと latent の hash、[既存数値未達](../ref2va/phase-3b.3-8d-report.md) を固定する。以下は1名の CUDA/C++ 開発者の実作業人日で、レビュー待ち・追加 model 取得・未承認の環境整備を含まない。[4C.1](phase-4c.1-report.md)、[4C.2A の独立試験](phase-4c.2a-report.md) に続き、[4C.2B の Summary 統合と実モデル調査](phase-4c.2b-report.md)、[4C.2C の指数補正と数値 policy](phase-4c.2c-report.md)、[4C.2D の GPU Routing と Summary 生成](phase-4c.2d-report.md) を独立経路で実施。4C.2 は下記の6段階に分ける。分割前の合計見積りは6–10日で、段階ごとの再見積りは未実施。[4C.2E-0](phase-4c.2e-report.md) の追加対照に続き、[4C.2E-0B](phase-4c.2e-0b-report.md) で PV を独立検証した。[4C.2E-0C](phase-4c.2e-0c-report.md) の選択的 FP64 補償加算は広域 334 条件を同一 operand 参照で満たした。[再開承認](phase-4c.2e-restart.md) を受け、[4C.2E-1～8 の独立実装と検証](phase-4c.2e-report.md) を実施した。依頼者の 4C.2E 承認を受け、[4C.2F](phase-4c.2f-report.md) で独立経路を最適化した。4C.2F 承認後、[4C.3](phase-4c.3-report.md) で共有 DiT に統合した。依頼者の 4C.3 承認後、[4C.4](phase-4c.4-report.md) で全尺 Ref2VA を評価した。Dense を既定に維持し、4C.4 の技術レビューと依頼者の視聴・承認を待つ。4D 以降は未着手。
+基準は v0.1.0 `3a664079bd522853fb722d61335f62cb15504358`。[Phase 4A](phase-4a-report.md) の通常 CLI 3回、メディアと latent の hash、[既存数値未達](../ref2va/phase-3b.3-8d-report.md) を固定する。以下は1名の CUDA/C++ 開発者の実作業人日で、レビュー待ち・追加 model 取得・未承認の環境整備を含まない。[4C.1](phase-4c.1-report.md)、[4C.2A の独立試験](phase-4c.2a-report.md) に続き、[4C.2B の Summary 統合と実モデル調査](phase-4c.2b-report.md)、[4C.2C の指数補正と数値 policy](phase-4c.2c-report.md)、[4C.2D の GPU Routing と Summary 生成](phase-4c.2d-report.md) を独立経路で実施。4C.2 は下記の6段階に分ける。分割前の合計見積りは6–10日で、段階ごとの再見積りは未実施。[4C.2E-0](phase-4c.2e-report.md) の追加対照に続き、[4C.2E-0B](phase-4c.2e-0b-report.md) で PV を独立検証した。[4C.2E-0C](phase-4c.2e-0c-report.md) の選択的 FP64 補償加算は広域 334 条件を同一 operand 参照で満たした。[再開承認](phase-4c.2e-restart.md) を受け、[4C.2E-1～8 の独立実装と検証](phase-4c.2e-report.md) を実施した。依頼者の 4C.2E 承認を受け、[4C.2F](phase-4c.2f-report.md) で独立経路を最適化した。4C.2F 承認後、[4C.3](phase-4c.3-report.md) で共有 DiT に統合した。依頼者の 4C.3 承認後、[4C.4](phase-4c.4-report.md) で全尺 Ref2VA を評価した。2026年12月15日、依頼者が生成動画を視聴し、今回の入力での実用性を承認した。Phase 4C は完了。[4D.1](phase-4d.1-report.md) では独立ベンチマークで CTA 配置を評価し、現行の query 優先配置を維持する。4D.2 は ChatGPT による技術レビューと依頼者の承認を待つ。
 
 | 段階 | 目的・主な変更箇所（native/src 以下） | 実装・成果物と review gate | 人日・予想効果／切戻し |
 |---|---|---|---|
@@ -12,8 +12,11 @@
 | 4C.2E | [SM70 Reblock・Cache・固定 k15 の接続](phase-4c.2e-report.md) | [再開条件](phase-4c.2e-restart.md) により独立試験を再開。通常合成 1,628、固定実モデル各 216、当初 12、GPU 置換各 216 群合格。広域 k15 未達 123/334、追加 14/14 未達、実モデル strict 受理 0/36 を保持 | FP64 再計算 47.260 ms、先読み込み平均 23.653 ms/block は目安 12 ms 超。4C.2F の独立検証へ継続 |
 | 4C.2F | [統合カーネルの性能・数値検証](phase-4c.2f-report.md) | 固定 k15・FP64・直接転送の全尺相当平均 293.556 ms/block、P 28.55 TFLOP/s、推定差分 H 2.879 秒、プロセスピーク 6,594 MiB。既知未達維持、hot spill 0、Sanitizer 16 件合格 | Reblock 平均 19.191 ms。依頼者承認済み。4C.3 の独立比較基準 |
 | 4C.3 | [共有 DiT への SM70 Spark 統合](phase-4c.3-report.md)・[検証記録](evidence/phase-4c.3/README.md) | Dense 既定。`--spark on` で eager を選択。行 stride 3×width、FP64 射影、固定 k15、直接転送と作業領域共用。合成と短尺で Dense 100、miss 150、hit 150 を確認。CLI/API の短尺 Dense は基準とバイト一致 | 局所数値の新規未達 0。広域の既知未達を保持。31,744 行上限。依頼者承認済み |
-| 4C.4 | [実 Ref2VA 全尺の評価](phase-4c.4-report.md)・[計測個票](evidence/phase-4c.4/README.md) | 640×1152、141 frame、LCM 8。通常 CLI は Dense 452.705 秒（3 回平均）、Spark 全再計算 353.300 秒（1 回）、Cache 有効 347.863 秒（3 回平均）。追加 seed で Dense と Cache を比較 | 主 seed の Dense 比で Cache の最終相対 L2 は video 0.2164、audio 0.1089。再計算のみでも暫定目安を超過。品質判断を保留し Dense 既定を維持 |
-| 4D | [Dense](dense-attention-design.md) のタイル再利用・配置。compat/kernel.cuh、leaf.cu | 同じ K 順序で grid 順だけを先に A/B。次に K64/K128 と register の寿命を独立変更。SMEM、spill、全尺 kernel 時間と pack 込み wall、数値 gate | 5–9日。55/65 TFLOP/s の条件なら単独約32.5/63.2秒短縮。元タイルを選んで戻す |
+| 4C.4 | [実 Ref2VA 全尺の評価](phase-4c.4-report.md)・[計測個票](evidence/phase-4c.4/README.md) | 640×1152、141 frame、LCM 8。通常 CLI は Dense 452.705 秒（3 回平均）、Spark 全再計算 353.300 秒（1 回）、Cache 有効 347.863 秒（3 回平均）。追加 seed で Dense と Cache を比較 | 主 seed の Dense 比で Cache の最終相対 L2 は video 0.2164、audio 0.1089。再計算のみでも暫定目安を超過。依頼者の視聴に基づき 4C 承認。Dense 既定を維持 |
+| 4D.1 | [Dense の CTA 配置と L2 局所性](phase-4d.1-report.md)・[実測値](evidence/phase-4d.1/README.md) | K128 のまま現行を含む 8 配置を比較。全尺中央値は現行が最短で、通常 539.75 ms、補正 15 head 混在 935.49 ms。出力・LSE・指数・policy は現行と一致 | 独立試験のみ。製品変更と採用による短縮は 0。4D 全体の参考目標は 55 / 65 TFLOP/s |
+| 4D.2 | [Dense](dense-attention-design.md) の K64/K128、register 寿命、shared memory | 現行の query 優先を固定。タイル幅と resource 制約を分離し、演算順の差を独立評価 | 技術レビュー・依頼者承認待ち。未着手 |
+| 4D.3 | K/V の物理配置と pack 費用 | 変換・準備・復元込みで比較。4D.2 の実測後に再検討 | 未着手 |
+| 4D.4 | 採用候補の製品統合と全尺評価 | Dense 単独と Spark 併用を分け、製品の数値・性能・メモリと切戻しを確認 | 未着手。4D 分割前の 5–9 日は再見積り前 |
 | 4E | [V 変換](v-quantization-design.md) の製品化。compat/prepare.cu、component.h、workspace の計画 | partial、head reduction、並列 narrow。既存 helper と status を共有し旧出力と bit 比較、全 mode・異常入力・B>1 と端を追加。通常 CLI を比較 | 2–4日。約7.5秒見込み、追加 scratch 約53 KiB/B=1。旧1-CTAに戻す |
 | 4F.1 | DiT [W4A16](w4a16-design.md) の方式A。models/h3/checkpoint.cpp、dit_store.cpp/dit_fp32.cpp、nn/f32/linear.cpp、kernels/linear/compat/a16.cu | W8A16 経路を再利用し、INT4 を射影単位で FP16 に展開して cuBLASLt へ渡す。header→1射影→4 shape→1 block→同一 Eros 全尺。INT4 検証、rank の寿命と品質を確認 | 8–13日。payload −8.56 GiB、全体 −3.82 GiBの条件付き試算。W8A16＋既存 checkpoint に戻す |
 | 4F.2 | Qwen3-VL 32B INT8 LM の部分常駐・Layer streaming。models/qwen3vl/f32.cpp、qwen3vl.cpp | Vision と LM の既存 Ring を活用。全層常駐と FP32 TextStates、品質、ピーク、処理時間を比較 | 設計時に見積もる。全層常駐に戻す |
@@ -40,7 +43,7 @@
 
 [4C.2F の独立検証](evidence/phase-4c.2f/README.md) で tile 単位の Q/K 指数補正、Exact と Summary 適用の融合、診断の非担当 PV 省略を比較した。Reblock での K 再読込みを減らし、作業領域と後段の配置変換を共用した。4C.2F では実モデルの連続 step は未観測。[4C.3](phase-4c.3-report.md) で製品の行 stride、同期、常駐量を含むメモリ予算、off 時の短尺回帰を検査した。[4C.4](phase-4c.4-report.md) では Spark のプロセス最大 27,514 MiB、GPU 全体 28,527.8 MiB を測定した。再利用で DiT 中の製品 pin が 323 MiB 増えた。
 
-4C.4 は固定マグ 1 入力・2 seed の範囲。主 seed の全再計算と Cache は step 2 まで latent が一致した。最初の hit から差が生じ、最終相対 L2 は両者間で video 0.1906、audio 0.0833。局所数値の契約と下記の暫定案は維持する。新しい連続 step の Q/K/V は取得していない。必要時は同一入力での影響を分ける限定観測案を別途審査する。複数場面での評価、依頼者の視聴、次段への移行は未承認。
+4C.4 は固定マグ 1 入力・2 seed の範囲。主 seed の全再計算と Cache は step 2 まで latent が一致した。最初の hit から差が生じ、最終相対 L2 は両者間で video 0.1906、audio 0.0833。局所数値の契約と下記の暫定案は維持する。新しい連続 step の Q/K/V は取得していない。必要時は同一入力での影響を分ける限定観測案を別途審査する。4C.4 報告時点の保留は、依頼者による完成動画の視聴で解消した。Spark の最終 latent の相対 L2 と cos は暫定基準を満たしていない。視聴による実用性の承認後も局所演算の数値契約を維持する。他の入力・モデル・動きの大きい場面への一般化は未検証。Dense、Spark、Reblock Cache の既定値を変更しない。
 
 ## 4C.2F 以降で比較するメモリアクセス局所性
 

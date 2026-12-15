@@ -1,0 +1,146 @@
+{
+  "build": {
+    "arch": "sm_70",
+    "checked": 28,
+    "hot_spills": 0,
+    "kernels": {
+      "full": {
+        "ctaid": 4,
+        "hmma": 512,
+        "imad": 335,
+        "ldl": 0,
+        "local": 0,
+        "regs": 255,
+        "smem": 0,
+        "stack": 0,
+        "stl": 0
+      },
+      "mapped_full": {
+        "ctaid": 9,
+        "hmma": 512,
+        "imad": 351,
+        "ldl": 0,
+        "local": 0,
+        "regs": 255,
+        "smem": 0,
+        "stack": 0,
+        "stl": 0
+      },
+      "mapped_mixed_full": {
+        "ctaid": 9,
+        "hmma": 512,
+        "imad": 352,
+        "ldl": 0,
+        "local": 0,
+        "regs": 255,
+        "smem": 0,
+        "stack": 0,
+        "stl": 0
+      },
+      "mapped_semantic<false>": {
+        "ctaid": 6,
+        "hmma": 384,
+        "imad": 898,
+        "ldl": 0,
+        "local": 0,
+        "regs": 247,
+        "smem": 0,
+        "stack": 0,
+        "stl": 0
+      },
+      "mapped_semantic<true>": {
+        "ctaid": 6,
+        "hmma": 384,
+        "imad": 889,
+        "ldl": 0,
+        "local": 0,
+        "regs": 250,
+        "smem": 256,
+        "stack": 0,
+        "stl": 0
+      },
+      "mixed_full": {
+        "ctaid": 4,
+        "hmma": 512,
+        "imad": 336,
+        "ldl": 0,
+        "local": 0,
+        "regs": 255,
+        "smem": 0,
+        "stack": 0,
+        "stl": 0
+      },
+      "semantic<false>": {
+        "ctaid": 3,
+        "hmma": 384,
+        "imad": 892,
+        "ldl": 0,
+        "local": 0,
+        "regs": 247,
+        "smem": 0,
+        "stack": 0,
+        "stl": 0
+      },
+      "semantic<true>": {
+        "ctaid": 3,
+        "hmma": 384,
+        "imad": 884,
+        "ldl": 0,
+        "local": 0,
+        "regs": 250,
+        "smem": 256,
+        "stack": 0,
+        "stl": 0
+      }
+    },
+    "pins": [
+      "d02a050666497ba88c9c048f656f46ae544fc170 clean",
+      "da5e086dab31d63815acafdac9a9c5893b1c69e2 clean",
+      "Cuda compilation tools, release 12.9, V12.9.86",
+      "14.3.0"
+    ],
+    "sha256": {
+      "l0": "8c5de89092125c426512abc353c09ffff6b5bfb3120c65c83d5fbff21a76c3c9",
+      "libtela_core.a": "4f81b229069fc221e60706ed0ee3426853b7642bbdc826ddfac278e03f3d3e11",
+      "mapped.cu": "f9c883b9982d44e46ba1ab3b43478c890a54222c961a06b24580688d4b62b83a",
+      "mapped_fmha.h": "ac92ce5807f6c4298821e44afccbf6ca6f8c114703449c34c8b5b785441c44c9",
+      "oracle": "04f93017de9a7cb996ee1043bd8dd5675d97e5a9d695707432c9da6252fa19ae"
+    }
+  },
+  "oracle_log_sha256": "a350a8172771b44937fd36dfad72eebd42b8ed512157798dba9cbb91d3b47703",
+  "timing": {
+    "busy_pct": {
+      "max": 100.0,
+      "mean": 97.81322957198444,
+      "min": 0.0
+    },
+    "driver": "580.196.07",
+    "gpu": "Tesla V100-PCIE-32GB",
+    "memory_MHz": {
+      "max": 877.0,
+      "mean": 877.0,
+      "min": 877.0
+    },
+    "power_W": {
+      "max": 288.55,
+      "mean": 202.4602140077821,
+      "min": 42.45
+    },
+    "samples": 514,
+    "sm_MHz": {
+      "max": 1380.0,
+      "mean": 1338.4260700389104,
+      "min": 1230.0
+    },
+    "temperature_C": {
+      "max": 73.0,
+      "mean": 68.26264591439688,
+      "min": 55.0
+    },
+    "used_MiB": {
+      "max": 8274.0,
+      "mean": 8136.451361867705,
+      "min": 752.0
+    }
+  }
+}
