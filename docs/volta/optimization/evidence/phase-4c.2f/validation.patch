@@ -1,0 +1,76 @@
+--- connected.cu
++++ connected.cu
+@@ -2,6 +2,7 @@
+ #include "generate.cuh"
+ #include <array>
+ #include <chrono>
++#include <string_view>
+ #include <memory>
+ #include "runner.cuh"
+
+@@ -26,6 +27,8 @@
+ double milliseconds(Clock::time_point start) {
+   return std::chrono::duration<double,std::milli>(Clock::now()-start).count();
+ }
++
++#include "fixed.inc"
+
+ void run(const Job& job) {
+   if (job.name.find_first_not_of("abcdefghijklmnopqrstuvwxyz0123456789_-") != std::string::npos ||
+@@ -83,13 +86,23 @@
+   }
+   const double cpu_ms = milliseconds(cpu);
+   using namespace experiment;
+-  const std::string name = rb::option("OPT","base");
+-  auto use = [&](const char* flag) { return ("+"+name+"+").find(std::string("+")+flag+"+") != std::string::npos; };
++  const std::string name = rb::option("OPT","overlap+ids+fuse+tile+shadow+dual+balance+mapped+scatter+arena");
++  const auto use = [&](std::string_view flag) {
++    std::string_view rest(name);
++    for (;;) {
++      const auto split = rest.find('+');
++      if (rest.substr(0,split) == flag) return true;
++      if (split == rest.npos) return false;
++      rest.remove_prefix(split+1);
++    }
++  };
+   const Layout layout = use("overlap") ? overlap : use("striped") ? striped :
+       use("sinks") ? sinks : original;
+   const auto allocate = Clock::now();
+   size_t before, after, total;
+   check(cudaMemGetInfo(&before, &total));
++  if (!timed && job.action != "profile" && job.action != "dump" && job.action != "check")
++    throw std::runtime_error("unsupported connected job");
+   const bool report_rows = !timed && job.action != "profile";
+   const bool share = use("arena") && !dump;
+   if (share && !(use("mapped") && use("scatter") && !use("pair")))
+@@ -238,7 +251,7 @@
+       };
+       if (diag) prepare.template operator()<true>();
+       else prepare.template operator()<false>();
+-        Schedule plan{trial || use("group") ? layout : original,sink,order.ptr};
++      Schedule plan{trial || use("group") ? layout : original,sink,order.ptr};
+       if (plan.layout == overlap) cluster<<<heads,512>>>(bits.ptr,n,sink,order.ptr);
+       times[10].record();
+       // Both entry points read device flags. The diagnostic shadow never owns O or LSE.
+@@ -285,6 +298,11 @@
+     if (direct && report_rows)
+       rb::unpack<<<dim3(rows,heads),128>>>(rows,runner.map.ptr,runner.output.ptr,runner.ln.ptr,out.ptr,lse.ptr);
+     if (dump && mapped) rb::gather<<<dim3(rows,heads),128>>>(runner.engine.ptr,runner.map.ptr,fp.ptr);
++    if (job.action == "check") {
++      runner.output.save(path+"engine_y");
++      runner.ln.save(path+"engine_lse");
++      runner.perm.save(path+"perm");
++    }
+     if (dump) fp.save(path+"gathered");
+     const auto readback = Clock::now();
+     const auto codes = download(status), writers = download(written);
+@@ -356,7 +374,8 @@
+     Job j{};
+     while (std::cin >> j.name >> j.mode >> j.policy >> j.action >> j.path >> j.repeats) {
+       if (j.path.size() != 1 || j.path[0] < 'A' || j.path[0] > 'D') throw std::runtime_error("bad path");
+-      run(j);
++      if (std::getenv("FIXED_INPUT")) fixed_input(j);
++      else run(j);
+     }
+     if (!std::cin.eof()) throw std::runtime_error("bad job");
+   } else throw std::runtime_error("bad arguments");

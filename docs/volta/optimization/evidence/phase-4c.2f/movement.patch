@@ -1,0 +1,430 @@
+--- connected.cu
++++ connected.cu
+@@ -74,7 +74,7 @@
+   const bool represent = (add || (dump && make) || stats) && !rank_only;
+   const int cells = represent ? heads*width : 1;
+   const int shifts = 2*items+heads, tiles = heads*n, words = (n+31)/32;
+-  const generate::ShapeInfo d{rows,heads,n,sparse,keep};
++  generate::ShapeInfo d{rows,heads,n,sparse,keep};
+   const auto input = read_exact<float>(path+"fp", 3*valid);
+   std::vector<double> raw, offset;
+   if (!make && add) {
+@@ -90,8 +90,16 @@
+   const auto allocate = Clock::now();
+   size_t before, after, total;
+   check(cudaMemGetInfo(&before, &total));
+-  Buffer<float> fp(3*valid), out(size), lse(items), stage(size);
+-  Buffer<__half> half(3*size);
++  const bool report_rows = !timed && job.action != "profile";
++  const bool share = use("arena") && !dump;
++  if (share && !(use("mapped") && use("scatter") && !use("pair")))
++    throw std::runtime_error("arena requires mapped inputs and direct output");
++  Buffer<float> workspace(share ? 4*size : 1);
++  float* arena = share ? workspace.ptr : nullptr;
++  const int fp_count = use("mapped") && !dump && !use("pair") ? 2*valid : 3*valid;
++  Buffer<float> fp(fp_count,arena), out(use("scatter") && !report_rows && !use("pair") ? 1 : size);
++  Buffer<float> lse(items), stage(size,share ? arena+3*size/2 : nullptr), partial(heads*128);
++  Buffer<__half> half(3*size,reinterpret_cast<__half*>(arena));
+   Buffer<int> exponent(shifts);
+   Buffer<unsigned> flags(2*heads+2), written(2*heads), status(2*(generate::stages+1));
+   Buffer<int> ids(heads*n*n), count(heads*n), sizes(n);
+@@ -113,13 +121,13 @@
+   const auto routing = ids.bytes+count.bytes+sizes.bytes+bits.bytes+means.bytes+pool.bytes+anchor.bytes;
+   const auto summary = kv.bytes+bias32.bytes+ks.bytes+source.bytes+bias.bytes;
+   const auto diagnostics = errors.bytes+extra.bytes+peak.bytes+relative.bytes;
+-  const auto scratch = order.bytes+stage.bytes+routing+summary+diagnostics+half.bytes+exponent.bytes+flags.bytes+written.bytes;
++  const auto scratch = order.bytes+partial.bytes+stage.bytes+routing+summary+diagnostics+half.bytes+exponent.bytes+flags.bytes+written.bytes;
+   const auto bytes = scratch+fp.bytes+out.bytes+lse.bytes+status.bytes+saved.bytes;
+   std::cerr << job.name << " " << job.path << " " << job.policy << " requested=" << bytes
+             << " free_before=" << before << " free_during=" << after << " scratch=" << scratch
+-            << " routing=" << routing << " summary=" << summary << " diagnostics=" << diagnostics << '\n';
++            << " arena=" << workspace.bytes << " borrowed=" << (share ? fp.bytes+stage.bytes+half.bytes : 0) << " routing=" << routing << " summary=" << summary << " diagnostics=" << diagnostics << '\n';
+   const auto copy = Clock::now();
+-  rb::Runner runner(rows,heads,sparse,path,input.data(),dump);
++  rb::Runner runner(rows,heads,sparse,path,input.data(),dump,arena,size);
+   if (!route) {
+     ids.upload(fixed->indices.data());
+     count.upload(fixed->counts.data());
+@@ -134,7 +142,7 @@
+   for (int i = 0; i < 3; ++i)
+     check(cudaMemset(half.ptr+i*size+valid, 0, (size-valid)*sizeof(__half)));
+   // Repeated launches preserve staged Q. Count a separate FP32 output stage in scratch.
+-  compat::Buffers b{fp.ptr, fp.ptr+valid, fp.ptr+2*valid, half.ptr, half.ptr+size, half.ptr+2*size,
++  compat::Buffers b{runner.engine.ptr, runner.engine.ptr+valid, runner.engine.ptr+2*valid, half.ptr, half.ptr+size, half.ptr+2*size,
+                     stage.ptr, nullptr, exponent.ptr, exponent.ptr+items, exponent.ptr+2*items, flags.ptr,
+                     nullptr, nullptr, errors.ptr, diag ? errors.ptr+items : nullptr, peak.ptr};
+   const float scale = 1.f/std::sqrt(float(dim));
+@@ -166,18 +174,30 @@
+     check(cudaMemset(lse.ptr,0xff,lse.bytes));
+     check(cudaMemset(stage.ptr,0xff,stage.bytes));
+     if (dump && run == 2) runner.engine.upload(read_exact<float>(path+"next",3*valid).data());
+-    runner.begin(fp.ptr,run+warm,dump);
++    runner.pair_scores = trial && use("dual");
++    runner.balance = trial && use("balance");
++    const bool mapped = (trial || use("gathered")) && use("mapped");
++    const bool direct = trial && use("scatter");
++    d.map = mapped ? runner.map.ptr : nullptr;
++    float* input_fp = mapped ? runner.engine.ptr : fp.ptr;
++    e.memory.q = input_fp;
++    e.memory.k = input_fp+valid;
++    e.memory.v = input_fp+2*valid;
++    runner.begin(fp.ptr,run+warm,dump,mapped);
+     if (dump && run >= 2 && !runner.hit) throw std::runtime_error("missed synthetic hit");
+     times[0].record();
++    if (share)
++      for (int i = 0; i < 3; ++i)
++        check(cudaMemsetAsync(half.ptr+i*size+valid,0,(size-valid)*sizeof(__half)));
+     check(cudaMemsetAsync(status.ptr,0,status.bytes));
+     check(cudaMemsetAsync(flags.ptr,0,flags.bytes));
+     check(cudaMemsetAsync(written.ptr,0,written.bytes));
+-    spark::validate<<<1024,256>>>(fp.ptr,3*valid,at(generate::input).admission);
++    spark::validate<<<1024,256>>>(input_fp,3*valid,at(generate::input).admission);
+     times[1].record();
+     auto failure = at(generate::statistics).admission;
+-    if (route || make) generate::means<<<grid,128>>>(d,b.q,means.ptr,failure);
++    if (route || make) generate::means<<<grid,128>>>(d,e.memory.q,means.ptr,failure);
+     times[2].record();
+-    if (route) generate::means<<<grid,128>>>(d,b.k,pool.ptr,failure);
++    if (route) generate::means<<<grid,128>>>(d,e.memory.k,pool.ptr,failure);
+     times[3].record();
+     if (make) generate::anchor<<<heads,128>>>(d,means.ptr,anchor.ptr,failure);
+     times[4].record();
+@@ -196,14 +216,19 @@
+     }
+     times[7].record();
+     if (make && represent)
+-      generate::summarize<<<grid,128>>>(d,anchor.ptr,b.k,b.v,width,source.ptr,bias.ptr,
++      generate::summarize<<<grid,128>>>(d,anchor.ptr,e.memory.k,e.memory.v,width,source.ptr,bias.ptr,
+                                          at(generate::summary).admission);
+     times[8].record();
+     if (!stats && !rank_only) {
+       auto prepare = [&]<bool diagnostics>() {
+-        compat::quantize_rows<diagnostics><<<items,128>>>(at(generate::q),true);
+-        compat::quantize_rows<diagnostics><<<items,128>>>(at(generate::k),false);
+-        compat::quantize_values<diagnostics><<<heads,128>>>(at(generate::v));
++        compat::quantize_rows<diagnostics><<<items,128>>>(at(generate::q),true,d.map);
++        compat::quantize_rows<diagnostics><<<items,128>>>(at(generate::k),false,d.map);
++        if (mapped || use("parallel") || (trial && use("values"))) {
++          auto v = at(generate::v);
++          rb::value_peaks<<<dim3(128,heads),128>>>(v,partial.ptr);
++          rb::value_scale<diagnostics><<<heads,128>>>(v,partial.ptr);
++          rb::pack_values<diagnostics><<<dim3(rows,heads),128>>>(v,d.map);
++        } else compat::quantize_values<diagnostics><<<heads,128>>>(at(generate::v));
+         if constexpr (diagnostics) compat::error_budget<<<heads,128>>>(at(generate::qk_budget));
+         times[9].record();
+         if (represent) {
+@@ -218,11 +243,11 @@
+       times[10].record();
+       // Both entry points read device flags. The diagnostic shadow never owns O or LSE.
+       auto exact = at(generate::exact);
+-      const bool fuse = trial && use("fuse") && add && !diag;
+-      if (fuse) fused<<<grid,128,16*max_width*sizeof(float)>>>(p,exact,map,plan,s,ks.ptr,at(generate::merge).admission);
+-      else spark::fast<<<grid,128,sizeof(FloatSparse::SharedStorage)>>>(p,exact,map,plan,trial && use("ids"));
+-      if (diag) spark::selected<true><<<grid,128,sizeof(compat::Storage)>>>(exact,map,relative.ptr,trial && use("tile"),trial && use("shadow"));
+-      else spark::selected<false><<<grid,128,sizeof(compat::Storage)>>>(exact,map,nullptr,trial && use("tile"),false);
++      const bool fuse = (trial || use("always")) && use("fuse") && add && !diag;
++      if (fuse) fused<<<grid,128,16*max_width*sizeof(float)>>>(p,exact,map,plan,s,ks.ptr,at(generate::merge).admission,use("ids"));
++      else spark::fast<<<grid,128,sizeof(FloatSparse::SharedStorage)>>>(p,exact,map,plan,(trial || use("group")) && use("ids"));
++      if (diag) spark::selected<true><<<grid,128,sizeof(compat::Storage)>>>(exact,map,relative.ptr,(trial || use("always")) && use("tile"),trial && use("shadow"));
++      else spark::selected<false><<<grid,128,sizeof(compat::Storage)>>>(exact,map,nullptr,(trial || use("always")) && use("tile"),false);
+       times[11].record();
+       if (add) {
+         auto combine = [&]<bool diagnostics>() {
+@@ -237,22 +262,29 @@
+         else combine.template operator()<false>();
+       }
+       times[12].record();
+-      spark::restore_values<<<dim3(std::min(rows,1024),heads),128>>>(e);
++      if (!direct) spark::restore_values<<<dim3(std::min(rows,1024),heads),128>>>(e);
+       times[13].record();
+       spark::check_result<<<1024,256>>>(at(generate::result),map);
+       times[14].record();
+     } else {
+       for (int j = 9; j <= 14; ++j) times[j].record();
+     }
++    if (direct) rb::restore_scatter<<<dim3(rows,heads),128>>>(at(generate::result),runner.inverse.ptr,
++        runner.output.ptr,runner.ln.ptr,runner.fail.ptr);
+     generate::combine<<<1,1>>>(status.ptr);
+-    if (!stats && !rank_only) compat::finish<float><<<1024,256>>>(e,{out.ptr,heads*128,128,valid});
++    if (direct) rb::invalidate<<<1024,256>>>(e,runner.output.ptr,runner.ln.ptr);
++    else if (!stats && !rank_only) compat::finish<float><<<1024,256>>>(e,{out.ptr,heads*128,128,valid});
+     times[15].record();
+-    runner.finish(out.ptr,lse.ptr,e.admission);
++    if (direct) runner.time[39].record();
++    else runner.finish(out.ptr,lse.ptr,e.admission);
+     check(cudaGetLastError());
+     const auto sync = Clock::now();
+     check(cudaEventSynchronize(runner.time[39].event));
+     const double wait = milliseconds(sync);
+     runner.report(run,path,dump,times[15]);
++    if (direct && report_rows)
++      rb::unpack<<<dim3(rows,heads),128>>>(rows,runner.map.ptr,runner.output.ptr,runner.ln.ptr,out.ptr,lse.ptr);
++    if (dump && mapped) rb::gather<<<dim3(rows,heads),128>>>(runner.engine.ptr,runner.map.ptr,fp.ptr);
+     if (dump) fp.save(path+"gathered");
+     const auto readback = Clock::now();
+     const auto codes = download(status), writers = download(written);
+--- shared.inc
++++ shared.inc
+@@ -21,12 +21,14 @@
+ }
+
+ template<bool diagnostics>
+-__global__ void quantize_rows(Execution e, bool query) {
++__global__ void quantize_rows(Execution e, bool query, const int* map = nullptr) {
+   __shared__ float reduction[4];
+   __shared__ double errors[4];
+   const auto row = std::size_t(blockIdx.x);
+   const auto at = row * 128 + threadIdx.x;
+-  const float value = (query ? e.memory.q : e.memory.k)[at];
++  const int h = row%e.shape.heads;
++  const auto index = map ? (map[h*e.keys+row/e.shape.heads]*e.shape.heads+h)*128+threadIdx.x : at;
++  const float value = (query ? e.memory.q : e.memory.k)[index];
+   const float peak = kernels::block_reduce_max<128>(fabsf(value), reduction);
+   const int shift = exponent(peak);
+   if (threadIdx.x == 0) {
+@@ -211,10 +213,13 @@
+ struct Buffer {
+   T* ptr = nullptr;
+   size_t bytes;
+-  explicit Buffer(size_t count) : bytes(count * sizeof(T)) { check(cudaMalloc(&ptr, bytes)); }
++  bool owns;
++  explicit Buffer(size_t count, T* borrow = nullptr) : ptr(borrow), bytes(count*sizeof(T)), owns(!borrow) {
++    if (owns) check(cudaMalloc(&ptr,bytes));
++  }
+   Buffer(const Buffer&) = delete;
+   Buffer& operator=(const Buffer&) = delete;
+-  ~Buffer() { cudaFree(ptr); }
++  ~Buffer() { if (owns) cudaFree(ptr); }
+   void upload(const T* src) const { check(cudaMemcpy(ptr, src, bytes, cudaMemcpyHostToDevice)); }
+   void save(const std::string& path) const {
+     std::vector<T> data(bytes / sizeof(T));
+--- merge.cuh
++++ merge.cuh
+@@ -154,12 +154,12 @@
+ }
+
+ __global__ __launch_bounds__(128) void fused(FloatSparse::DirectParams p, tela::attn::compat::Execution e,
+-    spark::Routing map, Schedule plan, Summary s, const int* ks, unsigned* merge_status) {
++    spark::Routing map, Schedule plan, Summary s, const int* ks, unsigned* merge_status, bool cache_ids) {
+   const int2 coord = plan.tile();
+   if (tela::attn::compat::scaled(e,0,coord.y)) return;
+   extern __shared__ __align__(32) float scores[];
+   auto& shared = *reinterpret_cast<FloatSparse::SharedStorage*>(scores);
+-  FloatSparse{}.operator()<true>(p,shared,coord);
++  FloatSparse{}.operator()<true>(p,shared,coord,cache_ids);
+   const int tid = threadIdx.x, first = coord.x*64;
+   if (tid < 64 && first+tid < e.keys)
+     e.lse[coord.y*e.keys+first+tid] = shared.mi[tid]*0.6931471805599453f + logf(shared.s_prime[tid]);
+--- generate.cuh
++++ generate.cuh
+@@ -9,7 +9,12 @@
+ struct ShapeInfo {
+   int rows, heads, tiles, sparse, keep;
+   __device__ int length() const { return min(64, rows-64*int(blockIdx.x)); }
+-  __device__ int base() const { return (64*blockIdx.x*heads+blockIdx.y)*128; }
++  const int* map = nullptr;
++  __device__ int row(int r) const {
++    const int q = 64*blockIdx.x+r, h = blockIdx.y;
++    const int from = map ? map[h*rows+q] : q;
++    return (from*heads+h)*128;
++  }
+   __device__ int tile() const { return blockIdx.y*tiles+blockIdx.x; }
+ };
+
+@@ -24,7 +29,7 @@
+   double sum = 0;
+ #pragma unroll 8
+   for (int r = 0; r < d.length(); ++r)
+-    sum += input[d.base()+i+r*d.heads*128];
++    sum += input[d.row(r)+i];
+   output[d.tile()*128+i] = finite_result(sum/d.length(), status);
+ }
+
+@@ -146,7 +151,7 @@
+     double dot = 0;
+ #pragma unroll
+     for (int c = lane; c < 128; c += 32)
+-      dot += a[h*128+c]*double(k[d.base()+r*d.heads*128+c]);
++      dot += a[h*128+c]*double(k[d.row(r)+c]);
+     dot = warp_reduce_sum(dot);
+     if (!lane) logits[r] = finite_result(dot/sqrt(128.0), status);
+   }
+@@ -163,7 +168,7 @@
+   double sk = 0, sv = 0;
+ #pragma unroll 8
+   for (int r = 0; r < length; ++r) {
+-    const int index = d.base()+r*d.heads*128+i;
++    const int index = d.row(r)+i;
+     sk += weights[r]*k[index];
+     sv += weights[r]*v[index];
+   }
+--- runner.cuh
++++ runner.cuh
+@@ -1,6 +1,8 @@
+ #pragma once
+ #include "project.cuh"
+ #include "owner.h"
++#include "dual.cuh"
++#include "io.cuh"
+
+ namespace rb {
+ const char* option(const char* name, const char* fallback) {
+@@ -27,6 +29,7 @@
+
+ struct Runner {
+   int rows, h, s, count, items, size;
++  bool pair_scores = false, balance = false;
+   bool fp32 = use_fp32();
+   std::string mode = option("CACHE","off");
+   bool fixed = mode == "fixed";
+@@ -43,14 +46,14 @@
+   bool hit = false;
+   int block = 0;
+
+-  Runner(int n, int heads, int sparse, const std::string& path, const float* input, bool dump)
++  Runner(int n, int heads, int sparse, const std::string& path, const float* input, bool dump, float* arena, int padded)
+       : rows(n), h(heads), s(checked_sparse(sparse)), count(s/64), items(h*rows), size(h*s),
+         tree(count), owner{0,1,1,1,1,1,fp32?32:64,h,s,2,{}},
+         table(n), samples(std::max(count,1)), perm(size), temp(size), map(items), inverse(items),
+         fail(1), lookup(tree.lookup.size()+1), slots(h*count*32), weights(h*count*32),
+         nodes(tree.flat.size()+1), engine(3*items*128), rounded(fp32 ? h*16384 : 1),
+-        output(items*128), ln(items), x(h*count*128), g(h*16384), l(h*16384), ridge(h),
+-        projected(size*128/(fp32 ? 2 : 1)), norm(size), dir(h*count*128),
++        output(items*128,arena ? arena+padded*5/2 : nullptr), ln(items), x(h*count*128), g(h*16384), l(h*16384), ridge(h),
++        projected(size*128/(fp32 ? 2 : 1),arena ? reinterpret_cast<double*>(arena+2*padded) : nullptr), norm(size), dir(h*count*128),
+         score(size*(dump ? tree.start.size() : 1)) {
+     if (tree.start.size() > 10) throw std::runtime_error("unsupported depth");
+     if (dump) check(cudaMemset(score.ptr,0,score.bytes));
+@@ -115,15 +118,33 @@
+       check(cudaMemcpy2DAsync(b+count*64,s*4,a+count*64,s*4,(s%64)*4,h,cudaMemcpyDeviceToDevice));
+     }
+     time[8].record();
++    auto* next = reinterpret_cast<double2*>(k);
++    auto* children = reinterpret_cast<double*>(next+size);
++    bool ready = false;
+     int clock = 8;
+     for (int i = 0; i+1 < int(tree.start.size()); ++i) {
+       dim3 groups(tree.start[i+1]-tree.start[i],h);
+       const Node* layer = nodes.ptr+tree.start[i];
+       double* keys = score.ptr+(dump ? i*size : 0);
+-      landmarks<<<groups,256>>>(layer,s,a,p,norm.ptr,slots.ptr,weights.ptr,dir.ptr);
+-      check(cudaGetLastError());
++      const bool pair = !ready && pair_scores && i+2 < int(tree.start.size()) &&
++          std::all_of(tree.flat.begin()+tree.start[i],tree.flat.begin()+tree.start[i+1],
++                      [](const Node& n) { return n.count >= 4 && n.depth >= 2; });
++      auto directions = [&](int level, double* dst) {
++        const auto* group = nodes.ptr+tree.start[level];
++        const dim3 blocks(tree.start[level+1]-tree.start[level],h);
++        if (balance) landmarks<512><<<blocks,512>>>(group,s,a,p,norm.ptr,slots.ptr,weights.ptr,dst);
++        else landmarks<256><<<blocks,256>>>(group,s,a,p,norm.ptr,slots.ptr,weights.ptr,dst);
++        check(cudaGetLastError());
++      };
++      if (!ready) directions(i,dir.ptr);
++      if (pair) directions(i+1,children);
+       time[++clock].record();
+-      row_scores<<<grid,256>>>(nodes.ptr,lookup.ptr+i*count,a,p,norm.ptr,dir.ptr,s,keys,fail.ptr);
++      if (ready)
++        reuse_scores<<<dim3((s+255)/256,h),256>>>(nodes.ptr,lookup.ptr+(i-1)*count,a,next,s,keys,fail.ptr);
++      else if (pair)
++        dual<<<grid,256>>>(nodes.ptr,lookup.ptr+i*count,a,p,norm.ptr,dir.ptr,children,s,keys,next,fail.ptr);
++      else row_scores<<<grid,256>>>(nodes.ptr,lookup.ptr+i*count,a,p,norm.ptr,dir.ptr,s,keys,fail.ptr);
++      ready = pair;
+       check(cudaGetLastError());
+       time[++clock].record();
+       route<false><<<groups,256>>>(layer,s,keys,a,b);
+@@ -135,7 +156,7 @@
+     if (a != perm.ptr) throw std::logic_error("tree parity");
+   }
+
+-  void begin(float* fp, int iteration, bool dump) {
++  void begin(float* fp, int iteration, bool dump, bool mapped) {
+     time[0].record();
+     check(cudaMemsetAsync(fail.ptr,0,fail.bytes));
+     block = iteration%2;
+@@ -152,7 +173,7 @@
+     mapping<<<dim3((rows+255)/256,h),256>>>(rows,s,table.ptr,perm.ptr,map.ptr,inverse.ptr,fail.ptr);
+     check(cudaGetLastError());
+     time[37].record();
+-    gather<<<dim3(rows,h),128>>>(engine.ptr,map.ptr,fp);
++    if (!mapped) gather<<<dim3(rows,h),128>>>(engine.ptr,map.ptr,fp);
+     check(cudaGetLastError());
+     time[38].record();
+   }
+--- partition.cuh
++++ partition.cuh
+@@ -60,7 +60,7 @@
+ }
+
+ // One block per group. A child inherits weights, not a new sample of its rows.
+-template<class T>
++template<int threads, class T>
+ __global__ void landmarks(const Node* nodes, int s, const int* ids, const T* p, const double* norm,
+                           int* slots, int* mass, double* directions) {
+   const Node n = nodes[blockIdx.x];
+@@ -69,8 +69,8 @@
+   const int base = h*(s/64);
+   int* location = slots+(base+n.root)*32;
+   int* child = mass+(base+n.first)*32;
+-  __shared__ double center[32][128], scale[32], dot[32], best[8], v[2][128], inv[2], dir[128];
+-  __shared__ int weight[32], take[32], id[32], pair[8];
++  __shared__ double center[32][128], scale[32], dot[32], best[16], v[2][128], inv[2], dir[128];
++  __shared__ int weight[32], take[32], id[32], pair[16];
+   if (t < 32) {
+     if (n.refresh) {
+       const int step = n.count*2;
+@@ -83,24 +83,26 @@
+     scale[t] = 1./fmax(1.e-12, norm[id[t]]);
+   }
+   __syncthreads();
+-  for (int j = t; j < 4096; j += 256) center[j/128][j%128] = p[id[j/128]*128+j%128];
++  for (int j = t; j < 4096; j += threads) center[j/128][j%128] = p[id[j/128]*128+j%128];
+   __syncthreads();
+   double far = -1.e30;
+   int winner = 1024;
+-  for (int a = warp; a < 32; a += 8) {
++  constexpr int warps = threads/32;
++  for (int k = warp; k < 32; k += warps) {
++    const int a = threads == 256 || k < 16 ? k : 47-k;
+     if (!weight[a]) continue;
+     for (int b = a+1; b < 32; ++b) {
+       if (!weight[b]) continue;
+       double x = 0.;
+       for (int j = lane; j < 128; j += 32) x += center[a][j]*center[b][j];
+       const double d = 1.-sum32(x)*scale[a]*scale[b];
+-      if (d > far) far = d, winner = a*32+b;
++      if (d > far || (d == far && a*32+b < winner)) far = d, winner = a*32+b;
+     }
+   }
+   if (!lane) best[warp] = far, pair[warp] = winner;
+   __syncthreads();
+   if (!t) {
+-    for (int i = 1; i < 8; ++i)
++    for (int i = 1; i < warps; ++i)
+       if (best[i] > best[0] || (best[i] == best[0] && pair[i] < pair[0]))
+         best[0] = best[i], pair[0] = pair[i];
+     if (pair[0] == 1024) {
+@@ -114,12 +116,13 @@
+   const int capacity = n.left*64;
+   for (int it = 0; it < 3; ++it) {
+     double val = 0;
+-    if (it == 0) val = center[side ? pair[0]%32 : pair[0]/32][col];
++    if (t >= 256) val = 0;
++    else if (it == 0) val = center[side ? pair[0]%32 : pair[0]/32][col];
+     else {
+       for (int j = 0; j < 32; ++j) val += (side ? weight[j]-take[j] : take[j])*center[j][col];
+       val /= side ? n.count*64-capacity : capacity;
+     }
+-    v[side][col] = val;
++    if (t < 256) v[side][col] = val;
+     __syncthreads();
+     if (warp < 2) {
+       double sq = 0;
+@@ -131,7 +134,7 @@
+     if (!side) dir[col] = v[1][col]*inv[1]-v[0][col]*inv[0];
+     __syncthreads();
+     if (it == 2) break;
+-    for (int i = warp; i < 32; i += 8) {
++    for (int i = warp; i < 32; i += warps) {
+       double x = 0;
+       for (int j = lane; j < 128; j += 32) x += center[i][j]*dir[j];
+       x = sum32(x)*scale[i];

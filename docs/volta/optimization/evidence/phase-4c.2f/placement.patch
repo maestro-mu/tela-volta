@@ -1,0 +1,128 @@
+--- connected.cu
++++ connected.cu
+@@ -82,6 +82,11 @@
+     offset = read_exact<double>(path+"bias64",cells);
+   }
+   const double cpu_ms = milliseconds(cpu);
++  using namespace experiment;
++  const std::string name = rb::option("OPT","base");
++  auto use = [&](const char* flag) { return ("+"+name+"+").find(std::string("+")+flag+"+") != std::string::npos; };
++  const Layout layout = use("overlap") ? overlap : use("striped") ? striped :
++      use("sinks") ? sinks : use("compact") ? compact : use("limited") ? limited : original;
+   const auto allocate = Clock::now();
+   size_t before, after, total;
+   check(cudaMemGetInfo(&before, &total));
+@@ -90,6 +95,7 @@
+   Buffer<int> exponent(shifts);
+   Buffer<unsigned> flags(2*heads+2), written(2*heads), status(2*(generate::stages+1));
+   Buffer<int> ids(heads*n*n), count(heads*n), sizes(n);
++  Buffer<int> order(layout == overlap ? tiles : 1);
+   Buffer<unsigned> bits(tiles*words);
+   Buffer<double> source(represent ? 2*cells*128 : 1), bias(represent ? cells : 1);
+   Buffer<__half> kv(represent ? 2*cells*128 : 1);
+@@ -107,7 +113,7 @@
+   const auto routing = ids.bytes+count.bytes+sizes.bytes+bits.bytes+means.bytes+pool.bytes+anchor.bytes;
+   const auto summary = kv.bytes+bias32.bytes+ks.bytes+source.bytes+bias.bytes;
+   const auto diagnostics = errors.bytes+extra.bytes+peak.bytes+relative.bytes;
+-  const auto scratch = stage.bytes+routing+summary+diagnostics+half.bytes+exponent.bytes+flags.bytes+written.bytes;
++  const auto scratch = order.bytes+stage.bytes+routing+summary+diagnostics+half.bytes+exponent.bytes+flags.bytes+written.bytes;
+   const auto bytes = scratch+fp.bytes+out.bytes+lse.bytes+status.bytes+saved.bytes;
+   std::cerr << job.name << " " << job.path << " " << job.policy << " requested=" << bytes
+             << " free_before=" << before << " free_during=" << after << " scratch=" << scratch
+@@ -151,6 +157,7 @@
+   };
+   const dim3 pairs((n+15)/16,(n+15)/16,heads), block(16,16);
+   const auto prefix = path+job.path+"."+job.mode+"."+job.policy+".";
++  std::cerr << "shared=" << sizeof(FloatSparse::SharedStorage) << " opt=" << name << '\n';
+   const int warm = timed && job.repeats > 1 ? 4 : 0;
+   std::array<Event,17> times;
+   for (int run = -warm; run < job.repeats; ++run) {
+@@ -205,10 +212,14 @@
+       };
+       if (diag) prepare.template operator()<true>();
+       else prepare.template operator()<false>();
++      const bool trial = !use("pair") || (run & 1);
++      Schedule plan{trial ? layout : original,sink,order.ptr};
++      if (plan.layout == overlap) cluster<<<heads,512>>>(bits.ptr,n,sink,order.ptr);
+       times[10].record();
+       // Both entry points read device flags. The diagnostic shadow never owns O or LSE.
+       auto exact = at(generate::exact);
+-      spark::fast<<<grid,128,sizeof(FloatSparse::SharedStorage)>>>(p,exact,map);
++      if (plan.layout == limited) spark::fast<3><<<grid,128,sizeof(FloatSparse::SharedStorage)>>>(p,exact,map,plan);
++      else spark::fast<1><<<grid,128,sizeof(FloatSparse::SharedStorage)>>>(p,exact,map,plan);
+       if (diag) spark::selected<true><<<grid,128,sizeof(compat::Storage)>>>(exact,map,relative.ptr);
+       else spark::selected<false><<<grid,128,sizeof(compat::Storage)>>>(exact,map,nullptr);
+       times[11].record();
+--- scaled.cuh
++++ scaled.cuh
+@@ -14,6 +14,7 @@
+ #include <vector>
+
+ #include "shared.inc"
++#include "locality.cuh"
+
+ namespace spark {
+ using namespace tela::attn::compat;
+@@ -141,15 +142,17 @@
+   return z;
+ }
+
+-__global__ __launch_bounds__(128, 1) void fast(FloatSparse::DirectParams p, Execution e, Routing map) {
+-  if (scaled(e, 0, blockIdx.y)) return;
++template<int residency>
++__global__ __launch_bounds__(128, residency) void fast(FloatSparse::DirectParams p, Execution e, Routing map, experiment::Schedule plan) {
++  const int2 coord = plan.tile();
++  if (scaled(e, 0, coord.y)) return;
+   extern __shared__ __align__(16) unsigned char storage[];
+   auto& shared = *reinterpret_cast<FloatSparse::SharedStorage*>(storage);
+-  FloatSparse{}.operator()<true>(p, shared);
+-  const int row = int(blockIdx.x)*64+threadIdx.x;
++  FloatSparse{}.operator()<true>(p, shared, coord, plan.layout == experiment::compact);
++  const int row = coord.x*64+threadIdx.x;
+   if (threadIdx.x < 64 && row < e.keys)
+-    e.lse[blockIdx.y*e.keys+row] = shared.mi[threadIdx.x]*0.6931471805599453f + logf(shared.s_prime[threadIdx.x]);
+-  if (!threadIdx.x) atomicAdd(map.written+blockIdx.y, 1u);
++    e.lse[coord.y*e.keys+row] = shared.mi[threadIdx.x]*0.6931471805599453f + logf(shared.s_prime[threadIdx.x]);
++  if (!threadIdx.x) atomicAdd(map.written+coord.y, 1u);
+ }
+
+ // Like compat::semantic, the diagnostic shadow of a fast head never writes O/LSE.
+--- fmha.h
++++ fmha.h
+@@ -462,7 +462,7 @@
+   /// Executes one GEMM
+   template <bool Sparse = false>
+   CUTLASS_DEVICE void operator()(DirectParams const& params,
+-                                 SharedStorage& shared_storage) {
++                                 SharedStorage& shared_storage, int2 coord = {int(blockIdx.x),int(blockIdx.y)}, bool cache_ids = false) {
+     auto& m_prime = shared_storage.m_prime;
+     auto& s_prime = shared_storage.s_prime;
+     [[maybe_unused]] auto& si = shared_storage.after_mm0.si;
+@@ -470,8 +470,8 @@
+     auto& out_rescale = shared_storage.out_rescale;
+
+     {
+-      const int32_t threadblock_idx = blockIdx.x;
+-      const int group = blockIdx.y;
++      const int32_t threadblock_idx = coord.x;
++      const int group = coord.y;
+       const int64_t stride = int64_t(params.heads) * 128;
+       const int64_t q_offset =
+           int64_t(group / params.heads) * params.queries * stride +
+@@ -529,9 +529,15 @@
+       const int key_tiles =
+           Sparse ? params.block_counts[block_row]
+                  : (num_keys + kKeysPerBlock - 1) / kKeysPerBlock;
++      __shared__ int cached[512];
++      if (cache_ids) {
++        for (int i = thread_id(); i < key_tiles; i += 128)
++          cached[i] = params.block_indices[block_row*params.blocks+i];
++        __syncthreads();
++      }
+       for (int key_tile = 0; key_tile < key_tiles; ++key_tile) {
+         const int selected_block =
+-            Sparse ? params.block_indices[int64_t(block_row) * params.blocks +
++            cache_ids ? cached[key_tile] : Sparse ? params.block_indices[int64_t(block_row) * params.blocks +
+                                           key_tile]
+                    : key_tile;
+         const int iter_key_start = selected_block * kKeysPerBlock;

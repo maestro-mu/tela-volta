@@ -1,0 +1,238 @@
+--- connected.cu
++++ connected.cu
+@@ -86,7 +86,7 @@
+   const std::string name = rb::option("OPT","base");
+   auto use = [&](const char* flag) { return ("+"+name+"+").find(std::string("+")+flag+"+") != std::string::npos; };
+   const Layout layout = use("overlap") ? overlap : use("striped") ? striped :
+-      use("sinks") ? sinks : use("compact") ? compact : use("limited") ? limited : original;
++      use("sinks") ? sinks : original;
+   const auto allocate = Clock::now();
+   size_t before, after, total;
+   check(cudaMemGetInfo(&before, &total));
+@@ -161,6 +161,7 @@
+   const int warm = timed && job.repeats > 1 ? 4 : 0;
+   std::array<Event,17> times;
+   for (int run = -warm; run < job.repeats; ++run) {
++    const bool trial = !use("pair") || (run & 1);
+     check(cudaMemset(out.ptr,0xff,out.bytes));
+     check(cudaMemset(lse.ptr,0xff,lse.bytes));
+     check(cudaMemset(stage.ptr,0xff,stage.bytes));
+@@ -212,21 +213,25 @@
+       };
+       if (diag) prepare.template operator()<true>();
+       else prepare.template operator()<false>();
+-      const bool trial = !use("pair") || (run & 1);
+-      Schedule plan{trial ? layout : original,sink,order.ptr};
++        Schedule plan{trial || use("group") ? layout : original,sink,order.ptr};
+       if (plan.layout == overlap) cluster<<<heads,512>>>(bits.ptr,n,sink,order.ptr);
+       times[10].record();
+       // Both entry points read device flags. The diagnostic shadow never owns O or LSE.
+       auto exact = at(generate::exact);
+-      if (plan.layout == limited) spark::fast<3><<<grid,128,sizeof(FloatSparse::SharedStorage)>>>(p,exact,map,plan);
+-      else spark::fast<1><<<grid,128,sizeof(FloatSparse::SharedStorage)>>>(p,exact,map,plan);
+-      if (diag) spark::selected<true><<<grid,128,sizeof(compat::Storage)>>>(exact,map,relative.ptr);
+-      else spark::selected<false><<<grid,128,sizeof(compat::Storage)>>>(exact,map,nullptr);
++      const bool fuse = trial && use("fuse") && add && !diag;
++      if (fuse) fused<<<grid,128,16*max_width*sizeof(float)>>>(p,exact,map,plan,s,ks.ptr,at(generate::merge).admission);
++      else spark::fast<<<grid,128,sizeof(FloatSparse::SharedStorage)>>>(p,exact,map,plan,trial && use("ids"));
++      if (diag) spark::selected<true><<<grid,128,sizeof(compat::Storage)>>>(exact,map,relative.ptr,trial && use("tile"),trial && use("shadow"));
++      else spark::selected<false><<<grid,128,sizeof(compat::Storage)>>>(exact,map,nullptr,trial && use("tile"),false);
+       times[11].record();
+       if (add) {
+         auto combine = [&]<bool diagnostics>() {
+-          experiment::merge_scaled<diagnostics><<<sub,128>>>(b.half_q,s,count.ptr,b.out,e.lse,rows,
+-              scale,at(generate::merge),ks.ptr,relative.ptr);
++          if (trial && use("reuse"))
++            apply<diagnostics,true><<<sub,128,16*max_width*4>>>(b.half_q,s,count.ptr,b.out,e.lse,rows,
++                scale,at(generate::merge),ks.ptr,relative.ptr,fuse);
++          else
++            apply<diagnostics,false><<<sub,128,16*max_width*6>>>(b.half_q,s,count.ptr,b.out,e.lse,rows,
++                scale,at(generate::merge),ks.ptr,relative.ptr,fuse);
+         };
+         if (diag) combine.template operator()<true>();
+         else combine.template operator()<false>();
+--- scaled.cuh
++++ scaled.cuh
+@@ -142,13 +142,12 @@
+   return z;
+ }
+
+-template<int residency>
+-__global__ __launch_bounds__(128, residency) void fast(FloatSparse::DirectParams p, Execution e, Routing map, experiment::Schedule plan) {
++__global__ __launch_bounds__(128, 1) void fast(FloatSparse::DirectParams p, Execution e, Routing map, experiment::Schedule plan, bool cache_ids) {
+   const int2 coord = plan.tile();
+   if (scaled(e, 0, coord.y)) return;
+   extern __shared__ __align__(16) unsigned char storage[];
+   auto& shared = *reinterpret_cast<FloatSparse::SharedStorage*>(storage);
+-  FloatSparse{}.operator()<true>(p, shared, coord, plan.layout == experiment::compact);
++  FloatSparse{}.operator()<true>(p, shared, coord, cache_ids);
+   const int row = coord.x*64+threadIdx.x;
+   if (threadIdx.x < 64 && row < e.keys)
+     e.lse[coord.y*e.keys+row] = shared.mi[threadIdx.x]*0.6931471805599453f + logf(shared.s_prime[threadIdx.x]);
+@@ -157,7 +156,8 @@
+
+ // Like compat::semantic, the diagnostic shadow of a fast head never writes O/LSE.
+ template<bool diagnostics>
+-__global__ __launch_bounds__(128, 1) void selected(Execution e, Routing map, float* relative) {
++__global__ __launch_bounds__(128, 1) void selected(Execution e, Routing map, float* relative,
++    bool local, bool shadow) {
+   const int h = blockIdx.y, heads = e.shape.heads, row0 = blockIdx.x*64;
+   const bool owner = scaled(e, 0, h);
+   if (!diagnostics && !owner) return;
+@@ -169,12 +169,26 @@
+   const int start = row0*stride+h*128, id = h*map.tiles+blockIdx.x;
+   const cutlass::MatrixCoord tile{warp % QK::Mma::WarpCount::kM, warp / QK::Mma::WarpCount::kM};
+   if (tid < 64) { shared.mi[tid] = -CUDART_INF_F; shared.s_prime[tid] = 0; probability_error[tid] = 0; }
++  __shared__ int qexp[64], kexp[64];
++  __shared__ int shifted;
++  if (local) {
++    int x = tid < queries ? e.memory.qe[(row0+tid)*heads+h] : 0;
++    if (tid < 64) qexp[tid] = x;
++    const int any = __syncthreads_or(x != 0);
++    if (!tid) shifted = any;
++  }
+   PV::Mma::FragmentC output;
+   output.clear();
+   for (int j = 0; j < map.counts[id]; ++j) {
+     const int first = map.ids[id*map.tiles+j]*64, keys = min(64, e.keys-first);
+     const int k0 = first*stride+h*128;
+     __syncthreads();
++    bool correction = true;
++    if (local) {
++      const int x = tid < keys ? e.memory.ke[(first+tid)*heads+h] : 0;
++      if (tid < 64) kexp[tid] = x;
++      correction = __syncthreads_or(x != 0) || shifted;
++    }
+     QK::IteratorA q(QK::IteratorA::Params(QK::MmaCore::LayoutA(stride)),
+         reinterpret_cast<cutlass::half_t*>(e.memory.half_q)+start, {queries,128}, tid, {0,0});
+     QK::IteratorB k(QK::IteratorB::Params(QK::MmaCore::LayoutB(stride)),
+@@ -186,11 +200,16 @@
+     __syncthreads();
+     auto offset = QueryIterator::get_lane_offset(lane, warp, tile);
+     QueryIterator::iterateRows(offset, [&](int) {}, [&](int r, int col, int i) {
+-      score[i] = r < queries && col < keys ?
+-          restore_score(score[i], e.scale, e.memory.qe[(row0+r)*heads+h]+e.memory.ke[(first+col)*heads+h],
+-                        e.admission) : -CUDART_INF_F;
++      if (r >= queries || col >= keys) score[i] = -CUDART_INF_F;
++      else if (!correction) score[i] *= e.scale;
++      else {
++        const int shift = local ? qexp[r]+kexp[col] :
++            e.memory.qe[(row0+r)*heads+h]+e.memory.ke[(first+col)*heads+h];
++        score[i] = restore_score(score[i],e.scale,shift,e.admission);
++      }
+     }, [&](int) {});
+     softmax<diagnostics>(score, output, shared, probability_error, tile);
++    if constexpr (diagnostics) if (!owner && shadow) continue;
+ #if PV_K < 0
+
+     pv::simt<QueryIterator, ValueIterator>(shared.p32, score, output, tile,
+--- merge.cuh
++++ merge.cuh
+@@ -4,21 +4,22 @@
+
+ namespace experiment {
+ template<bool diagnostics>
+-__global__ __launch_bounds__(128) void merge_scaled(const __half* q, Summary s, const int* count,
++__device__ __forceinline__ void combine_rows(const __half* q, Summary s, const int* count,
+                                                    float* out, float* lse, int rows, float scale,
+                                                    tela::attn::compat::Execution e, const int* ks,
+-                                                   const float* relative) {
+-  const int first = int(blockIdx.x) * 16, h = int(blockIdx.y), stride = int(gridDim.y) * channels;
++                                                   const float* relative, int first, int h, float* work,
++                                                   __half* probability, bool reuse) {
++  const int stride = e.shape.heads * channels;
+   const int id = h * s.tiles + first / 64;
+   if (first >= rows || count[id] == s.tiles) return;  // Includes all sink queries.
+   const int tid = int(threadIdx.x), warp = tid / 32, lane = tid % 32;
+   const int base = first * stride + h * channels;
+   const int width = s.width, offset = h * width;
+   const unsigned* bits = s.skip + id * ((s.tiles + 31) / 32);
+-  __shared__ __align__(32) float work[16 * max_width];
+-#if PV_K >= 0
+-  __shared__ __align__(32) __half probability[16 * max_width];
+-#endif
++  const int pitch = reuse ? width*2 : width;
++  __shared__ float offsets[max_width];
++  if (reuse)
++    for (int j = tid; j < width; j += 128) offsets[j] = s.bias[offset+j];
+   __shared__ float exact[16], inverse[16];
+
+   // QK. Q is padded to a whole 64-row tile. K is a row-major list of representatives.
+@@ -53,8 +54,9 @@
+       if (live) {
+         const float dot = work[r * width + t];
+         const int shift = qe + ks[offset+t];
+-        z = shift ? spark::restore_score(dot, scale, shift, e.admission) + s.bias[offset+t]
+-                  : fmaf(dot, scale, s.bias[offset+t]);
++        float bias = reuse ? offsets[t] : s.bias[offset+t];
++        z = shift ? spark::restore_score(dot, scale, shift, e.admission) + bias
++                  : fmaf(dot, scale, bias);
+         if (!isfinite(z)) {
+           atomicOr(e.admission, unsigned(tela::attn::compat::arithmetic_overflow));
+           z = 0;
+@@ -64,6 +66,7 @@
+       top = fmaxf(top, logits[j]);
+     }
+     top = reduce<true>(top);
++    __syncwarp();
+     float sum = 0;
+ #pragma unroll
+     for (int j = 0; j < 16; ++j) {
+@@ -74,7 +77,7 @@
+ #if PV_K < 0
+         work[r * width + t] = p;
+ #else
+-        probability[r * width + t] = __float2half_rn(p * pv::scale);
++        probability[r * pitch + t] = __float2half_rn(p * pv::scale);
+ #endif
+         sum += p;
+         if constexpr (diagnostics)
+@@ -123,12 +126,13 @@
+     tc::fragment<tc::matrix_a, 16, 16, 16, __half, tc::row_major> a;
+     tc::fragment<tc::matrix_b, 16, 16, 16, __half, tc::row_major> b;
+     const auto* v = s.value + (offset + k) * channels + warp * 32;
+-    tc::load_matrix_sync(a, probability + k, width);
++    tc::load_matrix_sync(a, probability + k, pitch);
+     tc::load_matrix_sync(b, v, channels);
+     tc::mma_sync(lo, a, b, lo);
+     tc::load_matrix_sync(b, v + 16, channels);
+     tc::mma_sync(hi, a, b, hi);
+   }
++  __syncthreads();
+   tc::store_matrix_sync(work + warp * 32, lo, channels, tc::mem_row_major);
+   tc::store_matrix_sync(work + warp * 32 + 16, hi, channels, tc::mem_row_major);
+   __syncthreads();
+@@ -138,4 +142,33 @@
+   }
+ #endif
+ }
++
++template<bool diagnostics, bool reuse>
++__global__ __launch_bounds__(128) void apply(const __half* q, Summary s, const int* count,
++    float* out, float* lse, int rows, float scale, tela::attn::compat::Execution e,
++    const int* ks, const float* relative, bool fused_exact) {
++  if (fused_exact && !tela::attn::compat::scaled(e,0,blockIdx.y)) return;
++  extern __shared__ __align__(32) float scores[];
++  auto* p = reinterpret_cast<__half*>(scores+(reuse ? 0 : 16*max_width));
++  combine_rows<diagnostics>(q,s,count,out,lse,rows,scale,e,ks,relative,blockIdx.x*16,blockIdx.y,scores,p,reuse);
++}
++
++__global__ __launch_bounds__(128) void fused(FloatSparse::DirectParams p, tela::attn::compat::Execution e,
++    spark::Routing map, Schedule plan, Summary s, const int* ks, unsigned* merge_status) {
++  const int2 coord = plan.tile();
++  if (tela::attn::compat::scaled(e,0,coord.y)) return;
++  extern __shared__ __align__(32) float scores[];
++  auto& shared = *reinterpret_cast<FloatSparse::SharedStorage*>(scores);
++  FloatSparse{}.operator()<true>(p,shared,coord);
++  const int tid = threadIdx.x, first = coord.x*64;
++  if (tid < 64 && first+tid < e.keys)
++    e.lse[coord.y*e.keys+first+tid] = shared.mi[tid]*0.6931471805599453f + logf(shared.s_prime[tid]);
++  if (!tid) atomicAdd(map.written+coord.y,1u);
++  e.admission = merge_status;
++  for (int j = 0; j < 64; j += 16) {
++    __syncthreads();
++    combine_rows<false>(e.memory.half_q,s,map.counts,e.memory.out,e.lse,e.keys,e.scale,e,ks,nullptr,
++                        first+j,coord.y,scores,reinterpret_cast<__half*>(scores),true);
++  }
++}
+ }  // namespace experiment
