@@ -1,0 +1,7 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 740']
+locked /tmp/tela-volta-phase2a.lock ./build/test_volta_spark --quick
+direct permutation slots, dimensions, replan and invalidation ok
+dense=1 miss=1 hit=1
+budget, warmup=0, no reuse, stale layout, mask, alias, cancellation, NaN ok
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 740']

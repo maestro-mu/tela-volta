@@ -1,0 +1,672 @@
+{
+  "A": {
+    "arena_bytes": 728952588,
+    "audio": 470,
+    "audio_scale": 4.0,
+    "audio_sha256": "f75424f9c6648cc066e1c7fe7fffb4b44c3c1e76cbf6097868d9972ca31e74cc",
+    "denoise_ms": 412655.962988,
+    "inputs": {
+      "audio": "3d44f71f463ff80582c61dbb9bad840a11a5b2fc8e0a2108cf217b042857bbb9",
+      "cond_video": "792712e17f9326f91863e721a2b47b611fb3667bd1d79bdf03517b25d6e6beaf",
+      "noise_audio": "3d44f71f463ff80582c61dbb9bad840a11a5b2fc8e0a2108cf217b042857bbb9",
+      "noise_video": "147b506ea0abf28fb77202ef77fe2da91731fe18be9b66d300c4c1d76fac3c17",
+      "sigmas": "0065740df9b67deec207c8a160d2c5d8c73d0be9c37fa96993a43e807aaa49f5",
+      "step_noise_audio": "9de1c338abc4d8c3dadeee71e2c40e0b525bfcb18c2b8567911168f65b75ffb6",
+      "step_noise_video": "276de1526c8b18179cfb13654831c5450ca7505a19d0e7365803998af561681a",
+      "text": "f91d2d42351ab19a9cd4af1f71b79766cf45e33d3612bc942cf47f050a2fac7c",
+      "video": "147b506ea0abf28fb77202ef77fe2da91731fe18be9b66d300c4c1d76fac3c17"
+    },
+    "load_ms": 2328.508993,
+    "nfe": 8,
+    "observer_host_bytes": 93560960,
+    "pinned_bytes": 0,
+    "raw_audio_sha256": "cdcf3288669a4cf16d45d86727958782284ebe91fe134ee6c6937f2f18a6f175",
+    "ref": 60,
+    "refiner_ms": 13.466965,
+    "refiner_status": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ring_bytes": 0,
+    "rows": 30950,
+    "scratch_bytes": 7564058112,
+    "spark_hits": 0,
+    "spark_misses": 0,
+    "text": 180,
+    "upload_ms": 1825.4298095703125,
+    "video": 30240,
+    "video_sha256": "89c9d83bf4a3800675024e82fd1d128545c045c9537211a9c72efe658df91ec4",
+    "weight_bytes": 20208156672,
+    "weight_transfer_bytes": 20206999648,
+    "observer_wall_s": 453.957765300991,
+    "sha256": "bc26ec757260eb7af37b651c5598ad7ebc7782d156fd71160ca6d37c02af03af",
+    "trace_sha256": "5d76de60892f11362fce6c428a17994130e64987ed6e56495af9617900df27d4",
+    "trace_bytes": 56233984,
+    "same_mp4": true,
+    "pins": {
+      "registration_bytes": [
+        [
+          33562624,
+          33562624
+        ],
+        [
+          33562624,
+          67125248
+        ],
+        [
+          -33562624,
+          33562624
+        ],
+        [
+          -33562624,
+          0
+        ],
+        [
+          360677376,
+          360677376
+        ],
+        [
+          40960,
+          360718336
+        ],
+        [
+          33562624,
+          394280960
+        ],
+        [
+          33562624,
+          427843584
+        ],
+        [
+          -40960,
+          427802624
+        ],
+        [
+          -33562624,
+          394240000
+        ],
+        [
+          -33562624,
+          360677376
+        ],
+        [
+          -360677376,
+          0
+        ],
+        [
+          33562624,
+          33562624
+        ],
+        [
+          33562624,
+          67125248
+        ],
+        [
+          -33562624,
+          33562624
+        ],
+        [
+          -33562624,
+          0
+        ],
+        [
+          33562624,
+          33562624
+        ],
+        [
+          33562624,
+          67125248
+        ],
+        [
+          -33562624,
+          33562624
+        ],
+        [
+          -33562624,
+          0
+        ]
+      ],
+      "peak_bytes": 427843584
+    }
+  },
+  "B": {
+    "arena_bytes": 740078092,
+    "audio": 470,
+    "audio_scale": 4.0,
+    "audio_sha256": "56b5529f4b55a5e57088a0e5bb104bc98415af16dc59922f8ed3c1049848ca79",
+    "denoise_ms": 314224.466463,
+    "inputs": {
+      "audio": "3d44f71f463ff80582c61dbb9bad840a11a5b2fc8e0a2108cf217b042857bbb9",
+      "cond_video": "792712e17f9326f91863e721a2b47b611fb3667bd1d79bdf03517b25d6e6beaf",
+      "noise_audio": "3d44f71f463ff80582c61dbb9bad840a11a5b2fc8e0a2108cf217b042857bbb9",
+      "noise_video": "147b506ea0abf28fb77202ef77fe2da91731fe18be9b66d300c4c1d76fac3c17",
+      "sigmas": "0065740df9b67deec207c8a160d2c5d8c73d0be9c37fa96993a43e807aaa49f5",
+      "step_noise_audio": "9de1c338abc4d8c3dadeee71e2c40e0b525bfcb18c2b8567911168f65b75ffb6",
+      "step_noise_video": "276de1526c8b18179cfb13654831c5450ca7505a19d0e7365803998af561681a",
+      "text": "f91d2d42351ab19a9cd4af1f71b79766cf45e33d3612bc942cf47f050a2fac7c",
+      "video": "147b506ea0abf28fb77202ef77fe2da91731fe18be9b66d300c4c1d76fac3c17"
+    },
+    "load_ms": 2318.237329,
+    "nfe": 8,
+    "observer_host_bytes": 544472960,
+    "pinned_bytes": 0,
+    "raw_audio_sha256": "f569f782915877f1630709a09b227be8003333f210bc7c4657ec8420a03228de",
+    "ref": 60,
+    "refiner_ms": 13.493829,
+    "refiner_status": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ring_bytes": 0,
+    "rows": 30950,
+    "scratch_bytes": 7564058112,
+    "spark_hits": 0,
+    "spark_misses": 300,
+    "text": 180,
+    "upload_ms": 1819.62890625,
+    "video": 30240,
+    "video_sha256": "7b4cd882d15d6d6e3b38252f082810510a0a1727b9b846d17a6951e58ffffa20",
+    "weight_bytes": 20208156672,
+    "weight_transfer_bytes": 20206999648,
+    "observer_wall_s": 356.1487201420241,
+    "sha256": "f240343b4977bec206d7f61d2128ae501c7f42f490a82fca397c601f5516b713",
+    "trace_sha256": "7a9abd2ca930426e1bdbaa0a28ea965e9c712087e58c08069cc43c4050c1f091",
+    "trace_bytes": 60882944,
+    "same_mp4": true,
+    "pins": {
+      "registration_bytes": [
+        [
+          33562624,
+          33562624
+        ],
+        [
+          33562624,
+          67125248
+        ],
+        [
+          -33562624,
+          33562624
+        ],
+        [
+          -33562624,
+          0
+        ],
+        [
+          360677376,
+          360677376
+        ],
+        [
+          40960,
+          360718336
+        ],
+        [
+          33562624,
+          394280960
+        ],
+        [
+          33562624,
+          427843584
+        ],
+        [
+          -40960,
+          427802624
+        ],
+        [
+          -33562624,
+          394240000
+        ],
+        [
+          -33562624,
+          360677376
+        ],
+        [
+          -360677376,
+          0
+        ],
+        [
+          33562624,
+          33562624
+        ],
+        [
+          33562624,
+          67125248
+        ],
+        [
+          -33562624,
+          33562624
+        ],
+        [
+          -33562624,
+          0
+        ],
+        [
+          33562624,
+          33562624
+        ],
+        [
+          33562624,
+          67125248
+        ],
+        [
+          -33562624,
+          33562624
+        ],
+        [
+          -33562624,
+          0
+        ]
+      ],
+      "peak_bytes": 427843584
+    }
+  },
+  "C": {
+    "arena_bytes": 740078092,
+    "audio": 470,
+    "audio_scale": 4.0,
+    "audio_sha256": "3949bc8fb26ed9aec0ece7fd1cd2b112e6cb441f914d963da56048a091a31528",
+    "denoise_ms": 308585.6703,
+    "inputs": {
+      "audio": "3d44f71f463ff80582c61dbb9bad840a11a5b2fc8e0a2108cf217b042857bbb9",
+      "cond_video": "792712e17f9326f91863e721a2b47b611fb3667bd1d79bdf03517b25d6e6beaf",
+      "noise_audio": "3d44f71f463ff80582c61dbb9bad840a11a5b2fc8e0a2108cf217b042857bbb9",
+      "noise_video": "147b506ea0abf28fb77202ef77fe2da91731fe18be9b66d300c4c1d76fac3c17",
+      "sigmas": "0065740df9b67deec207c8a160d2c5d8c73d0be9c37fa96993a43e807aaa49f5",
+      "step_noise_audio": "9de1c338abc4d8c3dadeee71e2c40e0b525bfcb18c2b8567911168f65b75ffb6",
+      "step_noise_video": "276de1526c8b18179cfb13654831c5450ca7505a19d0e7365803998af561681a",
+      "text": "f91d2d42351ab19a9cd4af1f71b79766cf45e33d3612bc942cf47f050a2fac7c",
+      "video": "147b506ea0abf28fb77202ef77fe2da91731fe18be9b66d300c4c1d76fac3c17"
+    },
+    "load_ms": 2354.169807,
+    "nfe": 8,
+    "observer_host_bytes": 544472960,
+    "pinned_bytes": 338690048,
+    "raw_audio_sha256": "14b7e3e0133002d1033b6f10afa04067027e329f53f7ae518b3f4df0b7da604f",
+    "ref": 60,
+    "refiner_ms": 13.460578,
+    "refiner_status": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ring_bytes": 0,
+    "rows": 30950,
+    "scratch_bytes": 7564058112,
+    "spark_hits": 150,
+    "spark_misses": 150,
+    "text": 180,
+    "upload_ms": 1823.583251953125,
+    "video": 30240,
+    "video_sha256": "ff48af1fa6ffe1b0889c03e112e55ba6739a000d526aae4cc6b83404cc960047",
+    "weight_bytes": 20208156672,
+    "weight_transfer_bytes": 20206999648,
+    "observer_wall_s": 350.5449667299981,
+    "sha256": "b44d8834ee3b894da87bac62acbf2daa0247b5708173b4edb02b1ab4960cc84b",
+    "trace_sha256": "61810ec3afbe2e75207dccbfc65c85104680b67e3ac98a38535a5948aef0aa6f",
+    "trace_bytes": 59412480,
+    "same_mp4": true,
+    "pins": {
+      "registration_bytes": [
+        [
+          33562624,
+          33562624
+        ],
+        [
+          33562624,
+          67125248
+        ],
+        [
+          -33562624,
+          33562624
+        ],
+        [
+          -33562624,
+          0
+        ],
+        [
+          360677376,
+          360677376
+        ],
+        [
+          40960,
+          360718336
+        ],
+        [
+          33562624,
+          394280960
+        ],
+        [
+          33562624,
+          427843584
+        ],
+        [
+          -40960,
+          427802624
+        ],
+        [
+          -33562624,
+          394240000
+        ],
+        [
+          -33562624,
+          360677376
+        ],
+        [
+          -360677376,
+          0
+        ],
+        [
+          338690048,
+          338690048
+        ],
+        [
+          -338690048,
+          0
+        ],
+        [
+          33562624,
+          33562624
+        ],
+        [
+          33562624,
+          67125248
+        ],
+        [
+          -33562624,
+          33562624
+        ],
+        [
+          -33562624,
+          0
+        ],
+        [
+          33562624,
+          33562624
+        ],
+        [
+          33562624,
+          67125248
+        ],
+        [
+          -33562624,
+          33562624
+        ],
+        [
+          -33562624,
+          0
+        ]
+      ],
+      "peak_bytes": 427843584
+    }
+  },
+  "Aalt": {
+    "arena_bytes": 728952588,
+    "audio": 470,
+    "audio_scale": 4.0,
+    "audio_sha256": "1acc4ae33c7123188148abfe76be3dada36c9584bc5aaf73071f1cf3fe61e899",
+    "denoise_ms": 412795.733561,
+    "inputs": {
+      "audio": "da8ee0310599fb079395585b6a9a0e8c25c3934ca381ea1d6e4cbc346139ac29",
+      "cond_video": "69ba9982dd3ea1242006d61ca96689737a3a6e65d2fbb8dd8b068effa8bd3d3f",
+      "noise_audio": "da8ee0310599fb079395585b6a9a0e8c25c3934ca381ea1d6e4cbc346139ac29",
+      "noise_video": "6822f07ec81820a1dc04e9dce61bbb198d1ac77c46e1712191dc6c7253078481",
+      "sigmas": "0065740df9b67deec207c8a160d2c5d8c73d0be9c37fa96993a43e807aaa49f5",
+      "step_noise_audio": "1a6d32c09d8bff13617620feeb26c6f082c5fcb60eca70552f5d4f76e71a7c08",
+      "step_noise_video": "88a70ebc0938e3d0304a25c14feac012628896eecca04a8febf62ab542e0a707",
+      "text": "f91d2d42351ab19a9cd4af1f71b79766cf45e33d3612bc942cf47f050a2fac7c",
+      "video": "6822f07ec81820a1dc04e9dce61bbb198d1ac77c46e1712191dc6c7253078481"
+    },
+    "load_ms": 2321.401551,
+    "nfe": 8,
+    "observer_host_bytes": 93560960,
+    "pinned_bytes": 0,
+    "raw_audio_sha256": "ca97844e3e8ea077a0d8c0ce9d10ebe9f0e2331bb1f455eb4c20eefe968d7858",
+    "ref": 60,
+    "refiner_ms": 13.391728,
+    "refiner_status": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ring_bytes": 0,
+    "rows": 30950,
+    "scratch_bytes": 7564058112,
+    "spark_hits": 0,
+    "spark_misses": 0,
+    "text": 180,
+    "upload_ms": 1820.9620361328125,
+    "video": 30240,
+    "video_sha256": "debeecdd799cee9f5c1a648817d3527a04e97dc61666c7f6f8984e8cc9b79911",
+    "weight_bytes": 20208156672,
+    "weight_transfer_bytes": 20206999648,
+    "observer_wall_s": 452.37662786000874,
+    "sha256": "3b1ae85933e81c93b55e3e556646338244b72616af618845da3dadbbea5ffb82",
+    "pins": {
+      "registration_bytes": [
+        [
+          33562624,
+          33562624
+        ],
+        [
+          33562624,
+          67125248
+        ],
+        [
+          -33562624,
+          33562624
+        ],
+        [
+          -33562624,
+          0
+        ],
+        [
+          360677376,
+          360677376
+        ],
+        [
+          40960,
+          360718336
+        ],
+        [
+          33562624,
+          394280960
+        ],
+        [
+          33562624,
+          427843584
+        ],
+        [
+          -40960,
+          427802624
+        ],
+        [
+          -33562624,
+          394240000
+        ],
+        [
+          -33562624,
+          360677376
+        ],
+        [
+          -360677376,
+          0
+        ],
+        [
+          33562624,
+          33562624
+        ],
+        [
+          33562624,
+          67125248
+        ],
+        [
+          -33562624,
+          33562624
+        ],
+        [
+          -33562624,
+          0
+        ],
+        [
+          33562624,
+          33562624
+        ],
+        [
+          33562624,
+          67125248
+        ],
+        [
+          -33562624,
+          33562624
+        ],
+        [
+          -33562624,
+          0
+        ]
+      ],
+      "peak_bytes": 427843584
+    }
+  },
+  "Calt": {
+    "arena_bytes": 740078092,
+    "audio": 470,
+    "audio_scale": 4.0,
+    "audio_sha256": "2e2ad2c4ce24f31108f2fb2ed3b7962d8ad206e326abedcb4957bcf620848a0a",
+    "denoise_ms": 307995.415524,
+    "inputs": {
+      "audio": "da8ee0310599fb079395585b6a9a0e8c25c3934ca381ea1d6e4cbc346139ac29",
+      "cond_video": "69ba9982dd3ea1242006d61ca96689737a3a6e65d2fbb8dd8b068effa8bd3d3f",
+      "noise_audio": "da8ee0310599fb079395585b6a9a0e8c25c3934ca381ea1d6e4cbc346139ac29",
+      "noise_video": "6822f07ec81820a1dc04e9dce61bbb198d1ac77c46e1712191dc6c7253078481",
+      "sigmas": "0065740df9b67deec207c8a160d2c5d8c73d0be9c37fa96993a43e807aaa49f5",
+      "step_noise_audio": "1a6d32c09d8bff13617620feeb26c6f082c5fcb60eca70552f5d4f76e71a7c08",
+      "step_noise_video": "88a70ebc0938e3d0304a25c14feac012628896eecca04a8febf62ab542e0a707",
+      "text": "f91d2d42351ab19a9cd4af1f71b79766cf45e33d3612bc942cf47f050a2fac7c",
+      "video": "6822f07ec81820a1dc04e9dce61bbb198d1ac77c46e1712191dc6c7253078481"
+    },
+    "load_ms": 2354.673455,
+    "nfe": 8,
+    "observer_host_bytes": 544472960,
+    "pinned_bytes": 338690048,
+    "raw_audio_sha256": "df52caf717ae20e746199a0f5d87caac045a6e863a98cdd6ef86f7f6b0451f9d",
+    "ref": 60,
+    "refiner_ms": 13.336588,
+    "refiner_status": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ring_bytes": 0,
+    "rows": 30950,
+    "scratch_bytes": 7564058112,
+    "spark_hits": 150,
+    "spark_misses": 150,
+    "text": 180,
+    "upload_ms": 1827.3428955078125,
+    "video": 30240,
+    "video_sha256": "4a3ff9fe36a4b4170451ac80bff7524d6a156fd05fbf58e0b2ed6250dade60cc",
+    "weight_bytes": 20208156672,
+    "weight_transfer_bytes": 20206999648,
+    "observer_wall_s": 348.1686665349989,
+    "sha256": "6db3b05955b45616ad1cd5266133449d059cdc11a0267eac0c5a2167d5b35e3d",
+    "pins": {
+      "registration_bytes": [
+        [
+          33562624,
+          33562624
+        ],
+        [
+          33562624,
+          67125248
+        ],
+        [
+          -33562624,
+          33562624
+        ],
+        [
+          -33562624,
+          0
+        ],
+        [
+          360677376,
+          360677376
+        ],
+        [
+          40960,
+          360718336
+        ],
+        [
+          33562624,
+          394280960
+        ],
+        [
+          33562624,
+          427843584
+        ],
+        [
+          -40960,
+          427802624
+        ],
+        [
+          -33562624,
+          394240000
+        ],
+        [
+          -33562624,
+          360677376
+        ],
+        [
+          -360677376,
+          0
+        ],
+        [
+          338690048,
+          338690048
+        ],
+        [
+          -338690048,
+          0
+        ],
+        [
+          33562624,
+          33562624
+        ],
+        [
+          33562624,
+          67125248
+        ],
+        [
+          -33562624,
+          33562624
+        ],
+        [
+          -33562624,
+          0
+        ],
+        [
+          33562624,
+          33562624
+        ],
+        [
+          33562624,
+          67125248
+        ],
+        [
+          -33562624,
+          33562624
+        ],
+        [
+          -33562624,
+          0
+        ]
+      ],
+      "peak_bytes": 427843584
+    }
+  }
+}
