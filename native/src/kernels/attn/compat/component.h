@@ -74,6 +74,8 @@ inline Buffers carve_buffers(Bump& bump, Shape s, int keys, bool reuse_q = true,
       diagnostics ? bump.alloc<float>(std::size_t(s.batches) * s.kv_heads) : nullptr};
 }
 
+void transform_interleaved(const Raw<float>& input, Execution e, cudaStream_t stream);
+void quantize_interleaved(Execution e, const int* map, cudaStream_t stream);
 void initialize_component(const Binding& binding);
 void execute_component(const Binding& binding, Buffers buffers, cudaStream_t stream, Trace trace);
 void configure();

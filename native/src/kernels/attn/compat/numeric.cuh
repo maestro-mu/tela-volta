@@ -19,4 +19,25 @@ __device__ inline void quality(Execution e, Admission code) {
   else if (e.policy == NumericPolicy::diagnostic) atomicOr(e.warnings, unsigned(code));
 }
 
+__device__ inline int exponent(float peak) {
+  int e = 0;
+  if (isfinite(peak) && (peak > k_operand_peak || (peak > 0.f && peak < 0x1p-10f))) {
+    frexpf(peak, &e);
+    e -= k_operand_exponent;
+  }
+  return e;
+}
+
+template<bool diagnostics>
+__device__ inline __half narrow(float value, int shift, Execution e, bool relative = true) {
+  const auto half = __float2half_rn(ldexpf(value, -shift));
+  const float restored = ldexpf(__half2float(half), shift);
+  if (!isfinite(__half2float(half)) || !isfinite(restored)) atomicOr(e.admission, unsigned(arithmetic_overflow));
+  if constexpr (diagnostics)
+    if (isfinite(value) && value != 0 &&
+        (!isfinite(restored) || (relative && fabs((double(restored) - double(value)) / double(value)) > 0x1p-10)))
+      quality(e, conversion_loss);
+  return half;
+}
+
 }

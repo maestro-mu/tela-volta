@@ -121,6 +121,7 @@ class Component {
  private:
   explicit Component(std::unique_ptr<const Binding> binding);
   std::unique_ptr<const Binding> binding_;
+  friend class Sparse;
   friend Component plan(Shape, const Request&, int, cudaStream_t);
   friend void attend(const Component&, void*, std::size_t, cudaStream_t, Trace);
 };

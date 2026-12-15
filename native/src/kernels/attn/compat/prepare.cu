@@ -71,14 +71,14 @@ struct Rotation {
   MatrixRope matrix;
 };
 
-template<class T>
-__global__ void transform_rows(View<const T> source, float* __restrict__ target, Execution e,
+template<class T, bool interleaved = false>
+__global__ void transform_rows(View<const T> source, float* target, Execution e,
                               int rows, int heads, int dim, int begin, bool query, Norm norm, Rotation rope) {
   __shared__ float values[128], reduction[4];
   const int d = threadIdx.x, head = blockIdx.x % heads, row = blockIdx.x / heads % rows;
   const int batch = blockIdx.x / heads / rows;
-  const bool active = query ? e.memory.active_q[std::size_t(batch) * rows + row] != 0 :
-      (e.memory.active_k[std::size_t(batch) * e.keys + begin + row] & 2) != 0;
+  const bool active = interleaved || (query ? e.memory.active_q[std::size_t(batch) * rows + row] != 0 :
+      (e.memory.active_k[std::size_t(batch) * e.keys + begin + row] & 2) != 0);
   float value = active && d < dim ? load(source.data[batch * source.batch_stride + row * source.row_stride + head * source.head_stride + d]) : 0.f;
   if (!isfinite(value)) atomicOr(e.admission, unsigned(nonfinite_input));
   const float peak = fmaxf(kernels::block_reduce_max<128>(fabsf(value), reduction), sqrtf(norm.epsilon));
@@ -111,37 +111,20 @@ __global__ void transform_rows(View<const T> source, float* __restrict__ target,
   }
   if (active && !isfinite(value)) atomicOr(e.admission, unsigned(transform_overflow));
   const auto at = ((std::size_t(batch) * (query ? rows : e.keys) + begin + row) * heads + head) * 128 + d;
-  target[at] = active && d < dim ? value : 0.f;
+  // One CTA owns a complete head. All reads precede the barrier above.
+  const auto dst = interleaved ? (std::size_t(row) * 3 * heads + head) * 128 + d : at;
+  target[dst] = active && d < dim ? value : 0.f;
 }
 
-__device__ int exponent(float peak) {
-  int e = 0;
-  if (isfinite(peak) && (peak > k_operand_peak || (peak > 0.f && peak < 0x1p-10f))) {
-    frexpf(peak, &e);
-    e -= k_operand_exponent;
-  }
-  return e;
-}
-
-template<bool diagnostics>
-__device__ __half narrow(float value, int shift, Execution e, bool relative = true) {
-  const auto half = __float2half_rn(ldexpf(value, -shift));
-  const float restored = ldexpf(__half2float(half), shift);
-  if (!isfinite(__half2float(half)) || !isfinite(restored)) atomicOr(e.admission, unsigned(arithmetic_overflow));
-  if constexpr (diagnostics)
-    if (isfinite(value) && value != 0 &&
-        (!isfinite(restored) || (relative && fabs((double(restored) - double(value)) / double(value)) > 0x1p-10)))
-      quality(e, conversion_loss);
-  return half;
-}
-
-template<bool diagnostics>
-__global__ void quantize_rows(Execution e, bool query) {
+template<bool diagnostics, bool mapped = false>
+__global__ void quantize_rows(Execution e, bool query, const int* map = nullptr) {
   __shared__ float reduction[4];
   __shared__ double errors[4];
   const auto row = std::size_t(blockIdx.x);
   const auto at = row * 128 + threadIdx.x;
-  const float value = (query ? e.memory.q : e.memory.k)[at];
+  const int h = row % e.shape.heads;
+  const auto index = mapped ? (map[h * e.keys + row / e.shape.heads] * 3 * e.shape.heads + h) * 128 + threadIdx.x : at;
+  const float value = (query ? e.memory.q : e.memory.k)[index];
   const float peak = kernels::block_reduce_max<128>(fabsf(value), reduction);
   const int shift = exponent(peak);
   if (threadIdx.x == 0) {
@@ -302,6 +285,32 @@ void stage(View<const T> source, float* target, Execution e, int rows, int heads
   CUDA_CHECK(cudaGetLastError());
 }
 
+}
+
+void transform_interleaved(const Raw<float>& input, Execution e, cudaStream_t stream) {
+  const int h = e.shape.heads;
+  auto apply = [&](View<const float> src, float* dst, bool query, Transform t) {
+    transform_rows<float, true><<<h * e.keys, 128, 0, stream>>>(
+        src, dst, e, e.keys, h, 128, 0, query, t.norm, rotation(t.rope));
+    CUDA_CHECK(cudaGetLastError());
+  };
+  apply(input.q, e.memory.q, true, input.query);
+  apply(input.k, e.memory.k, false, input.key);
+}
+
+void quantize_interleaved(Execution e, const int* map, cudaStream_t stream) {
+  auto pack = [&]<bool diagnostics>() {
+    for (bool query : {true, false}) {
+      quantize_rows<diagnostics, true><<<e.shape.heads * e.keys, 128, 0, stream>>>(e, query, map);
+      CUDA_CHECK(cudaGetLastError());
+    }
+    if constexpr (diagnostics) {
+      error_budget<<<e.shape.heads, 128, 0, stream>>>(e);
+      CUDA_CHECK(cudaGetLastError());
+    }
+  };
+  if (e.policy == NumericPolicy::normal) pack.template operator()<false>();
+  else pack.template operator()<true>();
 }
 
 void initialize_component(const Binding& b) {
