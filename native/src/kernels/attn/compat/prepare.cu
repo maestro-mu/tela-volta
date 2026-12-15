@@ -116,7 +116,7 @@ __global__ void transform_rows(View<const T> source, float* target, Execution e,
   target[dst] = active && d < dim ? value : 0.f;
 }
 
-template<bool diagnostics, bool mapped = false>
+template<bool diagnostics, bool mapped = false, bool head_major_k = false>
 __global__ void quantize_rows(Execution e, bool query, const int* map = nullptr) {
   __shared__ float reduction[4];
   __shared__ double errors[4];
@@ -138,7 +138,13 @@ __global__ void quantize_rows(Execution e, bool query, const int* map = nullptr)
     }
   }
   const auto half = narrow<diagnostics>(value, shift, e, false);
-  (query ? e.memory.half_q : e.memory.half_k)[at] = half;
+  if constexpr (head_major_k) {
+    static_assert(!mapped);
+    const auto heads = e.shape.kv_heads;
+    const auto group = row / heads / e.keys * heads + row % heads;
+    const auto key = row / heads % e.keys;
+    e.memory.half_k[(group * e.keys + key) * 128 + threadIdx.x] = half;
+  } else (query ? e.memory.half_q : e.memory.half_k)[at] = half;
   if constexpr (diagnostics) {
     const double restored = ldexp(double(__half2float(half)), shift);
     const double difference = double(value) - restored;
@@ -267,7 +273,11 @@ void prepare(Execution e, cudaStream_t stream) {
   const auto s = e.shape;
   const auto q = std::size_t(s.batches) * s.queries * s.heads, k = std::size_t(s.batches) * e.keys * s.kv_heads;
   if (q) { quantize_rows<diagnostics><<<q, 128, 0, stream>>>(e, true); CUDA_CHECK(cudaGetLastError()); }
-  if (k) { quantize_rows<diagnostics><<<k, 128, 0, stream>>>(e, false); CUDA_CHECK(cudaGetLastError()); }
+  if (k) {
+    if (e.kernel == DenseKernel::demand_k) quantize_rows<diagnostics, false, true><<<k, 128, 0, stream>>>(e, false);
+    else quantize_rows<diagnostics><<<k, 128, 0, stream>>>(e, false);
+    CUDA_CHECK(cudaGetLastError());
+  }
   quantize_values<diagnostics><<<s.batches * s.kv_heads, 128, 0, stream>>>(e);
   CUDA_CHECK(cudaGetLastError());
   if constexpr (diagnostics) {
@@ -324,7 +334,7 @@ void initialize_component(const Binding& b) {
 void execute_component(const Binding& b, Buffers m, cudaStream_t stream, Trace trace) {
   const auto& a = b.request;
   const auto s = b.shape;
-  Execution e{s, m, a.lse, a.admission, b.total_keys, a.scale, b.fast, a.policy, a.warnings};
+  Execution e{s, m, a.lse, a.admission, b.total_keys, a.scale, b.fast, a.policy, a.warnings, a.kernel};
   CUDA_CHECK(cudaMemsetAsync(a.admission, 0, sizeof(unsigned), stream));
   if (a.warnings) CUDA_CHECK(cudaMemsetAsync(a.warnings, 0, sizeof(unsigned), stream));
   CUDA_CHECK(cudaMemsetAsync(m.scaled, 0, (std::size_t(s.batches) * (s.heads + s.kv_heads) + 2) * sizeof(unsigned), stream));

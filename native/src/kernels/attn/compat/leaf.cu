@@ -19,23 +19,25 @@ using QueryIterator = QK::AccumLambdaIterator;
 using ValueIterator = DefaultMmaAccumLambdaIterator<
     PV::Mma::Operator::IteratorC, float, 32>::Iterator;
 
-__global__ __launch_bounds__(128, 1) void full(Kernel::DirectParams params, float* __restrict__ lse,
+template<class K>
+__global__ __launch_bounds__(128, 1) void full(typename K::DirectParams params, float* __restrict__ lse,
                                              const unsigned* admission, const unsigned* scaled) {
   if (*admission || *scaled) return;
   extern __shared__ __align__(16) unsigned char storage[];
-  auto& shared = *reinterpret_cast<Kernel::SharedStorage*>(storage);
-  full_attention(params, lse, shared);
+  auto& shared = *reinterpret_cast<typename K::SharedStorage*>(storage);
+  full_attention<K>(params, lse, shared);
 }
 
-__global__ __launch_bounds__(128, 1) void mixed_full(Kernel::DirectParams params, float* __restrict__ lse,
+template<class K>
+__global__ __launch_bounds__(128, 1) void mixed_full(typename K::DirectParams params, float* __restrict__ lse,
     const unsigned* admission, const unsigned* query_scaled, const unsigned* key_scaled, const unsigned* any_scaled) {
   if (*admission || !*any_scaled || query_scaled[blockIdx.y] || key_scaled[blockIdx.y]) return;
   extern __shared__ __align__(16) unsigned char storage[];
-  auto& shared = *reinterpret_cast<Kernel::SharedStorage*>(storage);
-  full_attention(params, lse, shared);
+  auto& shared = *reinterpret_cast<typename K::SharedStorage*>(storage);
+  full_attention<K>(params, lse, shared);
 }
 
-template<bool diagnostics>
+template<bool diagnostics, bool head_major_k>
 __global__ __launch_bounds__(128, 1) void semantic(Execution e, Segment segment, int prefix, int prefix_rows, bool causal) {
   const int head = blockIdx.y % e.shape.heads, batch = blockIdx.y / e.shape.heads;
   const bool fast_head = e.fast && !scaled(e, batch, head);
@@ -60,11 +62,12 @@ __global__ __launch_bounds__(128, 1) void semantic(Execution e, Segment segment,
     const int end = source ? segment.key_end : prefix + prefix_rows;
     for (int first = begin; first < end; first += 64) {
       const int keys = min(64, end - first);
-      const auto k_offset = (std::int64_t(batch) * e.keys + first) * k_stride + kv_head * 128;
+      const auto v_offset = (std::int64_t(batch) * e.keys + first) * k_stride + kv_head * 128;
+      const auto k_offset = head_major_k ? (std::int64_t(blockIdx.y) * e.keys + first) * 128 : v_offset;
       __syncthreads();
       QK::IteratorA q(QK::IteratorA::Params(QK::MmaCore::LayoutA(q_stride)),
           reinterpret_cast<cutlass::half_t*>(e.memory.half_q) + q_offset, {queries, 128}, tid, {0, 0});
-      QK::IteratorB k(QK::IteratorB::Params(QK::MmaCore::LayoutB(k_stride)),
+      QK::IteratorB k(QK::IteratorB::Params(QK::MmaCore::LayoutB(head_major_k ? 128 : k_stride)),
           reinterpret_cast<cutlass::half_t*>(e.memory.half_k) + k_offset, {128, keys}, tid, {0, 0});
       QK::Mma mma(shared.mm0, tid, warp, lane);
       QK::Mma::FragmentC score;
@@ -92,7 +95,7 @@ __global__ __launch_bounds__(128, 1) void semantic(Execution e, Segment segment,
       QK::B2bGemm::accumToSmem(shared.after_mm0.si, score, lane, tile);
       __syncthreads();
       PV::Mma::IteratorB v(PV::Mma::IteratorB::Params(PV::LayoutB(k_stride)),
-          reinterpret_cast<cutlass::half_t*>(e.memory.half_v) + k_offset, {keys, 128}, tid, {0, 0});
+          reinterpret_cast<cutlass::half_t*>(e.memory.half_v) + v_offset, {keys, 128}, tid, {0, 0});
       PV::Mma pv(shared.after_mm0.si.accum_ref(), shared.after_mm0.mm1.operand_B_ref(), tid, warp, lane);
       pv.set_prologue_done(false);
       pv((keys + PV::Mma::Shape::kK - 1) / PV::Mma::Shape::kK, output, v, output);
@@ -117,33 +120,59 @@ __global__ __launch_bounds__(128, 1) void semantic(Execution e, Segment segment,
   }
 }
 
+template<class K>
+void launch(Execution e, dim3 grid, cudaStream_t stream) {
+  typename K::DirectParams params{reinterpret_cast<cutlass::half_t*>(e.memory.half_q),
+      reinterpret_cast<cutlass::half_t*>(e.memory.half_k), reinterpret_cast<cutlass::half_t*>(e.memory.half_v),
+      e.memory.out, e.shape.queries, e.shape.keys, e.shape.heads, e.scale};
+  const auto* any_scaled = e.memory.scaled + e.shape.batches * (e.shape.heads + e.shape.kv_heads);
+  full<K><<<grid, 128, sizeof(typename K::SharedStorage), stream>>>(params, e.lse, e.admission, any_scaled);
+  CUDA_CHECK(cudaGetLastError());
+  mixed_full<K><<<grid, 128, sizeof(typename K::SharedStorage), stream>>>(params, e.lse, e.admission,
+      e.memory.scaled, e.memory.scaled + e.shape.batches * e.shape.heads, any_scaled);
+  CUDA_CHECK(cudaGetLastError());
+}
+
+template<class K>
+void configure_full() {
+  CUDA_CHECK(cudaFuncSetAttribute(full<K>, cudaFuncAttributePreferredSharedMemoryCarveout, 100));
+  CUDA_CHECK(cudaFuncSetAttribute(mixed_full<K>, cudaFuncAttributePreferredSharedMemoryCarveout, 100));
+}
+
+template<bool head_major_k>
+void configure_semantic() {
+  CUDA_CHECK(cudaFuncSetAttribute(semantic<false, head_major_k>, cudaFuncAttributePreferredSharedMemoryCarveout, 100));
+  CUDA_CHECK(cudaFuncSetAttribute(semantic<true, head_major_k>, cudaFuncAttributePreferredSharedMemoryCarveout, 100));
+}
+
 }
 
 void configure() {
-  CUDA_CHECK(cudaFuncSetAttribute(full, cudaFuncAttributePreferredSharedMemoryCarveout, 100));
-  CUDA_CHECK(cudaFuncSetAttribute(mixed_full, cudaFuncAttributePreferredSharedMemoryCarveout, 100));
-  CUDA_CHECK(cudaFuncSetAttribute(semantic<false>, cudaFuncAttributePreferredSharedMemoryCarveout, 100));
-  CUDA_CHECK(cudaFuncSetAttribute(semantic<true>, cudaFuncAttributePreferredSharedMemoryCarveout, 100));
+  configure_full<Kernel>();
+  configure_full<Demand<false>>();
+  configure_full<Demand<true>>();
+  configure_semantic<false>();
+  configure_semantic<true>();
 }
 
 void dispatch(Execution e, Segment segment, int prefix, int prefix_rows, bool causal, cudaStream_t stream) {
   if (segment.query_begin == segment.query_end) return;
   const dim3 grid((segment.query_end - segment.query_begin + 63) / 64, e.shape.batches * e.shape.heads);
   if (e.fast) {
-    Kernel::DirectParams params{reinterpret_cast<cutlass::half_t*>(e.memory.half_q),
-        reinterpret_cast<cutlass::half_t*>(e.memory.half_k), reinterpret_cast<cutlass::half_t*>(e.memory.half_v),
-        e.memory.out, e.shape.queries, e.shape.keys, e.shape.heads, e.scale};
-    const auto* any_scaled = e.memory.scaled + e.shape.batches * (e.shape.heads + e.shape.kv_heads);
-    full<<<grid, 128, sizeof(Kernel::SharedStorage), stream>>>(params, e.lse, e.admission, any_scaled);
-    CUDA_CHECK(cudaGetLastError());
-    mixed_full<<<grid, 128, sizeof(Kernel::SharedStorage), stream>>>(params, e.lse, e.admission,
-        e.memory.scaled, e.memory.scaled + e.shape.batches * e.shape.heads, any_scaled);
-    CUDA_CHECK(cudaGetLastError());
+    switch (e.kernel) {
+      case DenseKernel::legacy: launch<Kernel>(e, grid, stream); break;
+      case DenseKernel::demand: launch<Demand<false>>(e, grid, stream); break;
+      case DenseKernel::demand_k: launch<Demand<true>>(e, grid, stream); break;
+    }
   }
-  if (e.policy == NumericPolicy::normal)
-    semantic<false><<<grid, 128, sizeof(Storage), stream>>>(e, segment, prefix, prefix_rows, causal);
-  else semantic<true><<<grid, 128, sizeof(Storage), stream>>>(e, segment, prefix, prefix_rows, causal);
-  CUDA_CHECK(cudaGetLastError());
+  auto auxiliary = [&]<bool head_major_k>() {
+    if (e.policy == NumericPolicy::normal)
+      semantic<false, head_major_k><<<grid, 128, sizeof(Storage), stream>>>(e, segment, prefix, prefix_rows, causal);
+    else semantic<true, head_major_k><<<grid, 128, sizeof(Storage), stream>>>(e, segment, prefix, prefix_rows, causal);
+    CUDA_CHECK(cudaGetLastError());
+  };
+  if (e.kernel == DenseKernel::demand_k) auxiliary.template operator()<true>();
+  else auxiliary.template operator()<false>();
 }
 
 }

@@ -1,5 +1,6 @@
 #include "models/h3/dense.h"
 
+#include "core/os.h"
 #include "core/perf.h"
 #include "kernels/attn/compat.h"
 #include "kernels/common/regions.h"
@@ -25,6 +26,16 @@ void validate(Shape s) {
 }
 
 attention::Shape attn_shape(Shape s) { return {s.rows, s.rows, s.heads, 1, s.heads, head_dim, head_dim}; }
+
+attention::DenseKernel select_kernel(Shape s, bool rotary) {
+  using K = attention::DenseKernel;
+  if (!rotary || s.heads != model::heads || s.rows != 30950) return K::legacy;
+  const auto value = os::env_var("TELA_VOLTA_DENSE_KERNEL");
+  if (value.empty() || value == "demand-k") return K::demand_k;
+  if (value == "demand") return K::demand;
+  if (value == "legacy") return K::legacy;
+  throw std::invalid_argument("TELA_VOLTA_DENSE_KERNEL must be legacy, demand or demand-k");
+}
 
 struct AttentionBuffers { nn::Tensor<float> out, qkv; };
 AttentionBuffers carve_attention(nn::Ctx& c, Shape s) {
@@ -347,6 +358,7 @@ Block::Block(Shape shape, const model::Block& weights, gpu::BlockPolicy backend,
   request.lse = static_cast<float*>(c.alloc_ws(std::size_t(shape.rows) * shape.heads * sizeof(float)).data);
   request.admission = state->status + 4; request.warnings = state->status + 5;
   request.scale = 1.f / std::sqrt(float(head_dim)); request.policy = policy;
+  request.kernel = select_kernel(shape, input.rope != nullptr);
   state->attention.emplace(attention::plan(attn_shape(shape), request, device, stream));
   impl_ = std::move(state);
 }

@@ -58,6 +58,7 @@ struct Execution {
   bool fast;
   NumericPolicy policy;
   unsigned* warnings;
+  DenseKernel kernel = DenseKernel::legacy;
 };
 
 inline Buffers carve_buffers(Bump& bump, Shape s, int keys, bool reuse_q = true, bool diagnostics = true) {

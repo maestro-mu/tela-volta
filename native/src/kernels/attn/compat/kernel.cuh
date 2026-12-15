@@ -3,6 +3,7 @@
 #include <cutlass/gemm/device/default_gemm_configuration.h>
 #include <cutlass/gemm/kernel/default_gemm.h>
 #include "default_fmha.h"
+#include "dense/demand.h"
 
 namespace tela::attn::compat {
 
@@ -14,11 +15,15 @@ struct TileOutput : Base::MM1 {
 };
 using Kernel = cutlass::gemm::kernel::H3FMHAKernel<Base::MM0, TileOutput, cutlass::half_t,
     float, float, float, true, cutlass::gemm::kernel::GroupScheduleMode::kDeviceOnly>;
+template<bool head_major_k>
+using Demand = cutlass::gemm::kernel::H3DemandKernel<head_major_k, Base::MM0, TileOutput, cutlass::half_t,
+    float, float, float, true, cutlass::gemm::kernel::GroupScheduleMode::kDeviceOnly>;
 static_assert(Kernel::kAlignmentQ * sizeof(__half) <= 16 && Kernel::kAlignmentK * sizeof(__half) <= 16 &&
               Kernel::kAlignmentV * sizeof(__half) <= 16 && TileOutput::OutputTileIterator::kElementsPerAccess * sizeof(float) <= 16);
 
-__device__ __forceinline__ void full_attention(Kernel::DirectParams params, float* lse, Kernel::SharedStorage& shared) {
-  Kernel kernel;
+template<class K>
+__device__ __forceinline__ void full_attention(typename K::DirectParams params, float* lse, typename K::SharedStorage& shared) {
+  K kernel;
   kernel(params, shared);
   const int row = int(blockIdx.x) * 64 + int(threadIdx.x);
   if (threadIdx.x < 64 && row < params.queries)

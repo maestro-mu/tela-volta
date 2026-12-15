@@ -84,6 +84,8 @@ enum Admission : unsigned {
 
 using NumericPolicy = kernels::numeric::Policy;
 
+enum class DenseKernel { legacy, demand, demand_k };
+
 struct Request {
   Input input;
   Output output;
@@ -99,6 +101,7 @@ struct Request {
   bool reuse_staged_q = true;
   NumericPolicy policy = NumericPolicy::normal;
   unsigned* warnings = nullptr;
+  DenseKernel kernel = DenseKernel::legacy;
 };
 
 struct Trace {

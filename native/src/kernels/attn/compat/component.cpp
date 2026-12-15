@@ -165,6 +165,11 @@ Component plan(Shape s, const Request& request, int device, cudaStream_t stream)
       !request.query_lengths && !request.key_lengths && !request.weights && b->segments.size() == 1 &&
       b->segments[0].key_begin == 0 && b->segments[0].key_end == s.keys &&
       request.scale <= std::numeric_limits<float>::max() / (2.f * 128.f * k_operand_peak * k_operand_peak);
+  switch (request.kernel) {
+    case DenseKernel::legacy: case DenseKernel::demand: case DenseKernel::demand_k: break;
+    default: throw std::runtime_error("Volta attention: invalid dense kernel");
+  }
+  if (!b->fast) b->request.kernel = DenseKernel::legacy;
   b->request.segments = {};
   b->request.prefixes = {};
   initialize_component(*b);
