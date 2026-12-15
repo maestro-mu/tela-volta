@@ -1,0 +1,13 @@
+variant,kernel,linked,regs,stack,spill_stores,spill_loads
+current,diagnostic,1,250,0,0,0
+current,plain,1,247,0,0,0
+current,mixed_full,1,255,0,0,0
+current,full,1,255,0,0,0
+demand,mixed_full,1,255,0,0,0
+demand,full,1,255,0,0,0
+direct,mixed_full,1,255,0,0,0
+direct,full,1,255,0,0,0
+shared,mixed_full,1,255,0,0,0
+shared,full,1,255,0,0,0
+late,mixed_full,0,255,48,40,40
+late,full,0,255,48,40,40

@@ -1,0 +1,99 @@
+ 1/13 Test  #1: text_precision ...................   Passed    0.03 sec
+ 2/13 Test  #2: text_states ......................   Passed    0.00 sec
+ 3/13 Test  #3: engine_cache .....................   Passed    0.42 sec
+ 4/13 Test  #4: engine_geometry ..................   Passed    0.19 sec
+ 5/13 Test  #5: sampler_oracle ...................   Passed    0.01 sec
+ 6/13 Test  #6: engine_pack ......................   Passed    5.10 sec
+ 7/13 Test  #7: engine_request ...................   Passed    0.07 sec
+ 8/13 Test  #8: volta_contract ...................   Passed    0.11 sec
+ 9/13 Test  #9: layout_regroup ...................   Passed    0.01 sec
+10/13 Test #10: model_blob_store .................   Passed    0.02 sec
+11/13 Test #11: model_modulation .................   Passed    0.02 sec
+12/13 Test #13: volta_vision_tokens ..............   Passed    0.13 sec
+13/13 Test #14: volta_video_plan .................   Passed    0.10 sec
+100% tests passed, 0 tests failed out of 13
+before resources
+2026/12/15 19:49:56.124, Tesla V100-PCIE-32GB, 580.196.07, 48, 1230 MHz, 877 MHz, 40.32 W, 0 %, 784 MiB
+SwapFree:        8387536 kB
+after resources
+2026/12/15 19:50:03.649, Tesla V100-PCIE-32GB, 580.196.07, 48, 1230 MHz, 877 MHz, 40.33 W, 0 %, 784 MiB
+SwapFree:        8387536 kB
+before focus
+2026/12/15 19:50:03.736, Tesla V100-PCIE-32GB, 580.196.07, 48, 1230 MHz, 877 MHz, 40.32 W, 0 %, 784 MiB
+SwapFree:        8387536 kB
+after focus
+2026/12/15 19:50:11.274, Tesla V100-PCIE-32GB, 580.196.07, 48, 1230 MHz, 877 MHz, 40.13 W, 0 %, 784 MiB
+SwapFree:        8387536 kB
+before edges
+2026/12/15 19:50:11.355, Tesla V100-PCIE-32GB, 580.196.07, 48, 1230 MHz, 877 MHz, 40.12 W, 0 %, 784 MiB
+SwapFree:        8387536 kB
+after edges
+2026/12/15 19:50:19.168, Tesla V100-PCIE-32GB, 580.196.07, 48, 1230 MHz, 877 MHz, 40.04 W, 0 %, 784 MiB
+SwapFree:        8387540 kB
+before shapes
+2026/12/15 19:50:19.253, Tesla V100-PCIE-32GB, 580.196.07, 48, 1230 MHz, 877 MHz, 40.24 W, 0 %, 784 MiB
+SwapFree:        8387540 kB
+after shapes
+2026/12/15 19:51:20.143, Tesla V100-PCIE-32GB, 580.196.07, 56, 1230 MHz, 877 MHz, 47.56 W, 0 %, 784 MiB
+SwapFree:        8387540 kB
+before timing
+2026/12/15 19:51:20.231, Tesla V100-PCIE-32GB, 580.196.07, 56, 1230 MHz, 877 MHz, 42.15 W, 0 %, 784 MiB
+SwapFree:        8387540 kB
+after timing
+2026/12/15 19:55:22.049, Tesla V100-PCIE-32GB, 580.196.07, 58, 1230 MHz, 877 MHz, 42.71 W, 0 %, 784 MiB
+SwapFree:        8387540 kB
+before real
+2026/12/15 19:55:22.134, Tesla V100-PCIE-32GB, 580.196.07, 58, 1230 MHz, 877 MHz, 43.28 W, 0 %, 784 MiB
+SwapFree:        8387540 kB
+after real
+2026/12/15 19:55:55.328, Tesla V100-PCIE-32GB, 580.196.07, 57, 1380 MHz, 877 MHz, 49.76 W, 0 %, 784 MiB
+SwapFree:        8387540 kB
+before oracle
+2026/12/15 19:55:55.416, Tesla V100-PCIE-32GB, 580.196.07, 57, 1380 MHz, 877 MHz, 49.85 W, 0 %, 784 MiB
+SwapFree:        8387540 kB
+current
+volta_component ok
+slim
+volta_component ok
+demand
+volta_component ok
+reuse
+volta_component ok
+compact
+volta_component ok
+sync
+volta_component ok
+joint
+volta_component ok
+k64
+volta_component ok
+after oracle
+2026/12/15 19:56:41.751, Tesla V100-PCIE-32GB, 580.196.07, 50, 1230 MHz, 877 MHz, 40.88 W, 0 %, 784 MiB
+SwapFree:        8387540 kB
+before sanitize
+2026/12/15 19:56:41.837, Tesla V100-PCIE-32GB, 580.196.07, 50, 1230 MHz, 877 MHz, 40.99 W, 0 %, 784 MiB
+SwapFree:        8387540 kB
+memcheck
+========= ERROR SUMMARY: 0 errors
+initcheck
+========= ERROR SUMMARY: 0 errors
+racecheck
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+synccheck
+========= ERROR SUMMARY: 0 errors
+after sanitize
+2026/12/15 19:57:04.706, Tesla V100-PCIE-32GB, 580.196.07, 50, 1230 MHz, 877 MHz, 40.69 W, 0 %, 784 MiB
+SwapFree:        8387540 kB
+before profile
+2026/12/15 19:58:55.140, Tesla V100-PCIE-32GB, 580.196.07, 55, 1230 MHz, 877 MHz, 42.22 W, 0 %, 784 MiB
+SwapFree:        8387540 kB
+Version 2025.2.1.0 (build 35987062) (public-release)
+after profile
+2026/12/15 20:03:27.557, Tesla V100-PCIE-32GB, 580.196.07, 55, 1230 MHz, 877 MHz, 42.51 W, 0 %, 720 MiB
+SwapFree:        8387540 kB
+before quality
+2026/12/15 19:57:12.704, Tesla V100-PCIE-32GB, 580.196.07, 50, 1230 MHz, 877 MHz, 40.50 W, 0 %, 784 MiB
+SwapFree:        8387540 kB
+after quality
+2026/12/15 19:58:55.052, Tesla V100-PCIE-32GB, 580.196.07, 55, 1230 MHz, 877 MHz, 42.33 W, 0 %, 784 MiB
+SwapFree:        8387540 kB

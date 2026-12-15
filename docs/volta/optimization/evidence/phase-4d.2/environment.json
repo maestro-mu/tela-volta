@@ -1,0 +1,80 @@
+{
+  "build": {
+    "arch": "sm_70",
+    "checked": 39,
+    "hot_spills": 0,
+    "pins": [
+      "d02a050666497ba88c9c048f656f46ae544fc170 clean",
+      "da5e086dab31d63815acafdac9a9c5893b1c69e2 clean",
+      "Cuda compilation tools, release 12.9, V12.9.86",
+      "14.3.0"
+    ],
+    "sha256": {
+      "compact.cu": "d94e6c3ddc08e9546ba97b2d4e352ab8b501981ad7d14d1cbee0467ca01f1e68",
+      "compact_fmha.h": "0437b823dd6c5a50a45c1ab1a8035fac1a43e71ffccb5d238650e97fb55afa5c",
+      "core": "4f81b229069fc221e60706ed0ee3426853b7642bbdc826ddfac278e03f3d3e11",
+      "current.cu": "adefdb2c24e0b37907accaefa28904fc66b9e43695229a11a2f631c91a7f74f3",
+      "demand.cu": "741baaa7312c1f80b883c931880016f70f02cacae9ee829fafdf210c71f3e161",
+      "demand_fmha.h": "86971d7651b02ecf9e767e2457b62470f9856f5914b689837f7e62b27cc959bd",
+      "joint.cu": "902995afdae02974f60f8b43e328ad96520ba8eec0bbcc4b2f758be26f0e9c51",
+      "joint_fmha.h": "729bd8d59ee0eb9e72b6ba13a63e5671f71f731a5c57a91e7473e3b4c7f81ca6",
+      "k64.cu": "2ed4776548dd3fb59080f46d9ddd244cad448c31ee25f7263428cfbf6e10fe95",
+      "k64_fmha.h": "ed9bdb52671002296eac61fd51f79e7e990a120d6d48e2592bf6e7e1228193a7",
+      "l0": "b2b33c32cfb2bb5e749f4518399d6c85d43fd1b279c8125ab6cefca8daec0614",
+      "late_fmha.h": "409313beff71ff60e197debfd838ddb33c651fcfdf0c070087c8f326712740c8",
+      "oracle": "0759d03e0d5012231d78cdf2ca06221184d00f0b6b3680bcf824fbb2978d1077",
+      "quality": "b0aa30fe17d586c6fe83a1e5ebb848da467c5f861fbc81c0734fe042b4086e34",
+      "reuse.cu": "477860c1729790e1dcef8dd90deac8cb81ac722fb9bf809961eafdaa8fbe6050",
+      "reuse_fmha.h": "79ce46f30e1179407c3fdb64bae4b97949229420dc6ccb160c26d8db54688ccc",
+      "slim.cu": "194638ecac184078e5da85730087fc4ead4240f629456cefab38c7a7d744b0d8",
+      "slim_fmha.h": "b1d256eb05af1d0db3e0e07b5b94e760d87e002b67c282f36ac306a547730c41",
+      "sync.cu": "03c2b08c0915362111099ae0c786fd4b37f7912d26d88d47bee5fbec366aec90",
+      "sync_fmha.h": "23a514fb64fa37c18575fa4bf4635dbbf83bd307f2baa6de16824a005149efff"
+    }
+  },
+  "component_sha256": {
+    "compact": "a350a8172771b44937fd36dfad72eebd42b8ed512157798dba9cbb91d3b47703",
+    "current": "a350a8172771b44937fd36dfad72eebd42b8ed512157798dba9cbb91d3b47703",
+    "demand": "a350a8172771b44937fd36dfad72eebd42b8ed512157798dba9cbb91d3b47703",
+    "joint": "a350a8172771b44937fd36dfad72eebd42b8ed512157798dba9cbb91d3b47703",
+    "k64": "c00afec9e94a8ea4fa11da59b6e732b5dc59d2dd9acdf070f32dd277c7554ced",
+    "reuse": "a350a8172771b44937fd36dfad72eebd42b8ed512157798dba9cbb91d3b47703",
+    "slim": "a350a8172771b44937fd36dfad72eebd42b8ed512157798dba9cbb91d3b47703",
+    "sync": "a350a8172771b44937fd36dfad72eebd42b8ed512157798dba9cbb91d3b47703"
+  },
+  "timing": {
+    "busy_pct": {
+      "max": 100.0,
+      "mean": 97.40860215053763,
+      "min": 0.0
+    },
+    "driver": "580.196.07",
+    "gpu": "Tesla V100-PCIE-32GB",
+    "memory_MHz": {
+      "max": 877.0,
+      "mean": 877.0,
+      "min": 877.0
+    },
+    "power_W": {
+      "max": 277.93,
+      "mean": 201.16703225806452,
+      "min": 41.86
+    },
+    "samples": 465,
+    "sm_MHz": {
+      "max": 1380.0,
+      "mean": 1339.1290322580646,
+      "min": 1230.0
+    },
+    "temperature_C": {
+      "max": 73.0,
+      "mean": 67.8731182795699,
+      "min": 54.0
+    },
+    "used_MiB": {
+      "max": 8318.0,
+      "mean": 8165.956989247312,
+      "min": 796.0
+    }
+  }
+}
