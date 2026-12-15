@@ -1,0 +1,16 @@
+{
+  "natural": {
+    "pairs": 26376,
+    "minimum": 0,
+    "mean": 18.744085532302094,
+    "median": 18.0,
+    "maximum": 46
+  },
+  "overlap": {
+    "pairs": 26376,
+    "minimum": 3,
+    "mean": 23.479830148619957,
+    "median": 23.0,
+    "maximum": 55
+  }
+}

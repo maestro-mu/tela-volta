@@ -1,0 +1,43 @@
+dff29d5c27723b58c90851a597b3acac652784ef5356d5c62b3b49530a719241 rb
+ptxas info    : Compiling entry function '_ZN2rb4dualIdEEvPKNS_4NodeEPKiS5_PKT_PKdSA_SA_iPdP7double2Pi' for 'sm_70'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 440 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compiling entry function '_ZN2rb9landmarksILi256EdEEvPKNS_4NodeEiPKiPKT0_PKdPiSB_Pd' for 'sm_70'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 47 registers, used 1 barriers, 36960 bytes smem, 416 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compiling entry function '_ZN2rb9landmarksILi512EdEEvPKNS_4NodeEiPKiPKT0_PKdPiSB_Pd' for 'sm_70'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 47 registers, used 1 barriers, 36960 bytes smem, 416 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compiling entry function '_ZN2rb4dualIfEEvPKNS_4NodeEPKiS5_PKT_PKdSA_SA_iPdP7double2Pi' for 'sm_70'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 440 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compiling entry function '_ZN2rb9landmarksILi256EfEEvPKNS_4NodeEiPKiPKT0_PKdPiSB_Pd' for 'sm_70'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 47 registers, used 1 barriers, 36960 bytes smem, 416 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compiling entry function '_ZN2rb9landmarksILi512EfEEvPKNS_4NodeEiPKiPKT0_PKdPiSB_Pd' for 'sm_70'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 47 registers, used 1 barriers, 36960 bytes smem, 416 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compiling entry function '_ZN5spark8selectedILb0EEEvN4tela4attn6compat9ExecutionENS_7RoutingEPfbb' for 'sm_70'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 208 registers, used 1 barriers, 544 bytes smem, 602 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN5spark8selectedILb1EEEvN4tela4attn6compat9ExecutionENS_7RoutingEPfbb' for 'sm_70'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 210 registers, used 1 barriers, 800 bytes smem, 602 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compiling entry function '_ZN5spark4fastEN7cutlass4gemm6kernel12H3FMHAKernelINS2_6H3FMHAINS0_6half_tENS0_4arch4Sm70ELb1ELi64ELi64ELi128ELNS2_17GroupScheduleModeE0EE3MM0EN10experiment7FloatPVES5_fffLb1ELS8_0EE12DirectParamsEN4tela4attn6compat9ExecutionENS_7RoutingENSB_8ScheduleEb' for 'sm_70'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 226 registers, used 1 barriers, 2048 bytes smem, 689 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN10experiment5applyILb0ELb0EEEvPK6__halfNS_7SummaryEPKiPfS7_ifN4tela4attn6compat9ExecutionES6_PKfb' for 'sm_70'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 128 bytes smem, 657 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN10experiment5applyILb0ELb1EEEvPK6__halfNS_7SummaryEPKiPfS7_ifN4tela4attn6compat9ExecutionES6_PKfb' for 'sm_70'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 2112 bytes smem, 657 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN10experiment5applyILb1ELb0EEEvPK6__halfNS_7SummaryEPKiPfS7_ifN4tela4attn6compat9ExecutionES6_PKfb' for 'sm_70'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 128 bytes smem, 657 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compiling entry function '_ZN10experiment5applyILb1ELb1EEEvPK6__halfNS_7SummaryEPKiPfS7_ifN4tela4attn6compat9ExecutionES6_PKfb' for 'sm_70'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 2112 bytes smem, 657 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compiling entry function '_ZN10experiment5fusedEN7cutlass4gemm6kernel12H3FMHAKernelINS2_6H3FMHAINS0_6half_tENS0_4arch4Sm70ELb1ELi64ELi64ELi128ELNS2_17GroupScheduleModeE0EE3MM0ENS_7FloatPVES5_fffLb1ELS8_0EE12DirectParamsEN4tela4attn6compat9ExecutionEN5spark7RoutingENS_8ScheduleENS_7SummaryEPKiPjb' for 'sm_70'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 254 registers, used 1 barriers, 4160 bytes smem, 745 bytes cmem[0]

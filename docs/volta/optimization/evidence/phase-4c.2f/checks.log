@@ -1,0 +1,74 @@
+local overlap identical
+local sinks identical
+local striped identical
+local compact identical
+local limited identical
+middle bench ids identical
+middle bench reuse identical
+middle bench fuse identical
+middle bench shadow identical
+middle f_mixed tile identical
+middle f_few tile identical
+middle f_scaled tile identical
+downstream bad_rb rejected
+downstream inf_rb rejected
+downstream cache sequence blocks=50 stores=150 hits=150 mismatches=0
+downstream cache sequence blocks=50 stores=150 hits=150 mismatches=0
+downstream ownership changes=11 cancel/retry/replan=3 PASS
+downstream cache sequence blocks=2 stores=6 hits=6 mismatches=0
+downstream stage allocation failure -> direct PASS, pinned restored
+downstream pinned limit disabled PASS
+downstream bench arena identical
+downstream f_mixed arena identical
+regress 1/1 Test #16: volta_component ..................   Passed    4.87 sec
+regress 100% tests passed, 0 tests failed out of 1
+regress bad_rb rejected
+regress inf_rb rejected
+regress cache sequence blocks=50 stores=150 hits=150 mismatches=0
+regress cache sequence blocks=50 stores=150 hits=150 mismatches=0
+regress ownership changes=11 cancel/retry/replan=3 PASS
+regress cache sequence blocks=2 stores=6 hits=6 mismatches=0
+regress stage allocation failure -> direct PASS, pinned restored
+regress pinned limit disabled PASS
+negative v_nan,D,p20,normal,0,4,0,2,0,4
+negative v_nan,D,p20,normal,0,0,0,2,0,0
+negative v_nan,D,p20,normal,1,0,0,2,0,0
+post invalid input before repeat
+post v_nan,D,p20,normal,0,4,0,2,0,4
+post v_nan,D,p20,strict,0,4,0,2,0,4
+post v_nan,D,p20,diagnostic,0,4,0,2,0,4
+post all rejected and invalidated
+finaltests bench final identical
+finaltests f_mixed final identical
+finaltests f_scaled final identical
+finaltests f_few final identical
+finaltests off:64:11 done
+finaltests off:32:11 done
+finaltests direct:64:44 done
+finaltests plain:64:11 done
+finaltests mixed:64:11 done
+sanitize cache sequence blocks=2 stores=6 hits=6 mismatches=0
+sanitize cache sequence blocks=2 stores=6 hits=6 mismatches=0
+sanitize ownership changes=11 cancel/retry/replan=3 PASS
+sanitize cache sequence blocks=2 stores=6 hits=6 mismatches=0
+sanitize stage allocation failure -> direct PASS, pinned restored
+sanitize cache sequence blocks=2 stores=6 hits=6 mismatches=0
+sanitize cache sequence blocks=2 stores=6 hits=6 mismatches=0
+sanitize ownership changes=11 cancel/retry/replan=3 PASS
+sanitize cache sequence blocks=2 stores=6 hits=6 mismatches=0
+sanitize stage allocation failure -> direct PASS, pinned restored
+sanitize cache sequence blocks=2 stores=6 hits=6 mismatches=0
+sanitize cache sequence blocks=2 stores=6 hits=6 mismatches=0
+sanitize ownership changes=11 cancel/retry/replan=3 PASS
+sanitize cache sequence blocks=2 stores=6 hits=6 mismatches=0
+sanitize stage allocation failure -> direct PASS, pinned restored
+sanitize cache sequence blocks=2 stores=6 hits=6 mismatches=0
+sanitize cache sequence blocks=2 stores=6 hits=6 mismatches=0
+sanitize ownership changes=11 cancel/retry/replan=3 PASS
+sanitize cache sequence blocks=2 stores=6 hits=6 mismatches=0
+sanitize stage allocation failure -> direct PASS, pinned restored
+repeat single dual identical
+repeat single balance identical
+repeat single values identical
+repeat single mapped identical
+repeat single scatter identical

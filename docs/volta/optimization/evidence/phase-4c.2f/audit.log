@@ -1,0 +1,4 @@
+k15 PASS 1628 + 216 + 216, controls 12, Reblock 2 x 216, Dense 216
+Known failures retained: wide 123/334, fixed logit 124/334, extra 14/14, real strict 0/36 accepted
+PASS SM70 resource, sanitizer, counter, parity and memory checks
+PASS sample counts, cache order, summaries and LF-normalized SHA-256

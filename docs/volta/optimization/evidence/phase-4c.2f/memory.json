@@ -1,0 +1,98 @@
+{
+  "base": [
+    {
+      "status": "OK",
+      "wall_s": 4.8322,
+      "peak_rss_mb": 2862.48,
+      "peak_swap_mb": 0.0,
+      "write_mb": 0.0,
+      "orphan_count": 0,
+      "gpu_available": true,
+      "baseline_vram_mb": 1031.8,
+      "peak_vram_mb": 11216.0,
+      "peak_gpu_delta_mb": 11216.0,
+      "peak_gpu_total_mb": 12247.8,
+      "vram_leak_mb": 0,
+      "failures": []
+    },
+    {
+      "status": "OK",
+      "wall_s": 3.4654,
+      "peak_rss_mb": 2862.43,
+      "peak_swap_mb": 0.0,
+      "write_mb": 0.0,
+      "orphan_count": 0,
+      "gpu_available": true,
+      "baseline_vram_mb": 1031.8,
+      "peak_vram_mb": 11216.0,
+      "peak_gpu_delta_mb": 11216.0,
+      "peak_gpu_total_mb": 12247.8,
+      "vram_leak_mb": 0,
+      "failures": []
+    }
+  ],
+  "plain": [
+    {
+      "status": "OK",
+      "wall_s": 3.2873,
+      "peak_rss_mb": 2862.54,
+      "peak_swap_mb": 0.0,
+      "write_mb": 0.0,
+      "orphan_count": 0,
+      "gpu_available": true,
+      "baseline_vram_mb": 1031.8,
+      "peak_vram_mb": 9522.0,
+      "peak_gpu_delta_mb": 9522.0,
+      "peak_gpu_total_mb": 10553.8,
+      "vram_leak_mb": 0,
+      "failures": []
+    },
+    {
+      "status": "OK",
+      "wall_s": 3.2818,
+      "peak_rss_mb": 2862.55,
+      "peak_swap_mb": 0.0,
+      "write_mb": 0.0,
+      "orphan_count": 0,
+      "gpu_available": true,
+      "baseline_vram_mb": 1031.8,
+      "peak_vram_mb": 9522.0,
+      "peak_gpu_delta_mb": 9522.0,
+      "peak_gpu_total_mb": 10553.8,
+      "vram_leak_mb": 0,
+      "failures": []
+    }
+  ],
+  "shared": [
+    {
+      "status": "OK",
+      "wall_s": 3.2961,
+      "peak_rss_mb": 2862.52,
+      "peak_swap_mb": 0.0,
+      "write_mb": 0.0,
+      "orphan_count": 0,
+      "gpu_available": true,
+      "baseline_vram_mb": 1031.8,
+      "peak_vram_mb": 6594.0,
+      "peak_gpu_delta_mb": 6594.0,
+      "peak_gpu_total_mb": 7625.8,
+      "vram_leak_mb": 0,
+      "failures": []
+    },
+    {
+      "status": "OK",
+      "wall_s": 3.2863,
+      "peak_rss_mb": 2862.52,
+      "peak_swap_mb": 0.0,
+      "write_mb": 0.0,
+      "orphan_count": 0,
+      "gpu_available": true,
+      "baseline_vram_mb": 1031.8,
+      "peak_vram_mb": 6594.0,
+      "peak_gpu_delta_mb": 6594.0,
+      "peak_gpu_total_mb": 7625.8,
+      "vram_leak_mb": 0,
+      "failures": []
+    }
+  ]
+}

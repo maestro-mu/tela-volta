@@ -1,0 +1,3 @@
+_ZN46_GLOBAL__N__46ab7b2e_13_cache_test_cu_610f32ef7patternEPiiiibS0_ HMMA.884 0 LDL/STL 0 FP32 0 FP64 0
+_ZN4tela4plan40_GLOBAL__N__ca5109c5_8_cache_cu_10a0c18518forecast_x0_kernelEPKfS3_Pfmdd HMMA.884 0 LDL/STL 0 FP32 0 FP64 2
+_ZN4tela4plan40_GLOBAL__N__ca5109c5_8_cache_cu_10a0c18519rel_l1_accum_kernelEPKfS3_mPd HMMA.884 0 LDL/STL 0 FP32 0 FP64 19

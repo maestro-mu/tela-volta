@@ -1,0 +1,69 @@
+connected.cu: OK
+scaled.cuh: OK
+shared.inc: OK
+fmha.h: OK
+merge.cuh: OK
+generate.cuh: OK
+runner.cuh: OK
+partition.cuh: OK
+project.cuh: OK
+owner.h: OK
+build.sh: OK
+gpu.sh: OK
+profile.sh: OK
+samples.inc: OK
+default_fmha.h: OK
+pv.cuh: OK
+1cat:d02a050666497ba88c9c048f656f46ae544fc170 clean
+cutlass:da5e086dab31d63815acafdac9a9c5893b1c69e2 clean
+Cuda compilation tools, release 12.9, V12.9.86
+14.3.0
+d93039939c41ebb932a04921b0abd10a1c59118b6b959c12026d8c9e6bda13bc  rb
+97e510077575e2edbef281a870ea5f7a57d72bb6b156186024c0e9924b390e79  cache_test
+
+connected.cu: OK
+scaled.cuh: OK
+shared.inc: OK
+fmha.h: OK
+merge.cuh: OK
+generate.cuh: OK
+runner.cuh: OK
+partition.cuh: OK
+project.cuh: OK
+owner.h: OK
+build.sh: OK
+gpu.sh: OK
+profile.sh: OK
+samples.inc: OK
+default_fmha.h: OK
+pv.cuh: OK
+1cat:d02a050666497ba88c9c048f656f46ae544fc170 clean
+cutlass:da5e086dab31d63815acafdac9a9c5893b1c69e2 clean
+Cuda compilation tools, release 12.9, V12.9.86
+14.3.0
+dff29d5c27723b58c90851a597b3acac652784ef5356d5c62b3b49530a719241  rb
+3fe3b07fa2d07cf85d54c8385cba7fcea35fe25844d8785121c4694cc66ea2d5  cache_test
+
+dff29d5c27723b58c90851a597b3acac652784ef5356d5c62b3b49530a719241  rb
+ELF file    1: connected-cache-libtela_core.sm_70.cubin
+ELF file    2: connected.sm_70.cubin
+ELF file    3: cache.sm_70.cubin
+3fe3b07fa2d07cf85d54c8385cba7fcea35fe25844d8785121c4694cc66ea2d5  cache_test
+ELF file    1: cache_test-cache-libtela_core.sm_70.cubin
+ELF file    2: cache_test.sm_70.cubin
+ELF file    3: cache.sm_70.cubin
+NVIDIA (R) Nsight Compute Command Line Profiler
+Copyright (c) 2018-2025 NVIDIA Corporation
+Version 2025.2.1.0 (build 35987062) (public-release)
+
+d93039939c41ebb932a04921b0abd10a1c59118b6b959c12026d8c9e6bda13bc before-guard
+c98d6ecf484a1d3fd53d662a0a60cecac0b366eea02e0a5a32c21ab0a0d12947 connected.cu
+60730109adc453047eb9c5de9b2c3b4cf91e2631e0638081e834407b8a9f91d9 shared.inc
+73ae88c1cbd48f7b5590b65a206c27316e593585ea867b92ac169936756868c7 fixed.inc
+39179e51393a1114734e50e070ce62bb86331c39edd59233068d518f367528b7 scaled.cuh
+fae53f8dc3cc3b72cf6d16598e5af6344234ae23a186c6275c2973304a5ab5b3 merge.cuh
+bd4bb17e619cdeb106ea99128fa2946fcfef96347612155df0459055f8a87731 fmha.h
+0138aab6f439f4b70cf619bed3804423f6ac7743f6eb92c6249c6f0f917dd0a7 runner.cuh
+fb5aeb8b5cda306b398333b4c0a92fd49d6ea05f7ce13713cef68fa31505136b generate.cuh
+d6e1dc030f65609c4c0301950eab419447c34dde649fbba0368148bb27dc0c12 partition.cuh
+85a60dc296ed337cbb7eadc8819f6256e32cf9db36d562aaf84f9474a1edf235 project.cuh

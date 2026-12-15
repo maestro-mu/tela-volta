@@ -1,0 +1,54 @@
+{
+  "targets": 1,
+  "arches": [
+    "sm_70"
+  ],
+  "total_entries": 3,
+  "hot_spill_count": 0,
+  "cold_spill_count": 0,
+  "spills": [],
+  "all": [
+    {
+      "file": "cache_test",
+      "arch": "sm_70",
+      "mangled": "_ZN46_GLOBAL__N__46ab7b2e_13_cache_test_cu_610f32ef7patternEPiiiibS0_",
+      "name": "pattern",
+      "regs": 14,
+      "smem": 0,
+      "stack": 0,
+      "local": 0,
+      "stl": 0,
+      "ldl": 0,
+      "hot": true,
+      "allowlisted": false
+    },
+    {
+      "file": "cache_test",
+      "arch": "sm_70",
+      "mangled": "_ZN4tela4plan40_GLOBAL__N__ca5109c5_8_cache_cu_10a0c18518forecast_x0_kernelEPKfS3_Pfmdd",
+      "name": "tela::plan::forecast_x0_kernel",
+      "regs": 13,
+      "smem": 0,
+      "stack": 0,
+      "local": 0,
+      "stl": 0,
+      "ldl": 0,
+      "hot": true,
+      "allowlisted": false
+    },
+    {
+      "file": "cache_test",
+      "arch": "sm_70",
+      "mangled": "_ZN4tela4plan40_GLOBAL__N__ca5109c5_8_cache_cu_10a0c18519rel_l1_accum_kernelEPKfS3_mPd",
+      "name": "tela::plan::rel_l1_accum_kernel",
+      "regs": 23,
+      "smem": 4096,
+      "stack": 0,
+      "local": 0,
+      "stl": 0,
+      "ldl": 0,
+      "hot": true,
+      "allowlisted": false
+    }
+  ]
+}

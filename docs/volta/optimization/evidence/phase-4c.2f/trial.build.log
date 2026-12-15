@@ -1,0 +1,19 @@
+075830ed8d58972750bb143b1925719a4ba554260e2da8dcef4ea4bc41a8e824 trial
+ptxas info    : Compiling entry function '_ZN2rb9landmarksIdEEvPKNS_4NodeEiPKiPKT_PKdPiSB_Pd' for 'sm_70'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 47 registers, used 1 barriers, 36848 bytes smem, 416 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compiling entry function '_ZN2rb9landmarksIfEEvPKNS_4NodeEiPKiPKT_PKdPiSB_Pd' for 'sm_70'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 47 registers, used 1 barriers, 36848 bytes smem, 416 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compiling entry function '_ZN5spark8selectedILb0EEEvN4tela4attn6compat9ExecutionENS_7RoutingEPf' for 'sm_70'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 201 registers, used 1 barriers, 600 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN5spark8selectedILb1EEEvN4tela4attn6compat9ExecutionENS_7RoutingEPf' for 'sm_70'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 206 registers, used 1 barriers, 256 bytes smem, 600 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compiling entry function '_ZN5spark4fastILi1EEEvN7cutlass4gemm6kernel12H3FMHAKernelINS3_6H3FMHAINS1_6half_tENS1_4arch4Sm70ELb1ELi64ELi64ELi128ELNS3_17GroupScheduleModeE0EE3MM0EN10experiment7FloatPVES6_fffLb1ELS9_0EE12DirectParamsEN4tela4attn6compat9ExecutionENS_7RoutingENSC_8ScheduleE' for 'sm_70'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 226 registers, used 1 barriers, 2048 bytes smem, 688 bytes cmem[0]
+ptxas info    : Compiling entry function '_ZN5spark4fastILi3EEEvN7cutlass4gemm6kernel12H3FMHAKernelINS3_6H3FMHAINS1_6half_tENS1_4arch4Sm70ELb1ELi64ELi64ELi128ELNS3_17GroupScheduleModeE0EE3MM0EN10experiment7FloatPVES6_fffLb1ELS9_0EE12DirectParamsEN4tela4attn6compat9ExecutionENS_7RoutingENSC_8ScheduleE' for 'sm_70'
+    168 bytes stack frame, 168 bytes spill stores, 204 bytes spill loads
+ptxas info    : Used 168 registers, used 1 barriers, 168 bytes cumulative stack size, 2048 bytes smem, 688 bytes cmem[0]
