@@ -206,9 +206,15 @@ int main(int argc,char** argv) {
     for (const char* option:{"controlnet=missing.safetensors","control=missing.png",
                             "latent-upscaler=missing.safetensors","latent-upscaler=missing.safetensors:2+1",
                             "latent-upscaler=missing.safetensors:denoise=0.5","stop-after-step=1","resume-step=1","decode=off",
-                            "qkv-chunk=64","swiglu-quant=off","spark=on","quant=dit=bf16","quant=text=bf16","quant=vae-video-dec=int4",
+                            "qkv-chunk=64","swiglu-quant=off","quant=dit=bf16","quant=text=bf16","quant=vae-video-dec=int4",
                             "quant=vae-video-dec=int8:bf16","window-frames=22","sampler=euler","cfg=2","preload-codecs=on","residency=park"})
       check::require(tela_set(engine.get(),&option,1)!=0,std::string("unsupported setting refused: ")+option);
+    for (const char* option : {"spark=on","spark-reblock-reuse=off"})
+      check::require(tela_set(engine.get(), &option, 1) == 0, "SM70 Spark options");
+    for (const char* option : {"cuda-graph=on","cuda-graph=auto","spark-tau=2"})
+      check::require(tela_set(engine.get(), &option, 1) != 0, "incompatible Spark settings");
+    const char* dense = "spark=off";
+    check::require(tela_set(engine.get(), &dense, 1) == 0, "restore Dense");
     const char* controls[]={"controlnet=missing.safetensors","control=missing.png"};
     check::require(tela_set(engine.get(),controls,2)!=0 &&
         std::string_view(tela_error(engine.get())).find("does not support --controlnet / --control")!=std::string_view::npos,

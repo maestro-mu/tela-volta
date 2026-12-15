@@ -13,6 +13,7 @@ enum class WeightSource { pageable, pinned, staged };
 struct TrajectoryOptions {
   int resident = block_count, steps = 0, chunk_rows = mlp_rows, slots = 2;
   std::size_t margin_bytes = std::size_t(1) << 30, cap_bytes = 0;
+  plan::Settings attention;
   bool graph = false, trace = false, stage_refiner = false;
   WeightSource source = WeightSource::staged;
   std::span<const float> fixture_times;
@@ -34,6 +35,7 @@ struct StepTime {
 struct TrajectoryStats {
   int rows = 0, text_rows = 0, video_rows = 0, audio_rows = 0, reference_rows = 0, max_timesteps = 0;
   int forwards = 0, total_steps = 0;
+  int spark_hits = 0, spark_misses = 0;
   Status refiner_status;
   std::size_t arena_bytes = 0, scratch_bytes = 0, weight_bytes = 0, ring_bytes = 0;
   std::size_t weight_transfer_bytes = 0;

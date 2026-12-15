@@ -41,7 +41,8 @@ void check_options(model::Options& o) {
       o.window_overlap || o.is_window_rope_global || o.window_blend != engine::WindowBlend{} ||
       !o.prompt_neg.empty() || o.pack.diff_diffusion != engine::DiffDiffusion::auto_)
     throw std::runtime_error("Volta native: reference edits, negative prompts and windowing are unavailable");
-  if (o.attention.variant != plan::Variant::dense || o.attention.step_cache != plan::StepCache::off ||
+  model::dense::check_attention(o.attention);
+  if (o.attention.step_cache != plan::StepCache::off ||
       o.attention.reuse_blocks || o.attention.qkv_chunk > 0 || !o.attention.swiglu_quant || o.attention.ref_cache != plan::RefCache::off || !o.loras.empty() ||
       !o.refmods.empty() || !o.dwd_adapter.empty() || !o.plato_key.empty() || !o.first_frame.empty() ||
       !o.last_frame.empty() || !o.canvas.empty() || o.window_frames || !o.pack.pins.empty() ||
@@ -52,7 +53,7 @@ void check_options(model::Options& o) {
       !o.mask.empty() || !o.capture_hessians.empty() || o.is_preload_codecs ||
       (o.has_explicit_text_precision && o.text_precision != text_encoder::WeightPrecision::int8 &&
        o.text_precision != text_encoder::WeightPrecision::bf16))
-    throw std::runtime_error("Volta native: use Dense CFG1 with generated audio, no Spark/reuse/LoRA/windows/pins/inpaint/DWD");
+    throw std::runtime_error("Volta native: use CFG1 with generated audio, no reuse/LoRA/windows/pins/inpaint/DWD");
   o.pack.audio_mode = engine::AudioMode::generate;
   if (o.steps > model::dense::k_max_steps)
     throw std::runtime_error("Volta native: at most 1000 steps");
@@ -173,6 +174,18 @@ model::Result run_dit(const model::Options& opts, RenderState& s, cudaStream_t s
   auto& relay = s.relay;
   relay.base.packed_rows = s.request.layout.rows;
   model::dense::TrajectoryOptions run;
+  run.attention = opts.attention;
+  const auto& l = s.request.layout;
+  const int steps = model::nfe_count(s.request.sampler, s.request.sigmas);
+  relay.base.is_spark = model::dense::spark_rows(run.attention, l, steps) != 0;
+  relay.base.spark_topk = run.attention.topk;
+  if (run.attention.variant == plan::Variant::spark) {
+    const int warm = plan::warmup_steps(run.attention, steps);
+    const auto reason = relay.base.is_spark ? "active" : warm >= steps ? "warmup" :
+                        l.rows < run.attention.min_rows ? "min_rows" : "sparse_rows";
+    log("[tela:perf]", std::format("spark={} reason={} rows={} warmup={} topk={} reblock_reuse={}",
+        relay.base.is_spark ? "eager" : "dense", reason, l.rows, warm, run.attention.topk, run.attention.reblock_reuse));
+  }
   run.cap_bytes = opts.vram_budget_bytes;
   run.graph = opts.attention.cuda_graph == plan::CudaGraph::on;
   run.on_block = [&relay](int, int) { throw_if_cancelled(relay.cancel); };
@@ -185,6 +198,9 @@ model::Result run_dit(const model::Options& opts, RenderState& s, cudaStream_t s
   const auto start = Clock::now();
   model::dense::TrajectoryStats stats;
   auto result = model::dense::denoise(opts.checkpoint, s.request, opts.device, stream, stats, std::move(run));
+  if (relay.base.is_spark)
+    log("[tela:perf]", std::format("spark_misses={} spark_hits={} weights={} arena={} workspace={} ring={}",
+        stats.spark_misses, stats.spark_hits, stats.weight_bytes, stats.arena_bytes, stats.scratch_bytes, stats.ring_bytes));
   s.dit_load_ms = stats.load_ms;
   s.dit_upload_ms = stats.weight_upload_ms;
   s.denoise_ms = stats.wall_ms;

@@ -465,6 +465,7 @@ std::span<const engine::OptionDef> option_defs() noexcept {
       {"diff-diffusion", K::text, H::allow},
       {"facefix", K::flag, H::allow},
       {"spark", K::flag, H::allow},
+      {"spark-reblock-reuse", K::flag, H::allow},
       {"spark-warmup", K::number, H::allow},
       {"spark-min-rows", K::integer, H::allow},
       {"spark-topk", K::number, H::allow},
@@ -699,6 +700,9 @@ Options parse(const engine::Options& common, bool dedupe_loras) {
     } else if (ev.kind == engine::OptionEvent::Kind::auto_preset_end) {
       state.has_knots = saved_has_knots;
       state.in_auto_preset = false;
+#ifdef TELA_VOLTA_DENSE
+      opts.attention.variant = plan::Variant::dense;
+#endif
       opts.auto_preset_lora_count = opts.loras.size();
     } else {
       apply_h3_pair(opts, ev.text, state);

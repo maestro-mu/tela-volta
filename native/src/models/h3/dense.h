@@ -5,6 +5,9 @@
 #include "models/common/graph.h"
 #include "nn/f32/linear.h"
 #include "kernels/norm/f32.h"
+#include "kernels/attn/compat/sparse.h"
+#include "plan/cache.h"
+#include "plan/plan.h"
 
 namespace tela::model::dense {
 
@@ -12,6 +15,7 @@ struct Shape {
   int rows = 0, hidden = model::hidden, heads = model::heads, ffn = model::ffn;
   int chunk_rows = 4096;
   std::size_t workspace_bytes = linear::compat::workspace_bytes;
+  int sparse_rows = 0;
   bool operator==(const Shape&) const = default;
 };
 
@@ -37,6 +41,32 @@ struct Trace {
 };
 
 std::size_t scratch_bytes(Shape shape, kernels::numeric::Policy policy);
+
+void check_attention(const plan::Settings& settings);
+int spark_rows(const plan::Settings& settings, const layout::Layout& layout, int steps);
+
+class Spark {
+ public:
+  Spark(const plan::Settings& settings, const plan::Layout& layout, int steps, int blocks,
+        int heads, kernels::numeric::Policy policy, int device, cudaStream_t stream);
+  ~Spark();
+  void bind(void* state, std::size_t bytes);
+  std::size_t state_bytes() const { return kernel_.state_bytes(); }
+  bool active(const plan::Position& at) const;
+  void attend(const plan::Position& at, const attn::compat::Component& component, float* qkv,
+              void* scratch, std::size_t bytes, attn::compat::SparseTrace trace = {});
+  int hits() const { return hits_; }
+  int misses() const { return misses_; }
+
+ private:
+  plan::Settings settings_;
+  const plan::Layout& layout_;  // Immutable for this attempt.
+  int steps_, blocks_, heads_, sparse_, device_;
+  cudaStream_t stream_;
+  attn::compat::Sparse kernel_;
+  std::unique_ptr<plan::ReblockCache> cache_;
+  int hits_ = 0, misses_ = 0;
+};
 
 class Workspace {
  public:
@@ -73,7 +103,7 @@ class Block {
 
   void reset();
   GraphReplay run(std::uint64_t source, std::uint64_t version, std::uint64_t generation,
-                   bool graph = false, Trace trace = {});
+                   bool graph = false, Trace trace = {}, Spark* spark = nullptr, plan::Position at = {});
   Status finish();
   std::size_t allocated_bytes() const noexcept;
 

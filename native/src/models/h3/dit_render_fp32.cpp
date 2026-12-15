@@ -96,7 +96,8 @@ Result denoise(const std::filesystem::path& checkpoint, const Request& request, 
     if (owner != device_id) throw std::runtime_error("trajectory: stream device mismatch");
   }
   if (options.trace && output.empty()) throw std::runtime_error("trajectory: trace requires diagnostic output");
-  (void)gpu::pick_block(gpu::read(device_id), gpu::compiled_backends(), {});
+  (void)gpu::pick_block(gpu::read(device_id), gpu::compiled_backends(),
+                        {.spark = options.attention.variant == plan::Variant::spark});
   const int rows = request.layout.rows, text = request.text.rows();
   const int count = int(request.sigmas.size()) - 1, steps = options.steps ? options.steps : count;
   if (steps <= 0 || steps > count) throw std::runtime_error("trajectory: invalid step limit");
@@ -148,8 +149,18 @@ Result denoise(const std::filesystem::path& checkpoint, const Request& request, 
   slots.add(samples, options.trace ? std::size_t(steps * 3 * 17 * hidden) : 0, 0, 8);
   slots.add(scales, options.trace ? std::size_t(steps * block_count * 9 * heads) : 0, 0, 8);
   slots.add(ref_table, std::size_t(6 * hidden), detail::setup, detail::refiner);
-  const Shape shape{rows, hidden, heads, ffn, options.chunk_rows};
-  const detail::DitShape dims{.rows = rows, .text = text, .steps = steps, .timesteps = max_timesteps,
+  const int sparse = spark_rows(options.attention, request.layout, count);
+  if (options.attention.variant == plan::Variant::spark && (options.graph || options.trace))
+    throw std::invalid_argument("SM70 Spark requires eager execution without trajectory capture");
+  const Shape shape{.rows = rows, .chunk_rows = options.chunk_rows, .sparse_rows = sparse};
+  std::unique_ptr<Spark> pending;
+  std::byte* spark_state = nullptr;
+  if (sparse) {
+    pending = std::make_unique<Spark>(options.attention, request.layout.plan, count, block_count,
+                                      heads, options.policy, device_id, stream);
+    slots.add(spark_state, pending->state_bytes(), detail::setup, detail::head);
+  }
+  const detail::DitShape dims{.rows = rows, .text = text, .max_sparse_rows = sparse, .steps = steps, .timesteps = max_timesteps,
       .hist = steps > 1 ? history_count(request.sampler) : 0, .floats = floats,
       .video_floats = nv, .audio_floats = na, .cond_video = request.cond_video.size(),
       .has_step_noise = noise_count(request.sampler, sigmas) != 0};
@@ -158,6 +169,9 @@ Result denoise(const std::filesystem::path& checkpoint, const Request& request, 
   metrics.reference_rows = int(request.cond_video.size()/video_in); metrics.max_timesteps = max_timesteps;
   metrics.rows = rows; metrics.text_rows = text; metrics.video_rows = vr; metrics.audio_rows = ar;
   auto model = dense::load(checkpoint, options, std::move(slots), steps, metrics, stream, dims);
+  // Stream drain before arena release
+  auto spark = std::move(pending);
+  if (spark) spark->bind(spark_state, spark->state_bytes());
   const auto& b = model->buffers;
   auto* const h = b.h;
   auto* const refined = b.text;
@@ -270,9 +284,9 @@ Result denoise(const std::filesystem::path& checkpoint, const Request& request, 
       if (base) {
         if (piece == 0 && uploader && !uploader->ready()) throw std::runtime_error("trajectory: requested pinned staging is unavailable");
         lease_wall_ms += milliseconds(lease_begin);
-        streamed[(i - options.resident) * options.slots + piece % options.slots]->run(i + 1, 1, 1, false, trace);
+        streamed[(i - options.resident) * options.slots + piece % options.slots]->run(i + 1, 1, 1, false, trace, spark.get(), at);
       } else {
-        bound[i]->run(i + 1, 1, 1, options.graph && step > 0, trace);
+        bound[i]->run(i + 1, 1, 1, options.graph && step > 0, trace, spark.get(), at);
       }
     };
     const auto finish = [&](const plan::Position& at) {
@@ -293,7 +307,14 @@ Result denoise(const std::filesystem::path& checkpoint, const Request& request, 
                                    RingMode::block, stream, begin_block, run, finish, sample);
       block_events.record(block_count, stream);
       events.record(2, stream);
-      if (!workspace->finish().ok()) throw std::runtime_error("trajectory: fatal block status at step " + std::to_string(step));
+      const auto status = workspace->finish();
+      if (!status.ok())
+        throw std::runtime_error("trajectory: fatal block status at step " + std::to_string(step) +
+                                 " attention=" + std::to_string(status.attention));
+      if (spark) {
+        metrics.spark_hits = spark->hits();
+        metrics.spark_misses = spark->misses();
+      }
       head_events.record(0, stream);
       if (options.trace) sample_outputs(head_samples + std::size_t(step) * 2 * 17 * hidden, h);
     });

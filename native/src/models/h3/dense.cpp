@@ -42,7 +42,8 @@ void snapshot(Trace::Output destination, nn::Tensor<const float> source, cudaStr
 }
 
 void forward(nn::Ctx& c, Shape s, const model::Block& w, gpu::BlockPolicy backend, Policy policy,
-              Input input, int device, unsigned* status, const attention::Component* component, Trace trace) {
+              Input input, int device, unsigned* status, const attention::Component* component, Trace trace,
+              Spark* spark = nullptr, plan::Position at = {}) {
   const int width = s.heads * head_dim;
   const nn::Tensor<float> h{input.hidden, s.rows, s.hidden};
   const nn::f32::Execution execution{{input.version, input.generation, device, c.stream}, policy,
@@ -67,9 +68,14 @@ void forward(nn::Ctx& c, Shape s, const model::Block& w, gpu::BlockPolicy backen
     if (!c.is_measuring()) record(trace.qkv, c.stream);
     if (!c.is_measuring()) snapshot(trace.values[1], qkv, c.stream);
     c.alloc<float>(s.rows, s.heads);
-    auto scratch = c.alloc_ws(attention::scratch_bytes(attn_shape(s), policy));
+    const auto dense_bytes = attention::scratch_bytes(attn_shape(s), policy);
+    const auto sparse_bytes = s.sparse_rows ? attention::scratch_bytes({s.rows, s.heads, s.sparse_rows, policy}) : 0;
+    auto scratch = c.alloc_ws(std::max(dense_bytes, sparse_bytes));
     if (!c.is_measuring()) {
-      attention::attend(*component, scratch.data, scratch.bytes, c.stream, {.scales = trace.scales});
+      if (spark && spark->active(at))
+        spark->attend(at, *component, qkv.data, scratch.data, scratch.bytes);
+      else
+        attention::attend(*component, scratch.data, scratch.bytes, c.stream, {.scales = trace.scales});
       norm::f32::accumulate(status + 1, status + 4, c.stream);
       norm::f32::accumulate(status + 3, status + 5, c.stream);
       snapshot(trace.values[2], out, c.stream);
@@ -102,6 +108,90 @@ model::Block dimensions(Shape s) {
   return w;
 }
 
+}
+
+void check_attention(const plan::Settings& s) {
+  if (s.variant == plan::Variant::dense) return;
+  if (s.variant != plan::Variant::spark || s.cuda_graph != plan::CudaGraph::off || s.tau != 1.f ||
+      s.qkv_chunk > 0 || s.step_cache != plan::StepCache::off || s.reuse_blocks ||
+      s.ref_cache != plan::RefCache::off || !(s.topk > 0 && s.topk < 1) ||
+      !(s.warmup >= 0 && s.warmup <= 1) || s.min_rows < 0)
+    throw std::invalid_argument("SM70 Spark requires --cuda-graph off, tau=1, unchunked QKV and no block/step/ref cache");
+}
+
+int spark_rows(const plan::Settings& s, const layout::Layout& l, int steps) {
+  check_attention(s);
+  if (s.variant == plan::Variant::dense) return 0;
+  layout::validate(l);
+  const auto& p = l.plan;
+  if (l.rows != p.rows || l.engine_row != p.engine_row || l.segments.size() != p.segments.size())
+    throw std::invalid_argument("SM70 Spark stale layout");
+  for (std::size_t i = 0; i < p.segments.size(); ++i) {
+    const auto& src = l.segments[i];
+    const auto& dst = p.segments[i];
+    const bool video = src.kind == layout::Kind::video || (src.kind == layout::Kind::ref_img && src.t > 1);
+    if (src.begin != dst.begin || src.end != dst.end || video != dst.is_sparse)
+      throw std::invalid_argument("SM70 Spark stale segment boundaries or modality");
+  }
+  if (steps < 1 || plan::is_dense_step(s, {steps - 1, steps, 0, block_count, &p})) return 0;
+  if (l.rows > 64 * attention::k_summary_columns)
+    throw std::invalid_argument("SM70 Spark exceeds 496 tiles (31744 rows); select --spark off");
+  return plan::spark::sparse_rows(p);
+}
+
+Spark::Spark(const plan::Settings& settings, const plan::Layout& layout, int steps, int blocks,
+             int heads, Policy policy, int device, cudaStream_t stream)
+    : settings_(settings), layout_(layout), steps_(steps), blocks_(blocks), heads_(heads),
+      sparse_(plan::spark::sparse_rows(layout)), device_(device), stream_(stream),
+      kernel_({layout.rows, heads, sparse_, policy}, settings.topk, device, stream) {
+  check_attention(settings);
+  if (settings.variant != plan::Variant::spark || blocks < 1 || blocks > block_count ||
+      steps < 1 || layout.engine_row.size() != std::size_t(layout.rows))
+    throw std::invalid_argument("SM70 Spark invalid trajectory");
+  gpu::DeviceGuard guard(device);
+  if (settings.reblock_reuse && steps >= plan::warmup_steps(settings, steps) + 2) {
+    auto cache = std::make_unique<plan::ReblockCache>();
+    cache->prepare(blocks, sparse_, heads, false);
+    if (!cache->pinned()) throw std::runtime_error("SM70 Spark pin budget insufficient; use --spark-reblock-reuse off");
+    cache_ = std::move(cache);
+  }
+}
+
+Spark::~Spark() {
+  gpu::NothrowDeviceGuard guard(device_);
+  gpu::drain_stream(stream_);
+  cache_.reset();
+}
+
+void Spark::bind(void* state, std::size_t bytes) {
+  auto order = plan::spark::order(layout_);
+  for (auto& row : order.rows) row = layout_.engine_row.at(row);
+  kernel_.bind(order.rows, state, bytes);
+}
+
+bool Spark::active(const plan::Position& at) const {
+  if (at.layout != &layout_ || at.steps != steps_ || at.blocks != blocks_ ||
+      at.block < 0 || at.block >= blocks_ || at.step < 0 || at.step >= steps_)
+    throw std::invalid_argument("SM70 Spark stale layout or invalid step/block");
+  return !plan::is_dense_step(settings_, at);
+}
+
+void Spark::attend(const plan::Position& at, const attention::Component& component, float* qkv,
+                   void* scratch, std::size_t bytes, attention::SparseTrace trace) {
+  if (!active(at) || !kernel_.permutation()) throw std::logic_error("SM70 Spark inactive plan");
+  gpu::DeviceGuard guard(device_);
+  if (cache_) cache_->wait_d2h(stream_);
+  const bool cached = cache_ && cache_->can_reuse(at.block, at.step, sparse_, heads_);
+  const bool hit = plan::spark::reuse_permutation(settings_, at, plan::warmup_steps(settings_, steps_), cached);
+  if (hit) cache_->load_async(at.block, at.step, kernel_.permutation(), stream_);
+  record(trace.loaded, stream_);
+  kernel_.attend(component, qkv, scratch, bytes, hit, trace);
+  // Only the persistent permutation crosses streams. Hits never refresh the saved step.
+  if (cache_ && !hit && at.step + 1 < steps_)
+    cache_->store_async(at.block, at.step, kernel_.permutation(), stream_);
+  if (trace.loaded && cache_) cache_->wait_d2h(stream_);
+  if (hit) ++hits_;
+  else ++misses_;
 }
 
 std::size_t scratch_bytes(Shape shape, Policy policy) {
@@ -180,9 +270,9 @@ struct Block::Impl {
     if (switched) (void)cudaSetDevice(previous);
   }
 
-  void forward(Trace trace) {
+  void forward(Trace trace, Spark* spark = nullptr, plan::Position at = {}) {
     auto c = workspace->context();
-    dense::forward(c, shape, weights, backend, policy, input, device, status, &*attention, trace);
+    dense::forward(c, shape, weights, backend, policy, input, device, status, &*attention, trace, spark, at);
   }
 };
 
@@ -269,7 +359,8 @@ void Block::reset() {
   impl_->workspace->reset();
 }
 
-GraphReplay Block::run(std::uint64_t source, std::uint64_t version, std::uint64_t generation, bool graph, Trace trace) {
+GraphReplay Block::run(std::uint64_t source, std::uint64_t version, std::uint64_t generation, bool graph, Trace trace,
+                       Spark* spark, plan::Position at) {
   auto& s = *impl_;
   gpu::DeviceGuard guard(s.device);
   if (source != s.input.source || version != s.input.version || generation != s.input.generation)
@@ -299,7 +390,10 @@ GraphReplay Block::run(std::uint64_t source, std::uint64_t version, std::uint64_
     for (const auto value : trace.values)
       if (value.data) kernels::disjoint(destination, {value.data, value.bytes});
   }
-  if (!graph) { s.forward(trace); s.warmed = true; return GraphReplay::fallback; }
+  if ((s.shape.sparse_rows != 0) != bool(spark) ||
+      (spark && (graph || !trace.scales.empty() || source != std::uint64_t(at.block + 1))))
+    throw std::runtime_error("SM70 Spark requires an eager block binding without scale capture");
+  if (!graph) { s.forward(trace, spark, at); s.warmed = true; return GraphReplay::fallback; }
   if (!trace.scales.empty() || trace.normalized || trace.qkv || trace.attention || trace.out || trace.mlp ||
       std::any_of(trace.values.begin(), trace.values.end(), [](auto value) { return value.data != nullptr; }))
     throw std::runtime_error("Dense DiT block: stage traces are available in eager execution only");

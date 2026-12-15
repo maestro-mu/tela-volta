@@ -115,7 +115,7 @@ std::size_t prepare_dit_plan(Slots& slots, DitModel<float>& model, const detail:
   detail::layout_hidden(slots, b, s, false);
   detail::layout_head(slots, b, s);
   slots.add(b.row_mod, std::size_t(s.rows), detail::setup, detail::head);
-  const Shape main{s.rows, hidden, heads, ffn, options.chunk_rows};
+  const Shape main{.rows = s.rows, .chunk_rows = options.chunk_rows, .sparse_rows = s.max_sparse_rows};
   const Shape refiner{s.text, hidden, heads, ffn, options.chunk_rows};
   auto measure = nn::Ctx::measure();
   const linear::Weight dims{.rows = hidden, .cols = text_dim};

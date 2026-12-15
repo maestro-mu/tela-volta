@@ -32,16 +32,15 @@ BlockPolicy pick_block(const Facts& facts, Build build, BlockFeatures f) {
     throw std::runtime_error("FP32 DiT block requires the sm70 integration build and Dense backend");
   if (f.storage != linear::Format::int8 && f.storage != linear::Format::bf16)
     throw std::runtime_error("FP32 DiT block supports canonical ConvRot INT8 or BF16 storage only");
-  if (f.cfg != 1 || f.spark || f.dwd || f.reuse || f.window || f.lora)
-    throw std::runtime_error("FP32 DiT block requires explicit Dense CFG1; Spark/DWD/reuse/window/LoRA/CFG2 unavailable");
+  if (f.cfg != 1 || (f.spark && !build.volta_pipeline) || f.dwd || f.reuse || f.window || f.lora)
+    throw std::runtime_error("FP32 DiT block requires CFG1 and the integrated build for Spark; DWD/reuse/window/LoRA/CFG2 unavailable");
   return {.storage = f.storage};
 }
 
 void require_model(const Facts& facts, Build build) {
   if (capability(facts, build).model) return;
   throw std::runtime_error("model backend unavailable for sm_" + std::to_string(facts.cc) +
-                           "; sm70 foundation requires a separate build; complete Dense adapters, "
-                           "Spark, DWD, INT4, FP8/NVFP4 and model integration are not implemented");
+                           "; sm70 foundation requires a dedicated integrated build");
 }
 
 }

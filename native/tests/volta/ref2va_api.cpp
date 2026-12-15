@@ -187,10 +187,15 @@ void lifecycle(Monitor& m, tela_inputs in, tela::engine::Picture& picture, const
   invalid(engine, in);
   require(!m.events, "invalid input reached GPU stages");
   for (const char* opt : {"quant=vae-video-enc=int8", "ref-mask=missing.png", "ref-tokens=codec", "cfg=2",
-                          "first-frame=missing.png", "pins=0", "spark=on", "reuse=on", "quant=text=bf16"}) {
+                          "first-frame=missing.png", "pins=0", "reuse=on", "quant=text=bf16"}) {
     require(tela_set(engine, &opt, 1) != 0, std::string("unsupported option accepted: ") + opt);
     std::cout << "refused " << opt << " " << tela_error(engine) << '\n';
   }
+  configure(engine, "spark=on");
+  configure(engine, "spark-reblock-reuse=off");
+  for (const char* opt : {"cuda-graph=auto", "cuda-graph=on", "spark-tau=2"})
+    require(tela_set(engine, &opt, 1) != 0, "unsupported Spark options");
+  configure(engine, "spark=off");
   configure(engine, "cuda-graph=auto");
   refuse(engine, in, "cuda-graph off");
   configure(engine, "cuda-graph=off");
