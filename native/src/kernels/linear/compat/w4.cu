@@ -113,7 +113,7 @@ __global__ void pack(const float* __restrict__ x, const BF* smooth, Expanded dst
   const int e = exponent(kernels::block_reduce_max<threads>(peak, peaks), 11);
   smallest = -kernels::block_reduce_max<threads>(-smallest, peaks);
   input_peak = kernels::block_reduce_max<threads>(input_peak, peaks);
-  // The rank intermediate is unused until the first FP32 GEMM overwrites all m*rank entries.
+  // Reused by rank GEMM.
   if (!tid) dst.low[row] = input_peak;
   if (!tid) dst.x_floor[row] = smallest;
   if (!tid) dst.xe[row] = e;
@@ -178,7 +178,7 @@ __global__ void normalize_down(W4 src, Expanded dst, int m, int k, unsigned* sta
   input_peak = kernels::block_reduce_max<threads>(input_peak, shared);
   const float normalized = power_scale(smallest, -e);
   if (normalized >= 0x1p-126f && normalized < 1.f && input_floor * normalized < 0x1p-126f) {
-    // Move up to two FP32 significands from U to D. Bound K * max|X| * max|D| before shifting.
+    // K * max|X| * max|D|
     const int shift = -126 - exponent(input_floor, 1) - exponent(normalized, 1);
     const int upper = exponent(input_peak, 0) + (32 - __clz(k - 1)) + 1;
     if (shift > 0 && shift <= 48 && upper + shift <= 127) e -= shift;
