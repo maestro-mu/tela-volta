@@ -4,11 +4,30 @@
 
 [日本語](README.ja.md) · [Build and run on V100](docs/SM70.md) · [v0.1.0 release notes](RELEASE_NOTES.md) · [Upstream README](README.upstream.md)
 
-Tela Volta is an independent fork of [sfumato-ai/tela](https://github.com/sfumato-ai/tela).
+Tela Volta is an independently developed fork of [sfumato-ai/tela](https://github.com/sfumato-ai/tela), designed around the computational and memory constraints of NVIDIA Volta GPUs.
+It goes beyond porting CUDA kernels to SM70: it introduces a precision strategy, typed state and cache formats, stage-specific resource management, and a numerical validation framework, while retaining and extending the upstream H3 pipeline.
+Development follows its own V100-focused priorities; it is not intended to track every upstream feature or replace upstream Tela on newer GPUs.
 In **v0.1.0** and on `main`, you can generate an MP4 from text alone (T2VA) or
 from text and one still image (Ref2VA). Both modes support LCM and `res_multistep`
 through the CLI and the [public C ABI v5](native/include/tela/engine.h).
 Generation runs in native C++20 and CUDA without a Python or PyTorch runtime.
+
+## Design choices and differences from upstream
+
+The H3 model architecture, conditioning and packing semantics, sampling algorithms, CLI and C ABI are derived from upstream Tela. The fork deliberately differs in how it represents numerical state, executes the model and manages resources. The following choices describe the released SM70 path, not a claim that it is universally better than upstream.
+
+| Design choice | Rationale and benefit | Trade-off |
+| --- | --- | --- |
+| FP32 text and DiT state | Retains FP32 activations and residual state without repeatedly narrowing them to BF16/FP16 on Volta, which has no native BF16 Tensor Core support. | FP32 state takes twice the storage of BF16 for the same tensor shape. |
+| W8A16 / W16A16 with dynamic-range scaling | Keeps INT8 or 16-bit stored weights, uses FP16 Tensor Core operands and FP32 accumulation, and scales operands to mitigate FP16 overflow and underflow. | Weight/activation preparation, scaling and numerical checks add work and temporary storage. |
+| Stage-specific model and resource lifetime | Releases large encoder and decoder resources between phases, and keeps all 50 DiT blocks resident during ordinary denoising. The tested T2VA and Ref2VA workloads fit on a 32 GiB V100. | Limits overlap and prefetching; automatic offload is not available in ordinary generation, and larger workloads are not guaranteed to fit. |
+| Typed Request and cache formats | Preserves FP32 text states across conditioning, saved requests and caching; distinguishes dtype, backend and weight generation when identifying cached encodings. | Changes internal types and serialization; newer FP32 requests are not guaranteed to be readable by upstream or older builds. |
+| Shared pipeline, explicit backend boundaries | Shares request handling, packing, model layout, execution order and sampler control between SM70 and the upstream-derived Modern path, while selecting precision-specific implementations. | Requires changes to shared types and ownership contracts, rather than an isolated kernel replacement. Modern GPU generation remains unverified in this fork. |
+| Independent FP64 reference checks and regression tests | Separates local arithmetic error from changes to full-model outputs, and makes numerical regressions measurable. | Increases development and test cost; local numerical agreement does not establish full-model equivalence or perceptual quality. |
+
+The SM70 Dense Attention implementation uses adapted 1Cat-vLLM and CUTLASS code under pinned revisions; it is not presented as a new attention algorithm. See [third-party notices](THIRD_PARTY_NOTICES.txt).
+
+For developers evaluating this fork or porting its ideas to other GPUs, see the [architecture and design rationale](docs/volta/ref2va/refactor-design.md) and [shared versus SM70-specific implementation inventory](docs/volta/ref2va/refactor-inventory.md). The V100 support table below describes the actual feature boundary.
 
 ## Run your first clip
 
@@ -69,6 +88,14 @@ Each Ref2VA time is the mean of two runs. T2VA ran once. Peak Ref2VA process VRA
 These figures apply only to the measured inputs, models, resolution and clip length.
 T2VA with `res_multistep` was checked on a short clip only.
 See the [completion report](docs/volta/ref2va/completion-report.md) for regression coverage, outstanding numerical comparisons and the pending listening review.
+
+## Numerical validation
+
+The fork uses independent FP64 reference calculations for selected numerical operations, fixed-input regression tests and full-length render comparisons. This is intended to assess numerical behavior separately from subjective output quality.
+
+For the v0.1.0 [final regression](docs/volta/ref2va/phase-3b.3-8d-report.md), 126 diagnostic files across four short test cases matched their established native baselines bit-for-bit. Five full-length renders matched all 705 RGB frames, decoded PCM and MP4 files against their respective native baselines. SM70 Release passed 13 CPU and 11 GPU tests.
+
+These results establish reproducibility for the tested configurations, **not** numerical equivalence to all upstream or ComfyUI implementations. The Refiner and Block 49 strict checks, the Video VAE encoder comparison with ComfyUI, external Qwen Vision/LM compatibility criteria, and final listening review remain outstanding; official golden references are unavailable. See the [completion report](docs/volta/ref2va/completion-report.md) for the exact test scope and unresolved items.
 
 ## License and attribution
 
