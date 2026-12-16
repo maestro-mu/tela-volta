@@ -98,7 +98,7 @@ __global__ void unpack(W4 src, Expanded dst, int count, int k, Precision precisi
 __global__ void pack(const float* __restrict__ x, const BF* smooth, Expanded dst, int k, Precision precision, unsigned* status) {
   __shared__ float peaks[threads / 32];
   const int row = blockIdx.x, tid = threadIdx.x, lane = tid & 31;
-  float peak = 0, smallest = INFINITY;
+  float peak = 0, input_peak = 0, smallest = INFINITY;
   unsigned bad = 0;
   for (int c = tid; c < k; c += threads) {
     const float s = __bfloat162float(smooth[c]), orig = x[row * k + c], v = orig / s;
@@ -107,10 +107,14 @@ __global__ void pack(const float* __restrict__ x, const BF* smooth, Expanded dst
     if (!isfinite(v)) bad |= a16::overflow;
     if (orig != 0 && v == 0) atomicOr(status, unsigned(a16::range_loss));
     peak = fmaxf(peak, fabsf(v));
+    input_peak = fmaxf(input_peak, fabsf(orig));
     if (orig != 0) smallest = fminf(smallest, fabsf(orig));
   }
   const int e = exponent(kernels::block_reduce_max<threads>(peak, peaks), 11);
   smallest = -kernels::block_reduce_max<threads>(-smallest, peaks);
+  input_peak = kernels::block_reduce_max<threads>(input_peak, peaks);
+  // The rank intermediate is unused until the first FP32 GEMM overwrites all m*rank entries.
+  if (!tid) dst.low[row] = input_peak;
   if (!tid) dst.x_floor[row] = smallest;
   if (!tid) dst.xe[row] = e;
   for (int base = (tid / 32) * group; base < k; base += (threads / 32) * group) {
@@ -163,8 +167,22 @@ __global__ void normalize_down(W4 src, Expanded dst, int m, int k, unsigned* sta
     peak = fmaxf(peak, fabsf(v));
     if (v != 0) smallest = fminf(smallest, fabsf(v));
   }
-  const int e = exponent(kernels::block_reduce_max<threads>(peak, shared), 1);
+  int e = exponent(kernels::block_reduce_max<threads>(peak, shared), 1);
   smallest = -kernels::block_reduce_max<threads>(-smallest, shared);
+  float input_floor = INFINITY, input_peak = 0;
+  for (int j = tid; j < m; j += threads) {
+    input_floor = fminf(input_floor, dst.x_floor[j]);
+    input_peak = fmaxf(input_peak, dst.low[j]);
+  }
+  input_floor = -kernels::block_reduce_max<threads>(-input_floor, shared);
+  input_peak = kernels::block_reduce_max<threads>(input_peak, shared);
+  const float normalized = power_scale(smallest, -e);
+  if (normalized >= 0x1p-126f && normalized < 1.f && input_floor * normalized < 0x1p-126f) {
+    // Move up to two FP32 significands from U to D. Bound K * max|X| * max|D| before shifting.
+    const int shift = -126 - exponent(input_floor, 1) - exponent(normalized, 1);
+    const int upper = exponent(input_peak, 0) + (32 - __clz(k - 1)) + 1;
+    if (shift > 0 && shift <= 48 && upper + shift <= 127) e -= shift;
+  }
   if (!tid) dst.de[r] = e;
   for (int j = tid; j < k; j += threads) {
     const int i = r * k + j;

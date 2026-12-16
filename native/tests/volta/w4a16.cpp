@@ -3,6 +3,7 @@
 #include "kernels/linear/compat/w4.h"
 #include "models/h3/dense.h"
 
+#include <cmath>
 #include <limits>
 
 using namespace tela;
@@ -102,6 +103,27 @@ void projection(bool oom) {
     check::require(run()[0] & a16::nonfinite, "first chunk poison");
     input[256] = 0;
     check::require(run() == std::vector<unsigned>(4) && y.download() == golden, "same-binding recovery");
+  }
+  CUDA_CHECK(cudaMemset(packed.codes.pointer, 0, n * k / 2));
+  std::vector<BF> up(n * 32, __float2bfloat16(0x1p80f));
+  CUDA_CHECK(cudaMemcpy(packed.up.pointer, up.data(), up.size() * sizeof(BF), cudaMemcpyHostToDevice));
+  input[1] = 0;
+  for (auto policy : {Policy::normal, Policy::diagnostic, Policy::strict}) {
+    e.policy = policy;
+    for (int shift : {20, 27, 35, 100}) {
+      const BF small = __float2bfloat16(std::ldexp(1.f, -shift));
+      CUDA_CHECK(cudaMemcpy(packed.down.pointer + 2, &small, sizeof(BF), cudaMemcpyHostToDevice));
+      for (int power : {-116, -124, -130}) {
+        input[2] = std::ldexp(1.f, power);
+        const auto result = run();
+        if (shift == 100) {
+          check::require(result[0] & a16::range_loss, "unrepresentable rank product stays fatal");
+        } else {
+          check::require(result == std::vector<unsigned>(4) && y.download()[0] == std::ldexp(1.f, power - shift + 80),
+                         "preserve the small term through both low-rank products");
+        }
+      }
+    }
   }
 }
 
