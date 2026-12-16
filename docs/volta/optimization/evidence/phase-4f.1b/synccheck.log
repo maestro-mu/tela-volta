@@ -1,0 +1,7 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 764']
+locked /tmp/tela-volta-phase2a.lock compute-sanitizer --tool synccheck --error-exitcode 86 build/test_volta_w4a16 --linear
+========= COMPUTE-SANITIZER
+volta_w4a16 ok
+========= ERROR SUMMARY: 0 errors
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 764']

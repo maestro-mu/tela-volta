@@ -1,0 +1,7 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 764']
+locked /tmp/tela-volta-phase2a.lock compute-sanitizer --tool memcheck --error-exitcode 86 ./inspect ring trial.safetensors
+========= COMPUTE-SANITIZER
+ring payload=10085734400 mapped=10408165376 ring=403473408 transfer=11012964448 workspace_102=369353984 workspace_734=512140544 workspace_30950=7564058112
+========= ERROR SUMMARY: 0 errors
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 764']

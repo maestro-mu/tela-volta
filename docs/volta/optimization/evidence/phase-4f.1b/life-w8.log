@@ -1,0 +1,18 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 764']
+locked /tmp/tela-volta-phase2a.lock build/test_volta_trajectory_api $CHECKPOINT $SAFETY life2-w8
+baseline free=32944422912 weights=20208156672 upload=20206999648 arena=4972296 scratch=365326592 ring=0 pins=0
+warm-graph free=32923451392 weights=20208156672 upload=20206999648 arena=4972296 scratch=365326592 ring=0 pins=0
+warm-stream free=32923451392 weights=19050528768 upload=21363851872 arena=4972296 scratch=365326592 ring=771234816 pins=0
+retry free=32923451392 weights=20208156672 upload=20206999648 arena=4972296 scratch=365326592 ring=0 pins=0
+graph free=32923451392 weights=20208156672 upload=20206999648 arena=4972296 scratch=365326592 ring=0 pins=0
+stream free=32923451392 weights=19050528768 upload=21363851872 arena=4972296 scratch=365326592 ring=771234816 pins=0
+stream-retry free=32923451392 weights=19050528768 upload=21363851872 arena=4972296 scratch=365326592 ring=771234816 pins=0
+pageable free=32923451392 weights=19822280704 upload=20592617056 arena=4972296 scratch=365326592 ring=385617408 pins=0
+pinned free=32923451392 weights=19822280704 upload=20592617056 arena=4972296 scratch=365326592 ring=771234816 pins=0
+refiner free=32923451392 weights=19381878784 upload=20206999648 arena=830622984 scratch=365326592 ring=0 pins=0
+replanned free=32923451392 weights=20208156672 upload=20206999648 arena=4972296 scratch=365326592 ring=0 pins=0
+memory before=32923451392 after=32923451392 pins_before=0 pins_after=0
+resident/stream/graph/cancel/retry/VRAM/pin gates passed
+volta_trajectory_api ok
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 764']

@@ -1,0 +1,17 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 764']
+locked /tmp/tela-volta-phase2a.lock ./api $WORK/trial.safetensors $CHECKPOINT $MODELS $FIXTURE/short-request.safetensors
+W4A16 blocks=3 rc=1 error=cancelled
+[tela:perf] backend=volta_native dit=W4A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+W4A16 blocks=400 rc=0 error=
+rejected Volta native: packed H3 requires explicit --quant dit=w4a16 and matching checkpoint
+rejected Volta native: packed H3 requires explicit --quant dit=w4a16 and matching checkpoint
+rejected Volta native: packed H3 requires explicit --quant dit=w4a16 and matching checkpoint
+[tela:perf] backend=volta_native dit=W4A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+W4A16 blocks=400 rc=0 error=
+[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+W8A16 blocks=400 rc=0 error=
+[tela:perf] backend=volta_native dit=W4A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+W4A16 blocks=400 rc=0 error=
+W4 C ABI ok
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 764']

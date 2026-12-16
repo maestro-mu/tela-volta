@@ -1,0 +1,70 @@
+{
+  "blocks.0.attn.qkv_proj": {
+    "weight": {
+      "rel": 0.12967432092679185,
+      "maximum": 0.32702252367183704
+    },
+    "requant": {
+      "rel": 0.0583022646518995,
+      "maximum": 2.943376395381761
+    },
+    "implementation": {
+      "rel": 0.00013104808067616666,
+      "maximum": 0.0067054473585344
+    },
+    "graph": true,
+    "status": 0,
+    "median_ms": 1.5769280195236206
+  },
+  "blocks.0.attn.out_proj": {
+    "weight": {
+      "rel": 0.13907524707640093,
+      "maximum": 0.29147928651437405
+    },
+    "requant": {
+      "rel": 0.0662582861736258,
+      "maximum": 16.83545634269506
+    },
+    "implementation": {
+      "rel": 0.00015445302102875052,
+      "maximum": 0.051845729817955544
+    },
+    "graph": true,
+    "status": 0,
+    "median_ms": 0.6010559797286987
+  },
+  "blocks.0.mlp.fc1": {
+    "weight": {
+      "rel": 0.13434667590870192,
+      "maximum": 0.3914588089193811
+    },
+    "requant": {
+      "rel": 0.07429699927456493,
+      "maximum": 1.832400299952572
+    },
+    "implementation": {
+      "rel": 0.00016562141751944978,
+      "maximum": 0.004372237181721417
+    },
+    "graph": true,
+    "status": 0,
+    "median_ms": 1.9465919733047485
+  },
+  "blocks.0.mlp.fc2": {
+    "weight": {
+      "rel": 0.2698269651557436,
+      "maximum": 0.6496386872022413
+    },
+    "requant": {
+      "rel": 0.051055815928540346,
+      "maximum": 156.0033687235458
+    },
+    "implementation": {
+      "rel": 0.000117233130541627,
+      "maximum": 0.78149913388188
+    },
+    "graph": true,
+    "status": 0,
+    "median_ms": 1.0117440223693848
+  }
+}

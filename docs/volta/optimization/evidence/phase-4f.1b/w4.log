@@ -1,0 +1,10 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 764']
+locked /tmp/tela-volta-phase2a.lock ./observe w4 trial.safetensors $SAFETY
+102-w4-scratch=369353984 ms=5.49376 5.51424 5.54803 5.53472 5.5081 5.52243 5.53267 5.51117 5.50605 5.50912 5.51219 5.51117 5.51629 5.53779 5.53882 status=0,0,0 warnings=82
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 764']
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 764']
+locked /tmp/tela-volta-phase2a.lock ./observe w4 trial.safetensors $FIXTURE/short-request.safetensors
+734-w4-scratch=512140544 ms=14.7149 14.8244 14.8091 14.8439 14.849 14.8316 14.9443 14.8572 14.8613 14.8869 14.847 14.849 14.8726 14.8716 14.8736 status=0,0,0 warnings=82
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 764']

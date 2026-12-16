@@ -1,0 +1,9 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 764']
+locked /tmp/tela-volta-phase2a.lock build/test_volta_pipeline $WORK/trial.safetensors $MODELS $FIXTURE/prompt.txt c43 $SAFETY/inputs.safetensors --w4-request-only
+[tela:perf] backend=volta_native dit=W4A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+[tela:perf] backend=volta_native dit=W4A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+[tela:perf] backend=volta_native dit=W4A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+[tela:perf] backend=volta_native dit=W4A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32
+volta_pipeline ok
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 764']

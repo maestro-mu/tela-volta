@@ -1,0 +1,47 @@
+valid 0
+format 1 W4A16: missing or unsupported metadata: format
+group_size 1 W4A16: missing or unsupported metadata: group_size
+rank 1 W4A16: missing or unsupported metadata: rank
+symmetric_7 1 W4A16: missing or unsupported metadata: symmetric_7
+hadamard 1 W4A16: missing or unsupported metadata: hadamard
+self_contained 1 W4A16: missing or unsupported metadata: self_contained
+convrot 1 W4A16: incompatible transform: convrot
+type 1 W4A16: expected one self-contained file with string metadata
+transform 1 W4A16: incompatible transform: transform
+duplicate 1 trial.safetensors: duplicate JSON key: rank
+missing_q_weight 1 trial.safetensors: no tensor blocks.0.attn.qkv_proj.q_weight
+shape_q_weight 1 trial.safetensors: blocks.0.attn.qkv_proj.q_weight has shape [57802752, 1], expected [21504, 2688]
+dtype_q_weight 1 trial.safetensors: blocks.0.attn.qkv_proj.q_weight has dtype I8, expected U8
+missing_w_scale 1 trial.safetensors: no tensor blocks.0.attn.qkv_proj.w_scale
+shape_w_scale 1 trial.safetensors: blocks.0.attn.qkv_proj.w_scale has shape [451584, 1], expected [21504, 21]
+dtype_w_scale 1 trial.safetensors: blocks.0.attn.qkv_proj.w_scale has dtype BF16, expected F16
+missing_smooth_scale 1 trial.safetensors: no tensor blocks.0.attn.qkv_proj.smooth_scale
+shape_smooth_scale 1 trial.safetensors: blocks.0.attn.qkv_proj.smooth_scale has shape [5376, 1], expected [5376]
+dtype_smooth_scale 1 trial.safetensors: blocks.0.attn.qkv_proj.smooth_scale has dtype F16, expected BF16
+missing_lora_down 1 trial.safetensors: no tensor blocks.0.attn.qkv_proj.lora_down
+shape_lora_down 1 trial.safetensors: blocks.0.attn.qkv_proj.lora_down has shape [172032, 1], expected [32, 5376]
+dtype_lora_down 1 trial.safetensors: blocks.0.attn.qkv_proj.lora_down has dtype F16, expected BF16
+missing_lora_up 1 trial.safetensors: no tensor blocks.0.attn.qkv_proj.lora_up
+shape_lora_up 1 trial.safetensors: blocks.0.attn.qkv_proj.lora_up has shape [688128, 1], expected [21504, 32]
+dtype_lora_up 1 trial.safetensors: blocks.0.attn.qkv_proj.lora_up has dtype F16, expected BF16
+overlap 1 W4A16: overlapping or discontiguous tensors
+format_token_refiner.blocks.0.attn.qkv_proj.weight 1 trial.safetensors: token_refiner.blocks.0.attn.qkv_proj.weight has dtype U8, expected I8
+format_token_refiner.blocks.0.attn.qkv_proj.weight_scale 1 trial.safetensors: token_refiner.blocks.0.attn.qkv_proj.weight_scale has dtype U8, expected F32
+format_condition_proj.weight 1 trial.safetensors: condition_proj.weight has non-float dtype U8
+refiner_missing 1 trial.safetensors: missing token_refiner.blocks.0.attn.qkv_proj.comfy_quant
+trailing 1 W4A16: unexpected trailing payload
+user.lora_up 1 W4A16: unexpected tensor, LoRA or duplicate transform
+blocks.0.attn.qkv_proj.comfy_quant 1 W4A16: unexpected tensor, LoRA or duplicate transform
+blocks.0.attn.qkv_proj.weight 1 W4A16: unexpected tensor, LoRA or duplicate transform
+blocks.0.attn.qkv_proj.weight_scale 1 W4A16: unexpected tensor, LoRA or duplicate transform
+blocks.0.attn.qkv_proj.basis_proj 1 W4A16: unexpected tensor, LoRA or duplicate transform
+restore 0
+w_scale_0 1 W4A16: invalid scale or nonfinite tensor: blocks.0.attn.qkv_proj.w_scale
+w_scale_-1 1 W4A16: invalid scale or nonfinite tensor: blocks.0.attn.qkv_proj.w_scale
+w_scale_nan 1 W4A16: invalid scale or nonfinite tensor: blocks.0.attn.qkv_proj.w_scale
+w_scale_inf 1 W4A16: invalid scale or nonfinite tensor: blocks.0.attn.qkv_proj.w_scale
+smooth_scale_0 1 W4A16: invalid scale or nonfinite tensor: blocks.0.attn.qkv_proj.smooth_scale
+smooth_scale_32640 1 W4A16: invalid scale or nonfinite tensor: blocks.0.attn.qkv_proj.smooth_scale
+lora_up_65408 1 W4A16: invalid scale or nonfinite tensor: blocks.0.attn.qkv_proj.lora_up
+lora_down_32705 1 W4A16: invalid scale or nonfinite tensor: blocks.0.attn.qkv_proj.lora_down
+final 0

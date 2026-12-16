@@ -1,0 +1,13 @@
+## Law 4 Zero-Spill Audit (`cuobjdump`) — 1 target(s), 7 kernel-arch entries (sm_70)
+
+| Status | Arch | Kernel | File | REGS | SMEM (B) | STACK (B) | LOCAL (B) | STL | LDL |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| PASS | `sm_70` | `tela::linear::compat::w4::finish` | `w4.cu.o` | 14 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::linear::compat::w4::normalize_down` | `w4.cu.o` | 29 | 32 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::linear::compat::w4::normalize_up` | `w4.cu.o` | 23 | 32 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::linear::compat::w4::pack` | `w4.cu.o` | 48 | 32 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::linear::compat::w4::restore` | `w4.cu.o` | 12 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::linear::compat::w4::scales` | `w4.cu.o` | 20 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::linear::compat::w4::unpack` | `w4.cu.o` | 24 | 0 | **0** | **0** | **0** | **0** |
+
+Summary: **0** hot spill(s), **0** allowlisted cold spill(s), **7** total kernel-arch entries checked.

@@ -1,0 +1,13 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 764']
+locked /tmp/tela-volta-phase2a.lock ./routes trial.safetensors $FIXTURE/short-request.safetensors
+ref2va steps=8 rows=734 hits=0 misses=0 load_ms=1924.59 upload_ms=1036.39 scratch=512140544 mapped=11014242304 ring=0 pins=0
+all-streamed steps=8 rows=734 hits=0 misses=0 load_ms=806.951 upload_ms=87.7589 scratch=512140544 mapped=926941184 ring=403473408 pins=0
+dense steps=3 rows=1394 hits=0 misses=0 load_ms=1920.18 upload_ms=1034.51 scratch=661252864 mapped=11014242304 ring=0 pins=0
+graph steps=3 rows=1394 hits=0 misses=0 load_ms=1927.14 upload_ms=1031.52 scratch=661252864 mapped=11014242304 ring=0 pins=0
+cold steps=3 rows=1394 hits=50 misses=50 load_ms=1928.3 upload_ms=1032.82 scratch=661252864 mapped=11014242304 ring=0 pins=0
+retry steps=3 rows=1394 hits=50 misses=50 load_ms=1937.69 upload_ms=1036.62 scratch=661252864 mapped=11014242304 ring=0 pins=0
+reuse-off steps=3 rows=1394 hits=0 misses=100 load_ms=1934.22 upload_ms=1035.27 scratch=661252864 mapped=11014242304 ring=0 pins=0
+back-to-dense steps=3 rows=1394 hits=0 misses=0 load_ms=1932.98 upload_ms=1034.67 scratch=661252864 mapped=11014242304 ring=0 pins=0
+W4 routes ok
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 764']
