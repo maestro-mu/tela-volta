@@ -3,7 +3,7 @@
 #if defined(TELA_VOLTA_DENSE)
 #include "engine/engine_internal.h"
 #include "kernels/norm/f32.h"
-#include "models/h3/dit.h"
+#include "models/h3/checkpoint.h"
 #include "models/common/checkpoint.h"
 #include "models/h3/pipeline.h"
 #include "models/h3/trajectory.h"
@@ -38,6 +38,39 @@ void check_int8() {
   check::require(!check::error_of([&] { load(2.f, schema, Dtype::u8, 1); }).empty(), "wrong projection shape");
   for (const auto& invalid : {std::string(schema) + " ", std::string(schema).replace(schema.find("256"), 3, "128")})
     check::require(!check::error_of([&] { load(2.f, invalid); }).empty(), "unsupported metadata accepted");
+}
+
+void check_packed_projection() {
+  check::ScratchDir tmp("h3-packed");
+  const auto path = tmp.dir / "projection.safetensors";
+  const lora::Linear lin{"diffusion_model.proj", 2, 256};
+  const std::array<std::byte, 32 * 256 * 2> data{};
+  const std::vector<std::pair<std::string, TensorView>> fields{
+      {"proj.q_weight", {Dtype::u8, {2, 128}, data.data(), 256}},
+      {"proj.w_scale", {Dtype::f16, {2, 1}, data.data(), 4}},
+      {"proj.smooth_scale", {Dtype::bf16, {256}, data.data(), 512}},
+      {"proj.lora_down", {Dtype::bf16, {32, 256}, data.data(), data.size()}},
+      {"proj.lora_up", {Dtype::bf16, {2, 32}, data.data(), 128}}};
+  const auto inspect = [&](const auto& tensors) {
+    write_safetensors(path, tensors);
+    const Safetensors file(path);
+    const auto p = model::checkpoint::packed_projection(file, lin);
+    check::require(p.codes.bytes == 256 && p.scales.bytes == 4 && p.smooth.bytes == 512 &&
+                   p.down.bytes == data.size() && p.up.bytes == 128, "packed projection extents");
+  };
+  inspect(fields);
+  for (std::size_t i = 0; i < fields.size(); ++i) {
+    auto invalid = fields;
+    invalid[i].first += ".unknown";
+    check::require(!check::error_of([&] { inspect(invalid); }).empty(), "missing packed component");
+    invalid = fields;
+    auto& t = invalid[i].second;
+    t.dtype = t.dtype == Dtype::u8 ? Dtype::i8 : t.dtype == Dtype::bf16 ? Dtype::f16 : Dtype::bf16;
+    check::require(!check::error_of([&] { inspect(invalid); }).empty(), "packed dtype mismatch");
+    t = fields[i].second;
+    t.shape.push_back(1);
+    check::require(!check::error_of([&] { inspect(invalid); }).empty(), "packed shape mismatch");
+  }
 }
 
 void check_h3_specs() {
@@ -115,6 +148,7 @@ int main() {
     }
     check::require(audio[0] == 1.5f && audio[1] == -3.f, "preserve DiT result for repeat decode");
     check_int8();
+    check_packed_projection();
     {
       model::Request r;
       r.video_t=1; r.video_h=2; r.video_w=2; r.audio_t=1;
