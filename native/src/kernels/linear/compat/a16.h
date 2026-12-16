@@ -35,6 +35,7 @@ struct Prepared {
   std::size_t bytes = 0;
 };
 
+void validate_binding(Binding binding, bool preparing);
 std::size_t weight_bytes(int n, int k);
 std::size_t scratch_bytes(Plan plan);
 Prepared prepare(const Weight& source, Binding binding, void* memory, std::size_t bytes);

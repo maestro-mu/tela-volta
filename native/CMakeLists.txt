@@ -173,6 +173,7 @@ if(TELA_SM70)
   set(_tela_kernel_sources
     src/kernels/linear/blas.cpp
     src/kernels/linear/compat/a16.cu
+    src/kernels/linear/compat/w4.cu
     src/kernels/norm/f32.cu
     src/kernels/norm/norm.cu
     src/kernels/common/l2.cu

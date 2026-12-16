@@ -9,6 +9,7 @@ struct Execution {
   linear::compat::a16::Binding binding;
   kernels::numeric::Policy policy = kernels::numeric::Policy::normal;
   unsigned *fatal = nullptr, *warnings = nullptr, *operation = nullptr, *diagnostic = nullptr;
+  linear::compat::Trace trace{};
 };
 
 struct Linear {

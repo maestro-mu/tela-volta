@@ -1,5 +1,6 @@
 #include "kernels/linear/compat/a16.h"
 #include "kernels/linear/compat/layout.h"
+#include "kernels/linear/compat/scale.cuh"
 #include "kernels/common/regions.h"
 
 #include "core/check.h"
@@ -46,32 +47,10 @@ Scratch carve_scratch(Bump& b, Plan p) {
           b.alloc<unsigned>(rows), b.alloc(p.workspace_bytes)};
 }
 
-void validate_binding(Binding b, bool preparing = false) {
-  int device = -1;
-  CUDA_CHECK(cudaGetDevice(&device));
-  if (!b.version || !b.generation || device != b.device)
-    throw std::runtime_error("A16: source version, arena generation and current device must match binding");
-  if (preparing && b.stream) {
-    cudaStreamCaptureStatus capture = cudaStreamCaptureStatusNone;
-    CUDA_CHECK(cudaStreamIsCapturing(b.stream, &capture));
-    if (capture == cudaStreamCaptureStatusNone) {
-      int owner = -1;
-      CUDA_CHECK(cudaStreamGetDevice(b.stream, &owner));
-      if (owner != device) throw std::runtime_error("A16: foreign-device stream");
-    }
-  }
-}
-
 int grid(std::size_t count) { return int(std::min<std::size_t>((count + threads - 1) / threads, 65535)); }
 
 template<class T> __device__ float value(T x) { return float(x); }
 template<> __device__ float value(__nv_bfloat16 x) { return __bfloat162float(x); }
-
-__device__ float power_scale(float value, int exponent) {
-  if (exponent >= -126 && exponent <= 127)
-    return __fmul_rn(value, __uint_as_float(std::uint32_t(exponent + 127) << 23));
-  return scalbnf(value, exponent);
-}
 
 template<class T, bool Rotate, bool diagnostics>
 __global__ void pack(const T* x, __half* y, int* exponent, unsigned* status, int cols) {
@@ -195,7 +174,7 @@ void run(Plan p, const Prepared& w, Binding binding, const In* x, Out* y,
   const auto need = scratch_bytes(p);
   const auto s = p.shape;
   validate_trace(trace, s);
-  validate_binding(binding);
+  validate_binding(binding, false);
   if (binding != w.binding || s.n != w.n || s.k != w.k || bytes < need || (w.rotate && s.k % 256) ||
       p.bf16_output != std::is_same_v<Out, __nv_bfloat16> || w.bytes != weight_bytes(w.n, w.k))
     throw std::runtime_error("A16: stale binding, incompatible shape or insufficient scratch");
@@ -276,6 +255,22 @@ __global__ void rms(const float* x, const __nv_bfloat16* weight, float* y, int c
     y[offset + c] = isfinite(peak) ? (x[offset + c] / peak) * inverse * (weight ? __bfloat162float(weight[c]) : 1.f) : CUDART_NAN_F;
 }
 
+}
+
+void validate_binding(Binding b, bool preparing) {
+  int device = -1;
+  CUDA_CHECK(cudaGetDevice(&device));
+  if (!b.version || !b.generation || device != b.device)
+    throw std::runtime_error("A16: source version, arena generation and current device must match binding");
+  if (preparing && b.stream) {
+    cudaStreamCaptureStatus capture = cudaStreamCaptureStatusNone;
+    CUDA_CHECK(cudaStreamIsCapturing(b.stream, &capture));
+    if (capture == cudaStreamCaptureStatusNone) {
+      int owner = -1;
+      CUDA_CHECK(cudaStreamGetDevice(b.stream, &owner));
+      if (owner != device) throw std::runtime_error("A16: foreign-device stream");
+    }
+  }
 }
 
 std::size_t weight_bytes(int n, int k) {
