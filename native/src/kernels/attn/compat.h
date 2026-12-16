@@ -85,6 +85,7 @@ enum Admission : unsigned {
 using NumericPolicy = kernels::numeric::Policy;
 
 enum class DenseKernel { legacy, demand, demand_k };
+enum class ValueKernel { automatic, serial, tiled };
 
 struct Request {
   Input input;
@@ -102,12 +103,14 @@ struct Request {
   NumericPolicy policy = NumericPolicy::normal;
   unsigned* warnings = nullptr;
   DenseKernel kernel = DenseKernel::legacy;
+  ValueKernel values = ValueKernel::automatic;
 };
 
 struct Trace {
   cudaEvent_t transformed = nullptr, prepared = nullptr, attended = nullptr, finished = nullptr;
   unsigned flags = 0;
   std::span<int> scales;
+  cudaEvent_t values_begin = nullptr;
 };
 
 struct Binding;

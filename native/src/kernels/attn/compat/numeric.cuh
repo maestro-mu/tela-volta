@@ -29,6 +29,13 @@ __device__ inline int exponent(float peak) {
 }
 
 template<bool diagnostics>
+__device__ inline void store_value_scale(Execution e, int group, float peak, int shift) {
+  e.memory.ve[group] = shift;
+  if constexpr (diagnostics) e.memory.v_peak[group] = peak;
+  if (shift) atomicOr(scale_summary(e) + 1, 1u);
+}
+
+template<bool diagnostics>
 __device__ inline __half narrow(float value, int shift, Execution e, bool relative = true) {
   const auto half = __float2half_rn(ldexpf(value, -shift));
   const float restored = ldexpf(__half2float(half), shift);

@@ -2,6 +2,7 @@
 #include "kernels/attn/compat/layout.h"
 #include "core/check.h"
 #include "core/cuda_raii.h"
+#include "core/os.h"
 
 #include <algorithm>
 #include <cmath>
@@ -9,6 +10,19 @@
 
 namespace tela::attn::compat {
 namespace {
+
+ValueKernel select_values(ValueKernel mode, int keys) {
+  if (mode == ValueKernel::automatic) {
+    static const auto setting = os::env_var("TELA_VOLTA_V_QUANTIZATION");
+    if (setting == "serial") return ValueKernel::serial;
+    if (!setting.empty() && setting != "auto")
+      throw std::invalid_argument("TELA_VOLTA_V_QUANTIZATION must be auto or serial");
+    return keys >= 2 * k_value_rows ? ValueKernel::tiled : ValueKernel::serial;
+  }
+  if (mode != ValueKernel::serial && mode != ValueKernel::tiled)
+    throw std::invalid_argument("Volta attention: invalid value kernel");
+  return keys ? mode : ValueKernel::serial;
+}
 
 void shape(Shape s) {
   const auto supported = [](int d) { return d == 64 || d == 72 || d == 128; };
@@ -133,6 +147,7 @@ Component plan(Shape s, const Request& request, int device, cudaStream_t stream)
   b->device = device;
   b->stream = stream;
   topology(*b);
+  b->request.values = select_values(request.values, b->total_keys);
   std::visit([&](const auto& input) {
     view(b->reads, input.q, s.queries, s.heads, s.dim, s.batches);
     view(b->reads, input.k, s.keys, s.kv_heads, s.dim, s.batches);

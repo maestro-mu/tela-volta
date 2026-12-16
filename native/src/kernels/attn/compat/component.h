@@ -9,6 +9,9 @@ namespace tela::attn::compat {
 
 inline constexpr int k_operand_exponent = 5;
 inline constexpr float k_operand_peak = float(1 << k_operand_exponent);
+inline constexpr int k_value_rows = 128;
+
+inline int value_tiles(int keys) { return (keys + k_value_rows - 1) / k_value_rows; }
 
 struct Region {
   const void* data;
@@ -46,6 +49,7 @@ struct Buffers {
   double2* q_error;
   double2* k_error;
   float* v_peak;
+  float* v_partial = nullptr;
 };
 
 struct Execution {
@@ -65,14 +69,22 @@ inline Buffers carve_buffers(Bump& bump, Shape s, int keys, bool reuse_q = true,
   const auto q = std::size_t(s.batches) * s.queries * s.heads;
   const auto k = std::size_t(s.batches) * keys * s.kv_heads;
   auto* staged_q = bump.alloc<float>(q * 128);
-  return {staged_q, bump.alloc<float>(k * 128), bump.alloc<float>(k * 128),
-      bump.alloc<__half>(q * 128), bump.alloc<__half>(k * 128), bump.alloc<__half>(k * 128),
+  auto* staged_k = bump.alloc<float>(k * 128);
+  auto* staged_v = bump.alloc<float>(k * 128);
+  auto* half_q = bump.alloc<__half>(q * 128);
+  auto* half_k = bump.alloc<__half>(k * 128);
+  // Aliasing is safe only while value_scale finishes on the same stream before pack_v.
+  auto peaks = bump.fork();
+  auto* partial = peaks.alloc<float>(std::size_t(s.batches) * s.kv_heads * value_tiles(keys));
+  auto* half_v = bump.alloc<__half>(k * 128);
+  bump.take_max(peaks);
+  return {staged_q, staged_k, staged_v, half_q, half_k, half_v,
       reuse_q ? staged_q : bump.alloc<float>(q * 128), bump.alloc<float>(std::size_t(s.batches) * keys),
       bump.alloc<int>(q), bump.alloc<int>(k), bump.alloc<int>(std::size_t(s.batches) * s.kv_heads),
       bump.alloc<unsigned>(std::size_t(s.batches) * (s.heads + s.kv_heads) + 2), bump.alloc<unsigned>(std::size_t(s.batches) * s.queries),
       bump.alloc<unsigned>(std::size_t(s.batches) * keys), diagnostics ? bump.alloc<double2>(q) : nullptr,
       diagnostics ? bump.alloc<double2>(k) : nullptr,
-      diagnostics ? bump.alloc<float>(std::size_t(s.batches) * s.kv_heads) : nullptr};
+      diagnostics ? bump.alloc<float>(std::size_t(s.batches) * s.kv_heads) : nullptr, partial};
 }
 
 void transform_interleaved(const Raw<float>& input, Execution e, cudaStream_t stream);

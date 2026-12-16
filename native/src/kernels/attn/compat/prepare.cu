@@ -154,31 +154,62 @@ __global__ void quantize_rows(Execution e, bool query, const int* map = nullptr)
   }
 }
 
-template<bool diagnostics>
-__global__ void quantize_values(Execution e) {
+__device__ float value_peak(Execution e, int batch, int head, int begin, int end) {
   __shared__ float reduction[4];
-  __shared__ double errors[4];
-  const int head = blockIdx.x % e.shape.kv_heads, batch = blockIdx.x / e.shape.kv_heads;
   float peak = 0;
-  for (int row = 0; row < e.keys; ++row)
+  for (int row = begin; row < end; ++row)
     peak = fmaxf(peak, fabsf(e.memory.v[((std::size_t(batch) * e.keys + row) * e.shape.kv_heads + head) * 128 + threadIdx.x]));
-  peak = kernels::block_reduce_max<128>(peak, reduction);
-  const int shift = exponent(peak);
-  if (threadIdx.x == 0) {
-    e.memory.ve[blockIdx.x] = shift;
-    if constexpr (diagnostics) e.memory.v_peak[blockIdx.x] = peak;
-    if (shift) atomicOr(scale_summary(e) + 1, 1u);
-  }
+  return kernels::block_reduce_max<128>(peak, reduction);
+}
+
+template<bool diagnostics>
+__device__ void convert_values(Execution e, int batch, int head, int begin, int end, int shift) {
+  __shared__ double errors[4];
   double loss = 0;
-  for (int row = 0; row < e.keys; ++row) {
+  for (int row = begin; row < end; ++row) {
     const auto at = ((std::size_t(batch) * e.keys + row) * e.shape.kv_heads + head) * 128 + threadIdx.x;
     const float value = e.memory.v[at];
     const auto half = narrow<diagnostics>(value, shift, e);
     e.memory.half_v[at] = half;
     if constexpr (diagnostics) loss = fmax(loss, fabs(double(value) - ldexp(double(__half2float(half)), shift)));
   }
-  if constexpr (diagnostics)
-    if (kernels::block_reduce_max<128>(loss, errors) > .001) quality(e, precision_loss);
+  if constexpr (diagnostics) {
+    const double worst = kernels::block_reduce_max<128>(loss, errors);
+    if (threadIdx.x == 0 && worst > .001) quality(e, precision_loss);
+  }
+}
+
+template<bool diagnostics>
+__global__ void quantize_values(Execution e) {
+  const int head = blockIdx.x % e.shape.kv_heads, batch = blockIdx.x / e.shape.kv_heads;
+  const float peak = value_peak(e, batch, head, 0, e.keys);
+  const int shift = exponent(peak);
+  if (threadIdx.x == 0) store_value_scale<diagnostics>(e, blockIdx.x, peak, shift);
+  convert_values<diagnostics>(e, batch, head, 0, e.keys, shift);
+}
+
+__global__ void value_peaks(Execution e) {
+  const int begin = int(blockIdx.x) * k_value_rows;
+  const float peak = value_peak(e, blockIdx.z, blockIdx.y, begin, min(begin + k_value_rows, e.keys));
+  const auto group = blockIdx.z * gridDim.y + blockIdx.y;
+  if (threadIdx.x == 0) e.memory.v_partial[group * gridDim.x + blockIdx.x] = peak;
+}
+
+template<bool diagnostics>
+__global__ void value_scale(Execution e, int tiles) {
+  __shared__ float reduction[4];
+  float peak = 0;
+  for (int i = threadIdx.x; i < tiles; i += blockDim.x)
+    peak = fmaxf(peak, e.memory.v_partial[blockIdx.x * tiles + i]);
+  peak = kernels::block_reduce_max<128>(peak, reduction);
+  if (threadIdx.x == 0) store_value_scale<diagnostics>(e, blockIdx.x, peak, exponent(peak));
+}
+
+template<bool diagnostics>
+__global__ void pack_v(Execution e) {
+  const int begin = int(blockIdx.x) * k_value_rows;
+  const int shift = e.memory.ve[blockIdx.z * gridDim.y + blockIdx.y];
+  convert_values<diagnostics>(e, blockIdx.z, blockIdx.y, begin, min(begin + k_value_rows, e.keys), shift);
 }
 
 __global__ void error_budget(Execution e) {
@@ -269,7 +300,7 @@ Rotation rotation(const Rope& rope) {
 }
 
 template<bool diagnostics>
-void prepare(Execution e, cudaStream_t stream) {
+void prepare(Execution e, ValueKernel values, cudaStream_t stream, Trace trace) {
   const auto s = e.shape;
   const auto q = std::size_t(s.batches) * s.queries * s.heads, k = std::size_t(s.batches) * e.keys * s.kv_heads;
   if (q) { quantize_rows<diagnostics><<<q, 128, 0, stream>>>(e, true); CUDA_CHECK(cudaGetLastError()); }
@@ -278,7 +309,19 @@ void prepare(Execution e, cudaStream_t stream) {
     else quantize_rows<diagnostics><<<k, 128, 0, stream>>>(e, false);
     CUDA_CHECK(cudaGetLastError());
   }
-  quantize_values<diagnostics><<<s.batches * s.kv_heads, 128, 0, stream>>>(e);
+  event(trace.values_begin, stream, trace.flags);
+  const int groups = s.batches * s.kv_heads;
+  if (values == ValueKernel::tiled) {
+    const int tiles = value_tiles(e.keys);
+    const dim3 grid(tiles, s.kv_heads, s.batches);
+    value_peaks<<<grid, 128, 0, stream>>>(e);
+    CUDA_CHECK(cudaGetLastError());
+    value_scale<diagnostics><<<groups, 128, 0, stream>>>(e, tiles);
+    CUDA_CHECK(cudaGetLastError());
+    pack_v<diagnostics><<<grid, 128, 0, stream>>>(e);
+  } else {
+    quantize_values<diagnostics><<<groups, 128, 0, stream>>>(e);
+  }
   CUDA_CHECK(cudaGetLastError());
   if constexpr (diagnostics) {
     error_budget<<<s.batches * s.heads, 128, 0, stream>>>(e);
@@ -368,8 +411,8 @@ void execute_component(const Binding& b, Buffers m, cudaStream_t stream, Trace t
     stage(p.v, m.v, e, p.rows, s.kv_heads, s.value_dim, b.prefix_offsets[i], false, {}, stream);
   }
   event(trace.transformed, stream, trace.flags);
-  if (a.policy == NumericPolicy::normal) prepare<false>(e, stream);
-  else prepare<true>(e, stream);
+  if (a.policy == NumericPolicy::normal) prepare<false>(e, a.values, stream, trace);
+  else prepare<true>(e, a.values, stream, trace);
   event(trace.prepared, stream, trace.flags);
   for (const auto segment : b.segments) {
     const int slot = segment.prefix_slot;

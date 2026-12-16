@@ -19,12 +19,7 @@ __global__ void value_scale(Execution e, const float* partial) {
   __shared__ float scratch[4];
   const int h = blockIdx.x;
   const float peak = tela::kernels::block_reduce_max<128>(partial[h*128+threadIdx.x],scratch);
-  if (!threadIdx.x) {
-    const int shift = exponent(peak);
-    e.memory.ve[h] = shift;
-    if constexpr (diagnostics) e.memory.v_peak[h] = peak;
-    if (shift) atomicOr(scale_summary(e)+1,1u);
-  }
+  if (!threadIdx.x) store_value_scale<diagnostics>(e, h, peak, exponent(peak));
 }
 
 template<bool diagnostics>
