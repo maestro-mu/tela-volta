@@ -10,6 +10,10 @@ std::string_view detect_root(const Safetensors& file);
 }
 
 namespace tela::model::checkpoint {
+struct PackedProjection {
+  const TensorView &codes, &scales, &smooth, &down, &up;
+};
+PackedProjection packed_projection(const Safetensors& file, const lora::Linear& lin);
 ProjectionFormats stored_formats(const Safetensors& file, const H3Linears& linears);
 std::vector<float> adaln_bias(const Safetensors& file, const std::string& key, std::int64_t count);
 }

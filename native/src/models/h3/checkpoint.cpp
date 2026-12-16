@@ -1,14 +1,127 @@
 #include "models/h3/checkpoint.h"
 
+#include "core/parse.h"
+#include "kernels/linear/compat/w4.h"
 #include "models/common/checkpoint.h"
 
+#include <algorithm>
 #include <charconv>
+#include <cmath>
+#include <cstring>
 #include <stdexcept>
 
 namespace tela::model::checkpoint {
 
+namespace w4 = linear::compat::w4;
+
+PackedProjection packed_projection(const Safetensors& file, const lora::Linear& lin) {
+  const auto key = detail::strip_diffusion_prefix(lin.key);
+  const int n = lin.rows, k = lin.cols;
+  if (n <= 0 || k <= 0 || k % w4::group) throw std::runtime_error("W4A16: invalid dimensions: " + key);
+  return {expect_tensor(file, key + ".q_weight", Dtype::u8, {n, k / 2}),
+          expect_tensor(file, key + ".w_scale", Dtype::f16, {n, k / w4::group}),
+          expect_tensor(file, key + ".smooth_scale", Dtype::bf16, {k}),
+          expect_tensor(file, key + ".lora_down", Dtype::bf16, {w4::rank, k}),
+          expect_tensor(file, key + ".lora_up", Dtype::bf16, {n, w4::rank})};
+}
+
+namespace {
+
+void check_header(const Safetensors& file) {
+  const auto& meta = file.metadata();
+  if (file.shard_count() != 1 || !file.string_metadata())
+    throw std::runtime_error("W4A16: expected one self-contained file with string metadata");
+  for (const auto& [key, value] : std::array<std::pair<const char*, std::string>, 6>{{
+           {"format", "tela_w4a4_v1"}, {"self_contained", "true"}, {"hadamard", "walsh"},
+           {"symmetric_7", "False"}, {"group_size", std::to_string(w4::group)}, {"rank", std::to_string(w4::rank)}}})
+    if (!meta.contains(key) || meta.at(key) != value)
+      throw std::runtime_error(std::string("W4A16: missing or unsupported metadata: ") + key);
+  for (const auto& [key, value] : meta) {
+    const auto name = parse::ascii_lower(key);
+    if (name.find("convrot") != std::string::npos || name.find("basis") != std::string::npos ||
+        name.find("lora") != std::string::npos || name == "transform" || name == "rotation")
+      throw std::runtime_error("W4A16: incompatible transform: " + key);
+  }
+  std::vector<std::pair<std::size_t, std::size_t>> spans;
+  for (const auto& name : file.names()) {
+    const auto src = file.slice(file.at(name));
+    spans.emplace_back(src.offset_bytes, src.bytes);
+  }
+  std::sort(spans.begin(), spans.end());
+  std::uint64_t header_bytes = 0;
+  std::memcpy(&header_bytes, file.mapped().data(), sizeof(header_bytes));
+  auto offset = sizeof(header_bytes) + header_bytes;
+  for (auto [begin, bytes] : spans) {
+    if (begin != offset) throw std::runtime_error("W4A16: overlapping or discontiguous tensors");
+    offset += bytes;
+  }
+  if (offset != file.mapped().size()) throw std::runtime_error("W4A16: unexpected trailing payload");
+}
+
+ProjectionFormats inspect_packed(const Safetensors& file, const H3Linears& linears) {
+  check_header(file);
+  std::size_t count = 0;
+  const auto floating = [&](const std::string& key, std::initializer_list<std::int64_t> shape) {
+    expect_float(file, key, shape);
+    ++count;
+  };
+  const auto pair = [&](const lora::Linear& lin) {
+    const auto key = detail::strip_diffusion_prefix(lin.key);
+    floating(key + ".weight", {lin.rows, lin.cols});
+    floating(key + ".bias", {lin.rows});
+  };
+  floating("adaln_t_table", {curve_rows, curve_dim});
+  floating("rope.inv_freq", {rope_freqs});
+  floating("final_layer.norm.weight", {hidden});
+  floating("token_refiner.final_norm.weight", {hidden});
+  for (const auto& lin : linears.head_io()) pair(lin);
+  for (const auto& lin : linears.block_adalns()) pair(lin);
+  pair(linears.condition());
+  for (int i = 0; i < block_count + refiner_block_count; ++i) {
+    const auto at = i < block_count ? "blocks." + std::to_string(i) + "." :
+                                      "token_refiner.blocks." + std::to_string(i - block_count) + ".";
+    floating(at + "norm1.weight", {hidden});
+    floating(at + "norm2.weight", {hidden});
+    floating(at + "attn.q_norm.weight", {head_dim});
+    floating(at + "attn.k_norm.weight", {head_dim});
+  }
+  for (const auto& lin : linears.refiner_gemms()) {
+    const auto key = detail::strip_diffusion_prefix(lin.key);
+    if (tela::checkpoint::linear_format(file, key, lin.rows, lin.cols) != linear::Format::int8)
+      throw std::runtime_error("W4A16: expected INT8 refiner: " + key);
+    count += 3;
+  }
+  for (const auto& lin : linears.block_gemms()) {
+    packed_projection(file, lin);
+    count += 5;
+    const auto bias = detail::strip_diffusion_prefix(lin.key) + ".bias";
+    if (file.has(bias)) floating(bias, {lin.rows});
+  }
+  if (count != file.names().size())
+    throw std::runtime_error("W4A16: unexpected tensor, LoRA or duplicate transform");
+  for (const auto& name : file.names()) {
+    if (!is_float_dtype(file.at(name).dtype)) continue;
+    const bool positive = name.ends_with("_scale");
+    for (float v : read_as<float>(file, name))
+      if (!std::isfinite(v) || (positive && v <= 0))
+        throw std::runtime_error("W4A16: invalid scale or nonfinite tensor: " + name);
+  }
+  ProjectionFormats result;
+  result.blocks = linear::Format::int4;
+  result.refiner.fill(linear::Format::int8);
+  result.condition = linear::Format::bf16;
+  return result;
+}
+
+}
+
 ProjectionFormats stored_formats(const Safetensors& file, const H3Linears& linears) {
   if (!detail::detect_root(file).empty()) throw std::runtime_error("Volta native: expected unprefixed H3 checkpoint");
+  const auto& meta = file.metadata();
+  if ((meta.contains("format") && meta.at("format").find("w4") != std::string::npos) ||
+      std::any_of(file.names().begin(), file.names().end(), [](const auto& key) {
+        return key.ends_with(".q_weight") || key.ends_with(".w_scale") || key.ends_with(".smooth_scale");
+      })) return inspect_packed(file, linears);
   for (const auto& name : file.names()) {
     for (const auto& [prefix, limit] : std::array<std::pair<std::string_view, int>, 2>{{
              {"blocks.", block_count}, {"token_refiner.blocks.", refiner_block_count}}}) {

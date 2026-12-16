@@ -1,5 +1,7 @@
 #include "models/h3/dit_weights_internal.h"
 
+#include "kernels/linear/compat/w4.h"
+
 #include <cstring>
 
 namespace tela::model::detail {
@@ -44,6 +46,29 @@ void upload_linear_stored(const Load& l, const lora::Linear& linear, Format stor
 
 
 linear::Weight load_stored_linear(const Load& l, const lora::Linear& linear, Format target) {
+  if (target == Format::int4) {
+    namespace w4 = linear::compat::w4;
+    if (!l.conversions || l.overlay || !l.root.empty()) throw std::runtime_error("W4A16: unsupported source");
+    const auto p = checkpoint::packed_projection(l.file, linear);
+    const auto store = [&](const TensorView& view) {
+      const auto src = l.file.slice(view);
+      if (l.block_host_direct && l.block_borrow && l.checkpoint_owner.get() == &l.file && src.file)
+        return l.alloc(src.bytes, 256, {l.checkpoint_owner, src.file}, src.offset_bytes);
+      auto* dst = l.alloc(src.bytes);
+      if (!l.measuring()) upload(l, dst, src);
+      return dst;
+    };
+    linear::Weight w{.codes = store(p.codes), .rows = linear.rows, .cols = linear.cols};
+    w.w_scale = static_cast<const __half*>(store(p.scales));
+    w.smooth_scale = static_cast<const __nv_bfloat16*>(store(p.smooth));
+    w.lora_down = static_cast<const __nv_bfloat16*>(store(p.down));
+    w.lora_up = static_cast<const __nv_bfloat16*>(store(p.up));
+    w.rank = w4::rank;
+    w.group_size = w4::group;
+    w.hadamard = w4::walsh;
+    w.scale_stride = linear.cols / w4::group;
+    return w;
+  }
   if (l.block_host_direct && l.block_borrow && l.checkpoint_owner) {
     const ResolvedTensor res = resolve_tensor(l, strip_diffusion_prefix(linear.key) + ".weight", false);
     const TensorView& codes = res.file->at(res.name);
