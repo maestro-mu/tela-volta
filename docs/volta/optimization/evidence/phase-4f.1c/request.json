@@ -1,0 +1,62 @@
+{
+  "int8": [
+    {
+      "wall_s": 8.9739,
+      "peak_rss_mb": 19731.21,
+      "peak_vram_mb": 20092.0,
+      "peak_gpu_total_mb": 21129.8,
+      "peak_swap_mb": 0.0,
+      "write_mb": 0.16,
+      "vram_leak_mb": 0,
+      "exit_code": 0,
+      "status": "OK",
+      "failures": [],
+      "orphan_pids": [],
+      "oom_killed": false
+    },
+    {
+      "wall_s": 8.6852,
+      "peak_rss_mb": 19730.35,
+      "peak_vram_mb": 20092.0,
+      "peak_gpu_total_mb": 21129.8,
+      "peak_swap_mb": 0.0,
+      "write_mb": 0.16,
+      "vram_leak_mb": 0,
+      "exit_code": 0,
+      "status": "OK",
+      "failures": [],
+      "orphan_pids": [],
+      "oom_killed": false
+    }
+  ],
+  "w4a16": [
+    {
+      "wall_s": 9.0554,
+      "peak_rss_mb": 10965.33,
+      "peak_vram_mb": 11328.0,
+      "peak_gpu_total_mb": 12365.8,
+      "peak_swap_mb": 0.0,
+      "write_mb": 0.16,
+      "vram_leak_mb": 0,
+      "exit_code": 0,
+      "status": "OK",
+      "failures": [],
+      "orphan_pids": [],
+      "oom_killed": false
+    },
+    {
+      "wall_s": 8.9579,
+      "peak_rss_mb": 10965.72,
+      "peak_vram_mb": 11328.0,
+      "peak_gpu_total_mb": 12365.8,
+      "peak_swap_mb": 0.0,
+      "write_mb": 0.16,
+      "vram_leak_mb": 0,
+      "exit_code": 0,
+      "status": "OK",
+      "failures": [],
+      "orphan_pids": [],
+      "oom_killed": false
+    }
+  ]
+}

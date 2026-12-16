@@ -1,0 +1,376 @@
+{
+  "w8": {
+    "inputs": [
+      [
+        "text",
+        "921600",
+        "f91d2d42351ab19a9cd4af1f71b79766cf45e33d3612bc942cf47f050a2fac7c"
+      ],
+      [
+        "step_video",
+        "2903040",
+        "bd9ecaad60f1ee27b1cd3c75dc0cc78cd9ad2e20c7815f76ae089fdac616c9e9"
+      ],
+      [
+        "step_video",
+        "2903040",
+        "bdc7480d204dda210ffcd334cae9400fca5c220b0a45f7c08ec694b44dd5ab1f"
+      ],
+      [
+        "step_video",
+        "2903040",
+        "8e74a1a2b11d35f888957647aba806c2b5e6d08dc2a4364ccb1cc3dc9cec00b2"
+      ],
+      [
+        "step_video",
+        "2903040",
+        "d5677e490b400d035ad2af02c4717c57e37344d5e92e9028ee8a632097ef8cda"
+      ],
+      [
+        "step_video",
+        "2903040",
+        "75a61953b6662bc2509597dbe2fb617424f5342eaeb3b1863342796fbd017597"
+      ],
+      [
+        "step_video",
+        "2903040",
+        "c083c422e2b6c04b51f6b3eb8f6a2455f04972c437435cf71bb9f897b713f57c"
+      ],
+      [
+        "step_video",
+        "2903040",
+        "5d43f263757190090235ec407fb686574c1fc70dc9b61e8940d579714f014632"
+      ],
+      [
+        "step_audio",
+        "15040",
+        "7d2ce3bcf1ffbf1515475e0cf9e0f335a679a17ba5733fad603a29af848c4174"
+      ],
+      [
+        "step_audio",
+        "15040",
+        "1a65acb0b66015784479bd5b4607e08d2a5b42eb065f3e596463de909057eff0"
+      ],
+      [
+        "step_audio",
+        "15040",
+        "ee60acd8e9e103019ddc886d734645d25241e6f3ce9e13caf041f141680d7964"
+      ],
+      [
+        "step_audio",
+        "15040",
+        "a0dea830e13cad1835ad9321d1ba2adefa1e9dda8871083ca11b3718449e1c94"
+      ],
+      [
+        "step_audio",
+        "15040",
+        "90b5f2b092d8244cd8c6b68945be6c3c40682a33fbe702c755c60d7bcca143f2"
+      ],
+      [
+        "step_audio",
+        "15040",
+        "2c0192316f614ec344900ff15be35730f3b323302ed8e33ff38d2dc47eeeca8f"
+      ],
+      [
+        "step_audio",
+        "15040",
+        "1de9269a58fc96f2d4d2dd1f8ca68854723f8fe4a436add73f6ebd787840f3ad"
+      ],
+      [
+        "video",
+        "2903040",
+        "147b506ea0abf28fb77202ef77fe2da91731fe18be9b66d300c4c1d76fac3c17"
+      ],
+      [
+        "audio",
+        "15040",
+        "3d44f71f463ff80582c61dbb9bad840a11a5b2fc8e0a2108cf217b042857bbb9"
+      ],
+      [
+        "cond_video",
+        "5760",
+        "792712e17f9326f91863e721a2b47b611fb3667bd1d79bdf03517b25d6e6beaf"
+      ],
+      [
+        "noise_video",
+        "2903040",
+        "147b506ea0abf28fb77202ef77fe2da91731fe18be9b66d300c4c1d76fac3c17"
+      ],
+      [
+        "noise_audio",
+        "15040",
+        "3d44f71f463ff80582c61dbb9bad840a11a5b2fc8e0a2108cf217b042857bbb9"
+      ],
+      [
+        "sigmas",
+        "9",
+        "0065740df9b67deec207c8a160d2c5d8c73d0be9c37fa96993a43e807aaa49f5"
+      ]
+    ],
+    "steps": [
+      [
+        0,
+        0,
+        0,
+        0,
+        82
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        82
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        82
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        82
+      ],
+      [
+        4,
+        0,
+        0,
+        0,
+        82
+      ],
+      [
+        5,
+        0,
+        0,
+        0,
+        82
+      ],
+      [
+        6,
+        0,
+        0,
+        0,
+        82
+      ],
+      [
+        7,
+        0,
+        0,
+        0,
+        82
+      ]
+    ],
+    "metrics": {
+      "audio_scale": 4.0,
+      "refiner": 82.0,
+      "rows": 30950.0,
+      "forwards": 8.0,
+      "spark_hits": 0.0,
+      "spark_misses": 0.0,
+      "checkpoint_ms": 5.29846,
+      "refiner_ms": 18.1968,
+      "weight_bytes": 20208156672.0,
+      "weight_transfer_bytes": 20206999648.0,
+      "arena_bytes": 728952588.0,
+      "scratch_bytes": 7619520768.0,
+      "ring_bytes": 0.0,
+      "load_ms": 2529.9,
+      "wall_ms": 1188800.0,
+      "total_bytes": 34072559616.0,
+      "free_peak": 4385406976.0
+    },
+    "post": "5e7782551f96646d770b9671994d9a77b2db6f8a616b2ea153d5c1c393d73ece"
+  },
+  "w4": {
+    "inputs": [
+      [
+        "text",
+        "921600",
+        "f91d2d42351ab19a9cd4af1f71b79766cf45e33d3612bc942cf47f050a2fac7c"
+      ],
+      [
+        "step_video",
+        "2903040",
+        "bd9ecaad60f1ee27b1cd3c75dc0cc78cd9ad2e20c7815f76ae089fdac616c9e9"
+      ],
+      [
+        "step_video",
+        "2903040",
+        "bdc7480d204dda210ffcd334cae9400fca5c220b0a45f7c08ec694b44dd5ab1f"
+      ],
+      [
+        "step_video",
+        "2903040",
+        "8e74a1a2b11d35f888957647aba806c2b5e6d08dc2a4364ccb1cc3dc9cec00b2"
+      ],
+      [
+        "step_video",
+        "2903040",
+        "d5677e490b400d035ad2af02c4717c57e37344d5e92e9028ee8a632097ef8cda"
+      ],
+      [
+        "step_video",
+        "2903040",
+        "75a61953b6662bc2509597dbe2fb617424f5342eaeb3b1863342796fbd017597"
+      ],
+      [
+        "step_video",
+        "2903040",
+        "c083c422e2b6c04b51f6b3eb8f6a2455f04972c437435cf71bb9f897b713f57c"
+      ],
+      [
+        "step_video",
+        "2903040",
+        "5d43f263757190090235ec407fb686574c1fc70dc9b61e8940d579714f014632"
+      ],
+      [
+        "step_audio",
+        "15040",
+        "7d2ce3bcf1ffbf1515475e0cf9e0f335a679a17ba5733fad603a29af848c4174"
+      ],
+      [
+        "step_audio",
+        "15040",
+        "1a65acb0b66015784479bd5b4607e08d2a5b42eb065f3e596463de909057eff0"
+      ],
+      [
+        "step_audio",
+        "15040",
+        "ee60acd8e9e103019ddc886d734645d25241e6f3ce9e13caf041f141680d7964"
+      ],
+      [
+        "step_audio",
+        "15040",
+        "a0dea830e13cad1835ad9321d1ba2adefa1e9dda8871083ca11b3718449e1c94"
+      ],
+      [
+        "step_audio",
+        "15040",
+        "90b5f2b092d8244cd8c6b68945be6c3c40682a33fbe702c755c60d7bcca143f2"
+      ],
+      [
+        "step_audio",
+        "15040",
+        "2c0192316f614ec344900ff15be35730f3b323302ed8e33ff38d2dc47eeeca8f"
+      ],
+      [
+        "step_audio",
+        "15040",
+        "1de9269a58fc96f2d4d2dd1f8ca68854723f8fe4a436add73f6ebd787840f3ad"
+      ],
+      [
+        "video",
+        "2903040",
+        "147b506ea0abf28fb77202ef77fe2da91731fe18be9b66d300c4c1d76fac3c17"
+      ],
+      [
+        "audio",
+        "15040",
+        "3d44f71f463ff80582c61dbb9bad840a11a5b2fc8e0a2108cf217b042857bbb9"
+      ],
+      [
+        "cond_video",
+        "5760",
+        "792712e17f9326f91863e721a2b47b611fb3667bd1d79bdf03517b25d6e6beaf"
+      ],
+      [
+        "noise_video",
+        "2903040",
+        "147b506ea0abf28fb77202ef77fe2da91731fe18be9b66d300c4c1d76fac3c17"
+      ],
+      [
+        "noise_audio",
+        "15040",
+        "3d44f71f463ff80582c61dbb9bad840a11a5b2fc8e0a2108cf217b042857bbb9"
+      ],
+      [
+        "sigmas",
+        "9",
+        "0065740df9b67deec207c8a160d2c5d8c73d0be9c37fa96993a43e807aaa49f5"
+      ]
+    ],
+    "steps": [
+      [
+        0,
+        0,
+        0,
+        0,
+        82
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        82
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        82
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        82
+      ],
+      [
+        4,
+        0,
+        0,
+        0,
+        82
+      ],
+      [
+        5,
+        0,
+        0,
+        0,
+        82
+      ],
+      [
+        6,
+        0,
+        0,
+        0,
+        82
+      ],
+      [
+        7,
+        0,
+        0,
+        0,
+        82
+      ]
+    ],
+    "metrics": {
+      "audio_scale": 4.0,
+      "refiner": 82.0,
+      "rows": 30950.0,
+      "forwards": 8.0,
+      "spark_hits": 0.0,
+      "spark_misses": 0.0,
+      "checkpoint_ms": 7.7488,
+      "refiner_ms": 15.1211,
+      "weight_bytes": 11014242304.0,
+      "weight_transfer_bytes": 11012964448.0,
+      "arena_bytes": 728952588.0,
+      "scratch_bytes": 7619520768.0,
+      "ring_bytes": 0.0,
+      "load_ms": 1671.92,
+      "wall_ms": 1198040.0,
+      "total_bytes": 34072559616.0,
+      "free_peak": 13579321344.0
+    },
+    "post": "8070e96a968450fab4978dc4e8ee3a386a628c140cacd67025989bb32692bdf7"
+  }
+}

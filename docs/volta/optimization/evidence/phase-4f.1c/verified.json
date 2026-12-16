@@ -1,0 +1,31 @@
+{
+  "files": {
+    "10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors": "267331410282a5dab628632d62db1fbac4e96f4e3f8d488099cf33a58bb8e1d2",
+    "qwen3vl_32b_minimax_h3_int8_convrot.safetensors": "bc2ced0fbea64757fa9acddccfc0b3f4819d1dcf1da6c124d690d368be283923",
+    "minimax_h3_video_vae_fp16.safetensors": "7c1f131492e7eddacaac9069a61b81bdd39de5cc96561e677c5eab1cdce5e522",
+    "minimax_h3_audio_vae_fp32.safetensors": "8e505d95dd1561d47abd43d4238fd40d9bb1ae9e147ed0a4cba778d76ae4db48",
+    "prompt.txt": "bddd32637ed4a236f79031b15a0f8d7461a39e6b91a2e248eaa3418741519771",
+    "reference.png": "fedc5b65b2987e09797a979c5f04020c2bb309cc8a3a96d33583025b16b486fa",
+    "MANIFEST.json": "bcf4baf543f424a695ad596fe608b90f543055c162d797dcf5dec73354dab2cb",
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "tokenizer_config.json": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+    "volta_t2va.txt": "b6ea131695fd5a8d35926d607b6a4722c114230acf9c8722e4fd31bbaa3b1990",
+    "toy.mp4": "616809fb4f50028897688a4bbef116862402276e7c1415b4e20119fff2e7db92",
+    "boat.png": "11e79ce473d90e701f859f6ce22fff566785f824274e3fa357d5d078a98943b2",
+    "cal.txt": "45836837516971a6a916e7141e396036543277fc7b9e633280ff20da2741cd8a",
+    "eros-v1-orthfix-w4-r32.safetensors": "2d0b65215537d6fcc5d4b0a740b23e5641e3652345d93c5fea1208506a0605cd"
+  },
+  "calibration": {
+    "cal_t": {
+      "sums": "26f0d97bbd106e1a1368a4a6bd0a8eafd66111a9b6f81ad71fe0bf3d54e5f4ca",
+      "ops": "e047993fb8cd58e8a23f3e70b0b1c72bd9ef5220486a65be047c311a96622b5c",
+      "count": 12902400
+    },
+    "cal_r": {
+      "sums": "3636a4089e0ebeeb0a1bdd8edf81a22ab752869bc43b5b7eedba05918e3c8031",
+      "ops": "cbf5d90ded3fab9075816196ba6ec7dcc3738ac577c3b4453536050579524f29",
+      "count": 12902400
+    }
+  }
+}

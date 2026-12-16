@@ -1,0 +1,39 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 764']
+Test project $WORK/build
+      Start 12: kernels_conv_prepare
+ 1/13 Test #12: kernels_conv_prepare .............   Passed    8.37 sec
+      Start 15: volta_a16
+ 2/13 Test #15: volta_a16 ........................   Passed    0.40 sec
+      Start 16: volta_w4a16
+ 3/13 Test #16: volta_w4a16 ......................   Passed    0.36 sec
+      Start 17: volta_spark
+ 4/13 Test #17: volta_spark ......................   Passed    0.62 sec
+      Start 18: volta_component
+ 5/13 Test #18: volta_component ..................   Passed    8.16 sec
+      Start 19: volta_vision
+ 6/13 Test #19: volta_vision .....................   Passed    0.34 sec
+      Start 20: volta_text
+ 7/13 Test #20: volta_text .......................   Passed    0.54 sec
+      Start 21: volta_video_ops
+ 8/13 Test #21: volta_video_ops ..................   Passed    0.18 sec
+      Start 22: volta_encoder_conv
+ 9/13 Test #22: volta_encoder_conv ...............   Passed    0.34 sec
+      Start 23: volta_encoder_shapes
+10/13 Test #23: volta_encoder_shapes .............   Passed    9.09 sec
+      Start 24: volta_ref2va
+11/13 Test #24: volta_ref2va .....................   Passed    0.30 sec
+      Start 25: volta_trajectory
+12/13 Test #25: volta_trajectory .................   Passed    0.75 sec
+      Start 26: volta_integration
+13/13 Test #26: volta_integration ................   Passed    0.96 sec
+
+100% tests passed, 0 tests failed out of 13
+
+Label Time Summary:
+l0       =  21.34 sec*proc (12 tests)
+l1       =   9.09 sec*proc (1 test)
+volta    =  30.43 sec*proc (13 tests)
+
+Total Test time (real) =  30.43 sec
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 764']

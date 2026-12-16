@@ -2,7 +2,7 @@
 
 基準は v0.1.0 `3a664079bd522853fb722d61335f62cb15504358`。[Phase 4A](phase-4a-report.md) の通常 CLI 3回、メディアと latent の hash、[既存数値未達](../ref2va/phase-3b.3-8d-report.md) を固定する。以下は1名の CUDA/C++ 開発者の実作業人日で、レビュー待ち・追加 model 取得・未承認の環境整備を含まない。[4C.1](phase-4c.1-report.md)、[4C.2A の独立試験](phase-4c.2a-report.md) に続き、[4C.2B の Summary 統合と実モデル調査](phase-4c.2b-report.md)、[4C.2C の指数補正と数値 policy](phase-4c.2c-report.md)、[4C.2D の GPU Routing と Summary 生成](phase-4c.2d-report.md) を独立経路で実施。4C.2 は下記の6段階に分ける。分割前の合計見積りは6–10日で、段階ごとの再見積りは未実施。[4C.2E-0](phase-4c.2e-report.md) の追加対照に続き、[4C.2E-0B](phase-4c.2e-0b-report.md) で PV を独立検証した。[4C.2E-0C](phase-4c.2e-0c-report.md) の選択的 FP64 補償加算は広域 334 条件を同一 operand 参照で満たした。[再開承認](phase-4c.2e-restart.md) を受け、[4C.2E-1～8 の独立実装と検証](phase-4c.2e-report.md) を実施した。依頼者の 4C.2E 承認を受け、[4C.2F](phase-4c.2f-report.md) で独立経路を最適化した。4C.2F 承認後、[4C.3](phase-4c.3-report.md) で共有 DiT に統合した。依頼者の 4C.3 承認後、[4C.4](phase-4c.4-report.md) で全尺 Ref2VA を評価した。2026年12月15日、依頼者が生成動画を視聴し、今回の入力での実用性を承認した。Phase 4C は完了。[4D.1](phase-4d.1-report.md) では独立ベンチマークで CTA 配置を評価し、現行の query 優先配置を維持する。4D.1 の承認後、[4D.2](phase-4d.2-report.md) で K128 の内部最適化と K64 fast を独立評価した。依頼者の 4D.2 承認後、[4D.3](phase-4d.3-report.md) で K/V 配置を独立比較した。依頼者の 4D.3 承認後、[4D.4](phase-4d.4-report.md) で 3 方式を統合して全尺を再測定した。Phase 4D は技術レビューと [CI 再実行](https://github.com/maestro-mu/tela-volta/actions/runs/49697290587) を終え、依頼者が承認した。承認済みの `d46925d71b0a2808ec1f7097602846dd65edfbb7` を基点に [4E](phase-4e-report.md) で V 変換を並列化した。4E は技術レビュー、CI、依頼者承認を完了した。
 
-`fc27a8bf1c3ce30438bc68283c04e31ccad1c685` を基点に [4F.1A](phase-4f.1a-report.md) で SM70 の W4A16 方式Aを独立検証した。4F.1A の技術レビューと依頼者承認を完了した。`a6666401da57799fdaba54009a2f1dbb50149219` から [4F.1B](phase-4f.1b-report.md) で H3 の製品経路に統合した。4F.1B は技術レビューと依頼者承認待ち。
+`fc27a8bf1c3ce30438bc68283c04e31ccad1c685` を基点に [4F.1A](phase-4f.1a-report.md) で SM70 の W4A16 方式Aを独立検証した。4F.1A の技術レビューと依頼者承認を完了した。`a6666401da57799fdaba54009a2f1dbb50149219` から [4F.1B](phase-4f.1b-report.md) で H3 の製品経路に統合し、依頼者承認を得た。`f39b485e21f3b87d5bd78c9c5598e6245e9b3e30` から [4F.1C](phase-4f.1c-report.md) で全層を変換して計測した。技術レビューと依頼者の視聴判定待ち。
 
 | 段階 | 目的・主な変更箇所（native/src 以下） | 実装・成果物と review gate | 人日・予想効果／切戻し |
 |---|---|---|---|
@@ -21,8 +21,8 @@
 | 4D.4 | [製品統合と全尺評価](phase-4d.4-report.md)・[個票と再現](evidence/phase-4d.4/README.md) | H3 DiT の検証済み 30,950 行で Demand-K を選択。通常生成平均は Dense 453.891 → 444.414 秒、Spark＋Cache 349.171 → 346.845 秒。方式内で 4C.4 の出力と一致、追加 scratch 0 B | 4D 完了、依頼者承認済み。短尺は Legacy、Spark の既定と数値未達は維持 |
 | 4E | [V 変換の製品統合と全尺評価](phase-4e-report.md)・[個票と検算](evidence/phase-4e/README.md)・[設計](v-quantization-design.md) | 256 行以上を 128 行単位で並列化。旧 V 切戻しとの同日比較で Dense 443.208 → 435.748 秒、Spark＋Cache 346.062 → 343.413 秒。数値 2,124 対、通常生成 25 本が各基準と一致 | FP16 V の領域を再利用し追加 scratch 0 B。既知の数値未達を維持。4E 完了、依頼者承認済み |
 | 4F.1A | [W4A16 方式Aの独立検証](phase-4f.1a-report.md)・[コードと再現](evidence/phase-4f.1a/README.md)・[測定表](evidence/phase-4f.1a/summary.csv) | V100 の4射影、M=4096/2278。合成 W4 の全 388,355,072 要素で FP64 に対する形状別相対 L2 は最大 0.00027411。低rank の途中 underflow を指数補正で修正 | 承認済み。格納差 −8.563 GiB、全体ピーク −3.820 GiB、Dense 時間 +2.59%（再外挿 +2.26%）は試算 |
-| 4F.1B | [W4A16 の製品統合](phase-4f.1b-report.md)・[再現手順](evidence/phase-4f.1b/README.md)・[測定表](evidence/phase-4f.1b/summary.csv) | main 50 block の格納と実行、Refiner W8、Condition W16。Eros は block 0 のみ試作し、実装の相対 L2 は最大 0.00009915、再量子化差は最大 0.02975。W8 への切戻しと同一 binding の再試行を検証 | 全常駐で −8.5625 GiB、主積 77.71～82.91 TFLOP/s、射影の全尺外挿 +10.12 秒。技術レビュー・依頼者承認待ち |
-| 4F.1C | [Eros-Max 量子化手順案](phase-4f.1b-report.md#4f1c-向けの手順案未着手) | 全50 block の再量子化、層ごとの誤差、全尺の同条件品質・時間・ピークの判定 | 未着手。4F.1 全体の当初見積り 8–13日。原本・従来設定への切戻しを維持 |
+| 4F.1B | [W4A16 の製品統合](phase-4f.1b-report.md)・[再現手順](evidence/phase-4f.1b/README.md)・[測定表](evidence/phase-4f.1b/summary.csv) | main 50 block の格納と実行、Refiner W8、Condition W16。Eros は block 0 のみ試作し、実装の相対 L2 は最大 0.00009915、再量子化差は最大 0.02975。W8 への切戻しと同一 binding の再試行を検証 | 全常駐で −8.5625 GiB、主積 77.71～82.91 TFLOP/s、射影の全尺外挿 +10.12 秒。依頼者承認済み |
+| 4F.1C | [Eros-Max 全層 W4](phase-4f.1c-report.md)・[再現手順](evidence/phase-4f.1c/README.md)・[試験動画一覧](evidence/phase-4f.1c/movies.csv) | 全200射影を変換。低 rank の積の下限に対して指数を補正。全尺3入力×2方式で最終 latent の暫定基準は未達。W8 を維持 | 常駐 −8.5625 GiB。Dense の全工程ピーク −3.232 GiB、時間 +2.58%。Spark＋Cache では −3.252 GiB、+3.09%。技術レビュー・視聴判定待ち |
 | 4F.2 | Qwen3-VL 32B INT8 LM の部分常駐・Layer streaming。models/qwen3vl/f32.cpp、qwen3vl.cpp | Vision と LM の既存 Ring を活用。全層常駐と FP32 TextStates、品質、ピーク、処理時間を比較 | 設計時に見積もる。全層常駐に戻す |
 | 4F.3 | DiT W4A16 と LM streaming を併用した他 GPU アプリとの共存評価 | 追加 4 / 6 / 8 / 12 GiB で確保余裕・断片化・同時演算の競合と生成品質を比較 | 設計時に見積もる。各機能を個別に戻して切り分ける |
 | 4F.4 | W4A16 Dequantization fusion | 方式A の実測を基に要否を判断。group 別 oracle で方式Bの M=4096/2278、必要なら C の固定 CUTLASS iterator の layout/ライセンスを確認 | B追加8–15日、C調査2–4日。FP16 展開領域最大294 MiB。方式Aを保持 |
@@ -61,7 +61,9 @@
 
 ## 4F の共存目標と判定順
 
-4F.1B で実サイズの演算、Eros-Max の代表1 block、全50 block 分の常駐・転送配置を確認した。全層に実重みを入れた評価は 4F.1C に残す。常駐重みが減っても Text Encoder にピークが移る場合があるため、単一 stage とプロセス全体の双方を評価する。
+4F.1C の全層実測で [性能・VRAM の暫定3目標](evidence/phase-4f.1c/performance.json) を満たした。W4 では全体のピークが Qwen の 24,184 MiB に移った。保存 Request だけのピークは 11,328 MiB であり、全工程の共存余裕はこれより小さい。最終品質の判断は保留し、W4 は明示指定のままとする。
+
+別プロセスで実際に書き込んだ領域を保持し、主条件 Dense W4 は [4 GiB](evidence/phase-4f.1c/reserve4.json) と [6 GiB](evidence/phase-4f.1c/reserve6.json) で全工程を完了した。[8 GiB](evidence/phase-4f.1c/reserve8.json) の保持後は見込み余裕が −953.75 MiB のため CLI 起動前に停止した。8 GiB での生成と実アプリとの同時演算は未試験。
 
 1. **4F.1** の受入案は DiT 常駐重みを 8 GiB 以上、プロセス全体のピークを 3 GiB 以上削減し、全体生成時間の増加を 10% 以内に抑えること。追加常駐 4 GiB を最低試験、6 GiB を実用目標、8 GiB を挑戦目標とする。同一 Eros の再量子化誤差、最終品質、実配置と全尺の実測を揃えて判定する。公開 Ref2VA の INT4 は形式の参照に限る。
 2. **4F.2** は [Volta の f32.cpp](../../../native/src/models/qwen3vl/f32.cpp) で Vision に使用する Ring と、[qwen3vl.cpp](../../../native/src/models/qwen3vl/qwen3vl.cpp) の LM 用 Ring を参照する。現在の全層常駐から一部を転送に切り替え、既存 uploader、先読み、解放時の drain を共有する。同じ 32B INT8 重み、FP32 TextStates、既存生成品質を維持し、原則 bit-exact。Text Encoder の合計時間が約10秒まで延びることは許容候補。正式な速度と VRAM 目標は設計時に決める。

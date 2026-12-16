@@ -1,0 +1,30 @@
+{
+  "wall_s": 641.920188795,
+  "exit": 0,
+  "begin_ns": 301695704460619,
+  "end_ns": 302337624649414,
+  "leak_mib": 0,
+  "device_mib": 25221.75,
+  "process_mib": 24184.0,
+  "rss_kib": 11760460,
+  "swap_kib": 0,
+  "perf": {
+    "prompt_ms": 2643.918,
+    "sheet_ms": 222.891,
+    "pack_ms": 320.354,
+    "dit_load_ms": 1702.912,
+    "dit_upload_ms": 918.808,
+    "denoise_ms": 603001.657,
+    "video_decode_ms": 30232.825,
+    "audio_decode_ms": 703.407,
+    "encode_ms": 2866.905059,
+    "sample_ms": 605240.74522,
+    "decode_ms": 30936.232428
+  },
+  "scene": "mug",
+  "number": 4,
+  "group": "observed",
+  "sha256": "495c6b0242757d8027e2d5491ee32b26be4134b8434295d13d5ca9c5a832a0a4",
+  "binary": "96ad32ea322a491edf7184c786791e45992a830e5f355ea4a94a5691139f951c",
+  "path": "mug/observed/04_spark_cache_w4.mp4"
+}

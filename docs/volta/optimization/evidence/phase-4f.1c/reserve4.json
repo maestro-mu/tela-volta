@@ -1,0 +1,14 @@
+{
+  "gib": 4,
+  "expected_peak_mib": 24184.0,
+  "safety_mib": 512,
+  "idle_mib": 31731,
+  "result": "complete",
+  "cuda_initial": 32948617216,
+  "cuda_held": 28653649920,
+  "written": 4294967296,
+  "nvml_held_mib": 27327,
+  "projected_margin_mib": 3142.25,
+  "cuda_released": 32948617216,
+  "released_mib": 31731
+}

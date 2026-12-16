@@ -1,0 +1,30 @@
+{
+  "wall_s": 1239.425249129,
+  "exit": 0,
+  "begin_ns": 303568529165817,
+  "end_ns": 304807954414946,
+  "leak_mib": 0,
+  "device_mib": 25221.75,
+  "process_mib": 24184.0,
+  "rss_kib": 11426944,
+  "swap_kib": 0,
+  "perf": {
+    "prompt_ms": 2656.17,
+    "sheet_ms": 221.062,
+    "pack_ms": 321.795,
+    "dit_load_ms": 1678.883,
+    "dit_upload_ms": 917.291,
+    "denoise_ms": 1200456.291,
+    "video_decode_ms": 30230.277,
+    "audio_decode_ms": 704.223,
+    "encode_ms": 2877.338182,
+    "sample_ms": 1202657.675962,
+    "decode_ms": 30934.500578
+  },
+  "scene": "alt",
+  "number": 2,
+  "group": "observed",
+  "sha256": "4ac5605677cf8dafdb60532ed93fb200754756d68fa0943e67885e76a4c45917",
+  "binary": "96ad32ea322a491edf7184c786791e45992a830e5f355ea4a94a5691139f951c",
+  "path": "alt/observed/02_dense_w4.mp4"
+}

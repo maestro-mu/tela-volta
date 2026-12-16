@@ -1,0 +1,30 @@
+{
+  "wall_s": 447.147506232,
+  "exit": 0,
+  "begin_ns": 313063851581240,
+  "end_ns": 313510999087472,
+  "leak_mib": 0,
+  "device_mib": 29625.75,
+  "process_mib": 24184.0,
+  "rss_kib": 11427476,
+  "swap_kib": 0,
+  "perf": {
+    "prompt_ms": 2636.648,
+    "sheet_ms": 222.587,
+    "pack_ms": 321.167,
+    "dit_load_ms": 1677.347,
+    "dit_upload_ms": 919.25,
+    "denoise_ms": 408598.084,
+    "video_decode_ms": 30320.946,
+    "audio_decode_ms": 706.914,
+    "encode_ms": 2859.300862,
+    "sample_ms": 410346.722565,
+    "decode_ms": 31027.860396
+  },
+  "scene": "mug",
+  "number": 2,
+  "group": "reserve4",
+  "sha256": "fcdd26e5ccee14c09b15db511905b96fc9ce96754ef1d949a12311df3191fd05",
+  "binary": "25e428c0b7236c17d0f7973e16c8be49cded12eb08649f70b88dde5cb917ff73",
+  "path": "mug/reserve4/02_dense_w4.mp4"
+}

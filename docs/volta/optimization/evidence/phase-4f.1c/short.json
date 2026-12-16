@@ -1,0 +1,118 @@
+{
+  "short_boat_w4": {
+    "sha256": "4cb167b5c85f676145576a28a674e37a1e75ce17e5c7f22596ce9c2d6f38d329",
+    "rgb": "71b24f4e6d140ed45e14f370f446b4a7c67b2d33dacd53c6190a94dde7bae778",
+    "pcm": "dad29ade969125bc9f6baa25102b8f5bce733e4a4a6dd3a0e276560a9251b9c3",
+    "video": "h264",
+    "audio": "aac",
+    "size": [
+      320,
+      192
+    ],
+    "frames": 22,
+    "fps": 24,
+    "seconds": 0.916667,
+    "audio_s": 0.925,
+    "skew_ms": 8.333333333333414,
+    "samples": 29696,
+    "rate": 32000,
+    "channels": 2,
+    "rms": [
+      0.0022575530425888034,
+      0.002297970812325271
+    ],
+    "peak": 0.008993457071483135,
+    "clips": 0,
+    "silent_blocks": 0,
+    "std_min": 54.487819221746655,
+    "frame_mad_mean": 1.4731471147486772,
+    "frame_mad_max": 2.2374891493055555
+  },
+  "short_boat_w8": {
+    "sha256": "f97b7f3ced4a50563c93bc1fd0b4fa6373a9c4b81597c3f9533be41556c53d9e",
+    "rgb": "9126f4019345460345f88dee2f32cf25df75f76b62703a33a1ca3e61f8674be9",
+    "pcm": "d136bbb8268369cc4160230e5693f1726007c21ed5ce563643f5d54f6b4ba089",
+    "video": "h264",
+    "audio": "aac",
+    "size": [
+      320,
+      192
+    ],
+    "frames": 22,
+    "fps": 24,
+    "seconds": 0.916667,
+    "audio_s": 0.925,
+    "skew_ms": 8.333333333333414,
+    "samples": 29696,
+    "rate": 32000,
+    "channels": 2,
+    "rms": [
+      0.0019970112030289065,
+      0.0020725974720935307
+    ],
+    "peak": 0.009075412526726723,
+    "clips": 0,
+    "silent_blocks": 0,
+    "std_min": 55.9328381693248,
+    "frame_mad_mean": 1.4645740327380952,
+    "frame_mad_max": 2.133468967013889
+  },
+  "short_mug_w4": {
+    "sha256": "f673c8691baa62a5ec04fbba1668fec775cc6fec38e6097f6e2fc0b0b503b245",
+    "rgb": "efc882e2bfc5cc795677ff64abbd5e05efe9c2d5aac5064259a9e1cd3bb3f1e1",
+    "pcm": "38e4a713b93231f2bafd32296461c6f95c70ce358f9a1c5fcad7c8464881115b",
+    "video": "h264",
+    "audio": "aac",
+    "size": [
+      320,
+      192
+    ],
+    "frames": 22,
+    "fps": 24,
+    "seconds": 0.916667,
+    "audio_s": 0.925,
+    "skew_ms": 8.333333333333414,
+    "samples": 29696,
+    "rate": 32000,
+    "channels": 2,
+    "rms": [
+      0.006527639495939152,
+      0.006587294959839338
+    ],
+    "peak": 0.03577369078993797,
+    "clips": 0,
+    "silent_blocks": 0,
+    "std_min": 43.323945672827804,
+    "frame_mad_mean": 0.38172097180886244,
+    "frame_mad_max": 1.0956597222222222
+  },
+  "short_mug_w8": {
+    "sha256": "e60092db71d5b92160b7b56f49738c7cbf7fc859480284dc9fd4f0467f50504f",
+    "rgb": "308f1a9e48e7091e05526e2996254b99716c505379c3fbc69ff9f9ce096cdcb8",
+    "pcm": "80432e008c28d0172dd4f96aab98bcee8b17360a3fede8911f78d00c97157ce5",
+    "video": "h264",
+    "audio": "aac",
+    "size": [
+      320,
+      192
+    ],
+    "frames": 22,
+    "fps": 24,
+    "seconds": 0.916667,
+    "audio_s": 0.925,
+    "skew_ms": 8.333333333333414,
+    "samples": 29696,
+    "rate": 32000,
+    "channels": 2,
+    "rms": [
+      0.004256696538672933,
+      0.004319071234853225
+    ],
+    "peak": 0.01845715567469597,
+    "clips": 0,
+    "silent_blocks": 0,
+    "std_min": 43.28248155353212,
+    "frame_mad_mean": 0.37732411541005295,
+    "frame_mad_max": 1.0833441840277778
+  }
+}

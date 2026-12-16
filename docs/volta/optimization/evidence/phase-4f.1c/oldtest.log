@@ -1,0 +1,4 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 764']
+volta_w4a16 FAILED: preserve the small term through both low-rank products
+exit 1
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 764']

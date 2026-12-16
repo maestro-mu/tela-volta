@@ -1,0 +1,30 @@
+{
+  "wall_s": 1242.05527308,
+  "exit": 0,
+  "begin_ns": 307348584197652,
+  "end_ns": 308590639470732,
+  "leak_mib": 0,
+  "device_mib": 25183.75,
+  "process_mib": 24146.0,
+  "rss_kib": 11397876,
+  "swap_kib": 0,
+  "perf": {
+    "prompt_ms": 2431.283,
+    "sheet_ms": 0.0,
+    "pack_ms": 318.271,
+    "dit_load_ms": 1675.973,
+    "dit_upload_ms": 916.951,
+    "denoise_ms": 1203450.8,
+    "video_decode_ms": 30237.596,
+    "audio_decode_ms": 702.162,
+    "encode_ms": 2431.392844,
+    "sample_ms": 1205641.523329,
+    "decode_ms": 30939.758713
+  },
+  "scene": "boat",
+  "number": 2,
+  "group": "observed",
+  "sha256": "b3c61d4930621943566f7ff9b8138bfcfe45c40632786f8fc3dda5c813202e6c",
+  "binary": "96ad32ea322a491edf7184c786791e45992a830e5f355ea4a94a5691139f951c",
+  "path": "boat/observed/02_dense_w4.mp4"
+}

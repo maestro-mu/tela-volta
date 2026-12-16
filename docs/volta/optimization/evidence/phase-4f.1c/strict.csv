@@ -1,0 +1,8 @@
+index,stem,format,scene,step,sample,row,status
+55,blocks.13.mlp.fc2,W8,mug,0,0,0,2
+55,blocks.13.mlp.fc2,W8,mug,5,0,0,2
+55,blocks.13.mlp.fc2,W8,mug,6,0,0,2
+55,blocks.13.mlp.fc2,W4,boat,0,0,0,2
+55,blocks.13.mlp.fc2,W4,boat,5,0,0,2
+55,blocks.13.mlp.fc2,W4,mug,0,0,0,2
+55,blocks.13.mlp.fc2,W4,mug,2,0,0,2

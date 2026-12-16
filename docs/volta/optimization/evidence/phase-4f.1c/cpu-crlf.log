@@ -1,0 +1,41 @@
+Test project $WORK/build
+      Start  1: text_precision
+ 1/13 Test  #1: text_precision ...................   Passed    0.06 sec
+      Start  2: text_states
+ 2/13 Test  #2: text_states ......................   Passed    0.00 sec
+      Start  3: engine_cache
+ 3/13 Test  #3: engine_cache .....................   Passed    0.42 sec
+      Start  4: engine_geometry
+ 4/13 Test  #4: engine_geometry ..................   Passed    0.19 sec
+      Start  5: sampler_oracle
+ 5/13 Test  #5: sampler_oracle ...................   Passed    0.01 sec
+      Start  6: engine_pack
+ 6/13 Test  #6: engine_pack ......................   Passed    5.08 sec
+      Start  7: engine_request
+ 7/13 Test  #7: engine_request ...................   Passed    0.14 sec
+      Start  8: volta_contract
+ 8/13 Test  #8: volta_contract ...................   Passed    0.15 sec
+      Start  9: layout_regroup
+ 9/13 Test  #9: layout_regroup ...................   Passed    0.01 sec
+      Start 10: model_blob_store
+10/13 Test #10: model_blob_store .................   Passed    0.10 sec
+      Start 11: model_modulation
+11/13 Test #11: model_modulation .................   Passed    0.02 sec
+      Start 13: volta_vision_tokens
+12/13 Test #13: volta_vision_tokens ..............***Failed    0.13 sec
+vision_tokens FAILED: mug tokens
+ids=c36e7d7494757b487c4bfdc9d99a06e142d6d3150cb5860ff8b709e188a9a4fb positions=7857feb49d498892325939da9fd37ca95f610b1f23b62ac61889374f46c57f60 tags=9269b32a752d54e8acc5dfe8de4d3c965235cbe7d49e6eb63f74af9e837c1e3e
+
+      Start 14: volta_video_plan
+13/13 Test #14: volta_video_plan .................   Passed    0.10 sec
+
+92% tests passed, 1 tests failed out of 13
+
+Label Time Summary:
+cpu    =   6.40 sec*proc (13 tests)
+
+Total Test time (real) =   6.41 sec
+
+The following tests FAILED:
+	 13 - volta_vision_tokens (Failed)                      cpu
+Errors while running CTest

@@ -1,0 +1,136 @@
+{
+  "movies": {
+    "boat/observed/01_dense_w8.mp4": {
+      "sha256": "616809fb4f50028897688a4bbef116862402276e7c1415b4e20119fff2e7db92",
+      "rgb": "6605f4ba14a5463067799ce5a15946313f9a63b8de012512dff7adc6af52ed28",
+      "pcm": "258c6fec92a6c0176e14aab7288fff63f6c4d3549e2b9393e8c4a2d386124b30",
+      "video": "h264",
+      "audio": "aac",
+      "size": [
+        640,
+        1152
+      ],
+      "frames": 141,
+      "fps": 24,
+      "seconds": 5.875,
+      "audio_s": 5.875,
+      "skew_ms": 0.0,
+      "samples": 188416,
+      "rate": 32000,
+      "channels": 2,
+      "rms": [
+        0.001091852390598447,
+        0.0010983199707803504
+      ],
+      "peak": 0.0060316757299005985,
+      "clips": 0,
+      "silent_blocks": 0,
+      "std_min": 55.666915527543985,
+      "frame_mad_mean": 2.804407910543775,
+      "frame_mad_max": 4.533040364583333
+    },
+    "boat/observed/02_dense_w4.mp4": {
+      "sha256": "b3c61d4930621943566f7ff9b8138bfcfe45c40632786f8fc3dda5c813202e6c",
+      "rgb": "fea8f11dc579a28e1922557f6142aef83ff54098008980aa90b69c69efbaadb8",
+      "pcm": "f2c1006f3cae2e7d9ffd28958fc9a1873afcb092b8364265a5ecb0fec0189b72",
+      "video": "h264",
+      "audio": "aac",
+      "size": [
+        640,
+        1152
+      ],
+      "frames": 141,
+      "fps": 24,
+      "seconds": 5.875,
+      "audio_s": 5.875,
+      "skew_ms": 0.0,
+      "samples": 188416,
+      "rate": 32000,
+      "channels": 2,
+      "rms": [
+        0.002190135461017083,
+        0.0021916511731338256
+      ],
+      "peak": 0.013924112543463707,
+      "clips": 0,
+      "silent_blocks": 0,
+      "std_min": 47.46878769679657,
+      "frame_mad_mean": 2.358505962714947,
+      "frame_mad_max": 3.6710706922743057
+    },
+    "boat/observed/compare_dense.mp4": {
+      "sha256": "83d5199029356ce176f6cb7584ee5c9352c4742953f9442d0efee5e28bb9b787",
+      "rgb": "19e8df887521769a16705d5b3b65063518247b2ea53828b78630567fd5e18a2a",
+      "pcm": "258c6fec92a6c0176e14aab7288fff63f6c4d3549e2b9393e8c4a2d386124b30",
+      "video": "h264",
+      "audio": "aac",
+      "size": [
+        1280,
+        1200
+      ],
+      "frames": 141,
+      "fps": 24,
+      "seconds": 5.875,
+      "audio_s": 5.875,
+      "skew_ms": 0.0,
+      "samples": 188416,
+      "rate": 32000,
+      "channels": 2,
+      "rms": [
+        0.001091852390598447,
+        0.0010983199707803504
+      ],
+      "peak": 0.0060316757299005985,
+      "clips": 0,
+      "silent_blocks": 0,
+      "std_min": 57.353198603515864,
+      "frame_mad_mean": 2.4706771577380957,
+      "frame_mad_max": 3.8652389322916667
+    }
+  },
+  "audio": "left W8 stream copy",
+  "frames": [
+    0,
+    35,
+    70,
+    105,
+    140
+  ],
+  "boxes": {
+    "center": [
+      60,
+      256,
+      580,
+      896
+    ]
+  },
+  "temporal": {
+    "center": {
+      "w8": {
+        "mean": 4.245781929658882,
+        "peak": 7.323201121794872,
+        "peak_frame": 94,
+        "second": 5.677677038657536
+      },
+      "w4": {
+        "mean": 3.336446950835623,
+        "peak": 5.25157952724359,
+        "peak_frame": 94,
+        "second": 4.545729433280298
+      }
+    }
+  },
+  "png": {
+    "center_000.png": "d0e193788c89275fb4f4ea822d7e29c19bc1feac16187dc3d341e11eb16901ee",
+    "center_035.png": "8d9e83c921d2f7024119653ee0a410db4fbfc3b329c7435ffbe4ca2df85b8a01",
+    "center_070.png": "7865040f3e1c9a03bb90aac7908ee1a0896004812fb4c81335e6f411c3d9fdda",
+    "center_105.png": "2f22d5e1f7dbc39e9d8d11111a40d7515f020211552d120b1a32f7ff3d4f35a4",
+    "center_140.png": "3e1b44db72106930344ef06af98578d2216fa70002a22c342e33fbfc017d902b",
+    "frame_000.png": "ee7bdaf64bbda625dddb808e2347f10aec17c7a16882979d55a0fb06a5935151",
+    "frame_035.png": "993799f4c7abdbe02eb56eacdd0105fc5ea186a563755f3cb8b4d484f78c3d78",
+    "frame_070.png": "c9853426e4c727c69f5a8d34fbd16e6e6aa3f9ab358603eda3b5edd0caf4f3bb",
+    "frame_105.png": "536f7b0be12d64071e1d2288b47175f0e5c7f0bbf9f8a04bae9af949db86e7fa",
+    "frame_140.png": "1111be3bc9fcd2924fcc68b760b4feb180d20db669a40d5063eb04b5131711c9",
+    "strip.png": "3c55b72d7f0704465164cf2018fd404e2ac5d04128c42f10e2119959da432f83"
+  }
+}

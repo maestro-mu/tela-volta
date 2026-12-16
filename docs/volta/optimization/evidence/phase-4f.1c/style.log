@@ -1,0 +1,37 @@
+=== SOURCE 0-TOKEN STYLE & DUPLICATE PRE-SCAN ===
+  1_kernels           :   0 / 124 dirty files (skip 124 clean files!)
+  2_models_nn         :   0 / 228 dirty files (skip 228 clean files!)
+  3_core_engine_cli   :   0 /  73 dirty files (skip 73 clean files!)
+  4_tests_build_docs  :   0 / 1086 dirty files (skip 1086 clean files!)
+
+Rule hit counts:
+
+Renamed copy-pasted functions (structural clones): 2
+  native/src/models/qwen3vl/kernels/qwen3vl_kernels.cu:488 (add_residual) == native/src/models/qwen3vl/kernels/qwen3vl_kernels.cu:495 (to_bf16) == native/src/models/qwen3vl/kernels/vision.cu:218 (add_residual) == native/src/models/qwen3vl/kernels/vision.cu:225 (widen_bf16)
+  native/src/models/relayvsr/pipeline.cpp:409 (family) == native/src/models/seedvr2/pipeline.cpp:549 (family)
+
+Cross-file same-name duplicate helpers: 40
+  add_residual: native/src/models/qwen3vl/kernels/qwen3vl_kernels.cu:488, native/src/models/qwen3vl/kernels/vision.cu:218
+  bf16_to_f32: native/src/kernels/norm/norm.cu:1003, native/src/models/qwen3vl/qwen3vl.h:428
+  carve_scratch: native/src/kernels/linear/compat/a16.cu:43, native/src/models/h3/ref_lora.cpp:44
+  carve_weights: native/src/models/h3/latent_upscaler.cpp:130, native/src/models/h3/video_vae_fp16.cpp:44
+  check_finite: native/src/kernels/norm/f32.cu:120, native/src/models/common/plato_key.cpp:26
+  check_inputs: native/src/models/h3/pipeline/conditioning.cpp:16, native/src/models/h3/pipeline/volta.cpp:108
+  convert: native/src/kernels/attn/compat/sparse/exact.cuh:48, native/src/models/h3/dit_weights_internal.h:125
+  cp_async16: native/src/kernels/common/l2.cuh:157, native/src/kernels/common/l2.cuh:368, native/src/kernels/common/mma.cuh:71, native/src/kernels/common/mma.cuh:77
+  cp_async_wait: native/src/kernels/common/mma.cuh:104, native/src/kernels/linear/int4_common.cuh:311
+  detect_prefix: native/src/models/relayvsr/options.cpp:21, native/src/models/seedvr2/options.cpp:19
+  dispatch: native/src/kernels/attn/compat/leaf.cu:158, native/src/kernels/attn/dense.cu:666, native/src/kernels/attn/spark/exact.cu:938
+  dispatch_bool: native/src/kernels/attn/chunked.cu:801, native/src/kernels/common/launch.cuh:56, native/src/kernels/linear/nvfp4_quant_common.cuh:489, native/src/kernels/linear/nvfp4_quant_common.cuh:495
+
+Cross-file 7-line copy-paste pairs: 9
+  native/src/kernels/attn/window2d.cu <-> native/src/kernels/flash/flash.cu
+  native/src/kernels/linear/nvfp4_quant_120a.cu <-> native/src/kernels/linear/nvfp4_quant_common.cuh
+  native/src/models/relayvsr/dit.cpp <-> native/src/models/seedvr2/dit.cpp
+  native/src/models/relayvsr/dit.h <-> native/src/models/seedvr2/dit.h
+  native/src/models/relayvsr/dit_weights.cpp <-> native/src/models/seedvr2/dit_weights.cpp
+  native/src/models/relayvsr/options.cpp <-> native/src/models/seedvr2/options.cpp
+  native/src/models/relayvsr/pipeline.cpp <-> native/src/models/seedvr2/pipeline.cpp
+  native/src/kernels/linear/nvfp4_quant.cu <-> native/src/kernels/linear/nvfp4_quant_common.cuh
+  native/src/kernels/linear/int4_gemm.cu <-> native/src/kernels/linear/w4a8_gemm.cu
+perf-lint OK (0 violations; {'h3_dit_files': 23, 'nn_files': 17, 'kernel_files': 124, 'common_files': 28, 'hot_files': 352, 'pin_files': 230, 'codecs_files': 1})

@@ -1,0 +1,5 @@
+short_mug warnings Counter({('attention', 80, 80): 400, ('fc2', 2, 0): 13, ('fc2', 0, 2): 4, ('attention', 80, 64): 2, ('fc2', 2, 2): 1})
+first fatal 26 prefix identical
+short_boat warnings Counter({('attention', 80, 80): 401, ('fc2', 2, 0): 5, ('fc2', 0, 2): 4, ('fc2', 2, 2): 2, ('condition', 2, 2): 1, ('attention', 80, 64): 1})
+first fatal 27 prefix identical
+done

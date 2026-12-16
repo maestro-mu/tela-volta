@@ -1,0 +1,211 @@
+{
+  "movies": {
+    "alt/observed/03_spark_cache_w8.mp4": {
+      "sha256": "6db3b05955b45616ad1cd5266133449d059cdc11a0267eac0c5a2167d5b35e3d",
+      "rgb": "8f7576fb4c0831d473da06b23dc0ed43464c91d09165acf89e9f21a845b18d7f",
+      "pcm": "e939fd62c560c4b669532eed12354fe44343e7d163d31d5f032f5ee99f219644",
+      "video": "h264",
+      "audio": "aac",
+      "size": [
+        640,
+        1152
+      ],
+      "frames": 141,
+      "fps": 24,
+      "seconds": 5.875,
+      "audio_s": 5.875,
+      "skew_ms": 0.0,
+      "samples": 188416,
+      "rate": 32000,
+      "channels": 2,
+      "rms": [
+        0.003951646129457882,
+        0.004126295131605273
+      ],
+      "peak": 0.024588091298937798,
+      "clips": 0,
+      "silent_blocks": 0,
+      "std_min": 60.940852509403875,
+      "frame_mad_mean": 0.6975071659794561,
+      "frame_mad_max": 1.3592673972800926
+    },
+    "alt/observed/04_spark_cache_w4.mp4": {
+      "sha256": "4df1fe19021f6b0a6bc27f9d22e388da40dad4f31b0987257dfc042f738f2d02",
+      "rgb": "17bd29b386a4bd99adba124c67dea5d49f497bc7c9b2331a30ba3f34f7ccf5f6",
+      "pcm": "11305fbd341d26b499cd9b9a51c289e54584036e1a2383ad921ed6aa89eb6726",
+      "video": "h264",
+      "audio": "aac",
+      "size": [
+        640,
+        1152
+      ],
+      "frames": 141,
+      "fps": 24,
+      "seconds": 5.875,
+      "audio_s": 5.875,
+      "skew_ms": 0.0,
+      "samples": 188416,
+      "rate": 32000,
+      "channels": 2,
+      "rms": [
+        0.0017102935337375985,
+        0.0017735903151427795
+      ],
+      "peak": 0.013114779256284237,
+      "clips": 0,
+      "silent_blocks": 0,
+      "std_min": 65.84188700429802,
+      "frame_mad_mean": 0.8127980679305141,
+      "frame_mad_max": 1.5751035337094907
+    },
+    "alt/observed/compare_spark_cache.mp4": {
+      "sha256": "d8e7be3e27302b7642a88b8d37b3394959f7dac332f84e9aa3bc63f8ef9157b1",
+      "rgb": "f8696e79f37d86b151e4adf76e442460dfc798ef6e90fdc035095f2d81e9d010",
+      "pcm": "e939fd62c560c4b669532eed12354fe44343e7d163d31d5f032f5ee99f219644",
+      "video": "h264",
+      "audio": "aac",
+      "size": [
+        1280,
+        1200
+      ],
+      "frames": 141,
+      "fps": 24,
+      "seconds": 5.875,
+      "audio_s": 5.875,
+      "skew_ms": 0.0,
+      "samples": 188416,
+      "rate": 32000,
+      "channels": 2,
+      "rms": [
+        0.003951646129457882,
+        0.004126295131605273
+      ],
+      "peak": 0.024588091298937798,
+      "clips": 0,
+      "silent_blocks": 0,
+      "std_min": 66.4291514835054,
+      "frame_mad_mean": 0.7220707899305556,
+      "frame_mad_max": 1.2601690538194446
+    }
+  },
+  "audio": "left W8 stream copy",
+  "frames": [
+    0,
+    35,
+    70,
+    105,
+    140
+  ],
+  "boxes": {
+    "rim": [
+      128,
+      512,
+      488,
+      672
+    ],
+    "handle": [
+      418,
+      576,
+      638,
+      872
+    ],
+    "steam": [
+      156,
+      192,
+      476,
+      560
+    ],
+    "window": [
+      80,
+      40,
+      304,
+      544
+    ]
+  },
+  "temporal": {
+    "rim": {
+      "w8": {
+        "mean": 0.47515372850529086,
+        "peak": 1.4608159722222223,
+        "peak_frame": 1,
+        "second": 0.8199283073541167
+      },
+      "w4": {
+        "mean": 0.46772077546296303,
+        "peak": 1.3644270833333334,
+        "peak_frame": 1,
+        "second": 0.8394462346789235
+      }
+    },
+    "handle": {
+      "w8": {
+        "mean": 0.3439886071136072,
+        "peak": 1.392101760851761,
+        "peak_frame": 1,
+        "second": 0.6469892513507621
+      },
+      "w4": {
+        "mean": 0.3843928425178425,
+        "peak": 1.2797399672399672,
+        "peak_frame": 1,
+        "second": 0.7157650660798144
+      }
+    },
+    "steam": {
+      "w8": {
+        "mean": 1.798278358728002,
+        "peak": 2.908808876811594,
+        "peak_frame": 18,
+        "second": 2.5408192535645395
+      },
+      "w4": {
+        "mean": 2.2090487917313664,
+        "peak": 3.589645606884058,
+        "peak_frame": 13,
+        "second": 2.942414539835523
+      }
+    },
+    "window": {
+      "w8": {
+        "mean": 0.893103302829068,
+        "peak": 1.4966163548752835,
+        "peak_frame": 69,
+        "second": 1.3225807534244711
+      },
+      "w4": {
+        "mean": 1.72382726031881,
+        "peak": 2.8090336829176117,
+        "peak_frame": 68,
+        "second": 2.256837217300989
+      }
+    }
+  },
+  "png": {
+    "frame_000.png": "0346b1ed71f7a6949cab5a013943fd2c0a5cbaed6f16901e32034e83658383fa",
+    "frame_035.png": "f7ade5eed0c3d320fd4d55da44da592531d4fc48b28eceb38d8d90a5876c5f4e",
+    "frame_070.png": "f39a2a2c6c7084d509da57ce2e10e119b8a4bcaaefa313611bf8f4083635d214",
+    "frame_105.png": "c25e978ffac35152987cdc48cc217cf9ce72900e19902097c829ead309c329ef",
+    "frame_140.png": "8ff4025e92fb32a43a14e4a36c5ea7efb1263cbb1435680e5e0544797112c698",
+    "handle_000.png": "5b13c03d223387df1864388a3f48efd720a791742eef012527e4f17e6c7eca86",
+    "handle_035.png": "327b9e15f3e38c7e84c1305b08894c3a359ad247ad14ec3b140335945cda92b1",
+    "handle_070.png": "c3ac77a5795e6c6a8919d82e51c76339afd1637c4877b3292de64bf70eb46f4b",
+    "handle_105.png": "0af8c4b85ef693e47c9ce4425374c844bb8de82389df8e91a15898c518c52c07",
+    "handle_140.png": "e51235e009acd7ab526bf69c9808bd609f8f290a529ca43437ec233faee3079f",
+    "rim_000.png": "023e4185b45451f7a84de16a818ad3dc1beff6075872478370145931081582f6",
+    "rim_035.png": "9110126fa7566b10f313b4f3f7255d59dca012c442938879f91801cf69b3a470",
+    "rim_070.png": "f93836ee671372ae5a17bf1d0dee95aba9b51da244c370dfb4812bab22aa8548",
+    "rim_105.png": "4e1c1d97c969a526c0d0d8b650bd81fc0eb79e41797f50e08bde093a49d185f7",
+    "rim_140.png": "2893335942941a04e87be81d586bfc6959337559fca1ef8bdb03185c52e73f03",
+    "steam_000.png": "1b869c39dd8caa486892c78ce5a9bda8f6e5e70de96123ec1bab5c1cb710e8e2",
+    "steam_035.png": "23e784916267ea9fea664312e28f8aa0d66f239496d28e7d93ec6ea6628545c1",
+    "steam_070.png": "5dd167b7ba74998bd3d8daffc678acc51dafc31217a9312e4242a2f16fef9727",
+    "steam_105.png": "4bb3d1f6ee03e5c8d7d3de927d55dfd5587bf84e4c2f74e311d3bc18f1818826",
+    "steam_140.png": "b445aad3db252e33042b387d34a32c959b196c8f54a85ffdda84abed4357fb06",
+    "strip.png": "7d0a8f7ca1d817b46731c95e4d980cd4e3b5748fe2073a1199c3be7386f6e277",
+    "window_000.png": "c9be0e8920263207054c493439243387ecbed1e34101e147af38372692670447",
+    "window_035.png": "f67c3b18169dd07455bae69dcea42c85b03b07741574a859e8c58bb4b1347916",
+    "window_070.png": "541c608d0c37ec55917ff2ad666febd73f3ec82e6e296602bacf54be04808eb4",
+    "window_105.png": "286e94f75c8c512e68c352765251b5245ee575e5492a162a5f685809efda1a30",
+    "window_140.png": "dcb62ba42360b9e7b0973a0b06c4d7724d00e708c34c3d3f0e0c895f56336926"
+  }
+}

@@ -1,0 +1,6 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 764']
+========= COMPUTE-SANITIZER
+volta_w4a16 ok
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 764']
