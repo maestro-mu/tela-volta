@@ -52,6 +52,7 @@ class Safetensors {
   bool has(std::string_view name) const;
   const TensorView& at(std::string_view name) const;
   const os::MappedFile& mapped() const;
+  bool string_metadata() const noexcept { return string_metadata_; }
   std::size_t shard_count() const noexcept { return maps_.size(); }
   const os::MappedFile& shard(std::size_t index) const;
   std::size_t total_bytes() const noexcept;
@@ -68,6 +69,7 @@ class Safetensors {
   void load_shard(const std::filesystem::path& shard_path, std::uint16_t shard_idx, std::string_view key_prefix);
   void load_index(const std::filesystem::path& index_path, std::string_view key_prefix);
 
+  bool string_metadata_ = true;
   std::filesystem::path file_;
   std::vector<std::unique_ptr<os::MappedFile>> maps_;
   std::vector<std::string> names_;

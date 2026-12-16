@@ -14,6 +14,7 @@
 #include <limits>
 #include <set>
 #include <stdexcept>
+#include <unordered_set>
 
 namespace tela {
 namespace {
@@ -238,13 +239,23 @@ void Safetensors::load_shard(const std::filesystem::path& shard_path, std::uint1
   const std::byte* data = bytes + 8 + header_bytes;
   const std::size_t data_bytes = map_bytes - 8 - static_cast<std::size_t>(header_bytes);
 
-  const auto header = nlohmann::ordered_json::parse(reinterpret_cast<const char*>(bytes + 8),
-                                                    reinterpret_cast<const char*>(data), nullptr, false);
+  using Json = nlohmann::ordered_json;
+  std::vector<std::unordered_set<std::string>> keys;
+  const auto unique_keys = [&](int, Json::parse_event_t event, Json& value) {
+    if (event == Json::parse_event_t::object_start) keys.emplace_back();
+    if (event == Json::parse_event_t::object_end) keys.pop_back();
+    if (event == Json::parse_event_t::key && !keys.back().insert(value.get<std::string>()).second)
+      fail(shard_path, "duplicate JSON key: " + value.get<std::string>());
+    return true;
+  };
+  const auto header = Json::parse(reinterpret_cast<const char*>(bytes + 8), reinterpret_cast<const char*>(data),
+                                  unique_keys, false);
   if (!header.is_object()) fail(shard_path, "malformed header");
   for (const auto& [name, entry] : header.items()) {
     if (name == "__metadata__") {
       if (entry.is_object()) {
         for (const auto& [k, v] : entry.items()) {
+          string_metadata_ &= v.is_string();
           if (v.is_string()) metadata_.emplace(k, v.get<std::string>());
           else if (v.is_number() || v.is_boolean()) metadata_.emplace(k, v.dump());
         }
