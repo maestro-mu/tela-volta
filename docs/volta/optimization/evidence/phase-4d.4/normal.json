@@ -1,0 +1,1718 @@
+[
+  {
+    "process": {
+      "run_index": 1,
+      "label": "AL1",
+      "exit_code": 0,
+      "signal_name": null,
+      "status": "OK",
+      "timed_out": false,
+      "oom_killed": false,
+      "cgroup_oom_kills": 0,
+      "wall_s": 453.2953,
+      "cpu_user_s": 206.3409,
+      "cpu_sys_s": 260.2025,
+      "peak_rss_mb": 19924.88,
+      "peak_pss_mb": 19614.11,
+      "peak_private_dirty_mb": 1245.81,
+      "peak_swap_mb": 0.0,
+      "peak_vm_mb": 183603.42,
+      "cgroup_peak_mb": 1252.77,
+      "major_faults": 0,
+      "minor_faults": 519945,
+      "read_mb": 0.0,
+      "write_mb": 2.85,
+      "cancelled_write_mb": 1.44,
+      "rchar_mb": 29626.55,
+      "wchar_mb": 301.43,
+      "syscr": 18989,
+      "syscw": 65,
+      "fs_in_mb": 0.0,
+      "fs_out_mb": 2.85,
+      "cgroup_io_read_mb": null,
+      "cgroup_io_write_mb": null,
+      "peak_fds": 53,
+      "peak_vmas": 1578,
+      "peak_threads": 105,
+      "orphan_pids": [],
+      "orphan_count": 0,
+      "gpu_available": true,
+      "gpu_index": 0,
+      "baseline_vram_mb": 1037.8,
+      "peak_vram_mb": 27494.0,
+      "peak_gpu_delta_mb": 27494.0,
+      "peak_gpu_total_mb": 28531.8,
+      "vram_leak_mb": 0,
+      "failures": [],
+      "start": "2026-12-16T07:59:23.461107+09:00",
+      "seed": 703033,
+      "sha256": "bc26ec757260eb7af37b651c5598ad7ebc7782d156fd71160ca6d37c02af03af"
+    },
+    "stages": {
+      "prompt_ms": 2713.463,
+      "sheet_ms": 243.028,
+      "pack_ms": 339.294,
+      "dit_load_ms": 2494.614,
+      "dit_upload_ms": 1839.002,
+      "denoise_ms": 413358.376,
+      "video_decode_ms": 31655.254,
+      "audio_decode_ms": 773.796,
+      "encode_ms": 2956.54543,
+      "sample_ms": 415935.125478,
+      "decode_ms": 32429.049462,
+      "clip_s": 452.649835
+    },
+    "dense": 400,
+    "miss": 0,
+    "hit": 0,
+    "samples": 874,
+    "min_mean_max": {
+      "temp_C": [
+        54,
+        73.625,
+        76
+      ],
+      "sm_MHz": [
+        1147,
+        1240.699,
+        1380
+      ],
+      "mem_MHz": [
+        877,
+        877,
+        877
+      ],
+      "power_mW": [
+        48970,
+        234124.703,
+        292173
+      ],
+      "gpu_pct": [
+        0,
+        99.14,
+        100
+      ]
+    },
+    "perf_log": [
+      "[tela:perf] prompt_ms=2713.463 sheet_ms=243.028",
+      "[tela:perf] pack_ms=339.294 dit_load_ms=2494.614 dit_upload_ms=1839.002 denoise_ms=413358.376 video_decode_ms=31655.254 audio_decode_ms=773.796",
+      "[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32"
+    ]
+  },
+  {
+    "process": {
+      "run_index": 1,
+      "label": "AD1",
+      "exit_code": 0,
+      "signal_name": null,
+      "status": "OK",
+      "timed_out": false,
+      "oom_killed": false,
+      "cgroup_oom_kills": 0,
+      "wall_s": 446.1174,
+      "cpu_user_s": 202.2219,
+      "cpu_sys_s": 257.2821,
+      "peak_rss_mb": 19925.43,
+      "peak_pss_mb": 19836.41,
+      "peak_private_dirty_mb": 1234.08,
+      "peak_swap_mb": 0.0,
+      "peak_vm_mb": 183603.42,
+      "cgroup_peak_mb": 1241.19,
+      "major_faults": 0,
+      "minor_faults": 517055,
+      "read_mb": 0.0,
+      "write_mb": 3.85,
+      "cancelled_write_mb": 1.44,
+      "rchar_mb": 29925.56,
+      "wchar_mb": 302.43,
+      "syscr": 24007,
+      "syscw": 70,
+      "fs_in_mb": 0.0,
+      "fs_out_mb": 2.85,
+      "cgroup_io_read_mb": null,
+      "cgroup_io_write_mb": null,
+      "peak_fds": 53,
+      "peak_vmas": 1571,
+      "peak_threads": 105,
+      "orphan_pids": [],
+      "orphan_count": 0,
+      "gpu_available": true,
+      "gpu_index": 0,
+      "baseline_vram_mb": 1037.8,
+      "peak_vram_mb": 27494.0,
+      "peak_gpu_delta_mb": 27494.0,
+      "peak_gpu_total_mb": 28531.8,
+      "vram_leak_mb": 0,
+      "failures": [],
+      "start": "2026-12-16T08:06:58.296090+09:00",
+      "seed": 703033,
+      "sha256": "bc26ec757260eb7af37b651c5598ad7ebc7782d156fd71160ca6d37c02af03af"
+    },
+    "stages": {
+      "prompt_ms": 2717.02,
+      "sheet_ms": 263.104,
+      "pack_ms": 339.952,
+      "dit_load_ms": 2699.849,
+      "dit_upload_ms": 1827.222,
+      "denoise_ms": 405868.852,
+      "video_decode_ms": 31673.922,
+      "audio_decode_ms": 761.484,
+      "encode_ms": 2980.176564,
+      "sample_ms": 408655.205937,
+      "decode_ms": 32435.406292,
+      "clip_s": 445.441162
+    },
+    "dense": 400,
+    "miss": 0,
+    "hit": 0,
+    "samples": 849,
+    "min_mean_max": {
+      "temp_C": [
+        60,
+        74.093,
+        76
+      ],
+      "sm_MHz": [
+        1147,
+        1250.133,
+        1380
+      ],
+      "mem_MHz": [
+        877,
+        877,
+        877
+      ],
+      "power_mW": [
+        45375,
+        230772.179,
+        297675
+      ],
+      "gpu_pct": [
+        0,
+        98.965,
+        100
+      ]
+    },
+    "perf_log": [
+      "[tela:perf] prompt_ms=2717.020 sheet_ms=263.104",
+      "[tela:perf] pack_ms=339.952 dit_load_ms=2699.849 dit_upload_ms=1827.222 denoise_ms=405868.852 video_decode_ms=31673.922 audio_decode_ms=761.484",
+      "[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32"
+    ]
+  },
+  {
+    "process": {
+      "run_index": 1,
+      "label": "AK1",
+      "exit_code": 0,
+      "signal_name": null,
+      "status": "OK",
+      "timed_out": false,
+      "oom_killed": false,
+      "cgroup_oom_kills": 0,
+      "wall_s": 444.1282,
+      "cpu_user_s": 201.9312,
+      "cpu_sys_s": 255.6429,
+      "peak_rss_mb": 19924.41,
+      "peak_pss_mb": 19836.19,
+      "peak_private_dirty_mb": 1233.6,
+      "peak_swap_mb": 0.0,
+      "peak_vm_mb": 183603.42,
+      "cgroup_peak_mb": 1240.09,
+      "major_faults": 0,
+      "minor_faults": 516587,
+      "read_mb": 0.0,
+      "write_mb": 2.85,
+      "cancelled_write_mb": 1.44,
+      "rchar_mb": 29626.55,
+      "wchar_mb": 301.43,
+      "syscr": 18990,
+      "syscw": 65,
+      "fs_in_mb": 0.0,
+      "fs_out_mb": 2.85,
+      "cgroup_io_read_mb": null,
+      "cgroup_io_write_mb": null,
+      "peak_fds": 53,
+      "peak_vmas": 1582,
+      "peak_threads": 105,
+      "orphan_pids": [],
+      "orphan_count": 0,
+      "gpu_available": true,
+      "gpu_index": 0,
+      "baseline_vram_mb": 1037.8,
+      "peak_vram_mb": 27494.0,
+      "peak_gpu_delta_mb": 27494.0,
+      "peak_gpu_total_mb": 28531.8,
+      "vram_leak_mb": 0,
+      "failures": [],
+      "start": "2026-12-16T08:14:25.960482+09:00",
+      "seed": 703033,
+      "sha256": "bc26ec757260eb7af37b651c5598ad7ebc7782d156fd71160ca6d37c02af03af"
+    },
+    "stages": {
+      "prompt_ms": 2664.518,
+      "sheet_ms": 259.921,
+      "pack_ms": 337.55,
+      "dit_load_ms": 2695.562,
+      "dit_upload_ms": 1849.904,
+      "denoise_ms": 404006.985,
+      "video_decode_ms": 31643.013,
+      "audio_decode_ms": 784.695,
+      "encode_ms": 2924.493538,
+      "sample_ms": 406783.330351,
+      "decode_ms": 32427.70865,
+      "clip_s": 443.48851
+    },
+    "dense": 400,
+    "miss": 0,
+    "hit": 0,
+    "samples": 850,
+    "min_mean_max": {
+      "temp_C": [
+        60,
+        74.274,
+        76
+      ],
+      "sm_MHz": [
+        1147,
+        1250.584,
+        1380
+      ],
+      "mem_MHz": [
+        877,
+        877,
+        877
+      ],
+      "power_mW": [
+        44602,
+        231315.071,
+        283586
+      ],
+      "gpu_pct": [
+        0,
+        99.005,
+        100
+      ]
+    },
+    "perf_log": [
+      "[tela:perf] prompt_ms=2664.518 sheet_ms=259.921",
+      "[tela:perf] pack_ms=337.550 dit_load_ms=2695.562 dit_upload_ms=1849.904 denoise_ms=404006.985 video_decode_ms=31643.013 audio_decode_ms=784.695",
+      "[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32"
+    ]
+  },
+  {
+    "process": {
+      "run_index": 1,
+      "label": "CL1",
+      "exit_code": 0,
+      "signal_name": null,
+      "status": "OK",
+      "timed_out": false,
+      "oom_killed": false,
+      "cgroup_oom_kills": 0,
+      "wall_s": 348.8038,
+      "cpu_user_s": 164.5903,
+      "cpu_sys_s": 197.6152,
+      "peak_rss_mb": 20247.7,
+      "peak_pss_mb": 19922.19,
+      "peak_private_dirty_mb": 1234.1,
+      "peak_swap_mb": 0.0,
+      "peak_vm_mb": 183991.5,
+      "cgroup_peak_mb": 1258.77,
+      "major_faults": 0,
+      "minor_faults": 530163,
+      "read_mb": 0.0,
+      "write_mb": 3.86,
+      "cancelled_write_mb": 1.44,
+      "rchar_mb": 29925.58,
+      "wchar_mb": 302.43,
+      "syscr": 24057,
+      "syscw": 72,
+      "fs_in_mb": 0.0,
+      "fs_out_mb": 2.86,
+      "cgroup_io_read_mb": null,
+      "cgroup_io_write_mb": null,
+      "peak_fds": 53,
+      "peak_vmas": 1578,
+      "peak_threads": 105,
+      "orphan_pids": [],
+      "orphan_count": 0,
+      "gpu_available": true,
+      "gpu_index": 0,
+      "baseline_vram_mb": 1037.8,
+      "peak_vram_mb": 27514.0,
+      "peak_gpu_delta_mb": 27514.0,
+      "peak_gpu_total_mb": 28551.8,
+      "vram_leak_mb": 0,
+      "failures": [],
+      "start": "2026-12-16T08:27:01.466450+09:00",
+      "seed": 703033,
+      "sha256": "b44d8834ee3b894da87bac62acbf2daa0247b5708173b4edb02b1ab4960cc84b"
+    },
+    "stages": {
+      "prompt_ms": 2680.576,
+      "sheet_ms": 256.179,
+      "pack_ms": 340.531,
+      "dit_load_ms": 2546.663,
+      "dit_upload_ms": 1847.652,
+      "denoise_ms": 308857.673,
+      "video_decode_ms": 31673.079,
+      "audio_decode_ms": 742.674,
+      "encode_ms": 2936.809038,
+      "sample_ms": 311500.909785,
+      "decode_ms": 32415.753134,
+      "clip_s": 348.134603
+    },
+    "dense": 100,
+    "miss": 150,
+    "hit": 150,
+    "samples": 652,
+    "min_mean_max": {
+      "temp_C": [
+        55,
+        73.202,
+        75
+      ],
+      "sm_MHz": [
+        1147,
+        1244.656,
+        1380
+      ],
+      "mem_MHz": [
+        877,
+        877,
+        877
+      ],
+      "power_mW": [
+        42396,
+        231857.488,
+        295655
+      ],
+      "gpu_pct": [
+        0,
+        98.883,
+        100
+      ]
+    },
+    "perf_log": [
+      "[tela:perf] prompt_ms=2680.576 sheet_ms=256.179",
+      "[tela:perf] spark=eager reason=active rows=30950 warmup=2 topk=0.2 reblock_reuse=true",
+      "[tela:perf] spark_misses=150 spark_hits=150 weights=20208156672 arena=740078092 workspace=7564058112 ring=0",
+      "[tela:perf] pack_ms=340.531 dit_load_ms=2546.663 dit_upload_ms=1847.652 denoise_ms=308857.673 video_decode_ms=31673.079 audio_decode_ms=742.674",
+      "[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32"
+    ]
+  },
+  {
+    "process": {
+      "run_index": 1,
+      "label": "CK1",
+      "exit_code": 0,
+      "signal_name": null,
+      "status": "OK",
+      "timed_out": false,
+      "oom_killed": false,
+      "cgroup_oom_kills": 0,
+      "wall_s": 346.9807,
+      "cpu_user_s": 163.7509,
+      "cpu_sys_s": 196.6484,
+      "peak_rss_mb": 20248.31,
+      "peak_pss_mb": 20161.44,
+      "peak_private_dirty_mb": 1240.12,
+      "peak_swap_mb": 0.0,
+      "peak_vm_mb": 183927.38,
+      "cgroup_peak_mb": 1247.18,
+      "major_faults": 0,
+      "minor_faults": 522057,
+      "read_mb": 0.0,
+      "write_mb": 3.86,
+      "cancelled_write_mb": 1.44,
+      "rchar_mb": 29925.58,
+      "wchar_mb": 302.43,
+      "syscr": 24050,
+      "syscw": 72,
+      "fs_in_mb": 0.0,
+      "fs_out_mb": 2.86,
+      "cgroup_io_read_mb": null,
+      "cgroup_io_write_mb": null,
+      "peak_fds": 53,
+      "peak_vmas": 1576,
+      "peak_threads": 105,
+      "orphan_pids": [],
+      "orphan_count": 0,
+      "gpu_available": true,
+      "gpu_index": 0,
+      "baseline_vram_mb": 1037.8,
+      "peak_vram_mb": 27514.0,
+      "peak_gpu_delta_mb": 27514.0,
+      "peak_gpu_total_mb": 28551.8,
+      "vram_leak_mb": 0,
+      "failures": [],
+      "start": "2026-12-16T08:32:50.757688+09:00",
+      "seed": 703033,
+      "sha256": "b44d8834ee3b894da87bac62acbf2daa0247b5708173b4edb02b1ab4960cc84b"
+    },
+    "stages": {
+      "prompt_ms": 2666.618,
+      "sheet_ms": 251.134,
+      "pack_ms": 333.661,
+      "dit_load_ms": 2888.684,
+      "dit_upload_ms": 1832.661,
+      "denoise_ms": 306575.682,
+      "video_decode_ms": 31684.358,
+      "audio_decode_ms": 748.827,
+      "encode_ms": 2917.816159,
+      "sample_ms": 309554.680567,
+      "decode_ms": 32433.185358,
+      "clip_s": 346.276273
+    },
+    "dense": 100,
+    "miss": 150,
+    "hit": 150,
+    "samples": 650,
+    "min_mean_max": {
+      "temp_C": [
+        61,
+        74.191,
+        76
+      ],
+      "sm_MHz": [
+        1147,
+        1249.748,
+        1380
+      ],
+      "mem_MHz": [
+        877,
+        877,
+        877
+      ],
+      "power_mW": [
+        51723,
+        230904.034,
+        288640
+      ],
+      "gpu_pct": [
+        0,
+        98.797,
+        100
+      ]
+    },
+    "perf_log": [
+      "[tela:perf] prompt_ms=2666.618 sheet_ms=251.134",
+      "[tela:perf] spark=eager reason=active rows=30950 warmup=2 topk=0.2 reblock_reuse=true",
+      "[tela:perf] spark_misses=150 spark_hits=150 weights=20208156672 arena=740078092 workspace=7564058112 ring=0",
+      "[tela:perf] pack_ms=333.661 dit_load_ms=2888.684 dit_upload_ms=1832.661 denoise_ms=306575.682 video_decode_ms=31684.358 audio_decode_ms=748.827",
+      "[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32"
+    ]
+  },
+  {
+    "process": {
+      "run_index": 1,
+      "label": "BL1",
+      "exit_code": 0,
+      "signal_name": null,
+      "status": "OK",
+      "timed_out": false,
+      "oom_killed": false,
+      "cgroup_oom_kills": 0,
+      "wall_s": 354.9426,
+      "cpu_user_s": 167.8988,
+      "cpu_sys_s": 201.063,
+      "peak_rss_mb": 19926.58,
+      "peak_pss_mb": 19838.69,
+      "peak_private_dirty_mb": 1232.1,
+      "peak_swap_mb": 0.0,
+      "peak_vm_mb": 183604.39,
+      "cgroup_peak_mb": 1247.68,
+      "major_faults": 0,
+      "minor_faults": 516353,
+      "read_mb": 0.0,
+      "write_mb": 2.85,
+      "cancelled_write_mb": 1.44,
+      "rchar_mb": 29626.55,
+      "wchar_mb": 301.43,
+      "syscr": 18982,
+      "syscw": 67,
+      "fs_in_mb": 0.0,
+      "fs_out_mb": 2.85,
+      "cgroup_io_read_mb": null,
+      "cgroup_io_write_mb": null,
+      "peak_fds": 53,
+      "peak_vmas": 1582,
+      "peak_threads": 105,
+      "orphan_pids": [],
+      "orphan_count": 0,
+      "gpu_available": true,
+      "gpu_index": 0,
+      "baseline_vram_mb": 1037.8,
+      "peak_vram_mb": 27514.0,
+      "peak_gpu_delta_mb": 27514.0,
+      "peak_gpu_total_mb": 28551.8,
+      "vram_leak_mb": 0,
+      "failures": [],
+      "start": "2026-12-16T08:38:38.210285+09:00",
+      "seed": 703033,
+      "sha256": "f240343b4977bec206d7f61d2128ae501c7f42f490a82fca397c601f5516b713"
+    },
+    "stages": {
+      "prompt_ms": 2659.127,
+      "sheet_ms": 239.396,
+      "pack_ms": 340.049,
+      "dit_load_ms": 2872.447,
+      "dit_upload_ms": 1838.924,
+      "denoise_ms": 314505.737,
+      "video_decode_ms": 31743.479,
+      "audio_decode_ms": 743.344,
+      "encode_ms": 2898.577619,
+      "sample_ms": 317460.947146,
+      "decode_ms": 32486.823003,
+      "clip_s": 354.28743
+    },
+    "dense": 100,
+    "miss": 300,
+    "hit": 0,
+    "samples": 669,
+    "min_mean_max": {
+      "temp_C": [
+        61,
+        74.021,
+        76
+      ],
+      "sm_MHz": [
+        1147,
+        1248.172,
+        1380
+      ],
+      "mem_MHz": [
+        877,
+        877,
+        877
+      ],
+      "power_mW": [
+        51907,
+        230583.398,
+        291877
+      ],
+      "gpu_pct": [
+        0,
+        98.664,
+        100
+      ]
+    },
+    "perf_log": [
+      "[tela:perf] prompt_ms=2659.127 sheet_ms=239.396",
+      "[tela:perf] spark=eager reason=active rows=30950 warmup=2 topk=0.2 reblock_reuse=false",
+      "[tela:perf] spark_misses=300 spark_hits=0 weights=20208156672 arena=740078092 workspace=7564058112 ring=0",
+      "[tela:perf] pack_ms=340.049 dit_load_ms=2872.447 dit_upload_ms=1838.924 denoise_ms=314505.737 video_decode_ms=31743.479 audio_decode_ms=743.344",
+      "[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32"
+    ]
+  },
+  {
+    "process": {
+      "run_index": 1,
+      "label": "BK1",
+      "exit_code": 0,
+      "signal_name": null,
+      "status": "OK",
+      "timed_out": false,
+      "oom_killed": false,
+      "cgroup_oom_kills": 0,
+      "wall_s": 352.4386,
+      "cpu_user_s": 166.9176,
+      "cpu_sys_s": 198.7818,
+      "peak_rss_mb": 19925.66,
+      "peak_pss_mb": 19838.74,
+      "peak_private_dirty_mb": 1274.1,
+      "peak_swap_mb": 0.0,
+      "peak_vm_mb": 183668.5,
+      "cgroup_peak_mb": 1281.18,
+      "major_faults": 0,
+      "minor_faults": 504606,
+      "read_mb": 0.0,
+      "write_mb": 3.85,
+      "cancelled_write_mb": 1.44,
+      "rchar_mb": 29925.56,
+      "wchar_mb": 302.43,
+      "syscr": 24005,
+      "syscw": 72,
+      "fs_in_mb": 0.0,
+      "fs_out_mb": 2.85,
+      "cgroup_io_read_mb": null,
+      "cgroup_io_write_mb": null,
+      "peak_fds": 53,
+      "peak_vmas": 1586,
+      "peak_threads": 105,
+      "orphan_pids": [],
+      "orphan_count": 0,
+      "gpu_available": true,
+      "gpu_index": 0,
+      "baseline_vram_mb": 1037.8,
+      "peak_vram_mb": 27514.0,
+      "peak_gpu_delta_mb": 27514.0,
+      "peak_gpu_total_mb": 28551.8,
+      "vram_leak_mb": 0,
+      "failures": [],
+      "start": "2026-12-16T08:44:33.629581+09:00",
+      "seed": 703033,
+      "sha256": "f240343b4977bec206d7f61d2128ae501c7f42f490a82fca397c601f5516b713"
+    },
+    "stages": {
+      "prompt_ms": 2653.154,
+      "sheet_ms": 245.721,
+      "pack_ms": 340.433,
+      "dit_load_ms": 2858.067,
+      "dit_upload_ms": 1829.502,
+      "denoise_ms": 312060.483,
+      "video_decode_ms": 31660.698,
+      "audio_decode_ms": 752.405,
+      "encode_ms": 2898.921512,
+      "sample_ms": 314994.323221,
+      "decode_ms": 32413.103169,
+      "clip_s": 351.700393
+    },
+    "dense": 100,
+    "miss": 300,
+    "hit": 0,
+    "samples": 662,
+    "min_mean_max": {
+      "temp_C": [
+        61,
+        74.186,
+        76
+      ],
+      "sm_MHz": [
+        1147,
+        1251.604,
+        1380
+      ],
+      "mem_MHz": [
+        877,
+        877,
+        877
+      ],
+      "power_mW": [
+        52012,
+        228952.896,
+        300039
+      ],
+      "gpu_pct": [
+        0,
+        98.825,
+        100
+      ]
+    },
+    "perf_log": [
+      "[tela:perf] prompt_ms=2653.154 sheet_ms=245.721",
+      "[tela:perf] spark=eager reason=active rows=30950 warmup=2 topk=0.2 reblock_reuse=false",
+      "[tela:perf] spark_misses=300 spark_hits=0 weights=20208156672 arena=740078092 workspace=7564058112 ring=0",
+      "[tela:perf] pack_ms=340.433 dit_load_ms=2858.067 dit_upload_ms=1829.502 denoise_ms=312060.483 video_decode_ms=31660.698 audio_decode_ms=752.405",
+      "[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32"
+    ]
+  },
+  {
+    "process": {
+      "run_index": 1,
+      "label": "AK2",
+      "exit_code": 0,
+      "signal_name": null,
+      "status": "OK",
+      "timed_out": false,
+      "oom_killed": false,
+      "cgroup_oom_kills": 0,
+      "wall_s": 444.4261,
+      "cpu_user_s": 200.7767,
+      "cpu_sys_s": 256.9495,
+      "peak_rss_mb": 19924.05,
+      "peak_pss_mb": 19836.29,
+      "peak_private_dirty_mb": 1234.83,
+      "peak_swap_mb": 0.0,
+      "peak_vm_mb": 183667.42,
+      "cgroup_peak_mb": 1241.89,
+      "major_faults": 0,
+      "minor_faults": 524802,
+      "read_mb": 0.0,
+      "write_mb": 2.85,
+      "cancelled_write_mb": 1.44,
+      "rchar_mb": 29626.55,
+      "wchar_mb": 301.43,
+      "syscr": 18982,
+      "syscw": 65,
+      "fs_in_mb": 0.0,
+      "fs_out_mb": 2.85,
+      "cgroup_io_read_mb": null,
+      "cgroup_io_write_mb": null,
+      "peak_fds": 53,
+      "peak_vmas": 1577,
+      "peak_threads": 105,
+      "orphan_pids": [],
+      "orphan_count": 0,
+      "gpu_available": true,
+      "gpu_index": 0,
+      "baseline_vram_mb": 1037.8,
+      "peak_vram_mb": 27494.0,
+      "peak_gpu_delta_mb": 27494.0,
+      "peak_gpu_total_mb": 28531.8,
+      "vram_leak_mb": 0,
+      "failures": [],
+      "start": "2026-12-16T08:50:27.615627+09:00",
+      "seed": 703033,
+      "sha256": "bc26ec757260eb7af37b651c5598ad7ebc7782d156fd71160ca6d37c02af03af"
+    },
+    "stages": {
+      "prompt_ms": 2651.882,
+      "sheet_ms": 247.82,
+      "pack_ms": 343.466,
+      "dit_load_ms": 2683.631,
+      "dit_upload_ms": 1842.433,
+      "denoise_ms": 404212.513,
+      "video_decode_ms": 31733.558,
+      "audio_decode_ms": 768.961,
+      "encode_ms": 2899.754942,
+      "sample_ms": 406978.543018,
+      "decode_ms": 32502.518607,
+      "clip_s": 443.727629
+    },
+    "dense": 400,
+    "miss": 0,
+    "hit": 0,
+    "samples": 846,
+    "min_mean_max": {
+      "temp_C": [
+        61,
+        74.655,
+        76
+      ],
+      "sm_MHz": [
+        1147,
+        1250.642,
+        1380
+      ],
+      "mem_MHz": [
+        877,
+        877,
+        877
+      ],
+      "power_mW": [
+        45075,
+        231452.21,
+        300706
+      ],
+      "gpu_pct": [
+        0,
+        99.171,
+        100
+      ]
+    },
+    "perf_log": [
+      "[tela:perf] prompt_ms=2651.882 sheet_ms=247.820",
+      "[tela:perf] pack_ms=343.466 dit_load_ms=2683.631 dit_upload_ms=1842.433 denoise_ms=404212.513 video_decode_ms=31733.558 audio_decode_ms=768.961",
+      "[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32"
+    ]
+  },
+  {
+    "process": {
+      "run_index": 1,
+      "label": "AD2",
+      "exit_code": 0,
+      "signal_name": null,
+      "status": "OK",
+      "timed_out": false,
+      "oom_killed": false,
+      "cgroup_oom_kills": 0,
+      "wall_s": 446.6039,
+      "cpu_user_s": 203.2402,
+      "cpu_sys_s": 256.7015,
+      "peak_rss_mb": 19924.75,
+      "peak_pss_mb": 19836.53,
+      "peak_private_dirty_mb": 1224.05,
+      "peak_swap_mb": 0.0,
+      "peak_vm_mb": 183667.42,
+      "cgroup_peak_mb": 1233.69,
+      "major_faults": 0,
+      "minor_faults": 517462,
+      "read_mb": 0.0,
+      "write_mb": 2.85,
+      "cancelled_write_mb": 1.44,
+      "rchar_mb": 29626.55,
+      "wchar_mb": 301.43,
+      "syscr": 18988,
+      "syscw": 65,
+      "fs_in_mb": 0.0,
+      "fs_out_mb": 2.85,
+      "cgroup_io_read_mb": null,
+      "cgroup_io_write_mb": null,
+      "peak_fds": 53,
+      "peak_vmas": 1579,
+      "peak_threads": 105,
+      "orphan_pids": [],
+      "orphan_count": 0,
+      "gpu_available": true,
+      "gpu_index": 0,
+      "baseline_vram_mb": 1037.8,
+      "peak_vram_mb": 27494.0,
+      "peak_gpu_delta_mb": 27494.0,
+      "peak_gpu_total_mb": 28531.8,
+      "vram_leak_mb": 0,
+      "failures": [],
+      "start": "2026-12-16T08:57:53.579817+09:00",
+      "seed": 703033,
+      "sha256": "bc26ec757260eb7af37b651c5598ad7ebc7782d156fd71160ca6d37c02af03af"
+    },
+    "stages": {
+      "prompt_ms": 2653.723,
+      "sheet_ms": 262.578,
+      "pack_ms": 335.54,
+      "dit_load_ms": 2763.237,
+      "dit_upload_ms": 1842.152,
+      "denoise_ms": 406346.747,
+      "video_decode_ms": 31706.816,
+      "audio_decode_ms": 760.866,
+      "encode_ms": 2916.35693,
+      "sample_ms": 409190.325572,
+      "decode_ms": 32467.681796,
+      "clip_s": 445.965579
+    },
+    "dense": 400,
+    "miss": 0,
+    "hit": 0,
+    "samples": 848,
+    "min_mean_max": {
+      "temp_C": [
+        61,
+        74.784,
+        76
+      ],
+      "sm_MHz": [
+        1147,
+        1251.875,
+        1380
+      ],
+      "mem_MHz": [
+        877,
+        877,
+        877
+      ],
+      "power_mW": [
+        44988,
+        231452.268,
+        292030
+      ],
+      "gpu_pct": [
+        0,
+        99.061,
+        100
+      ]
+    },
+    "perf_log": [
+      "[tela:perf] prompt_ms=2653.723 sheet_ms=262.578",
+      "[tela:perf] pack_ms=335.540 dit_load_ms=2763.237 dit_upload_ms=1842.152 denoise_ms=406346.747 video_decode_ms=31706.816 audio_decode_ms=760.866",
+      "[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32"
+    ]
+  },
+  {
+    "process": {
+      "run_index": 1,
+      "label": "AL2",
+      "exit_code": 0,
+      "signal_name": null,
+      "status": "OK",
+      "timed_out": false,
+      "oom_killed": false,
+      "cgroup_oom_kills": 0,
+      "wall_s": 454.1407,
+      "cpu_user_s": 205.6918,
+      "cpu_sys_s": 262.4335,
+      "peak_rss_mb": 19924.68,
+      "peak_pss_mb": 19835.85,
+      "peak_private_dirty_mb": 1224.12,
+      "peak_swap_mb": 0.0,
+      "peak_vm_mb": 183539.42,
+      "cgroup_peak_mb": 1239.95,
+      "major_faults": 0,
+      "minor_faults": 518414,
+      "read_mb": 0.0,
+      "write_mb": 2.85,
+      "cancelled_write_mb": 1.44,
+      "rchar_mb": 29626.55,
+      "wchar_mb": 301.43,
+      "syscr": 18983,
+      "syscw": 65,
+      "fs_in_mb": 0.0,
+      "fs_out_mb": 2.85,
+      "cgroup_io_read_mb": null,
+      "cgroup_io_write_mb": null,
+      "peak_fds": 53,
+      "peak_vmas": 1574,
+      "peak_threads": 105,
+      "orphan_pids": [],
+      "orphan_count": 0,
+      "gpu_available": true,
+      "gpu_index": 0,
+      "baseline_vram_mb": 1037.8,
+      "peak_vram_mb": 27494.0,
+      "peak_gpu_delta_mb": 27494.0,
+      "peak_gpu_total_mb": 28531.8,
+      "vram_leak_mb": 0,
+      "failures": [],
+      "start": "2026-12-16T09:05:21.720525+09:00",
+      "seed": 703033,
+      "sha256": "bc26ec757260eb7af37b651c5598ad7ebc7782d156fd71160ca6d37c02af03af"
+    },
+    "stages": {
+      "prompt_ms": 2694.337,
+      "sheet_ms": 236.799,
+      "pack_ms": 340.997,
+      "dit_load_ms": 2610.003,
+      "dit_upload_ms": 1838.416,
+      "denoise_ms": 413887.103,
+      "video_decode_ms": 31703.398,
+      "audio_decode_ms": 763.054,
+      "encode_ms": 2931.185308,
+      "sample_ms": 416579.04246,
+      "decode_ms": 32466.451506,
+      "clip_s": 453.412095
+    },
+    "dense": 400,
+    "miss": 0,
+    "hit": 0,
+    "samples": 866,
+    "min_mean_max": {
+      "temp_C": [
+        61,
+        75.067,
+        76
+      ],
+      "sm_MHz": [
+        1132,
+        1237.278,
+        1380
+      ],
+      "mem_MHz": [
+        877,
+        877,
+        877
+      ],
+      "power_mW": [
+        45269,
+        231775.218,
+        282002
+      ],
+      "gpu_pct": [
+        0,
+        99.094,
+        100
+      ]
+    },
+    "perf_log": [
+      "[tela:perf] prompt_ms=2694.337 sheet_ms=236.799",
+      "[tela:perf] pack_ms=340.997 dit_load_ms=2610.003 dit_upload_ms=1838.416 denoise_ms=413887.103 video_decode_ms=31703.398 audio_decode_ms=763.054",
+      "[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32"
+    ]
+  },
+  {
+    "process": {
+      "run_index": 1,
+      "label": "CK2",
+      "exit_code": 0,
+      "signal_name": null,
+      "status": "OK",
+      "timed_out": false,
+      "oom_killed": false,
+      "cgroup_oom_kills": 0,
+      "wall_s": 346.7872,
+      "cpu_user_s": 165.1224,
+      "cpu_sys_s": 195.6401,
+      "peak_rss_mb": 20249.32,
+      "peak_pss_mb": 19412.6,
+      "peak_private_dirty_mb": 1232.89,
+      "peak_swap_mb": 0.0,
+      "peak_vm_mb": 183927.5,
+      "cgroup_peak_mb": 1257.65,
+      "major_faults": 0,
+      "minor_faults": 519107,
+      "read_mb": 0.0,
+      "write_mb": 2.86,
+      "cancelled_write_mb": 1.44,
+      "rchar_mb": 29626.57,
+      "wchar_mb": 301.43,
+      "syscr": 19030,
+      "syscw": 67,
+      "fs_in_mb": 0.0,
+      "fs_out_mb": 2.86,
+      "cgroup_io_read_mb": null,
+      "cgroup_io_write_mb": null,
+      "peak_fds": 53,
+      "peak_vmas": 1578,
+      "peak_threads": 105,
+      "orphan_pids": [],
+      "orphan_count": 0,
+      "gpu_available": true,
+      "gpu_index": 0,
+      "baseline_vram_mb": 1037.8,
+      "peak_vram_mb": 27514.0,
+      "peak_gpu_delta_mb": 27514.0,
+      "peak_gpu_total_mb": 28551.8,
+      "vram_leak_mb": 0,
+      "failures": [],
+      "start": "2026-12-16T09:12:57.417797+09:00",
+      "seed": 703033,
+      "sha256": "b44d8834ee3b894da87bac62acbf2daa0247b5708173b4edb02b1ab4960cc84b"
+    },
+    "stages": {
+      "prompt_ms": 2725.962,
+      "sheet_ms": 238.019,
+      "pack_ms": 339.997,
+      "dit_load_ms": 2519.888,
+      "dit_upload_ms": 1844.48,
+      "denoise_ms": 306703.013,
+      "video_decode_ms": 31656.428,
+      "audio_decode_ms": 733.909,
+      "encode_ms": 2964.031878,
+      "sample_ms": 309321.371487,
+      "decode_ms": 32390.337417,
+      "clip_s": 346.116944
+    },
+    "dense": 100,
+    "miss": 150,
+    "hit": 150,
+    "samples": 650,
+    "min_mean_max": {
+      "temp_C": [
+        61,
+        74.289,
+        76
+      ],
+      "sm_MHz": [
+        1147,
+        1247.346,
+        1380
+      ],
+      "mem_MHz": [
+        877,
+        877,
+        877
+      ],
+      "power_mW": [
+        45085,
+        230102.066,
+        293474
+      ],
+      "gpu_pct": [
+        0,
+        98.994,
+        100
+      ]
+    },
+    "perf_log": [
+      "[tela:perf] prompt_ms=2725.962 sheet_ms=238.019",
+      "[tela:perf] spark=eager reason=active rows=30950 warmup=2 topk=0.2 reblock_reuse=true",
+      "[tela:perf] spark_misses=150 spark_hits=150 weights=20208156672 arena=740078092 workspace=7564058112 ring=0",
+      "[tela:perf] pack_ms=339.997 dit_load_ms=2519.888 dit_upload_ms=1844.480 denoise_ms=306703.013 video_decode_ms=31656.428 audio_decode_ms=733.909",
+      "[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32"
+    ]
+  },
+  {
+    "process": {
+      "run_index": 1,
+      "label": "CL2",
+      "exit_code": 0,
+      "signal_name": null,
+      "status": "OK",
+      "timed_out": false,
+      "oom_killed": false,
+      "cgroup_oom_kills": 0,
+      "wall_s": 349.4219,
+      "cpu_user_s": 165.1756,
+      "cpu_sys_s": 197.7409,
+      "peak_rss_mb": 20248.89,
+      "peak_pss_mb": 20160.76,
+      "peak_private_dirty_mb": 1231.25,
+      "peak_swap_mb": 0.0,
+      "peak_vm_mb": 183927.5,
+      "cgroup_peak_mb": 1241.89,
+      "major_faults": 0,
+      "minor_faults": 518316,
+      "read_mb": 0.0,
+      "write_mb": 2.86,
+      "cancelled_write_mb": 1.44,
+      "rchar_mb": 29626.57,
+      "wchar_mb": 301.43,
+      "syscr": 19034,
+      "syscw": 67,
+      "fs_in_mb": 0.0,
+      "fs_out_mb": 2.86,
+      "cgroup_io_read_mb": null,
+      "cgroup_io_write_mb": null,
+      "peak_fds": 53,
+      "peak_vmas": 1578,
+      "peak_threads": 105,
+      "orphan_pids": [],
+      "orphan_count": 0,
+      "gpu_available": true,
+      "gpu_index": 0,
+      "baseline_vram_mb": 1037.8,
+      "peak_vram_mb": 27514.0,
+      "peak_gpu_delta_mb": 27514.0,
+      "peak_gpu_total_mb": 28551.8,
+      "vram_leak_mb": 0,
+      "failures": [],
+      "start": "2026-12-16T09:18:44.680073+09:00",
+      "seed": 703033,
+      "sha256": "b44d8834ee3b894da87bac62acbf2daa0247b5708173b4edb02b1ab4960cc84b"
+    },
+    "stages": {
+      "prompt_ms": 2669.466,
+      "sheet_ms": 243.217,
+      "pack_ms": 339.692,
+      "dit_load_ms": 2724.372,
+      "dit_upload_ms": 1832.396,
+      "denoise_ms": 309257.461,
+      "video_decode_ms": 31700.236,
+      "audio_decode_ms": 717.906,
+      "encode_ms": 2912.739498,
+      "sample_ms": 312082.066993,
+      "decode_ms": 32418.142089,
+      "clip_s": 348.766321
+    },
+    "dense": 100,
+    "miss": 150,
+    "hit": 150,
+    "samples": 654,
+    "min_mean_max": {
+      "temp_C": [
+        62,
+        74.393,
+        76
+      ],
+      "sm_MHz": [
+        1147,
+        1243.162,
+        1380
+      ],
+      "mem_MHz": [
+        877,
+        877,
+        877
+      ],
+      "power_mW": [
+        52004,
+        230998.549,
+        297023
+      ],
+      "gpu_pct": [
+        0,
+        98.784,
+        100
+      ]
+    },
+    "perf_log": [
+      "[tela:perf] prompt_ms=2669.466 sheet_ms=243.217",
+      "[tela:perf] spark=eager reason=active rows=30950 warmup=2 topk=0.2 reblock_reuse=true",
+      "[tela:perf] spark_misses=150 spark_hits=150 weights=20208156672 arena=740078092 workspace=7564058112 ring=0",
+      "[tela:perf] pack_ms=339.692 dit_load_ms=2724.372 dit_upload_ms=1832.396 denoise_ms=309257.461 video_decode_ms=31700.236 audio_decode_ms=717.906",
+      "[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32"
+    ]
+  },
+  {
+    "process": {
+      "run_index": 1,
+      "label": "AD3",
+      "exit_code": 0,
+      "signal_name": null,
+      "status": "OK",
+      "timed_out": false,
+      "oom_killed": false,
+      "cgroup_oom_kills": 0,
+      "wall_s": 446.3228,
+      "cpu_user_s": 203.4488,
+      "cpu_sys_s": 256.4743,
+      "peak_rss_mb": 19925.01,
+      "peak_pss_mb": 19835.9,
+      "peak_private_dirty_mb": 1225.37,
+      "peak_swap_mb": 0.0,
+      "peak_vm_mb": 183603.42,
+      "cgroup_peak_mb": 1241.01,
+      "major_faults": 0,
+      "minor_faults": 516877,
+      "read_mb": 0.0,
+      "write_mb": 3.85,
+      "cancelled_write_mb": 1.44,
+      "rchar_mb": 29925.56,
+      "wchar_mb": 302.43,
+      "syscr": 24003,
+      "syscw": 70,
+      "fs_in_mb": 0.0,
+      "fs_out_mb": 2.85,
+      "cgroup_io_read_mb": null,
+      "cgroup_io_write_mb": null,
+      "peak_fds": 53,
+      "peak_vmas": 1577,
+      "peak_threads": 105,
+      "orphan_pids": [],
+      "orphan_count": 0,
+      "gpu_available": true,
+      "gpu_index": 0,
+      "baseline_vram_mb": 1037.8,
+      "peak_vram_mb": 27494.0,
+      "peak_gpu_delta_mb": 27494.0,
+      "peak_gpu_total_mb": 28531.8,
+      "vram_leak_mb": 0,
+      "failures": [],
+      "start": "2026-12-16T09:24:34.574412+09:00",
+      "seed": 703033,
+      "sha256": "bc26ec757260eb7af37b651c5598ad7ebc7782d156fd71160ca6d37c02af03af"
+    },
+    "stages": {
+      "prompt_ms": 2653.711,
+      "sheet_ms": 241.388,
+      "pack_ms": 335.813,
+      "dit_load_ms": 2656.214,
+      "dit_upload_ms": 1841.252,
+      "denoise_ms": 406219.302,
+      "video_decode_ms": 31694.879,
+      "audio_decode_ms": 732.395,
+      "encode_ms": 2895.156163,
+      "sample_ms": 408949.158152,
+      "decode_ms": 32427.274093,
+      "clip_s": 445.648224
+    },
+    "dense": 400,
+    "miss": 0,
+    "hit": 0,
+    "samples": 846,
+    "min_mean_max": {
+      "temp_C": [
+        62,
+        75.009,
+        77
+      ],
+      "sm_MHz": [
+        1147,
+        1250.968,
+        1380
+      ],
+      "mem_MHz": [
+        877,
+        877,
+        877
+      ],
+      "power_mW": [
+        52004,
+        230489.397,
+        295699
+      ],
+      "gpu_pct": [
+        0,
+        99.09,
+        100
+      ]
+    },
+    "perf_log": [
+      "[tela:perf] prompt_ms=2653.711 sheet_ms=241.388",
+      "[tela:perf] pack_ms=335.813 dit_load_ms=2656.214 dit_upload_ms=1841.252 denoise_ms=406219.302 video_decode_ms=31694.879 audio_decode_ms=732.395",
+      "[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32"
+    ]
+  },
+  {
+    "process": {
+      "run_index": 1,
+      "label": "AL3",
+      "exit_code": 0,
+      "signal_name": null,
+      "status": "OK",
+      "timed_out": false,
+      "oom_killed": false,
+      "cgroup_oom_kills": 0,
+      "wall_s": 454.2356,
+      "cpu_user_s": 206.6851,
+      "cpu_sys_s": 261.1968,
+      "peak_rss_mb": 19923.88,
+      "peak_pss_mb": 19836.35,
+      "peak_private_dirty_mb": 1244.07,
+      "peak_swap_mb": 0.0,
+      "peak_vm_mb": 183667.42,
+      "cgroup_peak_mb": 1251.77,
+      "major_faults": 0,
+      "minor_faults": 516445,
+      "read_mb": 0.0,
+      "write_mb": 2.85,
+      "cancelled_write_mb": 1.44,
+      "rchar_mb": 29626.55,
+      "wchar_mb": 301.43,
+      "syscr": 18988,
+      "syscw": 65,
+      "fs_in_mb": 0.0,
+      "fs_out_mb": 2.85,
+      "cgroup_io_read_mb": null,
+      "cgroup_io_write_mb": null,
+      "peak_fds": 53,
+      "peak_vmas": 1577,
+      "peak_threads": 105,
+      "orphan_pids": [],
+      "orphan_count": 0,
+      "gpu_available": true,
+      "gpu_index": 0,
+      "baseline_vram_mb": 1037.8,
+      "peak_vram_mb": 27494.0,
+      "peak_gpu_delta_mb": 27494.0,
+      "peak_gpu_total_mb": 28531.8,
+      "vram_leak_mb": 0,
+      "failures": [],
+      "start": "2026-12-16T09:32:02.425290+09:00",
+      "seed": 703033,
+      "sha256": "bc26ec757260eb7af37b651c5598ad7ebc7782d156fd71160ca6d37c02af03af"
+    },
+    "stages": {
+      "prompt_ms": 2691.376,
+      "sheet_ms": 259.73,
+      "pack_ms": 339.804,
+      "dit_load_ms": 2700.044,
+      "dit_upload_ms": 1832.633,
+      "denoise_ms": 413860.505,
+      "video_decode_ms": 31742.542,
+      "audio_decode_ms": 759.298,
+      "encode_ms": 2951.162154,
+      "sample_ms": 416652.720871,
+      "decode_ms": 32501.840631,
+      "clip_s": 453.529263
+    },
+    "dense": 400,
+    "miss": 0,
+    "hit": 0,
+    "samples": 868,
+    "min_mean_max": {
+      "temp_C": [
+        61,
+        75.106,
+        77
+      ],
+      "sm_MHz": [
+        1125,
+        1238.256,
+        1380
+      ],
+      "mem_MHz": [
+        877,
+        877,
+        877
+      ],
+      "power_mW": [
+        45254,
+        230049.925,
+        298743
+      ],
+      "gpu_pct": [
+        0,
+        99.033,
+        100
+      ]
+    },
+    "perf_log": [
+      "[tela:perf] prompt_ms=2691.376 sheet_ms=259.730",
+      "[tela:perf] pack_ms=339.804 dit_load_ms=2700.044 dit_upload_ms=1832.633 denoise_ms=413860.505 video_decode_ms=31742.542 audio_decode_ms=759.298",
+      "[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32"
+    ]
+  },
+  {
+    "process": {
+      "run_index": 1,
+      "label": "AK3",
+      "exit_code": 0,
+      "signal_name": null,
+      "status": "OK",
+      "timed_out": false,
+      "oom_killed": false,
+      "cgroup_oom_kills": 0,
+      "wall_s": 444.6876,
+      "cpu_user_s": 201.0185,
+      "cpu_sys_s": 257.1093,
+      "peak_rss_mb": 19924.67,
+      "peak_pss_mb": 19836.33,
+      "peak_private_dirty_mb": 1238.04,
+      "peak_swap_mb": 0.0,
+      "peak_vm_mb": 183667.4,
+      "cgroup_peak_mb": 1244.47,
+      "major_faults": 0,
+      "minor_faults": 517088,
+      "read_mb": 0.0,
+      "write_mb": 2.85,
+      "cancelled_write_mb": 1.44,
+      "rchar_mb": 29626.55,
+      "wchar_mb": 301.43,
+      "syscr": 18986,
+      "syscw": 65,
+      "fs_in_mb": 0.0,
+      "fs_out_mb": 2.85,
+      "cgroup_io_read_mb": null,
+      "cgroup_io_write_mb": null,
+      "peak_fds": 53,
+      "peak_vmas": 1582,
+      "peak_threads": 105,
+      "orphan_pids": [],
+      "orphan_count": 0,
+      "gpu_available": true,
+      "gpu_index": 0,
+      "baseline_vram_mb": 1037.8,
+      "peak_vram_mb": 27494.0,
+      "peak_gpu_delta_mb": 27494.0,
+      "peak_gpu_total_mb": 28531.8,
+      "vram_leak_mb": 0,
+      "failures": [],
+      "start": "2026-12-16T09:39:37.141090+09:00",
+      "seed": 703033,
+      "sha256": "bc26ec757260eb7af37b651c5598ad7ebc7782d156fd71160ca6d37c02af03af"
+    },
+    "stages": {
+      "prompt_ms": 2667.873,
+      "sheet_ms": 239.176,
+      "pack_ms": 338.379,
+      "dit_load_ms": 2645.284,
+      "dit_upload_ms": 1841.418,
+      "denoise_ms": 404569.253,
+      "video_decode_ms": 31710.272,
+      "audio_decode_ms": 739.212,
+      "encode_ms": 2907.103658,
+      "sample_ms": 407306.154453,
+      "decode_ms": 32449.484209,
+      "clip_s": 443.989307
+    },
+    "dense": 400,
+    "miss": 0,
+    "hit": 0,
+    "samples": 843,
+    "min_mean_max": {
+      "temp_C": [
+        62,
+        75.06,
+        77
+      ],
+      "sm_MHz": [
+        1140,
+        1248.941,
+        1380
+      ],
+      "mem_MHz": [
+        877,
+        877,
+        877
+      ],
+      "power_mW": [
+        52101,
+        232189.185,
+        283523
+      ],
+      "gpu_pct": [
+        0,
+        99.083,
+        100
+      ]
+    },
+    "perf_log": [
+      "[tela:perf] prompt_ms=2667.873 sheet_ms=239.176",
+      "[tela:perf] pack_ms=338.379 dit_load_ms=2645.284 dit_upload_ms=1841.418 denoise_ms=404569.253 video_decode_ms=31710.272 audio_decode_ms=739.212",
+      "[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32"
+    ]
+  },
+  {
+    "process": {
+      "run_index": 1,
+      "label": "CL3",
+      "exit_code": 0,
+      "signal_name": null,
+      "status": "OK",
+      "timed_out": false,
+      "oom_killed": false,
+      "cgroup_oom_kills": 0,
+      "wall_s": 349.2864,
+      "cpu_user_s": 165.7524,
+      "cpu_sys_s": 197.0685,
+      "peak_rss_mb": 20248.39,
+      "peak_pss_mb": 20160.48,
+      "peak_private_dirty_mb": 1238.98,
+      "peak_swap_mb": 0.0,
+      "peak_vm_mb": 183927.5,
+      "cgroup_peak_mb": 1253.14,
+      "major_faults": 0,
+      "minor_faults": 520444,
+      "read_mb": 0.09,
+      "write_mb": 2.86,
+      "cancelled_write_mb": 1.44,
+      "rchar_mb": 29626.57,
+      "wchar_mb": 301.43,
+      "syscr": 19029,
+      "syscw": 67,
+      "fs_in_mb": 0.09,
+      "fs_out_mb": 2.86,
+      "cgroup_io_read_mb": null,
+      "cgroup_io_write_mb": null,
+      "peak_fds": 53,
+      "peak_vmas": 1570,
+      "peak_threads": 105,
+      "orphan_pids": [],
+      "orphan_count": 0,
+      "gpu_available": true,
+      "gpu_index": 0,
+      "baseline_vram_mb": 1037.8,
+      "peak_vram_mb": 27514.0,
+      "peak_gpu_delta_mb": 27514.0,
+      "peak_gpu_total_mb": 28551.8,
+      "vram_leak_mb": 0,
+      "failures": [],
+      "start": "2026-12-16T09:47:03.364225+09:00",
+      "seed": 703033,
+      "sha256": "b44d8834ee3b894da87bac62acbf2daa0247b5708173b4edb02b1ab4960cc84b"
+    },
+    "stages": {
+      "prompt_ms": 2683.051,
+      "sheet_ms": 242.351,
+      "pack_ms": 339.666,
+      "dit_load_ms": 2693.396,
+      "dit_upload_ms": 1836.894,
+      "denoise_ms": 309077.976,
+      "video_decode_ms": 31697.016,
+      "audio_decode_ms": 730.247,
+      "encode_ms": 2925.456746,
+      "sample_ms": 311867.264517,
+      "decode_ms": 32427.262193,
+      "clip_s": 348.631062
+    },
+    "dense": 100,
+    "miss": 150,
+    "hit": 150,
+    "samples": 657,
+    "min_mean_max": {
+      "temp_C": [
+        61,
+        74.621,
+        76
+      ],
+      "sm_MHz": [
+        1140,
+        1245.801,
+        1380
+      ],
+      "mem_MHz": [
+        877,
+        877,
+        877
+      ],
+      "power_mW": [
+        45722,
+        230009.511,
+        302289
+      ],
+      "gpu_pct": [
+        0,
+        98.954,
+        100
+      ]
+    },
+    "perf_log": [
+      "[tela:perf] prompt_ms=2683.051 sheet_ms=242.351",
+      "[tela:perf] spark=eager reason=active rows=30950 warmup=2 topk=0.2 reblock_reuse=true",
+      "[tela:perf] spark_misses=150 spark_hits=150 weights=20208156672 arena=740078092 workspace=7564058112 ring=0",
+      "[tela:perf] pack_ms=339.666 dit_load_ms=2693.396 dit_upload_ms=1836.894 denoise_ms=309077.976 video_decode_ms=31697.016 audio_decode_ms=730.247",
+      "[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32"
+    ]
+  },
+  {
+    "process": {
+      "run_index": 1,
+      "label": "CK3",
+      "exit_code": 0,
+      "signal_name": null,
+      "status": "OK",
+      "timed_out": false,
+      "oom_killed": false,
+      "cgroup_oom_kills": 0,
+      "wall_s": 346.7675,
+      "cpu_user_s": 163.9576,
+      "cpu_sys_s": 196.565,
+      "peak_rss_mb": 20248.43,
+      "peak_pss_mb": 19481.97,
+      "peak_private_dirty_mb": 1231.96,
+      "peak_swap_mb": 0.0,
+      "peak_vm_mb": 183991.38,
+      "cgroup_peak_mb": 1255.87,
+      "major_faults": 0,
+      "minor_faults": 522625,
+      "read_mb": 0.13,
+      "write_mb": 2.86,
+      "cancelled_write_mb": 1.44,
+      "rchar_mb": 29626.58,
+      "wchar_mb": 301.43,
+      "syscr": 19029,
+      "syscw": 67,
+      "fs_in_mb": 0.13,
+      "fs_out_mb": 2.86,
+      "cgroup_io_read_mb": null,
+      "cgroup_io_write_mb": null,
+      "peak_fds": 53,
+      "peak_vmas": 1573,
+      "peak_threads": 105,
+      "orphan_pids": [],
+      "orphan_count": 0,
+      "gpu_available": true,
+      "gpu_index": 0,
+      "baseline_vram_mb": 1037.8,
+      "peak_vram_mb": 27514.0,
+      "peak_gpu_delta_mb": 27514.0,
+      "peak_gpu_total_mb": 28551.8,
+      "vram_leak_mb": 0,
+      "failures": [],
+      "start": "2026-12-16T09:52:54.189650+09:00",
+      "seed": 703033,
+      "sha256": "b44d8834ee3b894da87bac62acbf2daa0247b5708173b4edb02b1ab4960cc84b"
+    },
+    "stages": {
+      "prompt_ms": 2675.17,
+      "sheet_ms": 247.479,
+      "pack_ms": 339.587,
+      "dit_load_ms": 2506.942,
+      "dit_upload_ms": 1844.015,
+      "denoise_ms": 306699.564,
+      "video_decode_ms": 31733.94,
+      "audio_decode_ms": 740.648,
+      "encode_ms": 2922.702847,
+      "sample_ms": 309297.940311,
+      "decode_ms": 32474.588267,
+      "clip_s": 346.043975
+    },
+    "dense": 100,
+    "miss": 150,
+    "hit": 150,
+    "samples": 650,
+    "min_mean_max": {
+      "temp_C": [
+        62,
+        74.748,
+        77
+      ],
+      "sm_MHz": [
+        1147,
+        1247.785,
+        1380
+      ],
+      "mem_MHz": [
+        877,
+        877,
+        877
+      ],
+      "power_mW": [
+        46027,
+        229665.52,
+        291785
+      ],
+      "gpu_pct": [
+        0,
+        98.894,
+        100
+      ]
+    },
+    "perf_log": [
+      "[tela:perf] prompt_ms=2675.170 sheet_ms=247.479",
+      "[tela:perf] spark=eager reason=active rows=30950 warmup=2 topk=0.2 reblock_reuse=true",
+      "[tela:perf] spark_misses=150 spark_hits=150 weights=20208156672 arena=740078092 workspace=7564058112 ring=0",
+      "[tela:perf] pack_ms=339.587 dit_load_ms=2506.942 dit_upload_ms=1844.015 denoise_ms=306699.564 video_decode_ms=31733.940 audio_decode_ms=740.648",
+      "[tela:perf] backend=volta_native dit=W8A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32"
+    ]
+  }
+]
