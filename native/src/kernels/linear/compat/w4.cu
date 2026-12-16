@@ -1,7 +1,7 @@
 #include "kernels/linear/compat/w4.h"
 
 #include "kernels/linear/compat/layout.h"
-#include "kernels/linear/compat/scale.cuh"
+#include "kernels/linear/compat/exponent.cuh"
 #include "kernels/common/reduce.cuh"
 #include "kernels/linear/blas.h"
 

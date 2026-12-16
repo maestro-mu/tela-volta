@@ -1,6 +1,6 @@
 #include "kernels/linear/compat/a16.h"
 #include "kernels/linear/compat/layout.h"
-#include "kernels/linear/compat/scale.cuh"
+#include "kernels/linear/compat/exponent.cuh"
 #include "kernels/common/regions.h"
 
 #include "core/check.h"
