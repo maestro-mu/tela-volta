@@ -34,6 +34,11 @@ int main(int argc, char** argv) {
     const std::filesystem::path checkpoint = argv[1], fixture = argv[2], root = argv[3];
     check_staged_host_block();
     dense::TrajectoryOptions options;
+    const bool packed = argc == 5 && std::string_view(argv[4]) == "w4a16";
+    if (packed) {
+      options.path = linear::Path::w4a16;
+      options.expected_storage = linear::Format::int4;
+    }
     options.margin_bytes = std::size_t(1) << 30;
     const auto run = [&](const std::string& name) {
       const auto result = dense::denoise(checkpoint, fixture, root / name, options);
@@ -48,7 +53,7 @@ int main(int argc, char** argv) {
     check::require(baseline.forwards == 2 && baseline.total_steps == 2, "all 50 blocks execute both safety-fixture steps");
     const auto video = read_as<float>(Safetensors(root / "baseline/video.safetensors"), "latent");
     const auto audio = read_as<float>(Safetensors(root / "baseline/audio.safetensors"), "latent");
-    if (argc == 5) {
+    if (argc == 5 && !packed) {
       const std::filesystem::path expected = argv[4];
       check::require(video == read_as<float>(Safetensors(expected / "video.safetensors"), "latent") &&
                      audio == read_as<float>(Safetensors(expected / "audio.safetensors"), "latent"),

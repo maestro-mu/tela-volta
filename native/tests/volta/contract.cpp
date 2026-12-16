@@ -74,6 +74,20 @@ void check_h3_specs() {
   constexpr auto audio = "audio_patch_proj.weight";
   check::require(!probe({qkv}) && !probe({audio}) && !probe({"blocks.0.attn.qkv_proj.q_weight", audio}) &&
                  !probe({"diffusion_model.blocks.0.attn.qkv_proj.weight", audio}), "Volta H3 checkpoint keys");
+  {
+    const std::byte value{};
+    const std::pair<std::string, TensorView> tensors[] = {
+        {"blocks.0.attn.qkv_proj.q_weight", {Dtype::u8, {1}, &value, 1}},
+        {audio, {Dtype::i8, {1}, &value, 1}}};
+    const std::pair<std::string, std::string> meta[] = {{"format", "tela_w4a4_v1"}};
+    write_safetensors(path, tensors, meta);
+    check::require(family.probe(Safetensors(path)).has_value(), "declared W4 family");
+    engine::Options options;
+    bool loras = false;
+    check::require(engine::apply_option(options, "quant", "dit=w4a16", loras) &&
+                   options.overrides.weights == linear::Format::int4 &&
+                   options.overrides.linear == linear::Path::w4a16, "explicit packed H3 option");
+  }
   const auto video = probe({qkv, audio});
   check::require(video.has_value(), "Volta H3 checkpoint not recognized");
   const auto pipeline = family.create();
@@ -261,6 +275,16 @@ int main() {
       }
     }
     const int sm86[] = {86};
+    const gpu::Build complete{.modern = true, .volta = true, .cubins = sm86, .volta_dense = true,
+                              .volta_dit = true, .volta_pipeline = true};
+    for (int cc : {61, 70, 75, 86, 89, 120}) {
+      for (auto format : {linear::Format::int8, linear::Format::bf16, linear::Format::int4, linear::Format::nvfp4}) {
+        const gpu::Overrides options{.weights = format, .linear = linear::Path::w4a16};
+        const bool ok = cc == 70 && format == linear::Format::int4;
+        check::require(check::error_of([&] { gpu::pick({.cc = cc}, options, complete); }).empty() == ok,
+                       "W4A16 requires integrated SM70 and INT4");
+      }
+    }
     for (int cc:{61,70,75,86}) for (bool volta:{false,true}) for (bool dense:{false,true})
       for (bool dit:{false,true}) for (bool pipeline:{false,true}) {
         const gpu::Build build{.volta=volta,.volta_dense=dense,.volta_dit=dit,.volta_pipeline=pipeline};

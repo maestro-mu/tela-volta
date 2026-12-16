@@ -165,7 +165,8 @@ std::string prompt_file(const std::filesystem::path& path) {
 
 int main(int argc,char** argv) {
   using namespace tela;
-  if (argc!=6 && !(argc==7 && std::string_view(argv[6])=="--request-only")) return 2;
+  const bool packed = argc == 7 && std::string_view(argv[6]) == "--w4-request-only";
+  if (argc!=6 && !(argc==7 && (packed || std::string_view(argv[6])=="--request-only"))) return 2;
   return check::run("volta_pipeline",[&] {
     const Safetensors fixture(argv[5]);
     const auto sigmas=read_as<float>(fixture,"sigmas");
@@ -174,7 +175,7 @@ int main(int argc,char** argv) {
     for (std::size_t i=0;i<sigmas.size();++i) knots<<(i ? "," : "")<<sigmas[i];
     const std::vector<std::string> options{
         std::string("checkpoint=")+argv[1],std::string("models=")+argv[2],
-        "spark=off","reuse=off","audio=generate","quant=dit=int8","quant=text=int8",
+        "spark=off","reuse=off","audio=generate",packed ? "quant=dit=w4a16" : "quant=dit=int8","quant=text=int8",
         "quant=vae-video-dec=fp16","cfg=1","shift=12/3","knots="+knots.str(),"cuda-graph=off"};
     std::vector<const char*> pointers;
     for (const auto& option:options) pointers.push_back(option.c_str());

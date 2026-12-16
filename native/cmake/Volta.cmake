@@ -19,6 +19,7 @@ if(TELA_TESTS)
   tela_add_test(cpu volta_video_plan tests/volta/video_plan.cpp tela_h3_video_vae tela_h3_audio_vae)
 
   tela_add_test(l0 volta_a16 tests/volta/a16.cpp tela_kernels)
+  tela_add_test(l0 volta_w4a16 tests/volta/w4a16.cpp tela_h3_dit)
   tela_add_test(l0 volta_spark tests/volta/spark.cpp tela_h3_dit)
   tela_add_test(l0 volta_component tests/volta/component.cpp tela_kernels)
   tela_add_test(l0 volta_vision tests/volta/vision.cpp tela_qwen3vl)
