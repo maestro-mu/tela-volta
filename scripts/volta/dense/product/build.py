@@ -25,7 +25,7 @@ def part(text, start, end):
 
 cta = read("scripts/volta/cta/l0.cpp", "b17d4907bdeccd43500934f92c364974444790f7d13d87499fbf1e641dfb6de7")
 stress = read("scripts/volta/dense/bench.cpp", "51b889147957a5006aba23a4a1a06097d7d565541b4b0c7f024d1554637057a2")
-component = read("native/tests/volta/component.cpp", "53bf435cea8ab1c5802afb4ac9e8d6e81ff218d2898a78d17bea89481037fdde")
+component = read("native/tests/volta/component.cpp", "9c110f1d6c7c306af9d79191d29e86d78f428da4eebf26522d963a3d275a1503")
 fixtures = part(stress, "constexpr const char* stress", '#include "fixture.inc"')
 fixtures += part(cta, "constexpr int full", "void validate_mapping")
 fixtures += part(cta, "struct Case", "struct Run").replace("    a.set(data);", "    challenge(c, seed, data);\n    a.set(data);")

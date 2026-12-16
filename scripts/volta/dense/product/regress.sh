@@ -25,8 +25,11 @@ for task in "$@"; do
       cmake --build build --parallel 4 --target "${cpu[@]}" >logs/cpu-build.log 2>&1
       ctest --test-dir build -L '^cpu$' --no-tests=error --output-on-failure >logs/cpu.log
       ! grep -E 'Skipped|Not Run|did not run' logs/cpu.log ;;
-    gpu)
-      run_locked ctest ctest --test-dir build -R '^(volta_spark|volta_component|volta_integration|volta_ref2va|volta_trajectory)$' --no-tests=error --output-on-failure
+    gpu|all-gpu)
+      filter=(-R '^(volta_spark|volta_component|volta_integration|volta_ref2va|volta_trajectory)$')
+      if [[ $task == all-gpu ]]; then filter=(-L '^(l0|l1)$'); fi
+      run_locked ctest ctest --test-dir build "${filter[@]}" --no-tests=error --output-on-failure
+      ! grep -E 'Skipped|Not Run|did not run' logs/ctest.log || exit 1
       run_locked final-oracle ./build/test_volta_component
       run_locked final-quick ./build/test_volta_spark --quick
       run_locked pin env H3_HOST_PIN_LIMIT_MB=1 ./build/test_volta_spark --pin-limit ;;
@@ -35,9 +38,16 @@ for task in "$@"; do
       for group in focus edges real shapes timing; do
         run_locked "$group" bash -c './product "$1" "$CAPTURES" >"public/$1.csv"' _ "$group"
       done ;;
-    sanitizer)
+    values)
+      export CAPTURES=${CAPTURES:?4C.2B stored inputs}
+      for group in values v-focus v-edges v-real v-shapes; do
+        run_locked "${group#v-}" bash -c './product "$1" "$CAPTURES" >"public/${1#v-}.csv"' _ "$group"
+      done ;;
+    sanitizer|v-sanitizer)
+      focus=focus
+      if [[ $task == v-sanitizer ]]; then focus=v-focus; fi
       for kind in memcheck initcheck racecheck synccheck; do
-        run_locked "dense-$kind" compute-sanitizer --tool "$kind" --error-exitcode 3 ./product focus
+        run_locked "dense-$kind" compute-sanitizer --tool "$kind" --error-exitcode 3 ./product "$focus"
       done
       run_locked spark-memcheck compute-sanitizer --tool memcheck --error-exitcode 3 ./build/test_volta_spark --quick ;;
     memory)

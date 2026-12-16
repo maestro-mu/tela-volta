@@ -145,7 +145,7 @@ def details(labels):
 
 
 def main():
-    jobs = sorted(Path("logs").glob("[ABC][LDK][123].json"))
+    jobs = sorted(Path("logs").glob("[ABC][LDKS][123].json"))
     rows = sorted(map(normal, jobs), key=lambda r: r["process"]["start"])
     for row in rows:
         p = row["process"]

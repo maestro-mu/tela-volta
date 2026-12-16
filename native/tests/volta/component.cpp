@@ -310,6 +310,8 @@ void run(Spec spec, bool reuse_q = true, dense::NumericPolicy policy = dense::Nu
   const auto out_layout = std::get<dense::View<Out>>(request.output);
   auto bump = Bump::over(scratch.at(0), scratch.capacity());
   const auto buffers = dense::carve_buffers(bump, f.s, raw.keys, reuse_q, policy != dense::NumericPolicy::normal);
+  check::require(bump.bytes() == component.scratch_bytes(), "planned and executed workspace agree");
+  check::require(static_cast<void*>(buffers.v_partial) == buffers.half_v, "partial peaks reuse the pending V output");
   check::require((buffers.q == buffers.out) == reuse_q, "plan selects Q/output lifetime reuse");
   Device<float> staged_q(std::size_t(f.s.batches) * f.s.queries * f.s.heads * 128);
   gpu::Event transformed = gpu::Event::create();
@@ -684,8 +686,8 @@ void warning_output_overflow(dense::NumericPolicy policy) {
   check::require(std::isnan(check::scalar_f64(f.output.download(f.stream)[0])), "output overflow with warning remains poison");
 }
 
-void policy_replay(dense::NumericPolicy policy) {
-  Fixture<float, float> f({"policy-replay", {129, 2, 1, 1, 1, 64, 64}});
+void policy_replay(dense::NumericPolicy policy, int keys) {
+  Fixture<float, float> f({"policy-replay", {129, keys, 1, 1, 1, 64, 64}});
   auto a = f.upload(); a.policy = policy;
   auto component = dense::plan(f.s, a, 0, f.stream);
   Arena scratch; scratch.resize(component.scratch_bytes());
@@ -698,7 +700,7 @@ void policy_replay(dense::NumericPolicy policy) {
   for (auto contents : {Contents::rounded, Contents::invalid, Contents::clean, Contents::rounded, Contents::invalid}) {
     std::fill(f.input.begin(), f.input.end(), 0.f);
     const auto v = f.views[2];
-    for (int row = 0; row < 2; ++row) for (int d = 0; d < 64; ++d)
+    for (int row = 0; row < keys; ++row) for (int d = 0; d < 64; ++d)
       f.input[v.data - f.input.data() + at(v, 0, row, 0, d)] = contents == Contents::clean ? .25f : 1024.1f;
     if (contents == Contents::invalid) f.input[0] = INFINITY;
     f.device_input.upload(f.input, f.stream);
@@ -734,7 +736,8 @@ void policy_replay(dense::NumericPolicy policy) {
       Reference(f.s, f.host).compare(output, std::get<dense::View<float>>(f.host.output), lse, rows, false);
     }
   }
-  std::printf("component policy_replay policy=%d transitions=5 warning_fatal_mix=pass reset=pass oracle=pass\n", int(policy));
+  std::printf("component policy_replay policy=%d keys=%d transitions=5 warning_fatal_mix=pass reset=pass oracle=pass\n",
+              int(policy), keys);
 }
 
 void default_policy() {
@@ -945,7 +948,8 @@ int main() {
     for (auto policy : {dense::NumericPolicy::normal, dense::NumericPolicy::strict, dense::NumericPolicy::diagnostic}) {
       restored_overflow(policy);
       scale_overflow(policy);
-      policy_replay(policy);
+      policy_replay(policy, 2);
+      policy_replay(policy, 257);
     }
   });
 }

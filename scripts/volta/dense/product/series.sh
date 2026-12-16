@@ -6,8 +6,10 @@ export TMPDIR=$PWD/tmp PATH=/usr/local/cuda-12.9/bin:$PATH
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=4 PYTHONDONTWRITEBYTECODE=1
 lock=source/docs/volta/ref2va/evidence/phase-3b.3-5/locked.py
 for label in "$@"; do
-  [[ $label =~ ^[ABC][LDK][123p]$ ]]
+  [[ $label =~ ^[ABC][LDK][123p]$ || $label =~ ^[AC]S[123]$ ]]
+  unset TELA_VOLTA_V_QUANTIZATION
   case $label in
+    ?S?) export TELA_VOLTA_DENSE_KERNEL=demand-k TELA_VOLTA_V_QUANTIZATION=serial ;;
     ?L?) export TELA_VOLTA_DENSE_KERNEL=legacy ;;
     ?D?) export TELA_VOLTA_DENSE_KERNEL=demand ;;
     ?K3) unset TELA_VOLTA_DENSE_KERNEL ;;
@@ -15,7 +17,7 @@ for label in "$@"; do
   esac
   file=logs/$label.log
   test ! -e "$file"
-  echo "$(date -Is) $label ${TELA_VOLTA_DENSE_KERNEL:-default}"
+  echo "$(date -Is) $label ${TELA_VOLTA_DENSE_KERNEL:-default} V=${TELA_VOLTA_V_QUANTIZATION:-auto}"
   if [[ $label == ??p ]]; then
     python3 "$lock" python3 -u profile_product.py "${label:0:2}" >"$file" 2>&1
     output=profiles/${label:0:2}/clip.mp4
