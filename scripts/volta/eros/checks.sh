@@ -33,7 +33,7 @@ for format in int8 w4a16; do
 done
 (cd source; python3 scripts/style_scan.py . --include-tests --strict; python3 scripts/perf_lint.py --strict) >logs/style.log 2>&1
 python3 source/scripts/check_spills.py build --strict-hot >logs/spills.log 2>&1
-OPENBLAS_NUM_THREADS=4 locked "$FP64_PYTHON" "$prior/exhaustive.py" >logs/exhaustive.log 2>&1
+OPENBLAS_NUM_THREADS=12 locked "$FP64_PYTHON" "$prior/exhaustive.py" >logs/exhaustive.log 2>&1
 cp exhaustive.json public/
 python3 - <<'PY'
 import json
@@ -41,4 +41,5 @@ for name in ("small.json", "exhaustive.json"):
     assert json.load(open(name)) == json.load(open("source/docs/volta/optimization/evidence/phase-4f.1b/"+name))
 PY
 OPENBLAS_NUM_THREADS=3 locked "$FP64_PYTHON" "$here/projections.py" compare >logs/projections.log 2>&1
+OPENBLAS_NUM_THREADS=3 locked "$FP64_PYTHON" "$here/strict.py" >logs/strict.log 2>&1
 echo checks-done
