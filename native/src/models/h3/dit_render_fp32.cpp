@@ -97,7 +97,9 @@ Result denoise(const std::filesystem::path& checkpoint, const Request& request, 
   }
   if (options.trace && output.empty()) throw std::runtime_error("trajectory: trace requires diagnostic output");
   (void)gpu::pick_block(gpu::read(device_id), gpu::compiled_backends(),
-                        {.spark = options.attention.variant == plan::Variant::spark});
+                        {.storage = options.expected_storage.value_or(options.path == linear::Path::w4a16 ?
+                             linear::Format::int4 : linear::Format::int8),
+                         .path = options.path, .spark = options.attention.variant == plan::Variant::spark});
   const int rows = request.layout.rows, text = request.text.rows();
   const int count = int(request.sigmas.size()) - 1, steps = options.steps ? options.steps : count;
   if (steps <= 0 || steps > count) throw std::runtime_error("trajectory: invalid step limit");
@@ -152,7 +154,7 @@ Result denoise(const std::filesystem::path& checkpoint, const Request& request, 
   const int sparse = spark_rows(options.attention, request.layout, count);
   if (options.attention.variant == plan::Variant::spark && (options.graph || options.trace))
     throw std::invalid_argument("SM70 Spark requires eager execution without trajectory capture");
-  const Shape shape{.rows = rows, .chunk_rows = options.chunk_rows, .sparse_rows = sparse};
+  const Shape shape{.rows = rows, .chunk_rows = options.chunk_rows, .sparse_rows = sparse, .path = options.path};
   std::unique_ptr<Spark> pending;
   std::byte* spark_state = nullptr;
   if (sparse) {
@@ -231,7 +233,7 @@ Result denoise(const std::filesystem::path& checkpoint, const Request& request, 
   for (int i = 0; i < options.resident; ++i) {
     Input in{h, b.adaln, {nullptr, b.row_mod, 0, max_timesteps * modalities, 6 * hidden}, b.rope, std::uint64_t(i + 1), 1, 1};
     bound.push_back(std::make_unique<Block>(shape, w.blocks[i],
-        gpu::pick_block(gpu::read(device_id), gpu::compiled_backends(), {.storage = w.formats.blocks}), options.policy, in, device_id, stream, workspace));
+        gpu::pick_block(gpu::read(device_id), gpu::compiled_backends(), {.storage = w.formats.blocks, .path = options.path}), options.policy, in, device_id, stream, workspace));
   }
   const int tail_blocks = block_count - options.resident;
   const auto& pieces = model->stream_pieces;
@@ -246,7 +248,7 @@ Result denoise(const std::filesystem::path& checkpoint, const Request& request, 
     weights.adaln_bias = w.blocks[i].adaln_bias;
     Input in{h, b.adaln, {nullptr, b.row_mod, 0, max_timesteps * modalities, 6 * hidden}, b.rope, std::uint64_t(i + 1), 1, 1};
     streamed.push_back(std::make_unique<Block>(shape, weights,
-        gpu::pick_block(gpu::read(device_id), gpu::compiled_backends(), {.storage = w.formats.blocks}), options.policy, in, device_id, stream, workspace));
+        gpu::pick_block(gpu::read(device_id), gpu::compiled_backends(), {.storage = w.formats.blocks, .path = options.path}), options.policy, in, device_id, stream, workspace));
   }
   metrics.pinned_bytes = std::max(metrics.pinned_bytes, Pinned::total_pinned_bytes());
   metrics.arena_bytes = model->arena.capacity();
@@ -310,7 +312,8 @@ Result denoise(const std::filesystem::path& checkpoint, const Request& request, 
       const auto status = workspace->finish();
       if (!status.ok())
         throw std::runtime_error("trajectory: fatal block status at step " + std::to_string(step) +
-                                 " attention=" + std::to_string(status.attention));
+                                 " linear=" + std::to_string(status.linear) + " attention=" + std::to_string(status.attention) +
+                                 " epilogue=" + std::to_string(status.epilogue));
       if (spark) {
         metrics.spark_hits = spark->hits();
         metrics.spark_misses = spark->misses();

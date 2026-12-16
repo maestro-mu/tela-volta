@@ -88,12 +88,13 @@ Profile pick(const Facts& facts, const Overrides& overrides, Build build) {
   require_model(facts, build);
   if (build.volta_pipeline && capability(facts,build).dit_block) {
     const auto format = overrides.weights.value_or(linear::Format::int8);
-    if ((format != linear::Format::int8 && format != linear::Format::bf16) ||
-        overrides.linear.value_or(linear::Path::base)!=linear::Path::base || overrides.dense || overrides.sparse ||
+    const auto path = overrides.linear.value_or(linear::Path::base);
+    pick_block(facts, build, {.storage = format, .path = path});
+    if (overrides.dense || overrides.sparse ||
         overrides.residency.value_or(Residency::keep)!=Residency::keep)
-      throw std::runtime_error("Volta native requires W8A16/W16A16, compatibility Dense attention and residency=keep");
+      throw std::runtime_error("Volta native requires W4A16/W8A16/W16A16, compatibility Dense attention and residency=keep");
     return {.facts=facts,.support=Support::untested,
-            .precision={format,linear::Path::base,attn::Path::mma_int8,attn::Path::mma_int8},
+            .precision={format,path,attn::Path::mma_int8,attn::Path::mma_int8},
             .residency=overrides.residency.value_or(Residency::keep),.fp32_state=true};
   }
   const bool tested = facts.cc == 86 || facts.cc == 89 || facts.has_fp4;
@@ -124,8 +125,9 @@ bool supported(linear::Format format, const Facts& facts) {
   if (facts.cc < 80) return false;
   return format != linear::Format::nvfp4 || facts.has_fp4;
 }
-bool supported(linear::Path, const Facts& facts) { return facts.cc >= 80; }
+bool supported(linear::Path path, const Facts& facts) { return path == linear::Path::w4a16 ? facts.cc == 70 : facts.cc >= 80; }
 bool supported(linear::Format format, linear::Path path, const Facts& facts) {
+  if (path == linear::Path::w4a16) return facts.cc == 70 && format == linear::Format::int4;
   if (facts.cc < 80) return false;
   if (format == linear::Format::nvfp4)
     return (path == linear::Path::base || path == linear::Path::w4a8) && facts.has_fp4;

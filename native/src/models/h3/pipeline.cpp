@@ -75,7 +75,10 @@ void quantize_model(const engine::Options&, const fs::path&, cudaStream_t, tela_
 }
 
 std::optional<engine::ModelSpec> probe(const Safetensors& st) {
-  if (!st.has("blocks.0.attn.qkv_proj.weight") || !st.has("audio_patch_proj.weight")) return std::nullopt;
+  const auto& meta = st.metadata();
+  const bool packed = meta.contains("format") && meta.at("format") == "tela_w4a4_v1" &&
+                      st.has("blocks.0.attn.qkv_proj.q_weight");
+  if ((!packed && !st.has("blocks.0.attn.qkv_proj.weight")) || !st.has("audio_patch_proj.weight")) return std::nullopt;
   return model_spec(ModelVariant::video_only);
 }
 #else
@@ -320,6 +323,7 @@ class H3Pipeline final : public engine::Pipeline {
   engine::RenderMeta meta() const override { return {"h3", options_.checkpoint.filename().string(), quant()}; }
 
   const char* quant() const noexcept {
+    if (options_.overrides.linear == linear::Path::w4a16) return "W4A16";
     return options_.overrides.weights.value_or(linear::Format::int8) == linear::Format::int8 ? "W8A16" : "W16A16";
   }
 

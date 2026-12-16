@@ -3,6 +3,7 @@
 #include "models/h3/dense.h"
 
 #include <filesystem>
+#include <optional>
 
 namespace tela::model { struct Request; }
 
@@ -11,6 +12,8 @@ namespace tela::model::dense {
 enum class WeightSource { pageable, pinned, staged };
 
 struct TrajectoryOptions {
+  std::optional<linear::Format> expected_storage;
+  linear::Path path = linear::Path::base;
   int resident = block_count, steps = 0, chunk_rows = mlp_rows, slots = 2;
   std::size_t margin_bytes = std::size_t(1) << 30, cap_bytes = 0;
   plan::Settings attention;

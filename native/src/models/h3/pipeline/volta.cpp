@@ -14,14 +14,18 @@
 namespace tela::models::h3::volta {
 namespace {
 
+bool reference_precision(const model::Options& o) {
+  const bool packed = o.overrides.weights == linear::Format::int4 && o.overrides.linear == linear::Path::w4a16;
+  return (packed || o.overrides.weights == linear::Format::int8) && o.text_precision == text_encoder::WeightPrecision::int8;
+}
+
 void check_sampler(const model::Options& o, model::Sampler sampler, float cfg_scale) {
   if (o.has_explicit_sampler && sampler != o.pack.sampler)
     throw std::runtime_error("Volta native: --sampler conflicts with saved request");
   if (sampler == model::Sampler::res_multistep &&
-      (o.attention.cuda_graph != plan::CudaGraph::off || o.overrides.weights != linear::Format::int8 ||
-       o.text_precision != text_encoder::WeightPrecision::int8 || (o.has_explicit_cfg && o.cfg_scale != 1.f) ||
+      (o.attention.cuda_graph != plan::CudaGraph::off || !reference_precision(o) || (o.has_explicit_cfg && o.cfg_scale != 1.f) ||
        (cfg_scale != 0.f && cfg_scale != 1.f)))
-    throw std::runtime_error("Volta native: res_multistep requires INT8 DiT and text, CFG1 and --cuda-graph off");
+    throw std::runtime_error("Volta native: res_multistep requires W8A16 or W4A16 DiT and INT8 text, CFG1 and --cuda-graph off");
 }
 
 void check_options(model::Options& o) {
@@ -64,6 +68,8 @@ void check_options(model::Options& o) {
 void check_weights(model::Options& o) {
   const Safetensors checkpoint(o.checkpoint);
   const auto stored = model::checkpoint::stored_formats(checkpoint, model::linears_for()).blocks;
+  if ((stored == linear::Format::int4) != (o.overrides.linear == linear::Path::w4a16))
+    throw std::runtime_error("Volta native: packed H3 requires explicit --quant dit=w4a16 and matching checkpoint");
   if (o.overrides.weights && *o.overrides.weights != stored)
     throw std::runtime_error("Volta native: requested DiT storage does not match checkpoint");
   o.overrides.weights = stored;
@@ -123,13 +129,15 @@ void check_inputs(const tela_inputs& in, const model::Options& options) {
   if (options.pack.sampler == model::Sampler::lcm && options.pack.knots.size() != 9)
     throw std::runtime_error("Volta Ref2VA with LCM requires 8 steps");
   if (options.attention.cuda_graph != plan::CudaGraph::off ||
-      options.overrides.weights != linear::Format::int8 || options.text_precision != text_encoder::WeightPrecision::int8)
-    throw std::runtime_error("Volta Ref2VA requires INT8 DiT and text and --cuda-graph off");
+      !reference_precision(options))
+    throw std::runtime_error("Volta Ref2VA requires W8A16 or W4A16 DiT and INT8 text and --cuda-graph off");
 }
 
 void prepare_request(RenderState& s, const model::Options& options) {
   auto& request = s.request;
   check_sampler(options, request.sampler, s.eff.cfg_scale);
+  if (!request.cond_video.empty() && (!reference_precision(options) || options.attention.cuda_graph != plan::CudaGraph::off))
+    throw std::runtime_error("Volta Ref2VA requires W8A16 or W4A16 DiT, INT8 text and --cuda-graph off");
   if (request.text.dtype() == Dtype::bf16) {
     std::vector<float> values;
     values.reserve(request.text.size());
@@ -175,6 +183,8 @@ model::Result run_dit(const model::Options& opts, RenderState& s, cudaStream_t s
   relay.base.packed_rows = s.request.layout.rows;
   model::dense::TrajectoryOptions run;
   run.attention = opts.attention;
+  run.expected_storage = opts.overrides.weights;
+  run.path = opts.overrides.linear.value_or(linear::Path::base);
   const auto& l = s.request.layout;
   const int steps = model::nfe_count(s.request.sampler, s.request.sigmas);
   relay.base.is_spark = model::dense::spark_rows(run.attention, l, steps) != 0;

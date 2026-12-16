@@ -20,6 +20,7 @@ namespace {
 enum class Kind : std::uint8_t { bf16, int8, int4, w4a8, nvfp4 };
 
 constexpr Kind kind_of(Format format, Path path) {
+  if (path == Path::w4a16) throw std::invalid_argument("W4A16 requires the SM70 FP32 Linear");
   switch (format) {
     case Format::bf16: return Kind::bf16;
     case Format::int8: return Kind::int8;

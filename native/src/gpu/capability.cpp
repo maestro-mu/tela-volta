@@ -30,11 +30,13 @@ Capability capability(const Facts& facts, Build build) noexcept {
 BlockPolicy pick_block(const Facts& facts, Build build, BlockFeatures f) {
   if (!capability(facts, build).dit_block)
     throw std::runtime_error("FP32 DiT block requires the sm70 integration build and Dense backend");
-  if (f.storage != linear::Format::int8 && f.storage != linear::Format::bf16)
-    throw std::runtime_error("FP32 DiT block supports canonical ConvRot INT8 or BF16 storage only");
+  const bool packed = f.storage == linear::Format::int4 && f.path == linear::Path::w4a16 && build.volta_pipeline;
+  if (!packed && (f.path != linear::Path::base ||
+                  (f.storage != linear::Format::int8 && f.storage != linear::Format::bf16)))
+    throw std::runtime_error("FP32 DiT block requires W4A16, ConvRot INT8 or BF16");
   if (f.cfg != 1 || (f.spark && !build.volta_pipeline) || f.dwd || f.reuse || f.window || f.lora)
     throw std::runtime_error("FP32 DiT block requires CFG1 and the integrated build for Spark; DWD/reuse/window/LoRA/CFG2 unavailable");
-  return {.storage = f.storage};
+  return {.storage = f.storage, .path = f.path};
 }
 
 void require_model(const Facts& facts, Build build) {

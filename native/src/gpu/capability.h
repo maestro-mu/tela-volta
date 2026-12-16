@@ -28,6 +28,7 @@ struct Capability {
 
 struct BlockFeatures {
   linear::Format storage = linear::Format::int8;
+  linear::Path path = linear::Path::base;
   int cfg = 1;
   bool spark = false, dwd = false, reuse = false, window = false, lora = false;
 };
@@ -36,6 +37,7 @@ enum class BlockBackend { a16_fp32 };
 struct BlockPolicy {
   BlockBackend backend = BlockBackend::a16_fp32;
   linear::Format storage = linear::Format::int8;
+  linear::Path path = linear::Path::base;
   bool operator==(const BlockPolicy&) const = default;
 };
 BlockPolicy pick_block(const Facts& facts, Build build, BlockFeatures features);

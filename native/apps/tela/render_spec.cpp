@@ -928,6 +928,7 @@ std::vector<std::string> build_effective_options(const ServeOptionPolicy& policy
 std::string checkpoint_format_label(std::string_view name) {
   const std::string low = ascii_lower(name);
   if (low.find("nvfp4") != std::string::npos) return "NVFP4";
+  if (low.find("w4a16") != std::string::npos) return "W4A16";
   if (low.find("w4a8") != std::string::npos) return "W4A8";
   if (low.find("w4a4") != std::string::npos) return "W4A4";
   if (low.find("w8a8") != std::string::npos) return "W8A8";

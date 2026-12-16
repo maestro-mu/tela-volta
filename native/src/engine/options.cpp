@@ -73,6 +73,7 @@ void apply_quant(Options& opts, std::string_view value) {
       {"int8", {linear::Format::int8, linear::Path::base}},
       {"w4a4", {linear::Format::int4, linear::Path::base}},
       {"w4a8", {linear::Format::int4, linear::Path::w4a8}},
+      {"w4a16", {linear::Format::int4, linear::Path::w4a16}},
       {"nvfp4", {linear::Format::nvfp4, linear::Path::base}},
       {"nvfp4a8", {linear::Format::nvfp4, linear::Path::w4a8}},
   };

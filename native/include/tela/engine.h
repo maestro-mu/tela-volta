@@ -126,7 +126,7 @@ typedef struct tela_progress_event {
   float spark_topk;
   int cc;                          // GPU compute capability (e.g. 89, 86)
   const char* gpu_name;
-  const char* quant;               // "W4A4", "W4A8", "W8A8", "BF16", "W8A16", or "W16A16"
+  const char* quant;               // "W4A4", "W4A8", "W8A8", "BF16", "W4A16", "W8A16", or "W16A16"
   size_t vram_budget;              // active VRAM ceiling in bytes (0 = auto / full card)
   size_t stream_bytes;             // streamed weight bytes per step when resident_blocks < total_blocks
   double stage_ms;                 // elapsed ms for the completed stage / step

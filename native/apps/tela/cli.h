@@ -38,7 +38,7 @@ inline std::string usage_text() {
       "       tela quantize --in <checkpoint> -o <out.safetensors> [--format int4|nvfp4] [--act-scales <file>] [--hessians <dir>] [--hadamard none|16] [--lora ...] [--models <dir>] [--device <n>]\n"
       "       tela --version\n"
       "quant: repeatable --quant <part>=<type>:\n"
-      "       dit=bf16|int8|w4a4|w4a8|nvfp4|nvfp4a8  (default: int8; w4a8 for INT4 ckpts; nvfp4 for NVFP4 ckpts)\n"
+      "       dit=bf16|int8|w4a4|w4a8|w4a16|nvfp4|nvfp4a8  (default: int8; w4a16 requires SM70 and packed H3)\n"
       "       attn=fp4|fp8|int8  attn-dense=f16|fp4|fp8|int8  attn-sparse=fp4|fp8|int8\n"
       "       vae-video-enc=int8|fp16  vae-video-dec=int8|int8:bf16|int4  text=auto|int8|int4|w4a8|nvfp4|nvfp4a8  (default: auto)\n"
       "ref:   --ref <path>[:<size>|:match|:max][:w<range>] (:match, the default for image refs, fits the generated\n"

@@ -4,6 +4,7 @@
 #include "core/perf.h"
 #include "kernels/attn/compat.h"
 #include "kernels/common/regions.h"
+#include "kernels/linear/compat/w4.h"
 #include "models/common/vram.h"
 #include "nn/f32/mlp.h"
 
@@ -208,7 +209,8 @@ void Spark::attend(const plan::Position& at, const attention::Component& compone
 std::size_t scratch_bytes(Shape shape, Policy policy) {
   validate(shape);
   auto c = nn::Ctx::measure();
-  forward(c, shape, dimensions(shape), {}, policy, {}, -1, nullptr, nullptr, {});
+  const auto storage = shape.path == linear::Path::w4a16 ? linear::Format::int4 : linear::Format::int8;
+  forward(c, shape, dimensions(shape), {.storage = storage, .path = shape.path}, policy, {}, -1, nullptr, nullptr, {});
   return c.total_bytes();
 }
 
@@ -299,7 +301,7 @@ Block::Block(Shape shape, const model::Block& weights, gpu::BlockPolicy backend,
       workspace->impl_->policy != policy || workspace->allocated_bytes() < 256 + scratch_bytes(shape, policy))
     throw std::runtime_error("Dense DiT block: incompatible workspace lease");
   gpu::DeviceGuard guard(device);
-  const auto selected = gpu::pick_block(gpu::read(device), gpu::compiled_backends(), {.storage = backend.storage});
+  const auto selected = gpu::pick_block(gpu::read(device), gpu::compiled_backends(), {.storage = backend.storage, .path = shape.path});
   if (selected != backend || !input.hidden || !input.modulation || !input.source || !input.version || !input.generation ||
       input.map.mods <= 0 || input.map.mods > 65535 || input.map.count < 0 || input.map.count > shape.rows ||
       (input.map.count && !input.map.ranges) || input.map.stride != 6 * shape.hidden)
@@ -325,8 +327,14 @@ Block::Block(Shape shape, const model::Block& weights, gpu::BlockPolicy backend,
   read(weights.k_norm, std::size_t(head_dim) * sizeof(__nv_bfloat16));
   for (int i = 0; i < 4; ++i) {
     const auto& w = actual[i];
-    if (w.rows != want[i].rows || w.cols != want[i].cols || !weights.branch[i].empty() ||
-        w.rank || w.group_size || w.hadamard || w.w_scale || w.lora_up || w.lora_down ||
+    if (w.rows != want[i].rows || w.cols != want[i].cols || !weights.branch[i].empty())
+      throw std::runtime_error("Dense DiT block: weight topology or LoRA unavailable");
+    if (backend.storage == linear::Format::int4) {
+      for (auto r : linear::compat::w4::regions(w)) read(r.pointer, r.bytes);
+      if (w.bias) read(w.bias, std::size_t(w.rows) * sizeof(__nv_bfloat16));
+      continue;
+    }
+    if (w.rank || w.group_size || w.hadamard || w.w_scale || w.lora_up || w.lora_down ||
         w.smooth_scale || w.block_scale || w.scale_stride)
       throw std::runtime_error("Dense DiT block: weight topology or LoRA unavailable");
     read(actual[i].codes, std::size_t(actual[i].rows) * actual[i].cols *

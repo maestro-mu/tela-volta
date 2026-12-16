@@ -115,7 +115,7 @@ std::size_t prepare_dit_plan(Slots& slots, DitModel<float>& model, const detail:
   detail::layout_hidden(slots, b, s, false);
   detail::layout_head(slots, b, s);
   slots.add(b.row_mod, std::size_t(s.rows), detail::setup, detail::head);
-  const Shape main{.rows = s.rows, .chunk_rows = options.chunk_rows, .sparse_rows = s.max_sparse_rows};
+  const Shape main{.rows = s.rows, .chunk_rows = options.chunk_rows, .sparse_rows = s.max_sparse_rows, .path = options.path};
   const Shape refiner{s.text, hidden, heads, ffn, options.chunk_rows};
   auto measure = nn::Ctx::measure();
   const linear::Weight dims{.rows = hidden, .cols = text_dim};
@@ -164,6 +164,10 @@ std::unique_ptr<DitModel<float>> load(const std::filesystem::path& path, const T
   const auto linears = linears_for();
   auto& w = model->weights;
   w.formats = checkpoint::stored_formats(*file, linears);
+  if ((options.path != linear::Path::base && options.path != linear::Path::w4a16) ||
+      (options.expected_storage && *options.expected_storage != w.formats.blocks) ||
+      (w.formats.blocks == linear::Format::int4) != (options.path == linear::Path::w4a16))
+    throw std::runtime_error("model::load: checkpoint does not match requested DiT path");
   detail::Conversions staging;
   auto measure = Bump::measure();
   Load l{.path = path, .file = *file, .heap = model->heap, .stream = stream, .checkpoint_owner = file,
@@ -176,8 +180,9 @@ std::unique_ptr<DitModel<float>> load(const std::filesystem::path& path, const T
   w.non_block_bytes = fixed_bytes + (options.stage_refiner ? 0 : refiner_bytes);
   const auto blocks = detail::plan_blocks(detail::block_header_bytes(false), 256, [&](int i, int j) {
     const auto& lin = linears.block_gemms()[std::size_t(i) * 4 + j];
-    const auto bias = file->has(detail::strip_diffusion_prefix(lin.key) + ".bias") ? lin.rows * sizeof(bf16) : 0;
-    return linear::stored_bytes(w.formats.blocks, lin.rows, lin.cols) + bias;
+    measure = Bump::measure();
+    projection(l, lin, w.formats.blocks);
+    return measure.bytes();
   });
   if (shape.rows) result.scratch_bytes = prepare_dit_plan(slots, *model, shape, options);
   auto& b = model->buffers;

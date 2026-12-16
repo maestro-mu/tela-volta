@@ -16,6 +16,7 @@ struct Shape {
   int chunk_rows = 4096;
   std::size_t workspace_bytes = linear::compat::workspace_bytes;
   int sparse_rows = 0;
+  linear::Path path = linear::Path::base;
   bool operator==(const Shape&) const = default;
 };
 

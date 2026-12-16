@@ -26,8 +26,8 @@ enum class Format : std::uint8_t {
 inline constexpr std::pair<std::string_view, Format> format_names[] = {
     {"int8", Format::int8}, {"bf16", Format::bf16}, {"int4", Format::int4}, {"nvfp4", Format::nvfp4}};
 
-enum class Path : std::uint8_t { base, w4a8 };
-inline constexpr std::pair<std::string_view, Path> path_names[] = {{"base", Path::base}, {"w4a8", Path::w4a8}};
+enum class Path : std::uint8_t { base, w4a8, w4a16 };
+inline constexpr std::pair<std::string_view, Path> path_names[] = {{"base", Path::base}, {"w4a8", Path::w4a8}, {"w4a16", Path::w4a16}};
 
 inline constexpr bool is_quantized(Format format) {
   return format == Format::int8 || format == Format::int4 || format == Format::nvfp4;
