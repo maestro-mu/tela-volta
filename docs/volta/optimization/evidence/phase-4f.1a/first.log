@@ -1,0 +1,6 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 764']
+locked /tmp/tela-volta-phase2a.lock python3 experiment.py first
+qkv 4096 8 0.00019908114056598223
+qkv 4096 4 0.0002865943506334535
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 764']

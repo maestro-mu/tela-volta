@@ -1,0 +1,726 @@
+{
+  "corrections": [
+    {
+      "case": 1,
+      "grid": [
+        1,
+        128,
+        5
+      ],
+      "registers": 86,
+      "symbol": "volta_sgemm_32x32_sliced1x4_tn",
+      "threads": 128
+    },
+    {
+      "case": 1,
+      "grid": [
+        168,
+        32,
+        1
+      ],
+      "registers": 118,
+      "symbol": "volta_sgemm_128x128_tn",
+      "threads": 256
+    },
+    {
+      "case": 3,
+      "grid": [
+        1,
+        72,
+        3
+      ],
+      "registers": 86,
+      "symbol": "volta_sgemm_32x32_sliced1x4_tn",
+      "threads": 128
+    },
+    {
+      "case": 3,
+      "grid": [
+        168,
+        18,
+        1
+      ],
+      "registers": 118,
+      "symbol": "volta_sgemm_128x128_tn",
+      "threads": 256
+    },
+    {
+      "case": 5,
+      "grid": [
+        1,
+        128,
+        5
+      ],
+      "registers": 86,
+      "symbol": "volta_sgemm_32x32_sliced1x4_tn",
+      "threads": 128
+    },
+    {
+      "case": 5,
+      "grid": [
+        42,
+        128,
+        1
+      ],
+      "registers": 57,
+      "symbol": "volta_sgemm_128x32_tn",
+      "threads": 256
+    },
+    {
+      "case": 7,
+      "grid": [
+        1,
+        72,
+        3
+      ],
+      "registers": 86,
+      "symbol": "volta_sgemm_32x32_sliced1x4_tn",
+      "threads": 128
+    },
+    {
+      "case": 7,
+      "grid": [
+        42,
+        72,
+        1
+      ],
+      "registers": 57,
+      "symbol": "volta_sgemm_128x32_tn",
+      "threads": 256
+    },
+    {
+      "case": 9,
+      "grid": [
+        1,
+        128,
+        5
+      ],
+      "registers": 86,
+      "symbol": "volta_sgemm_32x32_sliced1x4_tn",
+      "threads": 128
+    },
+    {
+      "case": 9,
+      "grid": [
+        224,
+        64,
+        1
+      ],
+      "registers": 122,
+      "symbol": "volta_sgemm_128x64_tn",
+      "threads": 128
+    },
+    {
+      "case": 11,
+      "grid": [
+        1,
+        72,
+        3
+      ],
+      "registers": 86,
+      "symbol": "volta_sgemm_32x32_sliced1x4_tn",
+      "threads": 128
+    },
+    {
+      "case": 11,
+      "grid": [
+        224,
+        36,
+        1
+      ],
+      "registers": 122,
+      "symbol": "volta_sgemm_128x64_tn",
+      "threads": 128
+    },
+    {
+      "case": 13,
+      "grid": [
+        1,
+        128,
+        5
+      ],
+      "registers": 86,
+      "symbol": "volta_sgemm_32x32_sliced1x4_tn",
+      "threads": 128
+    },
+    {
+      "case": 13,
+      "grid": [
+        42,
+        128,
+        1
+      ],
+      "registers": 57,
+      "symbol": "volta_sgemm_128x32_tn",
+      "threads": 256
+    },
+    {
+      "case": 15,
+      "grid": [
+        1,
+        72,
+        3
+      ],
+      "registers": 86,
+      "symbol": "volta_sgemm_32x32_sliced1x4_tn",
+      "threads": 128
+    },
+    {
+      "case": 15,
+      "grid": [
+        42,
+        72,
+        1
+      ],
+      "registers": 57,
+      "symbol": "volta_sgemm_128x32_tn",
+      "threads": 256
+    }
+  ],
+  "library": "libcublasLt.so.12.9.2.10",
+  "missing_sgemm": [],
+  "products": [
+    {
+      "bits": 8,
+      "grid": [
+        256,
+        21,
+        1
+      ],
+      "m": 4096,
+      "name": "qkv",
+      "registers": 236,
+      "symbol": "_ZN7cutlass7Kernel2I50cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8EEvNT_6ParamsE",
+      "threads": 128
+    },
+    {
+      "bits": 4,
+      "grid": [
+        256,
+        21,
+        1
+      ],
+      "m": 4096,
+      "name": "qkv",
+      "registers": 236,
+      "symbol": "_ZN7cutlass7Kernel2I50cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8EEvNT_6ParamsE",
+      "threads": 128
+    },
+    {
+      "bits": 8,
+      "grid": [
+        144,
+        21,
+        1
+      ],
+      "m": 2278,
+      "name": "qkv",
+      "registers": 236,
+      "symbol": "_ZN7cutlass7Kernel2I50cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8EEvNT_6ParamsE",
+      "threads": 128
+    },
+    {
+      "bits": 4,
+      "grid": [
+        144,
+        21,
+        1
+      ],
+      "m": 2278,
+      "name": "qkv",
+      "registers": 236,
+      "symbol": "_ZN7cutlass7Kernel2I50cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8EEvNT_6ParamsE",
+      "threads": 128
+    },
+    {
+      "bits": 8,
+      "grid": [
+        256,
+        6,
+        2
+      ],
+      "m": 4096,
+      "name": "out",
+      "registers": 236,
+      "symbol": "_ZN7cutlass7Kernel2I50cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8EEvNT_6ParamsE",
+      "threads": 128
+    },
+    {
+      "bits": 4,
+      "grid": [
+        256,
+        6,
+        2
+      ],
+      "m": 4096,
+      "name": "out",
+      "registers": 236,
+      "symbol": "_ZN7cutlass7Kernel2I50cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8EEvNT_6ParamsE",
+      "threads": 128
+    },
+    {
+      "bits": 8,
+      "grid": [
+        144,
+        6,
+        2
+      ],
+      "m": 2278,
+      "name": "out",
+      "registers": 236,
+      "symbol": "_ZN7cutlass7Kernel2I50cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8EEvNT_6ParamsE",
+      "threads": 128
+    },
+    {
+      "bits": 4,
+      "grid": [
+        144,
+        6,
+        2
+      ],
+      "m": 2278,
+      "name": "out",
+      "registers": 236,
+      "symbol": "_ZN7cutlass7Kernel2I50cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8EEvNT_6ParamsE",
+      "threads": 128
+    },
+    {
+      "bits": 8,
+      "grid": [
+        256,
+        28,
+        1
+      ],
+      "m": 4096,
+      "name": "fc1",
+      "registers": 236,
+      "symbol": "_ZN7cutlass7Kernel2I50cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8EEvNT_6ParamsE",
+      "threads": 128
+    },
+    {
+      "bits": 4,
+      "grid": [
+        256,
+        28,
+        1
+      ],
+      "m": 4096,
+      "name": "fc1",
+      "registers": 236,
+      "symbol": "_ZN7cutlass7Kernel2I50cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8EEvNT_6ParamsE",
+      "threads": 128
+    },
+    {
+      "bits": 8,
+      "grid": [
+        144,
+        28,
+        1
+      ],
+      "m": 2278,
+      "name": "fc1",
+      "registers": 236,
+      "symbol": "_ZN7cutlass7Kernel2I50cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8EEvNT_6ParamsE",
+      "threads": 128
+    },
+    {
+      "bits": 4,
+      "grid": [
+        144,
+        28,
+        1
+      ],
+      "m": 2278,
+      "name": "fc1",
+      "registers": 236,
+      "symbol": "_ZN7cutlass7Kernel2I50cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8EEvNT_6ParamsE",
+      "threads": 128
+    },
+    {
+      "bits": 8,
+      "grid": [
+        21,
+        32,
+        3
+      ],
+      "m": 4096,
+      "name": "fc2",
+      "registers": 250,
+      "symbol": "volta_s884gemm_fp16_256x128_ldg8_tn",
+      "threads": 256
+    },
+    {
+      "bits": 4,
+      "grid": [
+        21,
+        32,
+        3
+      ],
+      "m": 4096,
+      "name": "fc2",
+      "registers": 250,
+      "symbol": "volta_s884gemm_fp16_256x128_ldg8_tn",
+      "threads": 256
+    },
+    {
+      "bits": 8,
+      "grid": [
+        144,
+        6,
+        4
+      ],
+      "m": 2278,
+      "name": "fc2",
+      "registers": 236,
+      "symbol": "_ZN7cutlass7Kernel2I50cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8EEvNT_6ParamsE",
+      "threads": 128
+    },
+    {
+      "bits": 4,
+      "grid": [
+        144,
+        6,
+        4
+      ],
+      "m": 2278,
+      "name": "fc2",
+      "registers": 236,
+      "symbol": "_ZN7cutlass7Kernel2I50cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8EEvNT_6ParamsE",
+      "threads": 128
+    }
+  ],
+  "resources": {
+    "all": [
+      {
+        "allowlisted": false,
+        "arch": "sm_70",
+        "file": "probe.cu.o",
+        "hot": true,
+        "ldl": 0,
+        "local": 0,
+        "mangled": "_ZN3lab6finishEPfPK13__nv_bfloat16iiPj",
+        "name": "lab::finish",
+        "regs": 14,
+        "smem": 0,
+        "stack": 0,
+        "stl": 0
+      },
+      {
+        "allowlisted": false,
+        "arch": "sm_70",
+        "file": "probe.cu.o",
+        "hot": true,
+        "ldl": 0,
+        "local": 0,
+        "mangled": "_ZN3lab14normalize_downENS_2W4ENS_8ExpandedEiiPj",
+        "name": "lab::normalize_down",
+        "regs": 29,
+        "smem": 32,
+        "stack": 0,
+        "stl": 0
+      },
+      {
+        "allowlisted": false,
+        "arch": "sm_70",
+        "file": "probe.cu.o",
+        "hot": true,
+        "ldl": 0,
+        "local": 0,
+        "mangled": "_ZN3lab12normalize_upENS_2W4ENS_8ExpandedEiiPj",
+        "name": "lab::normalize_up",
+        "regs": 23,
+        "smem": 32,
+        "stack": 0,
+        "stl": 0
+      },
+      {
+        "allowlisted": false,
+        "arch": "sm_70",
+        "file": "probe.cu.o",
+        "hot": true,
+        "ldl": 0,
+        "local": 0,
+        "mangled": "_ZN3lab4packEPKfPK13__nv_bfloat16NS_8ExpandedEiPj",
+        "name": "lab::pack",
+        "regs": 48,
+        "smem": 32,
+        "stack": 0,
+        "stl": 0
+      },
+      {
+        "allowlisted": false,
+        "arch": "sm_70",
+        "file": "probe.cu.o",
+        "hot": true,
+        "ldl": 0,
+        "local": 0,
+        "mangled": "_ZN3lab7restoreEPfPKiS2_iiPj",
+        "name": "lab::restore",
+        "regs": 12,
+        "smem": 0,
+        "stack": 0,
+        "stl": 0
+      },
+      {
+        "allowlisted": false,
+        "arch": "sm_70",
+        "file": "probe.cu.o",
+        "hot": true,
+        "ldl": 0,
+        "local": 0,
+        "mangled": "_ZN3lab6scalesEPK6__halfPiiPj",
+        "name": "lab::scales",
+        "regs": 20,
+        "smem": 0,
+        "stack": 0,
+        "stl": 0
+      },
+      {
+        "allowlisted": false,
+        "arch": "sm_70",
+        "file": "probe.cu.o",
+        "hot": true,
+        "ldl": 0,
+        "local": 0,
+        "mangled": "_ZN3lab6unpackENS_2W4ENS_8ExpandedEiiPj",
+        "name": "lab::unpack",
+        "regs": 26,
+        "smem": 0,
+        "stack": 0,
+        "stl": 0
+      },
+      {
+        "allowlisted": false,
+        "arch": "sm_70",
+        "file": "a16.cu.o",
+        "hot": true,
+        "ldl": 0,
+        "local": 0,
+        "mangled": "_ZN4tela6linear6compat3a1638_GLOBAL__N__8fc7b1e1_6_a16_cu_4af8adab6decodeEPKaP6__halfm",
+        "name": "tela::linear::compat::a16::decode",
+        "regs": 14,
+        "smem": 0,
+        "stack": 0,
+        "stl": 0
+      },
+      {
+        "allowlisted": false,
+        "arch": "sm_70",
+        "file": "a16.cu.o",
+        "hot": true,
+        "ldl": 0,
+        "local": 0,
+        "mangled": "_ZN4tela6linear6compat3a1638_GLOBAL__N__8fc7b1e1_6_a16_cu_4af8adab6finishI13__nv_bfloat16EEvPKfPT_PKiPKjNS2_8PreparedEPjmiNS_7kernels7numeric6PolicyESF_",
+        "name": "tela::linear::compat::a16::finish<__nv_bfloat16>",
+        "regs": 22,
+        "smem": 0,
+        "stack": 0,
+        "stl": 0
+      },
+      {
+        "allowlisted": false,
+        "arch": "sm_70",
+        "file": "a16.cu.o",
+        "hot": true,
+        "ldl": 0,
+        "local": 0,
+        "mangled": "_ZN4tela6linear6compat3a1638_GLOBAL__N__8fc7b1e1_6_a16_cu_4af8adab6finishIfEEvPKfPT_PKiPKjNS2_8PreparedEPjmiNS_7kernels7numeric6PolicyESE_",
+        "name": "tela::linear::compat::a16::finish<float>",
+        "regs": 22,
+        "smem": 0,
+        "stack": 0,
+        "stl": 0
+      },
+      {
+        "allowlisted": false,
+        "arch": "sm_70",
+        "file": "a16.cu.o",
+        "hot": true,
+        "ldl": 0,
+        "local": 0,
+        "mangled": "_ZN4tela6linear6compat3a1638_GLOBAL__N__8fc7b1e1_6_a16_cu_4af8adab8metadataEPKfPK13__nv_bfloat16NS3_8SnapshotEib",
+        "name": "tela::linear::compat::a16::metadata",
+        "regs": 22,
+        "smem": 0,
+        "stack": 0,
+        "stl": 0
+      },
+      {
+        "allowlisted": false,
+        "arch": "sm_70",
+        "file": "a16.cu.o",
+        "hot": true,
+        "ldl": 0,
+        "local": 0,
+        "mangled": "_ZN4tela6linear6compat3a1638_GLOBAL__N__8fc7b1e1_6_a16_cu_4af8adab4packI13__nv_bfloat16Lb0ELb0EEEvPKT_P6__halfPiPji",
+        "name": "tela::linear::compat::a16::pack<__nv_bfloat16, false, false>",
+        "regs": 31,
+        "smem": 64,
+        "stack": 0,
+        "stl": 0
+      },
+      {
+        "allowlisted": false,
+        "arch": "sm_70",
+        "file": "a16.cu.o",
+        "hot": true,
+        "ldl": 0,
+        "local": 0,
+        "mangled": "_ZN4tela6linear6compat3a1638_GLOBAL__N__8fc7b1e1_6_a16_cu_4af8adab4packI13__nv_bfloat16Lb0ELb1EEEvPKT_P6__halfPiPji",
+        "name": "tela::linear::compat::a16::pack<__nv_bfloat16, false, true>",
+        "regs": 29,
+        "smem": 64,
+        "stack": 0,
+        "stl": 0
+      },
+      {
+        "allowlisted": false,
+        "arch": "sm_70",
+        "file": "a16.cu.o",
+        "hot": true,
+        "ldl": 0,
+        "local": 0,
+        "mangled": "_ZN4tela6linear6compat3a1638_GLOBAL__N__8fc7b1e1_6_a16_cu_4af8adab4packI13__nv_bfloat16Lb1ELb0EEEvPKT_P6__halfPiPji",
+        "name": "tela::linear::compat::a16::pack<__nv_bfloat16, true, false>",
+        "regs": 64,
+        "smem": 17472,
+        "stack": 0,
+        "stl": 0
+      },
+      {
+        "allowlisted": false,
+        "arch": "sm_70",
+        "file": "a16.cu.o",
+        "hot": true,
+        "ldl": 0,
+        "local": 0,
+        "mangled": "_ZN4tela6linear6compat3a1638_GLOBAL__N__8fc7b1e1_6_a16_cu_4af8adab4packI13__nv_bfloat16Lb1ELb1EEEvPKT_P6__halfPiPji",
+        "name": "tela::linear::compat::a16::pack<__nv_bfloat16, true, true>",
+        "regs": 48,
+        "smem": 17472,
+        "stack": 0,
+        "stl": 0
+      },
+      {
+        "allowlisted": false,
+        "arch": "sm_70",
+        "file": "a16.cu.o",
+        "hot": true,
+        "ldl": 0,
+        "local": 0,
+        "mangled": "_ZN4tela6linear6compat3a1638_GLOBAL__N__8fc7b1e1_6_a16_cu_4af8adab4packIfLb0ELb0EEEvPKT_P6__halfPiPji",
+        "name": "tela::linear::compat::a16::pack<float, false, false>",
+        "regs": 32,
+        "smem": 64,
+        "stack": 0,
+        "stl": 0
+      },
+      {
+        "allowlisted": false,
+        "arch": "sm_70",
+        "file": "a16.cu.o",
+        "hot": true,
+        "ldl": 0,
+        "local": 0,
+        "mangled": "_ZN4tela6linear6compat3a1638_GLOBAL__N__8fc7b1e1_6_a16_cu_4af8adab4packIfLb0ELb1EEEvPKT_P6__halfPiPji",
+        "name": "tela::linear::compat::a16::pack<float, false, true>",
+        "regs": 30,
+        "smem": 64,
+        "stack": 0,
+        "stl": 0
+      },
+      {
+        "allowlisted": false,
+        "arch": "sm_70",
+        "file": "a16.cu.o",
+        "hot": true,
+        "ldl": 0,
+        "local": 0,
+        "mangled": "_ZN4tela6linear6compat3a1638_GLOBAL__N__8fc7b1e1_6_a16_cu_4af8adab4packIfLb1ELb0EEEvPKT_P6__halfPiPji",
+        "name": "tela::linear::compat::a16::pack<float, true, false>",
+        "regs": 64,
+        "smem": 17472,
+        "stack": 0,
+        "stl": 0
+      },
+      {
+        "allowlisted": false,
+        "arch": "sm_70",
+        "file": "a16.cu.o",
+        "hot": true,
+        "ldl": 0,
+        "local": 0,
+        "mangled": "_ZN4tela6linear6compat3a1638_GLOBAL__N__8fc7b1e1_6_a16_cu_4af8adab4packIfLb1ELb1EEEvPKT_P6__halfPiPji",
+        "name": "tela::linear::compat::a16::pack<float, true, true>",
+        "regs": 48,
+        "smem": 17472,
+        "stack": 0,
+        "stl": 0
+      },
+      {
+        "allowlisted": false,
+        "arch": "sm_70",
+        "file": "a16.cu.o",
+        "hot": true,
+        "ldl": 0,
+        "local": 0,
+        "mangled": "_ZN4tela6linear6compat3a1638_GLOBAL__N__8fc7b1e1_6_a16_cu_4af8adab3rmsEPKfPK13__nv_bfloat16Pfif",
+        "name": "tela::linear::compat::a16::rms",
+        "regs": 28,
+        "smem": 32,
+        "stack": 0,
+        "stl": 0
+      }
+    ],
+    "arches": [
+      "sm_70"
+    ],
+    "cold_spill_count": 0,
+    "hot_spill_count": 0,
+    "spills": [],
+    "targets": 2,
+    "total_entries": 20
+  },
+  "sass": {
+    "_ZN7cutlass7Kernel2I50cutlass_70_tensorop_s884gemm_f16_128x128_tn_align8EEvNT_6ParamsE": {
+      "hmma": {
+        "HMMA.884.F32.F32.STEP0": 128,
+        "HMMA.884.F32.F32.STEP1": 128,
+        "HMMA.884.F32.F32.STEP2": 128,
+        "HMMA.884.F32.F32.STEP3": 128
+      },
+      "ldl": 0,
+      "stl": 0
+    },
+    "volta_s884gemm_fp16_256x128_ldg8_tn": {
+      "hmma": {
+        "HMMA.884.F32.F32.STEP0": 128,
+        "HMMA.884.F32.F32.STEP1": 128,
+        "HMMA.884.F32.F32.STEP2": 128,
+        "HMMA.884.F32.F32.STEP3": 128
+      },
+      "ldl": 0,
+      "stl": 0
+    },
+    "volta_sgemm_128x128_tn": {
+      "hmma": {},
+      "ldl": 0,
+      "stl": 0
+    },
+    "volta_sgemm_128x32_tn": {
+      "hmma": {},
+      "ldl": 0,
+      "stl": 0
+    },
+    "volta_sgemm_128x64_tn": {
+      "hmma": {},
+      "ldl": 0,
+      "stl": 0
+    },
+    "volta_sgemm_32x32_sliced1x4_tn": {
+      "hmma": {},
+      "ldl": 0,
+      "stl": 0
+    }
+  }
+}

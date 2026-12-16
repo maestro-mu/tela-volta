@@ -1,0 +1,62 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN3lab6finishEPfPK13__nv_bfloat16iiPj' for 'sm_70'
+ptxas info    : Function properties for _ZN3lab6finishEPfPK13__nv_bfloat16iiPj
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 14 registers, used 0 barriers, 384 bytes cmem[0]
+ptxas info    : Compile time = 3.445 ms
+ptxas info    : Compiling entry function '_ZN3lab7restoreEPfPKiS2_iiPj' for 'sm_70'
+ptxas info    : Function properties for _ZN3lab7restoreEPfPKiS2_iiPj
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 12 registers, used 0 barriers, 392 bytes cmem[0]
+ptxas info    : Compile time = 3.905 ms
+ptxas info    : Compiling entry function '_ZN3lab12normalize_upENS_2W4ENS_8ExpandedEiiPj' for 'sm_70'
+ptxas info    : Function properties for _ZN3lab12normalize_upENS_2W4ENS_8ExpandedEiiPj
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 23 registers, used 1 barriers, 32 bytes smem, 488 bytes cmem[0]
+ptxas info    : Compile time = 20.871 ms
+ptxas info    : Compiling entry function '_ZN3lab14normalize_downENS_2W4ENS_8ExpandedEiiPj' for 'sm_70'
+ptxas info    : Function properties for _ZN3lab14normalize_downENS_2W4ENS_8ExpandedEiiPj
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 29 registers, used 1 barriers, 32 bytes smem, 488 bytes cmem[0]
+ptxas info    : Compile time = 43.976 ms
+ptxas info    : Compiling entry function '_ZN3lab4packEPKfPK13__nv_bfloat16NS_8ExpandedEiPj' for 'sm_70'
+ptxas info    : Function properties for _ZN3lab4packEPKfPK13__nv_bfloat16NS_8ExpandedEiPj
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, used 1 barriers, 32 bytes smem, 464 bytes cmem[0]
+ptxas info    : Compile time = 69.406 ms
+ptxas info    : Compiling entry function '_ZN3lab6unpackENS_2W4ENS_8ExpandedEiiPj' for 'sm_70'
+ptxas info    : Function properties for _ZN3lab6unpackENS_2W4ENS_8ExpandedEiiPj
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 26 registers, used 0 barriers, 488 bytes cmem[0]
+ptxas info    : Compile time = 6.078 ms
+ptxas info    : Compiling entry function '_ZN3lab6scalesEPK6__halfPiiPj' for 'sm_70'
+ptxas info    : Function properties for _ZN3lab6scalesEPK6__halfPiiPj
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 20 registers, used 0 barriers, 384 bytes cmem[0]
+ptxas info    : Compile time = 7.821 ms
+## Law 4 Zero-Spill Audit (`cuobjdump`) — 2 target(s), 20 kernel-arch entries (sm_70)
+
+| Status | Arch | Kernel | File | REGS | SMEM (B) | STACK (B) | LOCAL (B) | STL | LDL |
+|---|---|---|---|---:|---:|---:|---:|---:|---:|
+| PASS | `sm_70` | `lab::finish` | `probe.cu.o` | 14 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `lab::normalize_down` | `probe.cu.o` | 29 | 32 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `lab::normalize_up` | `probe.cu.o` | 23 | 32 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `lab::pack` | `probe.cu.o` | 48 | 32 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `lab::restore` | `probe.cu.o` | 12 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `lab::scales` | `probe.cu.o` | 20 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `lab::unpack` | `probe.cu.o` | 26 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::linear::compat::a16::decode` | `a16.cu.o` | 14 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::linear::compat::a16::finish<__nv_bfloat16>` | `a16.cu.o` | 22 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::linear::compat::a16::finish<float>` | `a16.cu.o` | 22 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::linear::compat::a16::metadata` | `a16.cu.o` | 22 | 0 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::linear::compat::a16::pack<__nv_bfloat16, false, false>` | `a16.cu.o` | 31 | 64 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::linear::compat::a16::pack<__nv_bfloat16, false, true>` | `a16.cu.o` | 29 | 64 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::linear::compat::a16::pack<__nv_bfloat16, true, false>` | `a16.cu.o` | 64 | 17472 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::linear::compat::a16::pack<__nv_bfloat16, true, true>` | `a16.cu.o` | 48 | 17472 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::linear::compat::a16::pack<float, false, false>` | `a16.cu.o` | 32 | 64 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::linear::compat::a16::pack<float, false, true>` | `a16.cu.o` | 30 | 64 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::linear::compat::a16::pack<float, true, false>` | `a16.cu.o` | 64 | 17472 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::linear::compat::a16::pack<float, true, true>` | `a16.cu.o` | 48 | 17472 | **0** | **0** | **0** | **0** |
+| PASS | `sm_70` | `tela::linear::compat::a16::rms` | `a16.cu.o` | 28 | 32 | **0** | **0** | **0** | **0** |
+
+Summary: **0** hot spill(s), **0** allowlisted cold spill(s), **20** total kernel-arch entries checked.

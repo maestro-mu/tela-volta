@@ -1,0 +1,6 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 764']
+locked /tmp/tela-volta-phase2a.lock compute-sanitizer --tool synccheck --error-exitcode 86 python3 experiment.py small
+========= COMPUTE-SANITIZER
+========= ERROR SUMMARY: 0 errors
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 764']

@@ -1,0 +1,18 @@
+{
+  "bytes_tested": 256,
+  "independent_max_abs": 3.1086244689504383e-15,
+  "folded_max_abs": 4.163336342344337e-17,
+  "negative_controls_rel_l2": {
+    "nibbles": 1.284608506179099,
+    "a8_factor": 0.876762697024302,
+    "double_low": 0.07763681127191845,
+    "missing_low": 0.07763681127191845,
+    "double_smooth": 0.03979420721462987,
+    "double_rotation": 1.3422759988237916
+  },
+  "synthetic_requantization": {
+    "weight_rel_l2": 0.09059278463394026,
+    "output_rel_l2": 0.0857807051103576
+  },
+  "numpy": "2.3.5"
+}

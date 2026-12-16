@@ -1,0 +1,15 @@
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 764']
+locked /tmp/tela-volta-phase2a.lock ctest --test-dir tests -R ^volta_a16$ --no-tests=error --output-on-failure
+Test project ./tests
+    Start 15: volta_a16
+1/1 Test #15: volta_a16 ........................   Passed    0.39 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Label Time Summary:
+l0       =   0.39 sec*proc (1 test)
+volta    =   0.39 sec*proc (1 test)
+
+Total Test time (real) =   0.39 sec
+exit 0
+idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 764']
