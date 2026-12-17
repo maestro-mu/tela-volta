@@ -32,6 +32,9 @@ inline std::string usage_text() {
       "                   [--upscaler <name|path|off>[:x<scale>][:vae=<path>][:quant=int8|bf16][:detail=<0..1>][:interval=<n>][:color-fix=lab|wavelet|adain|off][:batch=<4k+1>][:overlap=<n>][:tile=<px>][:tile-overlap=<px>][:noise=<f>][:seed=<n>]]\n"
       "                   [-o out.mp4|out.png|folder/] [--name <template>]\n"
       "       tela render --request request.safetensors -o latent.safetensors [--quant <part>=<type> ...] [--key value ...]\n"
+      "       tela prepare <H3 input options> --output-request request.safetensors\n"
+      "       tela denoise --request request.safetensors --checkpoint <file> -o av.safetensors\n"
+      "       tela decode --latent av.safetensors --video-vae <file> [--audio-vae <file>] -o out.mp4 [--raw-dir <new-dir>] [--legacy]\n"
       "       tela refmod --ref <path>[:<size>|:match|:max] ... -o <name|path> [--name <label>] [--mask <path>] [--concept <type>] [--description <text>] [--retention <0..1|preset>] [--dtype f32|f16|bf16] [--models <dir>] [--device <n>]\n"
       "       tela serve [--models <dir>] [--checkpoint <file> | --preset <file>] [--port 8765 | --listen 127.0.0.1:8765] [--api-key <key> | --api-key-file <path>] [--crf <0..51>] [--pix-fmt yuv420p|yuv444p] [--key value ...]\n"
       "       tela doctor [--json] [--device <n>] [--models <dir>]\n"
@@ -129,7 +132,8 @@ inline void resolve_video_encode(engine::VideoEncodeOptions& opt, bool has_crf) 
   } catch (const std::exception& e) { usage(e.what()); }
 }
 
-namespace render { int run(const std::vector<std::string>& args); }
+namespace split { int decode(const std::vector<std::string>& args); }
+namespace render { int run(const std::vector<std::string>& args, engine::RenderRole role = engine::RenderRole::full); }
 namespace quantize { int run(const std::vector<std::string>& args); }
 namespace refmod { int run(const std::vector<std::string>& args); }
 namespace http { int run(const std::vector<std::string>& args); }

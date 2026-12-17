@@ -76,6 +76,13 @@ std::pair<int, int> size_short_edge(int width, int height, int low, int high) {
           std::max(k_canvas_multiple, round_to(height * scale, k_canvas_multiple))};
 }
 
+int audio_ticks(int frames) {
+  const double ticks = std::nearbyint(frames / k_fps * k_audio_hz);
+  if (!std::isfinite(ticks) || ticks < 0.0 || ticks > double(std::numeric_limits<int>::max()))
+    throw std::runtime_error("inputs: audio tick count exceeds maximum supported value");
+  return int(ticks);
+}
+
 int latent_frames(int frames) {
   if (frames <= 0) return 0;
   if (frames == 1) return 1;
@@ -283,12 +290,7 @@ Geometry geometry(const tela_inputs& in, const PackSettings& settings, const Key
   g.has_first_frame = has_first;
   g.has_last_frame = has_last;
   g.video_t = latent_frames(g.frames);
-  if (g.frames > 1) {
-    const double audio_ticks = std::nearbyint(g.frames / k_fps * k_audio_hz);
-    if (!std::isfinite(audio_ticks) || audio_ticks < 0.0 || audio_ticks > double(std::numeric_limits<int>::max()))
-      refuse("audio tick count exceeds maximum supported value");
-    g.audio_t = int(audio_ticks);
-  }
+  if (g.frames > 1) g.audio_t = audio_ticks(g.frames);
 
   if (!guides.empty() && g.frames >= 5) {
     g.guides.reserve(guides.size());

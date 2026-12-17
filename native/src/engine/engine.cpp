@@ -378,17 +378,20 @@ std::string resolved_preset_label(const tela_engine* e) {
 
 namespace detail {
 
-tela_engine* open(const char* const* options, int count, tela_progress_fn fn, void* ctx) {
+tela_engine* open(const char* const* options, int count, tela_progress_fn fn, void* ctx, StageOptions stage) {
   auto e = std::make_unique<tela_engine>();
   e->progress_fn = fn;
   e->progress_ctx = ctx;
-  set(*e, options, count);
+  set(*e, options, count, std::move(stage));
   return e.release();
 }
 
-void set(tela_engine& e, const char* const* options, int count) {
+void set(tela_engine& e, const char* const* options, int count, StageOptions stage) {
   ScopeGuard sync_status([&] { publish_residency_status(e); });
-  Options next = parse_c_options(options, count, e.options, true);
+  Options next = parse_c_options(options, count, e.options, stage.role != RenderRole::denoise);
+  next.stage = std::move(stage);
+  if (next.stage.role != RenderRole::full && (next.upscaler || !next.controlnet.empty() || !next.control.empty()))
+    throw std::runtime_error("split stages do not support upscaling or ControlNet");
   if (!next.preset.empty() &&
       (!e.is_ready || next.preset != e.options.preset || next.is_auto_preset != e.options.is_auto_preset))
     log("model", "preset=" + parse::utf8_from_path(next.preset) + (next.is_auto_preset ? " (auto)" : ""));

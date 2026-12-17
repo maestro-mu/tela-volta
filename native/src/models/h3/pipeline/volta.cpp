@@ -4,6 +4,7 @@
 #include "models/h3/checkpoint.h"
 #include "models/h3/audio_vae.h"
 #include "core/log.h"
+#include "engine/split.h"
 #include "models/h3/video_vae_plan.h"
 #include "models/h3/video_vae_fp16.h"
 #include "models/qwen3vl/f32.h"
@@ -61,8 +62,10 @@ void check_options(model::Options& o) {
   o.pack.audio_mode = engine::AudioMode::generate;
   if (o.steps > model::dense::k_max_steps)
     throw std::runtime_error("Volta native: at most 1000 steps");
-  model::build_default_knots(o);
-  model::dense::check_schedule(o.pack.sampler, o.pack.knots);
+  if (o.stage.role != engine::RenderRole::denoise) {
+    model::build_default_knots(o);
+    model::dense::check_schedule(o.pack.sampler, o.pack.knots);
+  }
 }
 
 void check_weights(model::Options& o) {
@@ -73,6 +76,7 @@ void check_weights(model::Options& o) {
   if (o.overrides.weights && *o.overrides.weights != stored)
     throw std::runtime_error("Volta native: requested DiT storage does not match checkpoint");
   o.overrides.weights = stored;
+  if (o.stage.role == engine::RenderRole::denoise) return;
   const Safetensors text(o.text_encoder);
   const auto config = text_encoder::Config::load(text);
   if (config.hidden != model::text_dim) throw std::runtime_error("Volta native: text encoder hidden dimension mismatch");
@@ -87,17 +91,25 @@ void check_weights(model::Options& o) {
 model::Options resolve_options(const engine::Options& common) {
   auto o = model::parse(common);
   check_options(o);
+  if (o.stage.role == engine::RenderRole::denoise) {
+    check_weights(o);
+    return o;
+  }
   const auto roots = parse::model_search_roots(o.has_explicit_models ? o.models : std::filesystem::path{});
   o.text_encoder = parse::resolve_model(o.text_encoder, "text_encoders", roots, "text_encoder");
-  o.video_vae = parse::resolve_model(o.video_vae, "vae", roots, "video_vae");
-  o.audio_vae = parse::resolve_model(o.audio_vae, "vae", roots, "audio_vae");
-  if (o.has_explicit_video_vae_decode) {
+  const bool prepare = o.stage.role == engine::RenderRole::prepare;
+  if (!prepare || o.stage.has_reference)
+    o.video_vae = parse::resolve_model(o.video_vae, "vae", roots, "video_vae");
+  if (!prepare) o.audio_vae = parse::resolve_model(o.audio_vae, "vae", roots, "audio_vae");
+  if (!prepare && o.has_explicit_video_vae_decode) {
     o.video_vae_decode = parse::resolve_model(o.video_vae_decode, "vae", roots, "video_vae_decode");
     if (!std::filesystem::equivalent(o.video_vae, o.video_vae_decode))
       throw std::runtime_error("Volta native: use the fixed FP16 video VAE for decode");
   }
-  vae::Fp16Decoder::validate_checkpoint(o.video_vae);
-  audio_vae::validate_decoder_checkpoint(o.audio_vae);
+  if (!prepare) {
+    vae::Fp16Decoder::validate_checkpoint(o.video_vae);
+    audio_vae::validate_decoder_checkpoint(o.audio_vae);
+  }
   check_weights(o);
   check_sampler(o, o.pack.sampler, 0.f);
   if (!o.tokenizer.empty()) o.tokenizer = parse::resolve_model(o.tokenizer, "text_encoders", roots, "tokenizer");
@@ -161,6 +173,14 @@ void run_conditioning_and_pack(const model::Options& opts, std::uint64_t generat
                     std::int64_t(g.audio_t) * model::audio_streams + (g.sheet_width / 32) * (g.sheet_height / 32);
   if (rows > 1000000 - 32768) throw std::runtime_error("Volta native: requested geometry exceeds bounded plan");
   vae::check_fp16_decode_shape(g.video_t, g.height / 16, g.width / 16);
+  if (opts.stage.role == engine::RenderRole::prepare) {
+    const auto noise = model::noise_count(s.eff_pack.sampler, s.eff_pack.knots);
+    const auto elements = std::size_t(g.video_t) * (g.height / 16) * (g.width / 16) * model::latent_channels +
+                          std::size_t(g.audio_t) * model::audio_streams * model::audio_in;
+    if (elements * sizeof(float) * (3 + noise) > engine::split::k_max_bytes ||
+        std::size_t(g.frames) * g.height * g.width * 3 > engine::split::k_max_rgb_bytes)
+      throw std::runtime_error("prepare exceeds split artifact limits");
+  }
   s.begin_encode();
   throw_if_cancelled(s.relay.cancel);
   auto& staged = opts.is_cache ? s.staged_cache.emplace(cache) : s.staged_cache.emplace();

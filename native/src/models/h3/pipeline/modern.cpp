@@ -151,6 +151,12 @@ model::Options resolve_options(model::Options options, bool query_gpu, bool emit
                                  ? "remake mode requires an explicit --checkpoint (e.g. viggle_remake_swap_*)"
                                  : "the checkpoint is not set (--checkpoint, or a preset that names it)");
   options.checkpoint = parse::resolve_model(options.checkpoint, "diffusion_models", roots, "checkpoint", true, emit_log);
+  if (options.stage.role == engine::RenderRole::denoise) {
+    options.is_preload_codecs = false;
+    options.is_decode = false;
+    options.pack.audio_mode = engine::AudioMode::generate;
+    return options;
+  }
   if (!options.has_explicit_text_encoder) {
     if (!options.has_explicit_text_precision) {
       options.text_encoder = model::find_default_text_encoder(roots, has_fp4);

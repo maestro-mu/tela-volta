@@ -23,9 +23,10 @@ bool same(const std::vector<T>& a, const std::vector<T>& b) {
 bool same(const model::Request& a, const model::Request& b) {
   const auto& x = a.layout;
   const auto& y = b.layout;
-  bool is_same = x.rows == y.rows && x.reusable_begin == y.reusable_begin && x.segments.size() == y.segments.size();
+  bool is_same = a.cfg_scale == b.cfg_scale && x.ref_video_begin == y.ref_video_begin && x.ref_video_end == y.ref_video_end &&
+                 x.plan.engine_row == y.plan.engine_row && x.plan.rows == y.plan.rows && x.rows == y.rows && x.reusable_begin == y.reusable_begin && x.segments.size() == y.segments.size();
   for (std::size_t i = 0; is_same && i < x.segments.size(); ++i)
-    is_same = x.segments[i].begin == y.segments[i].begin && x.segments[i].end == y.segments[i].end && x.segments[i].kind == y.segments[i].kind &&
+    is_same = x.segments[i].begin == y.segments[i].begin && x.segments[i].end == y.segments[i].end && x.segments[i].kind == y.segments[i].kind && x.segments[i].is_sparse == y.segments[i].is_sparse &&
               x.segments[i].t == y.segments[i].t && x.segments[i].h == y.segments[i].h && x.segments[i].w == y.segments[i].w;
   const auto steps_same = [](const auto& p, const auto& q) {
     bool is_equal = p.size() == q.size();
@@ -90,6 +91,17 @@ int main() {
       fl_in.width = k_w, fl_in.height = k_h, fl_in.frames = k_f, fl_in.seed = 7, fl_in.prompt = "fl2va req";
       engine::Encoded enc;
       enc.prompt.tags.assign(k_text, 1);
+      enc.prompt.states = TextStates(std::vector<__nv_bfloat16>(std::size_t(k_text) * model::text_dim), k_text, model::text_dim);
+      enc.prompt.states = TextStates(std::vector<float>(std::size_t(k_text) * model::text_dim, 1.125f), k_text, model::text_dim);
+      const auto generated = engine::pack(enc, fl_in, fl_s);
+      engine::request::write(generated, written_file);
+      const auto replay = engine::request::read_split(written_file);
+      check::require(same(generated, replay), "generated F32 split request fields");
+      check_round_trip(written_file, scratch.dir / "round.safetensors", replay);
+      auto invalid = replay;
+      invalid.clean_audio.front() = 1.f;
+      engine::request::write(invalid, written_file);
+      check::require(!check::error_of([&] { engine::request::read_split(written_file); }).empty(), "split accepted clean audio");
       enc.prompt.states = TextStates(std::vector<__nv_bfloat16>(std::size_t(k_text) * model::text_dim), k_text, model::text_dim);
       std::vector<float> z0(std::size_t(24) * k_lh * k_lw, 0.25f), z1(std::size_t(24) * k_lh * k_lw, -0.5f);
       for (const std::vector<engine::Keyframe>& kfs :

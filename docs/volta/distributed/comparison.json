@@ -1,0 +1,270 @@
+{
+  "request.safetensors": {
+    "sha256": "7bbe7acb6e5b1585661d8d3ff53d8ac2e3195cb6b7171e712dd13340bc47a620",
+    "bytes": 5436975,
+    "header_bytes": 2048,
+    "tensors": {
+      "positions": {
+        "dtype": "F64",
+        "shape": [
+          734,
+          3
+        ],
+        "bytes": 17616,
+        "sha256": "1da6f3b4869cb378151dd550d3146ab0c8a46a62aeedfdfcc1262c337f560375"
+      },
+      "segments": {
+        "dtype": "I32",
+        "shape": [
+          4,
+          6
+        ],
+        "bytes": 96,
+        "sha256": "b77d59b4d3212c958f31564171a3957f2f487600d028a05c05aeb9e32cff4824"
+      },
+      "text": {
+        "dtype": "F32",
+        "shape": [
+          180,
+          5120
+        ],
+        "bytes": 3686400,
+        "sha256": "c97411780b77b3b51970c0fe19f036d0d7dace11aff33f72e772798c8983c697"
+      },
+      "cond_video": {
+        "dtype": "F32",
+        "shape": [
+          60,
+          96
+        ],
+        "bytes": 23040,
+        "sha256": "792712e17f9326f91863e721a2b47b611fb3667bd1d79bdf03517b25d6e6beaf"
+      },
+      "cond_audio": {
+        "dtype": "F32",
+        "shape": [
+          0,
+          32
+        ],
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "visual_aug": {
+        "dtype": "F32",
+        "shape": [],
+        "bytes": 4,
+        "sha256": "cca6554fcb41bd98d8755b6d4fc32bbd1a9461252f2317f4097479699cfa66b6"
+      },
+      "audio_aug": {
+        "dtype": "F32",
+        "shape": [],
+        "bytes": 4,
+        "sha256": "e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c"
+      },
+      "video": {
+        "dtype": "F32",
+        "shape": [
+          24,
+          7,
+          12,
+          20
+        ],
+        "bytes": 161280,
+        "sha256": "88e5ba54191e5ef9f74296396e8c234c1bbe473fd5fb039028e0fb6258411c5d"
+      },
+      "video_t": {
+        "dtype": "I32",
+        "shape": [],
+        "bytes": 4,
+        "sha256": "e8613f5a5bc9f9feeda32a8e7c80b69dd4878e47b6a91723fb15eb84236b6a2b"
+      },
+      "video_h": {
+        "dtype": "I32",
+        "shape": [],
+        "bytes": 4,
+        "sha256": "42f4aeb81c1ef81f771f3de8abca9dcf66901c575530e7672e4b1146474ae650"
+      },
+      "video_w": {
+        "dtype": "I32",
+        "shape": [],
+        "bytes": 4,
+        "sha256": "447e12701a0d03cf90a4ad7f02f1a045b35d284e26fe520440edb116d76bf700"
+      },
+      "audio": {
+        "dtype": "F32",
+        "shape": [
+          32,
+          2,
+          37
+        ],
+        "bytes": 9472,
+        "sha256": "3dffb4539a78de4de0e22b1fb99d58f69530f6e3812f8904cf52a1848cfacc2f"
+      },
+      "audio_t": {
+        "dtype": "I32",
+        "shape": [],
+        "bytes": 4,
+        "sha256": "dcd1430b981b4550707e196a4954598d6bd8a4f078fd0ab883eb9e857242811d"
+      },
+      "audio_scale": {
+        "dtype": "F32",
+        "shape": [],
+        "bytes": 4,
+        "sha256": "4f4b9b7d8b86633e2824e2f439819357b0cd010ab410ea1a691b12c5f94e91e0"
+      },
+      "noise_video": {
+        "dtype": "F32",
+        "shape": [
+          24,
+          7,
+          12,
+          20
+        ],
+        "bytes": 161280,
+        "sha256": "88e5ba54191e5ef9f74296396e8c234c1bbe473fd5fb039028e0fb6258411c5d"
+      },
+      "noise_audio": {
+        "dtype": "F32",
+        "shape": [
+          32,
+          2,
+          37
+        ],
+        "bytes": 9472,
+        "sha256": "3dffb4539a78de4de0e22b1fb99d58f69530f6e3812f8904cf52a1848cfacc2f"
+      },
+      "clean_video": {
+        "dtype": "F32",
+        "shape": [
+          24,
+          7,
+          12,
+          20
+        ],
+        "bytes": 161280,
+        "sha256": "d3d87492714ae325f932c67db409c3ea1625b5c651f197f7023f63e04fc8c530"
+      },
+      "clean_audio": {
+        "dtype": "F32",
+        "shape": [
+          32,
+          2,
+          37
+        ],
+        "bytes": 9472,
+        "sha256": "1fc68fa815af4ede0bac8ddb41f53da188f7fd9d0db28c476c6c3d5a3c285fa1"
+      },
+      "mask_video": {
+        "dtype": "F32",
+        "shape": [
+          0
+        ],
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "mask_audio": {
+        "dtype": "F32",
+        "shape": [
+          0
+        ],
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "step_noise_video": {
+        "dtype": "F32",
+        "shape": [
+          7,
+          24,
+          7,
+          12,
+          20
+        ],
+        "bytes": 1128960,
+        "sha256": "5d2648d58c2a345c5d59c21afec4f0721b9899ce42d075ce195f302893066160"
+      },
+      "step_noise_audio": {
+        "dtype": "F32",
+        "shape": [
+          7,
+          32,
+          2,
+          37
+        ],
+        "bytes": 66304,
+        "sha256": "41c02026cb817de7173923071a152c3c30ef0068d7f6fb6ee94562e5e07e78f3"
+      },
+      "sigmas": {
+        "dtype": "F32",
+        "shape": [
+          9
+        ],
+        "bytes": 36,
+        "sha256": "0065740df9b67deec207c8a160d2c5d8c73d0be9c37fa96993a43e807aaa49f5"
+      },
+      "shift_video": {
+        "dtype": "F32",
+        "shape": [],
+        "bytes": 4,
+        "sha256": "d9fc8a51763953481a1808af3156bcb8144c2f925e96dec623c886f6d9d975b2"
+      },
+      "shift_audio": {
+        "dtype": "F32",
+        "shape": [],
+        "bytes": 4,
+        "sha256": "ea2845900b5856c9bf354b1aa9761b5aa6888e5ed61738fe9579ca42bc0f6054"
+      },
+      "tags": {
+        "dtype": "U8",
+        "shape": [
+          180
+        ],
+        "bytes": 180,
+        "sha256": "9269b32a752d54e8acc5dfe8de4d3c965235cbe7d49e6eb63f74af9e837c1e3e"
+      },
+      "sampler": {
+        "dtype": "U8",
+        "shape": [
+          3
+        ],
+        "bytes": 3,
+        "sha256": "43cfec738aa8aa655cc9db961be4005971c800ae14be81d6dc28c8a805eb81ca"
+      }
+    }
+  },
+  "av.safetensors": {
+    "sha256": "845bafc9409818badbb8f7201936b754ac1501031b0ffecab6af1b765bed512d",
+    "bytes": 170968,
+    "header_bytes": 216,
+    "tensors": {
+      "video": {
+        "dtype": "F32",
+        "shape": [
+          24,
+          7,
+          12,
+          20
+        ],
+        "bytes": 161280,
+        "sha256": "f53c6d4a4787f09e85cd3da5bbda1181a86655e4ecde3d8cfc4aa6e4bdfc9f0e"
+      },
+      "audio": {
+        "dtype": "F32",
+        "shape": [
+          32,
+          2,
+          37
+        ],
+        "bytes": 9472,
+        "sha256": "e7e694069f84f4b39b6c002d0a5fc84787a8523b5d7d585e3c06e7449bd75993"
+      }
+    }
+  },
+  "frames.rgb": {
+    "sha256": "dd761a4cc4c95348495d09eec9272ee4232ba8652aaded8f9d4423c8ee6236a7",
+    "bytes": 4055040
+  },
+  "stereo.f32": {
+    "sha256": "b1a2b9cb96e20bf919e55b28d479cfb0011dabaa3088244cc50c5a3d49c8de3f",
+    "bytes": 236800
+  }
+}

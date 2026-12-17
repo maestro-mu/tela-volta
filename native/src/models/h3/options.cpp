@@ -709,6 +709,7 @@ Options parse(const engine::Options& common, bool dedupe_loras) {
     }
   }
   if (dedupe_loras) engine::dedupe_loras(opts.loras, opts.auto_preset_lora_count, false);
+  opts.stage = common.stage;
   opts.has_reset = common.has_reset;
   if (!common.checkpoint.empty()) opts.checkpoint = common.checkpoint;
   if (!common.has_explicit_models && !common.models.empty()) opts.models = common.models;

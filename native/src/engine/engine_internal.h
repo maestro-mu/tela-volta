@@ -59,8 +59,8 @@ std::span<const Family> builtin_families();
 bool try_quantize_encoder(const Options& opts, const std::filesystem::path& out_path,
                           cudaStream_t stream, tela_progress_fn fn, void* ctx);
 
-tela_engine* open(const char* const* options, int count, tela_progress_fn fn, void* ctx);
-void set(tela_engine& e, const char* const* options, int count);
+tela_engine* open(const char* const* options, int count, tela_progress_fn fn, void* ctx, StageOptions stage = {});
+void set(tela_engine& e, const char* const* options, int count, StageOptions stage = {});
 void render(tela_engine& e, const tela_inputs& in, tela_outputs& out);
 void free_vram(tela_engine& e);
 void quantize_checkpoint(const char* const* options, int count, const char* out_path, tela_progress_fn fn, void* ctx);

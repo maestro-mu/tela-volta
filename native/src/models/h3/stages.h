@@ -245,6 +245,7 @@ Geometry geometry(const tela_inputs& inputs, const PackSettings& settings, const
 std::pair<int, int> size_short_edge(int width, int height, int low, int high);
 
 int latent_frames(int frames);
+int audio_ticks(int frames);
 
 int round_up_frames(int frames);
 

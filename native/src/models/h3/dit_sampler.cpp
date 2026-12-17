@@ -773,7 +773,7 @@ DitPlanPick eval_dit_modes(const Model& model, const DitShape& shape, const Requ
 }
 
 void prepare_dit_plan(Model& model, const Request& request, const plan::Settings& attention, std::size_t stage_bytes,
-                      cudaStream_t stream) {
+                      cudaStream_t stream, bool require_fit) {
   const Weights& w = model.weights;
   const std::vector<EvalPoint> evals = eval_schedule(request.sampler, request.sigmas);
   const DitShape shape = make_dit_shape(request, evals);
@@ -785,6 +785,7 @@ void prepare_dit_plan(Model& model, const Request& request, const plan::Settings
   int chosen_idx = plan.picked.index;
   int resident = plan.has_blocks ? plan.picked.resident_blocks : block_count;
   if (chosen_idx < 0) {
+    if (require_fit) throw std::runtime_error("denoise: DiT exceeds usable VRAM");
     chosen_idx = 0;
     std::size_t best_peak = std::numeric_limits<std::size_t>::max();
     for (std::size_t i = 0; i < plan.opts.size(); ++i) {
@@ -1030,13 +1031,13 @@ FitEstimate estimate_fit(const Model& model, int rows, int text, int ref_rows, i
 }
 
 void prepare(Model& model, const Request& request, const plan::Settings& attention, std::size_t stage_bytes,
-             cudaStream_t stream) {
+             cudaStream_t stream, bool require_fit) {
   if (request.text.empty() || request.text.dtype() != Dtype::bf16 || request.text.features() != text_dim ||
       (!request.text_uncond.empty() && (request.text_uncond.dtype() != Dtype::bf16 || request.text_uncond.features() != text_dim)))
     throw std::runtime_error("prepare: modern DiT requires BF16 text states with the model feature dimension");
   const plan::Settings eff_attn = effective_step_attention(request, attention, false);
   controlnet::prepare(model, request, eff_attn, stream);
-  prepare_dit_plan(model, request, eff_attn, stage_bytes, stream);
+  prepare_dit_plan(model, request, eff_attn, stage_bytes, stream, require_fit);
 }
 
 Result render(Model& model, const Request& request, const plan::Settings& attention, cudaStream_t stream) {
