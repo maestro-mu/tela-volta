@@ -8,6 +8,7 @@
 
 #include <algorithm>
 #include <array>
+#include <cmath>
 #include <fstream>
 #include <iostream>
 #include <limits>
@@ -25,13 +26,14 @@ struct Monitor {
   bool cancel_final = false;
   bool valid = true;
   int blocks = 0, previews = 0, events = 0;
+  int expected_steps = 8;
 };
 
 void progress(void* opaque, const tela_progress_event* event) {
   auto& m = *static_cast<Monitor*>(opaque);
   constexpr std::array order{TELA_STAGE_ENCODE_START, TELA_STAGE_ENCODE_DONE, TELA_STAGE_SAMPLE_START,
                              TELA_STAGE_DECODE_START, TELA_STAGE_DECODE_DONE, TELA_STAGE_DONE};
-  m.valid &= event->steps == 8 && event->cc == 70 && event->cuda_stream && event->blocks == 50 &&
+  m.valid &= event->steps == m.expected_steps && event->cc == 70 && event->cuda_stream && event->blocks == 50 &&
              event->gpu_name && event->quant && std::string_view(event->quant) == "W8A16" && !event->is_spark;
   m.valid &= event->resident_blocks == 50 && event->total_blocks == 50 && event->latent_channels == 24 &&
              event->frames == (m.rows == 30950 ? 141 : 22) && event->width == event->video_w * 16 &&
@@ -112,15 +114,19 @@ void configure(tela_engine* engine, const std::string& option) {
   require(!code, option + " failed: " + tela_error(engine));
 }
 
-std::string render(Monitor& m, const tela_inputs& in, bool hit, int rows = 0, const fs::path& mp4 = {}) {
+std::string render(Monitor& m, const tela_inputs& in, bool hit, int rows = 0, const fs::path& mp4 = {},
+                   int steps = 8) {
   m = {m.engine, rows};
+  m.expected_steps = steps;
   tela_outputs out{};
   const int code = tela_render(m.engine, &in, &out);
   require(!code && !*tela_error(m.engine), std::string("render failed: ") + tela_error(m.engine));
-  require(m.valid && m.blocks == 400 && m.previews == 8 && m.events == 6, "progress order or dimensions");
-  require(out.is_cache_hit == int(hit) && out.steps == 8 && out.frames && out.audio && out.latent &&
+  require(m.valid && m.blocks == 50 * steps && m.previews == steps && m.events == 6, "progress order or dimensions");
+  require(out.is_cache_hit == int(hit) && out.steps == steps && out.frames && out.audio && out.latent && out.step_ms &&
           out.frame_count == in.frames && out.width == in.width && out.height == in.height &&
           out.audio_rate == 32000 && out.audio_samples == (in.frames == 22 ? 29600 : 188000), "output/cache contract");
+  for (int i = 0; i < steps; ++i)
+    require(std::isfinite(out.step_ms[i]) && out.step_ms[i] > 0, "actual step time");
   const float* latent = out.audio;
   std::size_t count = 1;
   require(!tela_get_audio_latent(m.engine, &latent, &count, nullptr, nullptr) && !latent && !count,
@@ -199,8 +205,12 @@ void lifecycle(Monitor& m, tela_inputs in, tela::engine::Picture& picture, const
   configure(engine, "cuda-graph=auto");
   refuse(engine, in, "cuda-graph off");
   configure(engine, "cuda-graph=off");
-  configure(engine, "steps=4");
-  refuse(engine, in, "8 steps");
+  for (int steps : {4, 12}) {
+    configure(engine, "steps=" + std::to_string(steps));
+    render(m, in, false, 734, {}, steps);
+  }
+  configure(engine, "knots=1,0");
+  render(m, in, false, 734, {}, 1);
   configure(engine, "steps=8");
   configure(engine, "vram-budget=1gb");
   refuse(engine, in, "exceeds VRAM plan");

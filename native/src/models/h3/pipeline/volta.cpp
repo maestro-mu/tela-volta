@@ -126,8 +126,6 @@ void check_inputs(const tela_inputs& in, const model::Options& options) {
     throw std::runtime_error("Volta native: conflicting sheet inputs");
   if (!pic.rgb || pic.width <= 0 || pic.height <= 0 || pic.width > 32768 || pic.height > 32768 || pic.window_mask)
     throw std::runtime_error("Volta native: expected one unscoped RGB24 image with each dimension in [1,32768]");
-  if (options.pack.sampler == model::Sampler::lcm && options.pack.knots.size() != 9)
-    throw std::runtime_error("Volta Ref2VA with LCM requires 8 steps");
   if (options.attention.cuda_graph != plan::CudaGraph::off ||
       !reference_precision(options))
     throw std::runtime_error("Volta Ref2VA requires W8A16 or W4A16 DiT and INT8 text and --cuda-graph off");

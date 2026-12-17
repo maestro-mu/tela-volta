@@ -42,7 +42,7 @@ See [testing](docs/SM70.md#testing) for CPU suites, GPU checks and diagnostics t
 | Feature | SM70 behavior |
 | --- | --- |
 | T2VA and single-image Ref2VA | Native Qwen3-VL Vision and LM, Video VAE encoder, video and stereo audio decoders |
-| [Samplers](docs/SM70.md#samplers) | LCM by default or `res_multistep`. Use eight steps for LCM with an image |
+| [Samplers](docs/SM70.md#samplers) | LCM by default or `res_multistep`. Set `--steps N` or `--knots`; eight steps are the Eros-Max comparison baseline |
 | CLI and C ABI v5 | `tela render`, `libtela`, encoding cache, cancellation and retry. Saved Request replay returns the video latent |
 | Generation settings | Dense attention by default, CFG 1, shift 12/3, `--spark off --reuse off`. Set `--cuda-graph off` for Ref2VA and for `res_multistep` |
 | [Experimental Spark attention](docs/SM70.md#experimental-spark-attention) | `--spark on --cuda-graph off --reuse off`. Local numerical checks and short smoke tests only. Full-length quality evaluation is pending |
