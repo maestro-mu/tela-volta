@@ -13,6 +13,10 @@ tela_apply_warnings(tela-volta-codecs)
 
 if(TELA_TESTS)
   target_link_libraries(test_volta_contract PRIVATE tela_engine)
+  set_tests_properties(volta_contract PROPERTIES ENVIRONMENT "CUDA_VISIBLE_DEVICES=")
+  add_test(NAME volta_latent_cli COMMAND ${CMAKE_COMMAND} -DCLI=$<TARGET_FILE:tela-cli>
+    -P "${PROJECT_SOURCE_DIR}/tests/volta/latent_cli.cmake")
+  set_tests_properties(volta_latent_cli PROPERTIES LABELS cpu ENVIRONMENT "CUDA_VISIBLE_DEVICES=")
   tela_add_test(cpu volta_vision_tokens tests/volta/vision_tokens.cpp tela_h3_pipeline
     ARGS "${PROJECT_SOURCE_DIR}/assets/qwen2-tokenizer"
          "${PROJECT_SOURCE_DIR}/../docs/volta/ref2va/evidence/phase-3b.3-3/prompt.txt")

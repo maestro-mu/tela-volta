@@ -4,6 +4,7 @@
 #include "engine/media.h"
 #include "engine/options.h"
 #include "tela/engine.h"
+#include "latent_output.h"
 #include "output_name.h"
 #include "preview.h"
 
@@ -86,31 +87,6 @@ std::string active_latent_only_key(std::span<const std::string> opts) {
 bool is_decode_disabled(std::span<const std::string> opts) {
   const std::string v = find_option_value(opts, "decode");
   return !v.empty() && is_inactive_latent_only_val(v);
-}
-
-void write_latent_output(const tela_engine* eng, const tela_outputs& out, const tela_output_spec& spec,
-                         const fs::path& dst) {
-  if (!out.latent || out.latent_floats == 0 || spec.latent_c <= 0 || spec.latent_t <= 0 || spec.latent_h <= 0 ||
-      spec.latent_w <= 0)
-    throw std::runtime_error("render produced no latent tensor for " + parse::utf8_from_path(dst));
-  std::vector<std::pair<std::string, TensorView>> tensors;
-  tensors.emplace_back(
-      "video", TensorView{Dtype::f32, {spec.latent_c, spec.latent_t, spec.latent_h, spec.latent_w},
-                          reinterpret_cast<const std::byte*>(out.latent), out.latent_floats * sizeof(float)});
-  const float* audio_data = nullptr;
-  std::size_t audio_floats = 0;
-  int audio_shape[4]{};
-  int audio_ndim = 0;
-  if (tela_get_audio_latent(eng, &audio_data, &audio_floats, audio_shape, &audio_ndim) == 0 && audio_data != nullptr &&
-      audio_floats > 0 && audio_ndim > 0) {
-    std::vector<std::int64_t> ashape(audio_shape, audio_shape + audio_ndim);
-    tensors.emplace_back("audio", TensorView{Dtype::f32, std::move(ashape),
-                                             reinterpret_cast<const std::byte*>(audio_data),
-                                             audio_floats * sizeof(float)});
-  }
-  std::vector<std::pair<std::string, std::string>> meta = {{"format", "tela_av_latent_v1"}};
-  if (spec.family && *spec.family) meta.emplace_back("family", spec.family);
-  write_safetensors(dst, tensors, meta);
 }
 
 struct ShotFrames {
@@ -262,6 +238,13 @@ RenderCli parse_args(const std::vector<std::string>& args) {
   if (!cli.shots.empty() && !cli.batch_guides.empty()) usage("--shots cannot be combined with --guides");
   if (!cli.shots.empty() && !cli.request.empty()) usage("--shots cannot be combined with --request");
   if (cli.spec.frames > 0 && cli.spec.seconds) usage("--frames and --seconds cannot both be set");
+  if (cli.shots.empty()) {
+    const bool latent = is_latent_output_ext(cli.output);
+    if (!latent && is_decode_disabled(cli.spec.options))
+      throw std::runtime_error("--decode=off outputs latents and requires -o <path.safetensors>");
+    if (latent && cli.request.empty() && !has_option_key(cli.spec.options, "decode"))
+      cli.spec.options.push_back("decode=off");
+  }
   if (cli.spec.seed == 0) cli.spec.seed = random_seed();
   return cli;
 }
@@ -556,7 +539,6 @@ std::string asset_stem(std::string_view spec) {
 
 void run_request(const RenderCli& cli) {
   const Safetensors request(parse::path_from_utf8(cli.request));
-  const auto scalar = [&](const char* name) { return *reinterpret_cast<const std::int32_t*>(request.at(name).data); };
   std::unique_ptr<PreviewHud> open_hud;
   if (is_preview_enabled(requested_preview_mode(cli.spec.options), 2))
     open_hud = std::make_unique<PreviewHud>(cli.output.filename().string(), cli.preview_scale);
@@ -568,15 +550,7 @@ void run_request(const RenderCli& cli) {
   const tela_outputs out = render_with_hud(engine, inputs, cli.output.filename().string(), cli.preview_scale, detach, had_preview);
   tela_output_spec spec{};
   tela_get_output_spec(engine.handle, &spec);
-  const std::vector<std::int64_t> shape = {
-      spec.latent_c > 0 ? spec.latent_c : 24,
-      spec.latent_t > 0 ? spec.latent_t : scalar("video_t"),
-      spec.latent_h > 0 ? spec.latent_h : scalar("video_h"),
-      spec.latent_w > 0 ? spec.latent_w : scalar("video_w"),
-  };
-  const TensorView latent{Dtype::f32, shape, reinterpret_cast<const std::byte*>(out.latent),
-                          out.latent_floats * sizeof(float)};
-  write_safetensors(cli.output, std::vector<std::pair<std::string, TensorView>>{{"video", latent}});
+  write_latent_output(engine.handle, out, spec, cli.output, &request);
 }
 
 void run_clips(const RenderCli& cli) {
@@ -601,8 +575,6 @@ void run_clips(const RenderCli& cli) {
   const bool is_latent_out = is_latent_output_ext(cli.output);
   if (const std::string lkey = active_latent_only_key(cli.spec.options); !lkey.empty() && !is_latent_out)
     throw std::runtime_error("--" + lkey + " outputs latents and requires -o <path.safetensors>");
-  if (is_decode_disabled(cli.spec.options) && !is_latent_out)
-    throw std::runtime_error("--decode=off outputs latents and requires -o <path.safetensors>");
   const bool is_upscaler = pre_target.standalone_upscaler || (pre_probed && pre_probed->spec.is_upscaler);
   const bool image_only_model = pre_probed && !pre_probed->spec.supports_video;
   const bool upscaler_image_in = is_upscaler && cli.refs.guides.empty() && !is_batch && !cli.refs.sheets.empty();
@@ -647,7 +619,6 @@ void run_clips(const RenderCli& cli) {
   std::vector<std::string> engine_options = cli.spec.options;
   if (run_count == 1 && !has_option_key(engine_options, "one-shot") && !has_option_key(engine_options, "oneshot"))
     engine_options.push_back("one-shot=on");
-  if (is_latent_out && !has_option_key(engine_options, "decode")) engine_options.push_back("decode=off");
 
   std::unique_ptr<PreviewHud> open_hud;
   if (is_preview_enabled(requested_preview_mode(engine_options), 2))

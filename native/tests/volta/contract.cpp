@@ -2,6 +2,8 @@
 #include "gpu/capability.h"
 #if defined(TELA_VOLTA_DENSE)
 #include "engine/engine_internal.h"
+#include "latent_output.h"
+#include "models/h3/pipeline/internal.h"
 #include "kernels/norm/f32.h"
 #include "models/h3/checkpoint.h"
 #include "models/common/checkpoint.h"
@@ -73,6 +75,55 @@ void check_packed_projection() {
   }
 }
 
+void check_latents() {
+  check::ScratchDir tmp("av-latents");
+  tela_engine engine;
+  models::h3::RenderState state;
+  auto& r = state.request;
+  r.video_t = 1, r.video_h = 2, r.video_w = 2, r.audio_t = 3;
+  state.eff_pack.audio_mode = engine::AudioMode::generate;
+  const std::vector<float> video(model::video_in, 0.25f);
+  std::vector<float> audio(model::audio_in * model::audio_streams * r.audio_t);
+  for (std::size_t i = 0; i < audio.size(); ++i) audio[i] = float(i) - 20.f;
+  const std::vector<std::int64_t> shape{model::latent_channels, 1, 2, 2};
+  const auto input = tmp.dir / "request.safetensors";
+  const std::pair<std::string, TensorView> tensor{"video", {Dtype::f32, shape,
+      reinterpret_cast<const std::byte*>(video.data()), video.size() * sizeof(float)}};
+  write_safetensors(input, {&tensor, 1});
+  const Safetensors request(input);
+  for (float scale : {4.f, 1.f, 0.f}) {
+    r.audio_scale = scale;
+    model::Result result{video, scale ? audio : std::vector<float>{}};
+    auto& out = engine.last_result;
+    out = {};
+    state.take_latents(result, out);
+    tela_outputs view{};
+    view.latent = out.latent.data();
+    view.latent_floats = out.latent.size();
+    for (bool replay : {false, true}) {
+      tela_output_spec spec{24, out.latent_c, out.latent_t, out.latent_h, out.latent_w, "h3"};
+      if (replay) spec.latent_c = spec.latent_t = spec.latent_h = spec.latent_w = 0;
+      const auto path = tmp.dir / (replay ? "replay.safetensors" : "clip.safetensors");
+      cli::write_latent_output(&engine, view, spec, path, replay ? &request : nullptr);
+      const Safetensors saved(path);
+      check::require(saved.metadata().at("format") == "tela_av_latent_v1" && saved.metadata().at("family") == "h3" &&
+                     saved.at("video").shape == shape && check::read<float>(saved, "video") == video &&
+                     saved.has("audio") == (scale != 0), "latent output format");
+      if (!scale) continue;
+      const auto values = check::read<float>(saved, "audio");
+      check::require(saved.at("audio").shape == std::vector<std::int64_t>{32, 2, 3} && values.size() == audio.size(),
+                     "audio latent shape");
+      for (std::size_t i = 0; i < values.size(); ++i)
+        check::require(values[i] == audio[i] / scale, "audio latent normalized once");
+    }
+    const float* data = nullptr;
+    tela_inputs in{};
+    check::require(tela_render(&engine, &in, &view) != 0 && !view.latent, "unconfigured engine rejects render");
+    check::require(!tela_get_audio_latent(&engine, &data, nullptr, nullptr, nullptr) && !data,
+                   "failed render discards previous audio");
+  }
+}
+
 void check_h3_specs() {
   using models::h3::ModelVariant;
   const auto image = models::h3::model_spec(ModelVariant::image_only);
@@ -139,8 +190,9 @@ int main() {
   return check::run("volta_contract", [] {
 #if defined(TELA_VOLTA_DENSE)
     check_h3_specs();
+    check_latents();
     const std::vector<float> audio{1.5f, -3.f, 0.f};
-    for (float scale : {0.f, 1.f, 0.5f, 3.f, 8.f}) {
+    for (float scale : {0.f, 1.f, 0.5f, 3.f, 4.f, 8.f}) {
       const auto decoded = model::unscale_audio_latent(audio, scale);
       check::require(decoded.size() == audio.size(), "audio latent shape");
       for (std::size_t i = 0; i < decoded.size(); ++i)
