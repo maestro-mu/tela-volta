@@ -96,13 +96,16 @@ Result denoise(const std::filesystem::path& checkpoint, const Request& request, 
     if (owner != device_id) throw std::runtime_error("trajectory: stream device mismatch");
   }
   if (options.trace && output.empty()) throw std::runtime_error("trajectory: trace requires diagnostic output");
-  (void)gpu::pick_block(gpu::read(device_id), gpu::compiled_backends(),
-                        {.storage = options.expected_storage.value_or(options.path == linear::Path::w4a16 ?
-                             linear::Format::int4 : linear::Format::int8),
-                         .path = options.path, .spark = options.attention.variant == plan::Variant::spark});
   const int rows = request.layout.rows, text = request.text.rows();
   const int count = int(request.sigmas.size()) - 1, steps = options.steps ? options.steps : count;
   if (steps <= 0 || steps > count) throw std::runtime_error("trajectory: invalid step limit");
+  if (options.attention.variant == plan::Variant::spark && (options.graph || options.trace))
+    throw std::invalid_argument("SM70 Spark requires eager execution without trajectory capture");
+  const int sparse = spark_plan(options.attention, request.layout, count).sparse_rows;
+  (void)gpu::pick_block(gpu::read(device_id), gpu::compiled_backends(),
+                        {.storage = options.expected_storage.value_or(options.path == linear::Path::w4a16 ?
+                             linear::Format::int4 : linear::Format::int8),
+                         .path = options.path, .spark = sparse != 0});
   if ((!options.fixture_times.empty() || !options.fixture_rows.empty()) &&
       (options.fixture_times.size() != std::size_t(count) * 2 || options.fixture_rows.size() != std::size_t(count) * rows))
     throw std::runtime_error("trajectory: incomplete fixture modulation");
@@ -151,9 +154,6 @@ Result denoise(const std::filesystem::path& checkpoint, const Request& request, 
   slots.add(samples, options.trace ? std::size_t(steps * 3 * 17 * hidden) : 0, 0, 8);
   slots.add(scales, options.trace ? std::size_t(steps * block_count * 9 * heads) : 0, 0, 8);
   slots.add(ref_table, std::size_t(6 * hidden), detail::setup, detail::refiner);
-  const int sparse = spark_rows(options.attention, request.layout, count);
-  if (options.attention.variant == plan::Variant::spark && (options.graph || options.trace))
-    throw std::invalid_argument("SM70 Spark requires eager execution without trajectory capture");
   const Shape shape{.rows = rows, .chunk_rows = options.chunk_rows, .sparse_rows = sparse, .path = options.path};
   std::unique_ptr<Spark> pending;
   std::byte* spark_state = nullptr;
@@ -168,6 +168,7 @@ Result denoise(const std::filesystem::path& checkpoint, const Request& request, 
       .has_step_noise = noise_count(request.sampler, sigmas) != 0};
   TrajectoryStats metrics;
   metrics.total_steps = count;
+  metrics.spark_state_bytes = pending ? pending->state_bytes() : 0;
   metrics.reference_rows = int(request.cond_video.size()/video_in); metrics.max_timesteps = max_timesteps;
   metrics.rows = rows; metrics.text_rows = text; metrics.video_rows = vr; metrics.audio_rows = ar;
   auto model = dense::load(checkpoint, options, std::move(slots), steps, metrics, stream, dims);

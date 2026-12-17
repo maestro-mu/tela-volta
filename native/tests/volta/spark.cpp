@@ -127,28 +127,48 @@ void boundaries() {
     return layout::regroup(parts,std::vector<double>(3*rows),std::vector<std::uint8_t>(rows-v));
   };
   const auto full = layout(30950,30240);
-  require(!dense::spark_rows(s, full, 8), "Dense default");
+  const auto over = layout(31745,30240);
+  const auto expect = [&](const layout::Layout& l, int steps, int sparse, std::string_view reason) {
+    const auto selected = dense::spark_plan(s,l,steps);
+    require(selected.sparse_rows == sparse && selected.reason == reason, "wrong Spark plan or reason");
+  };
+  expect(full,8,0,"off");
+  expect(over,8,0,"off");
   s.variant = plan::Variant::spark;
-  require(plan::warmup_steps(s,8) == 2 && dense::spark_rows(s,full,8) == 30240, "warmup");
-  require(!dense::spark_rows(s,layout(12287,12286),8), "min_rows");
-  require(!dense::spark_rows(s,layout(12288,1087),8), "min_sparse");
-  require(dense::spark_rows(s,layout(12288,1088),8) == 1088, "inclusive threshold");
-  require(dense::spark_rows(s,layout(31744,31743),8) == 31743, "496 tiles");
-  rejects([&]{ dense::spark_rows(s,layout(31745,31744),8); });
-  rejects([&]{ dense::spark_rows(s,layout(32769,32768),8); });
-  auto stale = full;
+  require(plan::warmup_steps(s,8) == 2, "warmup");
+  expect(full,8,30240,"active");
+  expect(layout(12287,12286),8,0,"min_rows");
+  expect(layout(12288,1087),8,0,"sparse_rows");
+  expect(layout(12288,1088),8,1088,"active");
+  expect(layout(31743,30240),8,30240,"active");
+  expect(layout(31744,30240),8,30240,"active");
+  expect(over,8,0,"sm70_row_limit");
+  expect(full,8,30240,"active");
+  expect(over,1,0,"warmup");
+  const auto saved = s;
+  s.warmup = 0;
+  expect(over,1,0,"sm70_row_limit");
+  expect(layout(34606,33840),1,0,"sm70_row_limit");
+  expect(layout(31745,1087),1,0,"sparse_rows");
+  s.min_rows = 40000;
+  expect(over,1,0,"min_rows");
+  s = saved;
+  s.step_cache = plan::StepCache::reuse;
+  rejects([&]{ dense::spark_plan(s,over,8); });
+  s = saved;
+  auto stale = over;
   stale.plan.engine_row[0] = 1;
-  rejects([&]{ dense::spark_rows(s, stale,8); });
+  rejects([&]{ dense::spark_plan(s,stale,8); });
   stale = full;
   stale.plan.segments[0].is_sparse = true;
-  rejects([&]{ dense::spark_rows(s, stale,8); });
+  rejects([&]{ dense::spark_plan(s,stale,8); });
   for (auto mode : {plan::CudaGraph::on, plan::CudaGraph::auto_}) {
     s.cuda_graph = mode;
-    rejects([&]{ dense::check_attention(s); });
+    rejects([&]{ dense::spark_plan(s,over,8); });
   }
   s.cuda_graph = plan::CudaGraph::off;
   s.tau = 2;
-  rejects([&]{ dense::check_attention(s); });
+  rejects([&]{ dense::spark_plan(s,over,8); });
 }
 
 void pin_limit() {
@@ -420,6 +440,7 @@ int main(int argc, char** argv) {
     } else {
       if (mode=="--pin-limit") { pin_limit(); return 0; }
       boundaries();
+      if (mode=="--boundaries") return 0;
       cache_slots();
       if (mode!="--quick") transforms();
       small(mode=="--quick");

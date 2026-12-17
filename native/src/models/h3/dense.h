@@ -9,6 +9,8 @@
 #include "plan/cache.h"
 #include "plan/plan.h"
 
+#include <string_view>
+
 namespace tela::model::dense {
 
 struct Shape {
@@ -44,7 +46,14 @@ struct Trace {
 std::size_t scratch_bytes(Shape shape, kernels::numeric::Policy policy);
 
 void check_attention(const plan::Settings& settings);
-int spark_rows(const plan::Settings& settings, const layout::Layout& layout, int steps);
+inline constexpr int k_spark_row_limit = 64 * attn::compat::k_summary_columns;
+
+struct SparkPlan {
+  int sparse_rows;
+  std::string_view reason;
+};
+
+SparkPlan spark_plan(const plan::Settings& settings, const layout::Layout& layout, int steps);
 
 class Spark {
  public:
