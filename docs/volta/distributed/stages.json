@@ -1,0 +1,423 @@
+{
+  "job": {
+    "job": {
+      "audio_vae_sha256": "8e505d95dd1561d47abd43d4238fd40d9bb1ae9e147ed0a4cba778d76ae4db48",
+      "cfg": 1,
+      "checkpoint_sha256": "267331410282a5dab628632d62db1fbac4e96f4e3f8d488099cf33a58bb8e1d2",
+      "family": "h3",
+      "format": "request_v1",
+      "job_id": "08c979844a63d1027070a59a6230d43eaa2e4296bc8cc3d7c5f369a6f50ca572",
+      "media": {
+        "audio": "generate",
+        "audio_t": 37,
+        "fps": 24,
+        "frames": 22,
+        "height": 192,
+        "latent_t": 7,
+        "pcm": "stereo-f32-interleaved-full",
+        "rate": 32000,
+        "samples": 29600,
+        "width": 320
+      },
+      "model": "eros-max-orthfix-int8-v1",
+      "nfe": 8,
+      "profile": "dense-int8-eager",
+      "protocol": 1,
+      "request": {
+        "bytes": 5436975,
+        "sha256": "7bbe7acb6e5b1585661d8d3ff53d8ac2e3195cb6b7171e712dd13340bc47a620"
+      },
+      "requested_frames": 22,
+      "sampler": "lcm",
+      "seed": 703033,
+      "sigma_sha256": "0065740df9b67deec207c8a160d2c5d8c73d0be9c37fa96993a43e807aaa49f5",
+      "source_commit": "634ebe9c2c7c1d7636bb877532e8760d8c6cbb4f",
+      "text": "F32",
+      "video_vae_sha256": "7c1f131492e7eddacaac9069a61b81bdd39de5cc96561e677c5eab1cdce5e522"
+    },
+    "result": {
+      "av": {
+        "bytes": 170968,
+        "sha256": "845bafc9409818badbb8f7201936b754ac1501031b0ffecab6af1b765bed512d"
+      },
+      "backend": "sm70",
+      "cc": 70,
+      "checkpoint_sha256": "267331410282a5dab628632d62db1fbac4e96f4e3f8d488099cf33a58bb8e1d2",
+      "conversion": "none",
+      "effective_text": "F32",
+      "format": "tela_av_latent_v1",
+      "job_id": "08c979844a63d1027070a59a6230d43eaa2e4296bc8cc3d7c5f369a6f50ca572",
+      "job_sha256": "e98b7e365cca57923123abe5f094816a2a3750fb854f98ad924d11692c209fd7",
+      "media": {
+        "audio": "generate",
+        "audio_t": 37,
+        "fps": 24,
+        "frames": 22,
+        "height": 192,
+        "latent_t": 7,
+        "pcm": "stereo-f32-interleaved-full",
+        "rate": 32000,
+        "samples": 29600,
+        "width": 320
+      },
+      "model": "eros-max-orthfix-int8-v1",
+      "nfe": 8,
+      "peak_bytes": 21868969984,
+      "profile": "dense-int8-eager",
+      "protocol": 1,
+      "request": {
+        "bytes": 5436975,
+        "sha256": "7bbe7acb6e5b1585661d8d3ff53d8ac2e3195cb6b7171e712dd13340bc47a620"
+      },
+      "sample_ms": 8526.033912,
+      "sampler": "lcm",
+      "source_commit": "634ebe9c2c7c1d7636bb877532e8760d8c6cbb4f",
+      "source_text": "F32",
+      "status": "ok",
+      "weights": "W8A16"
+    },
+    "mp4": {
+      "sha256": "939e6c9eda7f75b14ecb11f0d5bf14253a53766f89c0a6efc82984f5308d0623",
+      "bytes": 39836
+    },
+    "receipt_bytes": {
+      "job.json": 1097,
+      "result.json": 1153
+    }
+  },
+  "verified": {
+    "job": {
+      "audio_vae_sha256": "8e505d95dd1561d47abd43d4238fd40d9bb1ae9e147ed0a4cba778d76ae4db48",
+      "cfg": 1,
+      "checkpoint_sha256": "267331410282a5dab628632d62db1fbac4e96f4e3f8d488099cf33a58bb8e1d2",
+      "family": "h3",
+      "format": "request_v1",
+      "job_id": "0a641e880d0ccc71565df842b1910701610be36f729273b17263ec10c0d42a5d",
+      "media": {
+        "audio": "generate",
+        "audio_t": 37,
+        "fps": 24,
+        "frames": 22,
+        "height": 192,
+        "latent_t": 7,
+        "pcm": "stereo-f32-interleaved-full",
+        "rate": 32000,
+        "samples": 29600,
+        "width": 320
+      },
+      "model": "eros-max-orthfix-int8-v1",
+      "nfe": 8,
+      "profile": "dense-int8-eager",
+      "protocol": 1,
+      "request": {
+        "bytes": 5436975,
+        "sha256": "7bbe7acb6e5b1585661d8d3ff53d8ac2e3195cb6b7171e712dd13340bc47a620"
+      },
+      "requested_frames": 22,
+      "sampler": "lcm",
+      "seed": 703033,
+      "sigma_sha256": "0065740df9b67deec207c8a160d2c5d8c73d0be9c37fa96993a43e807aaa49f5",
+      "source_commit": "f1a2732995e43827affca483e46f9d6b72a2f903",
+      "text": "F32",
+      "video_vae_sha256": "7c1f131492e7eddacaac9069a61b81bdd39de5cc96561e677c5eab1cdce5e522"
+    },
+    "result": {
+      "av": {
+        "bytes": 170968,
+        "sha256": "845bafc9409818badbb8f7201936b754ac1501031b0ffecab6af1b765bed512d"
+      },
+      "backend": "sm70",
+      "cc": 70,
+      "checkpoint_sha256": "267331410282a5dab628632d62db1fbac4e96f4e3f8d488099cf33a58bb8e1d2",
+      "conversion": "none",
+      "effective_text": "F32",
+      "format": "tela_av_latent_v1",
+      "job_id": "0a641e880d0ccc71565df842b1910701610be36f729273b17263ec10c0d42a5d",
+      "job_sha256": "964ae7c4708f132332ac30538a44546c542faa1aec12248dbe5d42b454b0480b",
+      "media": {
+        "audio": "generate",
+        "audio_t": 37,
+        "fps": 24,
+        "frames": 22,
+        "height": 192,
+        "latent_t": 7,
+        "pcm": "stereo-f32-interleaved-full",
+        "rate": 32000,
+        "samples": 29600,
+        "width": 320
+      },
+      "model": "eros-max-orthfix-int8-v1",
+      "nfe": 8,
+      "peak_bytes": 21868969984,
+      "profile": "dense-int8-eager",
+      "protocol": 1,
+      "request": {
+        "bytes": 5436975,
+        "sha256": "7bbe7acb6e5b1585661d8d3ff53d8ac2e3195cb6b7171e712dd13340bc47a620"
+      },
+      "sample_ms": 8507.790205,
+      "sampler": "lcm",
+      "source_commit": "f1a2732995e43827affca483e46f9d6b72a2f903",
+      "source_text": "F32",
+      "status": "ok",
+      "weights": "W8A16"
+    },
+    "mp4": {
+      "sha256": "939e6c9eda7f75b14ecb11f0d5bf14253a53766f89c0a6efc82984f5308d0623",
+      "bytes": 39836
+    },
+    "receipt_bytes": {
+      "job.json": 1097,
+      "result.json": 1153
+    }
+  },
+  "full_mp4": {
+    "sha256": "939e6c9eda7f75b14ecb11f0d5bf14253a53766f89c0a6efc82984f5308d0623",
+    "bytes": 39836
+  },
+  "stages": {
+    "full": {
+      "wall_s": 13.864762253011577,
+      "baseline_mib": 764,
+      "peak_mib": 24948,
+      "rss_kib": 20287088,
+      "rc": 0,
+      "after_mib": 764
+    },
+    "A": {
+      "wall_s": 94.8620295469882,
+      "baseline_mib": 764,
+      "peak_mib": 24948,
+      "rss_kib": 1112832,
+      "rc": 0,
+      "after_mib": 764
+    },
+    "B": {
+      "wall_s": 99.53932450897992,
+      "baseline_mib": 764,
+      "peak_mib": 20856,
+      "rss_kib": 20182444,
+      "rc": 0,
+      "after_mib": 764
+    },
+    "C": {
+      "wall_s": 28.626148887036834,
+      "baseline_mib": 764,
+      "peak_mib": 6012,
+      "rss_kib": 817576,
+      "rc": 0,
+      "after_mib": 764
+    },
+    "A2": {
+      "wall_s": 94.7270312809851,
+      "baseline_mib": 764,
+      "peak_mib": 24948,
+      "rss_kib": 1112948,
+      "rc": 0,
+      "after_mib": 764
+    },
+    "B2": {
+      "wall_s": 99.32667936600046,
+      "baseline_mib": 764,
+      "peak_mib": 20856,
+      "rss_kib": 20182836,
+      "rc": 0,
+      "after_mib": 764
+    },
+    "C2": {
+      "wall_s": 28.495230443950277,
+      "baseline_mib": 764,
+      "peak_mib": 6012,
+      "rss_kib": 816888,
+      "rc": 0,
+      "after_mib": 764
+    },
+    "gpu": {
+      "wall_s": 9.266815797018353,
+      "baseline_mib": 764,
+      "peak_mib": 1660,
+      "rss_kib": 759384,
+      "rc": 0,
+      "after_mib": 764
+    },
+    "api": {
+      "wall_s": 16.77450683998177,
+      "baseline_mib": 764,
+      "peak_mib": 20704,
+      "rss_kib": 20259704,
+      "rc": 0,
+      "after_mib": 764
+    },
+    "replay": {
+      "wall_s": 8.439978895010427,
+      "baseline_mib": 764,
+      "peak_mib": 20856,
+      "rss_kib": 20206148,
+      "rc": 0,
+      "after_mib": 764
+    },
+    "silent": {
+      "wall_s": 1.4175714000011794,
+      "baseline_mib": 764,
+      "peak_mib": 6012,
+      "rss_kib": 469832,
+      "rc": 0,
+      "after_mib": 764
+    },
+    "old2": {
+      "wall_s": 36.19143325701589,
+      "baseline_mib": 764,
+      "peak_mib": 6862,
+      "rss_kib": 1166504,
+      "rc": 0,
+      "after_mib": 764
+    }
+  },
+  "binaries": {
+    "build/tela": {
+      "sha256": "e6858592bcbcde5a11a819a89740d175c22d6382d04a64f6256314bd873ea508",
+      "bytes": 12783648
+    },
+    "build/libtela.so": {
+      "sha256": "febff06d2698395e4c722da65a520ba89638de836531ebbcd4a36a900baa53f8",
+      "bytes": 10894688
+    },
+    "tela-634ebe9": {
+      "sha256": "f4581fcaf9b238d6aaf20ebd4e011a2a850959ba512d900adaa481a76f724038",
+      "bytes": 12774352
+    },
+    "libtela-634ebe9.so": {
+      "sha256": "314edd335aae2d96a65ced94f510b8d0340ec0bbc6ad5299895f250194843b4e",
+      "bytes": 10894696
+    }
+  },
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 320,
+      "height": 192,
+      "r_frame_rate": "24/1",
+      "duration": "0.916667",
+      "nb_frames": "22"
+    },
+    {
+      "codec_name": "aac",
+      "sample_rate": "32000",
+      "channels": 2,
+      "r_frame_rate": "0/0",
+      "duration": "0.925000",
+      "nb_frames": "30"
+    }
+  ],
+  "silent_streams": [
+    {
+      "codec_name": "h264",
+      "width": 320,
+      "height": 192,
+      "r_frame_rate": "24/1",
+      "duration": "0.916667",
+      "nb_frames": "22"
+    }
+  ],
+  "repeat_decode": {
+    "schema_version": 1,
+    "ram_cap": "50G",
+    "vram_leave_mib": null,
+    "gpu_available": true,
+    "gpu_index": 0,
+    "passed": true,
+    "failures": [],
+    "runs": [
+      {
+        "run_index": 1,
+        "label": "cold",
+        "exit_code": 0,
+        "signal_name": null,
+        "status": "OK",
+        "timed_out": false,
+        "oom_killed": false,
+        "cgroup_oom_kills": 0,
+        "wall_s": 2.1701,
+        "cpu_user_s": 1.3495,
+        "cpu_sys_s": 1.5154,
+        "peak_rss_mb": 797.28,
+        "peak_pss_mb": 749.88,
+        "peak_private_dirty_mb": 606.05,
+        "peak_swap_mb": 0.0,
+        "peak_vm_mb": 15510.52,
+        "cgroup_peak_mb": 614.86,
+        "major_faults": 0,
+        "minor_faults": 126433,
+        "read_mb": 0.0,
+        "write_mb": 4.36,
+        "cancelled_write_mb": 0.23,
+        "rchar_mb": 4878.14,
+        "wchar_mb": 8.26,
+        "syscr": 1849,
+        "syscw": 33,
+        "fs_in_mb": 0.0,
+        "fs_out_mb": 4.36,
+        "cgroup_io_read_mb": null,
+        "cgroup_io_write_mb": null,
+        "peak_fds": 51,
+        "peak_vmas": 1242,
+        "peak_threads": 64,
+        "orphan_pids": [],
+        "orphan_count": 0,
+        "gpu_available": true,
+        "gpu_index": 0,
+        "baseline_vram_mb": 1037.8,
+        "peak_vram_mb": 5248.0,
+        "peak_gpu_delta_mb": 5248.0,
+        "peak_gpu_total_mb": 6285.8,
+        "vram_leak_mb": 0,
+        "failures": []
+      },
+      {
+        "run_index": 2,
+        "label": "warm-1",
+        "exit_code": 0,
+        "signal_name": null,
+        "status": "OK",
+        "timed_out": false,
+        "oom_killed": false,
+        "cgroup_oom_kills": 0,
+        "wall_s": 2.1647,
+        "cpu_user_s": 1.4003,
+        "cpu_sys_s": 1.4185,
+        "peak_rss_mb": 797.73,
+        "peak_pss_mb": 752.21,
+        "peak_private_dirty_mb": 608.12,
+        "peak_swap_mb": 0.0,
+        "peak_vm_mb": 15510.52,
+        "cgroup_peak_mb": 615.38,
+        "major_faults": 0,
+        "minor_faults": 126480,
+        "read_mb": 0.0,
+        "write_mb": 4.36,
+        "cancelled_write_mb": 0.23,
+        "rchar_mb": 4878.14,
+        "wchar_mb": 8.26,
+        "syscr": 1848,
+        "syscw": 33,
+        "fs_in_mb": 0.0,
+        "fs_out_mb": 4.36,
+        "cgroup_io_read_mb": null,
+        "cgroup_io_write_mb": null,
+        "peak_fds": 51,
+        "peak_vmas": 1248,
+        "peak_threads": 45,
+        "orphan_pids": [],
+        "orphan_count": 0,
+        "gpu_available": true,
+        "gpu_index": 0,
+        "baseline_vram_mb": 1037.8,
+        "peak_vram_mb": 5248.0,
+        "peak_gpu_delta_mb": 5248.0,
+        "peak_gpu_total_mb": 6285.8,
+        "vram_leak_mb": 0,
+        "failures": []
+      }
+    ]
+  }
+}
