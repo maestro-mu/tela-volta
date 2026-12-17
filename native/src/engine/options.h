@@ -57,6 +57,14 @@ struct OptionEvent {
   std::string text;
 };
 
+enum class RenderRole { full, prepare, denoise };
+
+struct StageOptions {
+  RenderRole role = RenderRole::full;
+  std::filesystem::path output_request;
+  bool has_reference = false;
+};
+
 struct Options {
   std::filesystem::path checkpoint;
   std::filesystem::path models;
@@ -106,6 +114,7 @@ struct Options {
   std::filesystem::path preset;
   bool is_auto_preset = false;
   std::size_t auto_preset_lora_count = 0;
+  StageOptions stage;
 };
 
 void apply_env_defaults(Options& opts);

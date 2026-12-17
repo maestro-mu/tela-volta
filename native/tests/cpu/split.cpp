@@ -1,6 +1,8 @@
 #include "check.h"
 #include "engine/split.h"
-#include "models/h3/dit.h"
+#include "models/h3/request.h"
+
+#include <bit>
 
 #include <cmath>
 #include <fstream>
@@ -10,6 +12,18 @@ using namespace tela;
 
 int main() {
   return check::run("split", [] {
+    TextStates text(std::vector<float>{0.f, -0.f, std::bit_cast<float>(0x3f808000u), std::bit_cast<float>(0x3f818000u),
+                                       std::bit_cast<float>(0x3f808001u), std::bit_cast<float>(0x00008000u)}, 1, 6);
+    engine::request::adapt_modern_text(text);
+    const std::uint16_t expected[] = {0, 0x8000, 0x3f80, 0x3f82, 0x3f81, 0};
+    check::require(std::memcmp(text.bytes().data(), expected, sizeof(expected)) == 0, "BF16 ties-to-even");
+    const auto* ptr = text.bytes().data();
+    engine::request::adapt_modern_text(text);
+    check::require(ptr == text.bytes().data(), "BF16 input was replaced");
+    TextStates large(std::vector<float>{std::numeric_limits<float>::max()}, 1, 1);
+    check::require(!check::error_of([&] { engine::request::adapt_modern_text(large); }).empty() &&
+                   large.dtype() == Dtype::f32, "rounded infinity must fail without mutation");
+    check::require(!check::error_of([] { TextStates bad(std::vector<float>{NAN}, 1, 1); }).empty(), "nonfinite text");
     check::ScratchDir scratch("split");
     const auto file = scratch.dir / "av.safetensors";
     using Fields = std::vector<std::pair<std::string, TensorView>>;

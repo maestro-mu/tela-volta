@@ -186,7 +186,7 @@ if(TELA_SM70)
 else()
   file(GLOB_RECURSE _tela_kernel_sources CONFIGURE_DEPENDS src/kernels/*.cpp src/kernels/*.cu)
   list(FILTER _tela_kernel_sources EXCLUDE REGEX "(^|/)w4a4_c\\.cu$")
-  list(FILTER _tela_kernel_sources EXCLUDE REGEX "(attn|conv)/compat(\\.(cpp|cu)$|/)")
+  list(FILTER _tela_kernel_sources EXCLUDE REGEX "(attn|conv|linear)/compat(\\.(cpp|cu)$|/)")
   set(_tela_kernel_120a_sources ${_tela_kernel_sources})
   list(FILTER _tela_kernel_sources EXCLUDE REGEX "_120a\\.cu$")
   list(FILTER _tela_kernel_120a_sources INCLUDE REGEX "_120a\\.cu$")
@@ -346,6 +346,7 @@ tela_apply_warnings(tela_engine_util)
 add_library(tela_h3_dit STATIC
   src/models/h3/checkpoint.cpp
   src/models/h3/layout.cpp
+  src/models/h3/dense_request.cpp
   src/models/h3/timestep.cpp
   src/models/h3/dit_linears.cpp
   src/models/h3/dit_store.cpp
@@ -640,6 +641,13 @@ add_executable(tela-cli
   apps/tela/preview.cpp
 )
 set_target_properties(tela-cli PROPERTIES OUTPUT_NAME tela)
+set(TELA_SOURCE_REVISION "" CACHE STRING "Source commit for split-stage receipts")
+if(NOT TELA_SOURCE_REVISION)
+  execute_process(COMMAND git rev-parse HEAD WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
+                  OUTPUT_VARIABLE TELA_SOURCE_REVISION OUTPUT_STRIP_TRAILING_WHITESPACE ERROR_QUIET)
+endif()
+set_property(SOURCE apps/tela/split.cpp APPEND PROPERTY COMPILE_DEFINITIONS
+             TELA_SOURCE_REVISION="${TELA_SOURCE_REVISION}")
 target_include_directories(tela-cli PRIVATE apps/tela)
 target_include_directories(tela-cli SYSTEM PRIVATE third_party)
 target_link_libraries(tela-cli PRIVATE httplib::httplib)

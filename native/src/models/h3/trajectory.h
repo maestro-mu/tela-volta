@@ -1,6 +1,7 @@
 #pragma once
 
 #include "models/h3/dense.h"
+#include "models/h3/dense_request.h"
 
 #include <filesystem>
 #include <optional>
@@ -49,9 +50,6 @@ struct TrajectoryStats {
   std::vector<StepTime> steps;
 };
 
-inline constexpr int k_max_steps = 1000;
-void check_schedule(Sampler sampler, std::span<const float> sigmas);
-void check_request(const Request& request);
 Result denoise(const std::filesystem::path& checkpoint, const Request& request, int device, cudaStream_t stream,
                TrajectoryStats& stats, TrajectoryOptions options = {},
                const std::filesystem::path& diagnostic_output = {});

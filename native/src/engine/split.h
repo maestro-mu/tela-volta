@@ -11,6 +11,15 @@ struct Geometry {
   bool operator==(const Geometry&) const = default;
 };
 
+struct RequestInfo {
+  Geometry shape;
+  Dtype text;
+  std::string sampler, sigma_sha256;
+  int nfe;
+};
+
+RequestInfo inspect_request(const std::filesystem::path& path);
+
 struct Latents {
   Geometry shape;
   std::vector<float> video, audio;

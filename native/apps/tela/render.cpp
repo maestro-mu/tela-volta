@@ -2,6 +2,8 @@
 #include "core/log.h"
 #include "core/safetensors.h"
 #include "engine/media.h"
+#include "engine/engine_internal.h"
+#include "split.h"
 #include "engine/options.h"
 #include "tela/engine.h"
 #include "latent_output.h"
@@ -31,7 +33,8 @@ struct RenderCli {
   RenderSpec spec;
   RefBundle refs;
   std::vector<fs::path> batch_guides;
-  fs::path output;
+  fs::path output, capture;
+  engine::StageOptions stage;
   std::string request, name, shots;
   bool has_prompt = false;
   bool has_name = false;
@@ -142,15 +145,21 @@ std::vector<std::string> collect_asset_values(std::span<const std::string> opts,
   return out;
 }
 
-RenderCli parse_args(const std::vector<std::string>& args) {
+RenderCli parse_args(const std::vector<std::string>& args, engine::RenderRole role) {
   RenderCli cli;
+  cli.stage.role = role;
   std::vector<fs::path> guide_lists;
   for (FlagCursor cur{args, 0, true}; !cur.done();) {
     auto [key, eq] = cur.next();
     std::string norm = ascii_lower(key);
     std::replace(norm.begin(), norm.end(), '_', '-');
 
-    if (norm == "ref" || norm == "input") {
+    if (role != engine::RenderRole::full) split::check_option(role, norm);
+    if (norm == "output-request" && role == engine::RenderRole::prepare) {
+      cli.stage.output_request = path_from_utf8(cur.need(key, eq));
+    } else if (norm == "capture-dir" && role == engine::RenderRole::full) {
+      cli.capture = path_from_utf8(cur.need(key, eq));
+    } else if (norm == "ref" || norm == "input") {
       const std::string val = cur.need(key, eq);
       cli.spec.refs.push_back(val);
       cli.refs.add(val);
@@ -201,6 +210,8 @@ RenderCli parse_args(const std::vector<std::string>& args) {
                norm == "frames" || norm == "seconds" || norm == "crf" || norm == "pix-fmt" || norm == "model") {
       try {
         apply_spec_field(cli.spec, norm, cur.need(key, eq), SpecPolicy::local_fs);
+        if (role == engine::RenderRole::prepare && norm == "cfg" && cli.spec.cfg != 1.f)
+          throw std::runtime_error("prepare requires CFG1");
       } catch (const std::exception& e) {
         usage(e.what());
       }
@@ -245,7 +256,23 @@ RenderCli parse_args(const std::vector<std::string>& args) {
     if (latent && cli.request.empty() && !has_option_key(cli.spec.options, "decode"))
       cli.spec.options.push_back("decode=off");
   }
-  if (cli.spec.seed == 0) cli.spec.seed = random_seed();
+  if (role == engine::RenderRole::prepare) {
+    cli.stage.has_reference = !cli.refs.sheets.empty();
+    if (!cli.has_prompt || cli.spec.prompt.empty() || !is_latent_output_ext(cli.stage.output_request) ||
+        cli.refs.sheets.size() > 1 || !cli.refs.guides.empty() || !cli.refs.audios.empty() ||
+        (cli.spec.cfg != 0.f && cli.spec.cfg != 1.f))
+      usage("prepare requires --prompt, CFG1, at most one image and --output-request <file.safetensors>");
+  }
+  if (!cli.capture.empty()) {
+#if !defined(TELA_VOLTA_DENSE)
+    throw std::runtime_error("capture requires the SM70 build");
+#endif
+    if (!cli.shots.empty() || !cli.batch_guides.empty() || !cli.request.empty() || cli.dry_run ||
+        cli.output.extension() != ".mp4" || fs::exists(cli.capture))
+      usage("--capture-dir requires a new directory and a single H3 MP4 render");
+    cli.stage.output_request = cli.capture / "request.safetensors";
+  }
+  if (cli.spec.seed == 0 && role != engine::RenderRole::denoise) cli.spec.seed = random_seed();
   return cli;
 }
 
@@ -432,11 +459,14 @@ void run_dry_run(const RenderCli& cli) {
 
 struct Engine {
   tela_engine* handle = nullptr;
-  explicit Engine(const std::vector<std::string>& options, tela_progress_fn fn = nullptr, void* ctx = nullptr) {
+  explicit Engine(const std::vector<std::string>& options, tela_progress_fn fn = nullptr, void* ctx = nullptr,
+                  const engine::StageOptions& stage = {}) {
     std::vector<const char*> pairs;
     pairs.reserve(options.size());
     for (const std::string& o : options) pairs.push_back(o.c_str());
-    handle = tela_open_ex(pairs.data(), int(pairs.size()), fn, ctx);
+    handle = stage.role == engine::RenderRole::full && stage.output_request.empty()
+                 ? tela_open_ex(pairs.data(), int(pairs.size()), fn, ctx)
+                 : engine::detail::open(pairs.data(), int(pairs.size()), fn, ctx, stage);
     if (!handle) throw std::runtime_error(tela_error(nullptr));
   }
   ~Engine() { tela_close(handle); }
@@ -542,7 +572,7 @@ void run_request(const RenderCli& cli) {
   std::unique_ptr<PreviewHud> open_hud;
   if (is_preview_enabled(requested_preview_mode(cli.spec.options), 2))
     open_hud = std::make_unique<PreviewHud>(cli.output.filename().string(), cli.preview_scale);
-  const Engine engine(cli.spec.options, open_hud ? PreviewHud::callback : nullptr, open_hud.get());
+  const Engine engine(cli.spec.options, open_hud ? PreviewHud::callback : nullptr, open_hud.get(), cli.stage);
   HudDetachGuard detach{engine.handle, open_hud};
   tela_inputs inputs{};
   inputs.request = cli.request.c_str();
@@ -550,7 +580,13 @@ void run_request(const RenderCli& cli) {
   const tela_outputs out = render_with_hud(engine, inputs, cli.output.filename().string(), cli.preview_scale, detach, had_preview);
   tela_output_spec spec{};
   tela_get_output_spec(engine.handle, &spec);
-  write_latent_output(engine.handle, out, spec, cli.output, &request);
+  if (cli.stage.role == engine::RenderRole::denoise) {
+    split::Pending av(cli.output);
+    write_latent_output(engine.handle, out, spec, av.path(), &request);
+    split::finish_denoise(av, out, engine.handle->profile.facts.cc);
+  } else {
+    write_latent_output(engine.handle, out, spec, cli.output, &request);
+  }
 }
 
 void run_clips(const RenderCli& cli) {
@@ -624,7 +660,8 @@ void run_clips(const RenderCli& cli) {
   if (is_preview_enabled(requested_preview_mode(engine_options), 2))
     open_hud = std::make_unique<PreviewHud>(cli.output.empty() ? std::string("render") : cli.output.filename().string(),
                                             cli.preview_scale);
-  const Engine engine(engine_options, open_hud ? PreviewHud::callback : nullptr, open_hud.get());
+  if (!cli.capture.empty() && !fs::create_directory(cli.capture)) throw std::runtime_error("capture directory exists");
+  const Engine engine(engine_options, open_hud ? PreviewHud::callback : nullptr, open_hud.get(), cli.stage);
   HudDetachGuard detach{engine.handle, open_hud};
   const engine::RenderMeta meta = engine::render_meta(engine.handle);
   tela_output_spec init_spec{};
@@ -664,6 +701,10 @@ void run_clips(const RenderCli& cli) {
       const tela_outputs out = render_with_hud(engine, inputs, hud_name, cli.preview_scale, detach, had_preview, &out_spec, &pre_fields);
       tela_output_spec out_meta{};
       tela_get_output_spec(engine.handle, &out_meta);
+      if (!cli.capture.empty()) {
+        write_latent_output(engine.handle, out, out_meta, cli.capture / "av.safetensors");
+        split::save_raw(cli.capture / "raw", out);
+      }
       const double fps = out_meta.fps > 0.f ? double(out_meta.fps) : 24.0;
       flush_write();
       const output_name::Fields post_fields =
@@ -845,12 +886,34 @@ void run_shots(const RenderCli& cli) {
 
 namespace render {
 
-int run(const std::vector<std::string>& args) {
+int run(const std::vector<std::string>& args, engine::RenderRole role) {
   if (!args.empty() && (args[0] == "--help" || args[0] == "-h")) {
     std::printf("sfumato tela %s (abi v%u)\n%s\n", TELA_VERSION, tela_abi_version(), usage_text().c_str());
     return 0;
   }
-  const RenderCli cli = parse_args(args);
+  auto cli = parse_args(args, role);
+  if (role == engine::RenderRole::prepare) {
+#if defined(TELA_VOLTA_DENSE)
+    split::Pending request(cli.stage.output_request);
+    cli.stage.output_request = request.path();
+    split::prepare_options(cli.spec.options, request);
+    const Engine engine(cli.spec.options, nullptr, nullptr, cli.stage);
+    const int frames = resolve_frames_for_fps(cli.spec, engine.handle->pipeline->spec().default_fps);
+    const auto refs = load_render_refs(cli.refs, frames);
+    const auto in = build_inputs({}, refs.sheet_views, {}, cli.spec.prompt, cli.spec.width, cli.spec.height,
+                                 frames, cli.spec.seed, {}, cli.spec.cfg);
+    const auto out = engine.render(in);
+    split::finish_prepare(request, in, out);
+    return 0;
+#else
+    throw std::runtime_error("prepare requires the SM70 build");
+#endif
+  }
+  if (role == engine::RenderRole::denoise) {
+    split::denoise_options(cli.spec.options, path_from_utf8(cli.request), cli.output);
+    run_request(cli);
+    return 0;
+  }
   if (cli.dry_run) {
     run_dry_run(cli);
     return 0;

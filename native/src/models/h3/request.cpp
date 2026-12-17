@@ -1,6 +1,8 @@
 #include "models/h3/request.h"
 
 #include "core/parse.h"
+#include "engine/split.h"
+#include "models/h3/dense_request.h"
 #include "core/safetensors.h"
 
 #include <algorithm>
@@ -111,7 +113,7 @@ void validate(const Request& r) {
 
 class Reader {
  public:
-  Reader(const std::filesystem::path& file, bool reject_unknown) : file_(file), tensors_(file) {
+  Reader(Safetensors file, bool reject_unknown) : file_(file.path()), tensors_(std::move(file)) {
     if (reject_unknown) {
       const auto& names = tensors_.names();
       remaining_.assign(names.begin(), names.end());
@@ -179,7 +181,10 @@ std::vector<std::vector<float>> read_step_noise(Reader& in, const char* name, co
   expected.insert(expected.begin(), k_any);
   const auto stacked = in.take<float>(name, Dtype::f32, expected);
   const std::size_t each = floats_of(latent);
-  if (each == 0) return std::vector<std::vector<float>>(std::size_t(in.shape0(name)));
+  if (each == 0) {
+    if (in.shape0(name) > model::dense::k_max_steps) in.fail(name, "has too many empty step noises");
+    return std::vector<std::vector<float>>(std::size_t(in.shape0(name)));
+  }
   std::vector<std::vector<float>> noises;
   for (std::size_t at = 0; at < stacked.size(); at += each) noises.emplace_back(stacked.begin() + at, stacked.begin() + at + each);
   return noises;
@@ -203,8 +208,7 @@ std::vector<float> stack(const std::vector<std::vector<float>>& noises) {
 
 namespace request {
 
-model::Request read(const std::filesystem::path& file, bool reject_unknown) {
-  Reader in(file, reject_unknown);
+static model::Request unpack(Reader in) {
   Request r;
 
   const auto segments = read_segments(in);
@@ -274,6 +278,42 @@ model::Request read(const std::filesystem::path& file, bool reject_unknown) {
   }
   in.check_consumed();
   validate(r);
+  return r;
+}
+
+model::Request read(const std::filesystem::path& file, bool reject_unknown) {
+  return unpack(Reader(Safetensors(file), reject_unknown));
+}
+
+void check_split(const model::Request& r) {
+  model::dense::check_request(r, r.text.dtype());
+  const auto zero = [](float x) { return x == 0.f; };
+  if (r.cfg_scale != 0.f || r.clean_video.size() != r.video.size() || r.clean_audio.size() != r.audio.size() ||
+      !std::all_of(r.clean_video.begin(), r.clean_video.end(), zero) ||
+      !std::all_of(r.clean_audio.begin(), r.clean_audio.end(), zero))
+    throw std::runtime_error("expected generated video and audio with CFG disabled");
+}
+
+model::Request read_split(const std::filesystem::path& path) {
+  auto st = split::open_artifact(path);
+  const auto g = split::geometry(st);
+  if (!g.audio_t || !st.metadata().empty() || st.names().size() != 27 || !st.has("text"))
+    throw std::runtime_error("expected generated-audio H3 Request v1");
+  const auto limit = [&](const char* key, int rank, int max_rows) {
+    const auto& shape = st.at(key).shape;
+    if (int(shape.size()) != rank || shape.front() < 0 || shape.front() > max_rows)
+      throw std::runtime_error(std::string("invalid split request shape: ") + key);
+  };
+  limit("segments", 2, 4);
+  limit("positions", 2, 1000000);
+  limit("tags", 1, 32768);
+  limit("text", 2, 32768);
+  limit("sigmas", 1, model::dense::k_max_steps + 1);
+  limit("sampler", 1, 32);
+  limit("step_noise_video", 5, model::dense::k_max_steps);
+  limit("step_noise_audio", 4, model::dense::k_max_steps);
+  auto r = unpack(Reader(std::move(st), true));
+  check_split(r);
   return r;
 }
 

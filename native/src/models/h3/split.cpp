@@ -1,5 +1,8 @@
 #include "engine/split.h"
 
+#include "core/parse.h"
+#include "core/sha256.h"
+#include "models/h3/request.h"
 #include "models/h3/audio_vae.h"
 #include "models/h3/pipeline.h"
 #include "models/h3/stages.h"
@@ -7,6 +10,18 @@
 
 #include <cmath>
 #include <fstream>
+
+namespace tela::engine::request {
+
+void adapt_modern_text(TextStates& text) {
+  if (text.dtype() == Dtype::bf16) return;
+  std::vector<__nv_bfloat16> values;
+  values.reserve(text.size());
+  for (float v : text.fp32()) values.push_back(text_encoder::detail::f32_to_bf16(v));
+  text = TextStates(std::move(values), text.rows(), text.features());
+}
+
+}
 
 namespace tela::engine::split {
 namespace fs = std::filesystem;
@@ -56,6 +71,14 @@ Geometry geometry(const Safetensors& st) {
   constexpr auto spec = models::h3::model_spec(models::h3::ModelVariant::video_only);
   return {t, h, w, frames, ticks, int(spec.default_fps), ticks ? audio_vae::k_sample_rate : 0,
           ticks * audio_vae::k_step_samples};
+}
+
+RequestInfo inspect_request(const fs::path& path) {
+  const auto r = request::read_split(path);
+  const auto g = geometry(open_artifact(path));
+  const auto bytes = std::as_bytes(std::span(r.sigmas));
+  return {g, r.text.dtype(), std::string(parse::name_of(model::sampler_names, r.sampler)),
+          Sha256{}.update(bytes.data(), bytes.size()).hex(), model::nfe_count(r.sampler, r.sigmas)};
 }
 
 Latents read_av(const fs::path& path) {

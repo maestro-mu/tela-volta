@@ -231,7 +231,7 @@ class H3Pipeline final : public engine::Pipeline {
     const ConfigurePlan plan = stage_configure(common, profile, stream, fn, ctx, stage);
     commit_configure(plan, stage);
 #if !defined(TELA_VOLTA_DENSE)
-    if (plan.first_configure && options_.preview != engine::PreviewMode::on && !fn)
+    if (options_.stage.role != engine::RenderRole::denoise && plan.first_configure && options_.preview != engine::PreviewMode::on && !fn)
       write_banner(since_ms(start) / 1000.0);
 #endif
   }
@@ -262,7 +262,10 @@ class H3Pipeline final : public engine::Pipeline {
     {
       perf::Range nvtx_encode("encode");
       if (s.eff.request) {
-        s.request = engine::request::read(s.eff.request, k_volta);
+        const auto path = parse::path_from_utf8(s.eff.request);
+        const bool worker = options_.stage.role == engine::RenderRole::denoise;
+        s.request = worker ? engine::request::read_split(path) : engine::request::read(path, k_volta);
+        if (!k_volta && worker) engine::request::adapt_modern_text(s.request.text);
         if constexpr (k_volta) {
           volta::prepare_request(s, options_);
           b.encode_ms = out.encode_ms = since_ms(start);
@@ -270,7 +273,14 @@ class H3Pipeline final : public engine::Pipeline {
           s.name = parse::utf8_from_path(parse::path_from_utf8(s.eff.request).parent_path().filename());
         }
       } else {
+        if (options_.stage.role == engine::RenderRole::denoise)
+          throw std::runtime_error("denoise requires a saved request");
         condition(s, out, stream, start);
+        if (!options_.stage.output_request.empty()) {
+          engine::request::check_split(s.request);
+          engine::request::write(s.request, options_.stage.output_request);
+          if (options_.stage.role == engine::RenderRole::prepare) return out;
+        }
       }
     }
 
@@ -342,8 +352,10 @@ class H3Pipeline final : public engine::Pipeline {
     stage.next_options = volta::resolve_options(common);
     stage.next_profile = profile;
     stage.next_gpu_name = gpu::device_name(stage.next_options.device);
-    stage.next_cache.emplace(model::conditioning_identity(stage.next_options));
-    stage.next_codecs = std::make_unique<engine::Codecs>(model::make_codec_paths(stage.next_options));
+    if (common.stage.role != engine::RenderRole::denoise) {
+      stage.next_cache.emplace(model::conditioning_identity(stage.next_options));
+      stage.next_codecs = std::make_unique<engine::Codecs>(model::make_codec_paths(stage.next_options));
+    }
     return {.first_configure = !configured_, .codecs = CodecAction::reset, .reset_cache = true};
   }
 
@@ -390,6 +402,10 @@ class H3Pipeline final : public engine::Pipeline {
 
   void finish_render(RenderState&, cudaStream_t, const model::Result&, engine::RenderResult& out) const {
     if (out.frame_count) out.fps = spec().default_fps;
+    if (options_.stage.role == engine::RenderRole::denoise) {
+      log("[tela:perf]", std::string("backend=volta_native dit=") + quant() + " state=fp32 codecs=off");
+      return;
+    }
     log("[tela:perf]", std::string("backend=volta_native dit=") + quant() + " text=" +
         (options_.text_precision == text_encoder::WeightPrecision::int8 ? "W8A16" : "W16A16") +
         " state=fp32 video_vae=fp16 audio_vae=fp32");
@@ -412,6 +428,13 @@ class H3Pipeline final : public engine::Pipeline {
                                  tela_progress_fn fn, void* ctx, ConfigureStage& stage) {
     model::Options next = resolve_options(model::parse(common, false));
     const gpu::Profile profile = model::pick_profile(gpu::read(next.device), next);
+    if (common.stage.role == engine::RenderRole::denoise) {
+      constexpr auto k_worker_bytes = std::size_t(32) << 30;
+      if (profile.facts.cc != 120 || profile.precision.weights != linear::Format::int8 ||
+          next.vram_budget_bytes > k_worker_bytes)
+        throw std::runtime_error("denoise: expected SM120 and INT8 with at most 32 GiB");
+      if (!next.vram_budget_bytes) next.vram_budget_bytes = std::min(profile.facts.vram, k_worker_bytes);
+    }
     if (!next.controlnet.path.empty() && profile.precision.weights != linear::Format::int8 &&
         profile.precision.weights != linear::Format::bf16)
       throw engine::ValidationError("controlnet: --controlnet needs --quant dit=int8 or dit=bf16", "controlnet");
@@ -469,8 +492,10 @@ class H3Pipeline final : public engine::Pipeline {
     build_default_knots(stage.next_options, head_src);
     log_head_config(plan, stage.next_options, model_.weights);
     warn_multistage_sampler_compat(stage.next_options, model_.weights);
-    if (plan.reset_cache) stage.next_cache.emplace(model::conditioning_identity(stage.next_options));
-    stage_codecs(plan, stage, stream);
+    if (common.stage.role != engine::RenderRole::denoise) {
+      if (plan.reset_cache) stage.next_cache.emplace(model::conditioning_identity(stage.next_options));
+      stage_codecs(plan, stage, stream);
+    }
 
     on_abort.dismiss();
     return plan;
@@ -680,7 +705,7 @@ class H3Pipeline final : public engine::Pipeline {
     }
     model_.profile = stage.next_profile, model_.vram_budget = next.vram_budget_bytes;
     model_.heap.set_spill_dir(next.spill_dir), model_.branch_heap.set_spill_dir(next.spill_dir);
-    if (!codecs_) start_text_prefault(next.text_encoder, next.device);
+    if (!codecs_ && next.stage.role != engine::RenderRole::denoise) start_text_prefault(next.text_encoder, next.device);
     model::load(model_, next.checkpoint, *stage.lora_stack, stream, w4a4_opts);
     if (!loras_with(next_eff, lora::Apply::branch).empty()) model::attach_branches(model_, *stage.lora_stack, stream);
     else model_.branch_heap.reset();
@@ -768,7 +793,8 @@ class H3Pipeline final : public engine::Pipeline {
             : ensure_codecs().decode_scratch_bytes(s.request.video_t, s.request.video_h, s.request.video_w,
                                                    s.request.audio_t, s.eff_pack.audio_mode, s.eff_pack.audio_window);
     if (!s.wplan.is_windowed())
-      model::prepare(model_, s.request, s.eff_attn, stage_bytes, stream);
+      model::prepare(model_, s.request, s.eff_attn, stage_bytes, stream,
+                     options_.stage.role == engine::RenderRole::denoise);
     else
       model::prepare(model_, model::make_window_request(s.wpacked.base_request, s.ctx_windows, s.window_schedule.seq_steps),
                      win_attn, 0, stream);
