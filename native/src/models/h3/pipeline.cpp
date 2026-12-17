@@ -47,6 +47,17 @@
 #include <vector>
 
 namespace tela::models::h3 {
+
+void RenderState::take_latents(model::Result& result, engine::RenderResult& out) const {
+  out.latent = std::move(result.video), out.latent_c = model::latent_channels;
+  out.latent_t = request.video_t, out.latent_h = request.video_h, out.latent_w = request.video_w;
+  if (!result.audio.empty() && request.audio_t > 0 && eff_pack.audio_mode != engine::AudioMode::none) {
+    out.audio_latent = model::unscale_audio_latent(std::move(result.audio), request.audio_scale);
+    out.audio_latent_shape = {model::audio_in, model::audio_streams, request.audio_t, 0};
+    out.audio_latent_ndim = 3;
+  }
+}
+
 namespace {
 
 namespace fs = std::filesystem;
@@ -275,8 +286,7 @@ class H3Pipeline final : public engine::Pipeline {
     out.frames = std::move(decoded.frames), out.frame_count = decoded.frame_count;
     out.width = decoded.width, out.height = decoded.height;
     out.audio = std::move(decoded.audio), out.audio_rate = decoded.audio_rate;
-    out.latent = std::move(dit_result.video), out.latent_c = model::latent_channels;
-    out.latent_t = s.request.video_t, out.latent_h = s.request.video_h, out.latent_w = s.request.video_w;
+    s.take_latents(dit_result, out);
     finish_render(s, stream, dit_result, out);
     if constexpr (k_volta) {
       throw_if_cancelled(cancel_flag_);
@@ -532,11 +542,6 @@ class H3Pipeline final : public engine::Pipeline {
     out.peak_bytes = std::max(s.dit_peak_bytes, mapped_vram_bytes(model_));
     if (!options_.is_oneshot && model_.profile.residency == gpu::Residency::park) park_heaps(model_, stream);
     out.fps = (out.frame_count > 1 || model_.weights.has_audio) ? 24.f : 0.f;
-    if (!dit_result.audio.empty() && s.request.audio_t > 0 && s.eff_pack.audio_mode != engine::AudioMode::none) {
-      out.audio_latent = model::unscale_audio_latent(std::move(dit_result.audio), s.request.audio_scale);
-      out.audio_latent_shape = {model::audio_in, model::audio_streams, s.request.audio_t, 0};
-      out.audio_latent_ndim = 3;
-    }
     out.step_ms = std::move(dit_result.step_ms);
 
     s.relay.base.dit_ms = dit_result.refiner_ms + std::accumulate(out.step_ms.begin(), out.step_ms.end(), 0.0);

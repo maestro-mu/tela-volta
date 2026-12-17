@@ -527,7 +527,6 @@ void render(tela_engine& e, const tela_inputs& in, tela_outputs& out) {
   if (!e.is_ready || !e.pipeline)
     throw std::runtime_error("the engine has no weights loaded: the last tela_set failed, set valid options again");
   CUDA_CHECK(cudaSetDevice(e.options.device));
-  out = {};
   if (e.upscaler_family && in.frames > 0) {
     validate_upscaler_dimensionality(in.frames, e.upscaler_spec);
   }
@@ -552,7 +551,7 @@ void render(tela_engine& e, const tela_inputs& in, tela_outputs& out) {
   } cancel_reset{e};
 
   RenderResult base = e.pipeline->render(in, e.stream, e.progress_fn, e.progress_ctx);
-  const RenderMeta base_meta = e.pipeline->meta();
+  RenderMeta base_meta = e.pipeline->meta();
   const ModelSpec ms = e.pipeline->spec();
   if (ms.is_upscaler) {
     if (base.audio.empty() && in.audio && in.audio_samples > 0 && in.audio_channels == 2 && in.audio_rate > 0) {
@@ -688,7 +687,7 @@ void render(tela_engine& e, const tela_inputs& in, tela_outputs& out) {
     e.last_result = std::move(base);
   }
 
-  e.last_meta = base_meta;
+  e.last_meta = std::move(base_meta);
   e.last_spec = {
       e.last_result.fps > 0.f ? e.last_result.fps : ms.default_fps,
       e.last_result.latent_c > 0 ? e.last_result.latent_c : ms.latent_channels,

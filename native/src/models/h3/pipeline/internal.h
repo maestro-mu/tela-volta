@@ -93,6 +93,7 @@ struct RenderState {
   engine::Codecs::PrefetchGuard decode_prep;
 #endif
   void begin_encode();
+  void take_latents(model::Result& result, engine::RenderResult& out) const;
   const engine::Encoded& condition(engine::Cache& cache, const engine::Encoders& encoders, bool bypass,
                                    engine::PromptCacheKey key, Clock::time_point start, engine::RenderResult& out);
 };

@@ -29,8 +29,8 @@ void check_sampler(const model::Options& o, model::Sampler sampler, float cfg_sc
 }
 
 void check_options(model::Options& o) {
-  if (o.latent_upscaler.active() || o.stop_after_step || o.pack.resume_step || !o.is_decode)
-    throw std::runtime_error("Volta native: latent upscaler, stop-after-step, resume-step and decode=off are not supported");
+  if (o.latent_upscaler.active() || o.stop_after_step || o.pack.resume_step)
+    throw std::runtime_error("Volta native: latent upscaler, stop-after-step and resume-step are not supported");
   if (o.has_explicit_vae_encode_precision && o.is_vae_encode_int8)
     throw std::runtime_error("Volta native: video encoder requires --quant vae-video-enc=fp16");
   o.is_vae_encode_int8 = false;
@@ -185,14 +185,16 @@ model::Result run_dit(const model::Options& opts, RenderState& s, cudaStream_t s
   run.path = opts.overrides.linear.value_or(linear::Path::base);
   const auto& l = s.request.layout;
   const int steps = model::nfe_count(s.request.sampler, s.request.sigmas);
-  relay.base.is_spark = model::dense::spark_rows(run.attention, l, steps) != 0;
+  const auto spark = model::dense::spark_plan(run.attention, l, steps);
+  relay.base.is_spark = spark.sparse_rows != 0;
   relay.base.spark_topk = run.attention.topk;
   if (run.attention.variant == plan::Variant::spark) {
-    const int warm = plan::warmup_steps(run.attention, steps);
-    const auto reason = relay.base.is_spark ? "active" : warm >= steps ? "warmup" :
-                        l.rows < run.attention.min_rows ? "min_rows" : "sparse_rows";
-    log("[tela:perf]", std::format("spark={} reason={} rows={} warmup={} topk={} reblock_reuse={}",
-        relay.base.is_spark ? "eager" : "dense", reason, l.rows, warm, run.attention.topk, run.attention.reblock_reuse));
+    const bool over = spark.reason == "sm70_row_limit";
+    log(over ? "[tela:perf:warn]" : "[tela:perf]",
+        std::format("spark={} reason={} rows={} limit={} requested=spark warmup={} topk={} reblock_reuse={}{}",
+                    relay.base.is_spark ? "eager" : "dense", spark.reason, l.rows, model::dense::k_spark_row_limit,
+                    plan::warmup_steps(run.attention, steps), run.attention.topk, run.attention.reblock_reuse,
+                    over ? " (Dense may be slower)" : ""));
   }
   run.cap_bytes = opts.vram_budget_bytes;
   run.graph = opts.attention.cuda_graph == plan::CudaGraph::on;
@@ -206,9 +208,11 @@ model::Result run_dit(const model::Options& opts, RenderState& s, cudaStream_t s
   const auto start = Clock::now();
   model::dense::TrajectoryStats stats;
   auto result = model::dense::denoise(opts.checkpoint, s.request, opts.device, stream, stats, std::move(run));
-  if (relay.base.is_spark)
-    log("[tela:perf]", std::format("spark_misses={} spark_hits={} weights={} arena={} workspace={} ring={}",
-        stats.spark_misses, stats.spark_hits, stats.weight_bytes, stats.arena_bytes, stats.scratch_bytes, stats.ring_bytes));
+  if (opts.attention.variant == plan::Variant::spark)
+    log("[tela:perf]", std::format("spark_misses={} spark_hits={} weights={} arena={} workspace={} ring={} "
+                                   "spark_state_bytes={} sparse_rows={} completed_steps={}",
+        stats.spark_misses, stats.spark_hits, stats.weight_bytes, stats.arena_bytes, stats.scratch_bytes, stats.ring_bytes,
+        stats.spark_state_bytes, spark.sparse_rows, stats.steps.size()));
   s.dit_load_ms = stats.load_ms;
   s.dit_upload_ms = stats.weight_upload_ms;
   s.denoise_ms = stats.wall_ms;

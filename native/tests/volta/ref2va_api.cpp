@@ -1,3 +1,4 @@
+#include "audio_latent.h"
 #include "check.h"
 #include "core/check.h"
 #include "core/sha256.h"
@@ -8,7 +9,9 @@
 
 #include <algorithm>
 #include <array>
+#include <chrono>
 #include <cmath>
+#include <span>
 #include <fstream>
 #include <iostream>
 #include <limits>
@@ -27,12 +30,16 @@ struct Monitor {
   bool valid = true;
   int blocks = 0, previews = 0, events = 0;
   int expected_steps = 8;
+  bool decode = true;
 };
 
 void progress(void* opaque, const tela_progress_event* event) {
   auto& m = *static_cast<Monitor*>(opaque);
-  constexpr std::array order{TELA_STAGE_ENCODE_START, TELA_STAGE_ENCODE_DONE, TELA_STAGE_SAMPLE_START,
+  constexpr std::array decoded{TELA_STAGE_ENCODE_START, TELA_STAGE_ENCODE_DONE, TELA_STAGE_SAMPLE_START,
                              TELA_STAGE_DECODE_START, TELA_STAGE_DECODE_DONE, TELA_STAGE_DONE};
+  constexpr std::array latent{TELA_STAGE_ENCODE_START, TELA_STAGE_ENCODE_DONE, TELA_STAGE_SAMPLE_START, TELA_STAGE_DONE};
+  const std::span<const tela_stage> order = m.decode ? std::span<const tela_stage>(decoded) : std::span<const tela_stage>(latent);
+  if (!m.decode) m.valid &= event->decode_ms < 0 && !event->decoded_rgb;
   m.valid &= event->steps == m.expected_steps && event->cc == 70 && event->cuda_stream && event->blocks == 50 &&
              event->gpu_name && event->quant && std::string_view(event->quant) == "W8A16" && !event->is_spark;
   m.valid &= event->resident_blocks == 50 && event->total_blocks == 50 && event->latent_channels == 24 &&
@@ -61,6 +68,7 @@ void refuse(tela_engine* engine, const tela_inputs& input, std::string_view reas
   const std::string error = tela_error(engine);
   require(code != 0 && error.find(reason) != std::string::npos && !out.frames && !out.latent && !out.audio && !out.frame_count,
           "expected rejection: " + std::string(reason) + " got " + error);
+  audio_latent::require_empty(engine);
   std::cout << "refused " << error << '\n';
 }
 
@@ -114,23 +122,34 @@ void configure(tela_engine* engine, const std::string& option) {
   require(!code, option + " failed: " + tela_error(engine));
 }
 
-std::string render(Monitor& m, const tela_inputs& in, bool hit, int rows = 0, const fs::path& mp4 = {},
-                   int steps = 8) {
+struct Hashes {
+  std::string rgb, pcm, video, audio;
+  bool operator==(const Hashes&) const = default;
+};
+
+Hashes render(Monitor& m, const tela_inputs& in, bool hit, int rows = 0, const fs::path& mp4 = {},
+                   int steps = 8, bool decode = true) {
   m = {m.engine, rows};
   m.expected_steps = steps;
+  m.decode = decode;
+  const auto start = std::chrono::steady_clock::now();
   tela_outputs out{};
   const int code = tela_render(m.engine, &in, &out);
+  const auto wall_ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start).count();
   require(!code && !*tela_error(m.engine), std::string("render failed: ") + tela_error(m.engine));
-  require(m.valid && m.blocks == 50 * steps && m.previews == steps && m.events == 6, "progress order or dimensions");
-  require(out.is_cache_hit == int(hit) && out.steps == steps && out.frames && out.audio && out.latent && out.step_ms &&
-          out.frame_count == in.frames && out.width == in.width && out.height == in.height &&
-          out.audio_rate == 32000 && out.audio_samples == (in.frames == 22 ? 29600 : 188000), "output/cache contract");
+  require(m.valid && m.blocks == 50 * steps && m.previews == steps && m.events == (decode ? 6 : 4),
+          "progress order or dimensions");
+  require(out.is_cache_hit == int(hit) && out.steps == steps && out.latent && out.step_ms, "latent/cache contract");
+  if (decode)
+    require(out.frames && out.audio && out.frame_count == in.frames && out.width == in.width && out.height == in.height &&
+            out.audio_rate == 32000 && out.audio_samples == (in.frames == 22 ? 29600 : 188000) && out.decode_ms > 0,
+            "decoded output contract");
+  else
+    require(!out.frames && !out.audio && !out.frame_count && !out.width && !out.height && !out.audio_samples &&
+            !out.audio_rate && out.decode_ms == -1, "unexpected decode");
   for (int i = 0; i < steps; ++i)
     require(std::isfinite(out.step_ms[i]) && out.step_ms[i] > 0, "actual step time");
-  const float* latent = out.audio;
-  std::size_t count = 1;
-  require(!tela_get_audio_latent(m.engine, &latent, &count, nullptr, nullptr) && !latent && !count,
-          "decoded PCM must not expose a Volta audio latent");
+  const auto latent = audio_latent::read(m.engine, in.frames == 22 ? 37 : 235);
   tela_output_spec spec{};
   require(!tela_get_output_spec(m.engine, &spec) && spec.fps == 24 && spec.latent_c == 24 &&
           spec.latent_t == (in.frames == 22 ? 7 : 42) && spec.latent_h == in.height / 16 &&
@@ -141,15 +160,18 @@ std::string render(Monitor& m, const tela_inputs& in, bool hit, int rows = 0, co
   if (!hit)
     require(out.peak_bytes >= lm_bytes, "reported peak below resident INT8 LM projections: " +
             std::to_string(out.peak_bytes) + " < " + std::to_string(lm_bytes));
-  const auto rgb = tela::Sha256().update(out.frames, std::size_t(in.frames) * in.width * in.height * 3).hex();
-  const auto pcm = tela::Sha256().update(out.audio, std::size_t(out.audio_samples) * 2 * sizeof(float)).hex();
+  const auto rgb = decode ? tela::Sha256().update(out.frames, std::size_t(in.frames) * in.width * in.height * 3).hex() : "-";
+  const auto pcm = decode ? tela::Sha256().update(out.audio, std::size_t(out.audio_samples) * 2 * sizeof(float)).hex() : "-";
   const auto video = tela::Sha256().update(out.latent, out.latent_floats * sizeof(float)).hex();
+  const auto audio = tela::Sha256().update(latent.data(), latent.size_bytes()).hex();
   std::cout << "render frames=" << in.frames << " size=" << in.width << "x" << in.height << " fps=" << spec.fps
             << " samples=" << out.audio_samples << " rate=" << out.audio_rate << " hit=" << hit
             << " blocks=" << m.blocks << " previews=" << m.previews << " stages=" << m.events
-            << " peak_bytes=" << out.peak_bytes << " rgb=" << rgb << " pcm=" << pcm << " video=" << video << std::endl;
+            << " peak_bytes=" << out.peak_bytes << " rgb=" << rgb << " pcm=" << pcm << " video=" << video
+            << " audio=" << audio << " audio_floats=" << latent.size() << " wall_ms=" << wall_ms << " encode_ms=" << out.encode_ms
+            << " pack_ms=" << out.pack_ms << " sample_ms=" << out.sample_ms << " decode_ms=" << out.decode_ms << std::endl;
   if (!mp4.empty()) tela::engine::write_clip(out, mp4);
-  return rgb + pcm + video;
+  return {rgb, pcm, video, audio};
 }
 
 void samplers(Monitor& m, tela_inputs in, const std::string& knots, const fs::path& output) {
@@ -272,13 +294,13 @@ int main(int argc, char** argv) {
   if (argc != 8) return 2;
   return check::run("volta_ref2va_api", [&] {
     const std::string mode = argv[6];
-    const bool bypass = mode == "short";
+    const bool bypass = mode == "short" || mode == "av";
     auto picture = tela::engine::read_picture(argv[3]);
     std::ifstream file(argv[4], std::ios::binary);
     const std::string prompt{std::istreambuf_iterator<char>(file), {}};
     require(picture.width == 320 && picture.height == 192 && prompt.size() == 525, "mug fixture");
     const std::vector<std::string> options{
-        std::string("checkpoint=") + argv[1], std::string("models=") + argv[2], std::string("knots=") + argv[5],
+        std::string("checkpoint=") + argv[1], std::string("models=") + argv[2], mode == "av" ? "steps=8" : std::string("knots=") + argv[5],
         "sampler=lcm", "cfg=1", "shift=12/3", "audio=generate", "spark=off", "reuse=off", "cuda-graph=off",
         "quant=dit=int8", "quant=text=int8", "quant=vae-video-enc=fp16", "quant=vae-video-dec=fp16",
         bypass ? "encode-cache=off" : "encode-cache=on"};
@@ -300,7 +322,16 @@ int main(int argc, char** argv) {
     in.cfg_scale = 1;
     in.sheets = &pic;
     in.sheet_count = 1;
-    if (bypass) {
+    if (mode == "av") {
+      audio_latent::require_empty(handle.get());
+      const auto on = render(monitor, in, false, 734, argv[7]);
+      auto bad = in;
+      bad.width = 31;
+      refuse(handle.get(), bad, "multiple of 32");
+      configure(handle.get(), "decode=off");
+      const auto off = render(monitor, in, false, 734, {}, 8, false);
+      require(on.video == off.video && on.audio == off.audio, "decode changed AV latents");
+    } else if (bypass) {
       render(monitor, in, false, 734, argv[7]);
     } else if (mode == "samplers") {
       samplers(monitor, in, argv[5], argv[7]);
@@ -323,5 +354,6 @@ int main(int argc, char** argv) {
       throw std::runtime_error("unknown mode");
     }
     require(!tela_free_vram(handle.get()), "teardown");
+    audio_latent::require_empty(handle.get());
   });
 }

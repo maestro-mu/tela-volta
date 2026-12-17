@@ -13,6 +13,10 @@ tela_apply_warnings(tela-volta-codecs)
 
 if(TELA_TESTS)
   target_link_libraries(test_volta_contract PRIVATE tela_engine)
+  set_tests_properties(volta_contract PROPERTIES ENVIRONMENT "CUDA_VISIBLE_DEVICES=")
+  add_test(NAME volta_latent_cli COMMAND ${CMAKE_COMMAND} -DCLI=$<TARGET_FILE:tela-cli>
+    -P "${PROJECT_SOURCE_DIR}/tests/volta/latent_cli.cmake")
+  set_tests_properties(volta_latent_cli PROPERTIES LABELS cpu ENVIRONMENT "CUDA_VISIBLE_DEVICES=")
   tela_add_test(cpu volta_vision_tokens tests/volta/vision_tokens.cpp tela_h3_pipeline
     ARGS "${PROJECT_SOURCE_DIR}/assets/qwen2-tokenizer"
          "${PROJECT_SOURCE_DIR}/../docs/volta/ref2va/evidence/phase-3b.3-3/prompt.txt")
@@ -21,6 +25,8 @@ if(TELA_TESTS)
   tela_add_test(l0 volta_a16 tests/volta/a16.cpp tela_kernels)
   tela_add_test(l0 volta_w4a16 tests/volta/w4a16.cpp tela_h3_dit)
   tela_add_test(l0 volta_spark tests/volta/spark.cpp tela_h3_dit)
+  add_test(NAME volta_spark_plan COMMAND test_volta_spark --boundaries)
+  set_tests_properties(volta_spark_plan PROPERTIES LABELS cpu)
   tela_add_test(l0 volta_component tests/volta/component.cpp tela_kernels)
   tela_add_test(l0 volta_vision tests/volta/vision.cpp tela_qwen3vl)
   tela_add_test(l0 volta_text tests/volta/text.cpp tela_qwen3vl)

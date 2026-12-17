@@ -131,9 +131,9 @@ void check_attention(const plan::Settings& s) {
     throw std::invalid_argument("SM70 Spark requires --cuda-graph off, tau=1, unchunked QKV and no block/step/ref cache");
 }
 
-int spark_rows(const plan::Settings& s, const layout::Layout& l, int steps) {
+SparkPlan spark_plan(const plan::Settings& s, const layout::Layout& l, int steps) {
   check_attention(s);
-  if (s.variant == plan::Variant::dense) return 0;
+  if (s.variant == plan::Variant::dense) return {0, "off"};
   layout::validate(l);
   const auto& p = l.plan;
   if (l.rows != p.rows || l.engine_row != p.engine_row || l.segments.size() != p.segments.size())
@@ -145,10 +145,11 @@ int spark_rows(const plan::Settings& s, const layout::Layout& l, int steps) {
     if (src.begin != dst.begin || src.end != dst.end || video != dst.is_sparse)
       throw std::invalid_argument("SM70 Spark stale segment boundaries or modality");
   }
-  if (steps < 1 || plan::is_dense_step(s, {steps - 1, steps, 0, block_count, &p})) return 0;
-  if (l.rows > 64 * attention::k_summary_columns)
-    throw std::invalid_argument("SM70 Spark exceeds 496 tiles (31744 rows); select --spark off");
-  return plan::spark::sparse_rows(p);
+  if (steps < 1 || plan::warmup_steps(s, steps) >= steps) return {0, "warmup"};
+  if (l.rows < s.min_rows) return {0, "min_rows"};
+  if (!plan::spark_rows_in_range(p)) return {0, "sparse_rows"};
+  if (l.rows > k_spark_row_limit) return {0, "sm70_row_limit"};
+  return {plan::spark::sparse_rows(p), "active"};
 }
 
 Spark::Spark(const plan::Settings& settings, const plan::Layout& layout, int steps, int blocks,

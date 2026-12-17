@@ -1,0 +1,20 @@
+foreach(mode auto off on)
+  set(opts)
+  if(mode STREQUAL auto)
+    set(expected off)
+  else()
+    set(expected "${mode}")
+    set(opts --decode "${mode}")
+  endif()
+  execute_process(COMMAND "${CLI}" render --dry-run --prompt test ${opts} -o clip.safetensors
+    RESULT_VARIABLE rc OUTPUT_VARIABLE output)
+  if(NOT rc EQUAL 0 OR NOT output MATCHES "decode=${expected}")
+    message(FATAL_ERROR "Unexpected ${mode} latent options ${output}")
+  endif()
+endforeach()
+
+execute_process(COMMAND "${CLI}" render --dry-run --prompt test --decode off -o clip.mp4
+  RESULT_VARIABLE rc ERROR_VARIABLE error)
+if(rc EQUAL 0 OR NOT error MATCHES "--decode=off outputs latents")
+  message(FATAL_ERROR "Expected --decode off with MP4 to fail before inference")
+endif()

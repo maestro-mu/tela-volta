@@ -39,16 +39,20 @@ See [testing](docs/SM70.md#testing) for CPU suites, GPU checks and diagnostics t
 
 ## V100 support
 
+On this development branch, `-o clip.safetensors` saves [video and audio latents](docs/SM70.md#av-latent-output) and skips decoding by default.
+If an eligible Spark request exceeds 31,744 packed rows, the engine warns once and uses Dense for that request.
+
 | Feature | SM70 behavior |
 | --- | --- |
 | T2VA and single-image Ref2VA | Native Qwen3-VL Vision and LM, Video VAE encoder, video and stereo audio decoders |
 | [Samplers](docs/SM70.md#samplers) | LCM by default or `res_multistep`. Set `--steps N` or `--knots`; eight steps are the Eros-Max comparison baseline |
-| CLI and C ABI v5 | `tela render`, `libtela`, encoding cache, cancellation and retry. Saved Request replay returns the video latent |
+| CLI and C ABI v5 | `tela render`, `libtela`, encoding cache, cancellation and retry. Saved Request replay returns AV latents on this branch |
 | Generation settings | Dense attention by default, CFG 1, shift 12/3, `--spark off --reuse off`. Set `--cuda-graph off` for Ref2VA and for `res_multistep` |
 | [Experimental Spark attention](docs/SM70.md#experimental-spark-attention) | `--spark on --cuda-graph off --reuse off`. Local numerical checks and short smoke tests only. Full-length quality evaluation is pending |
 | Memory | All 50 DiT blocks stay resident during denoising. Tail streaming is diagnostic only. Ordinary generation has no automatic offload |
 
-SM70 does not support INT4/W4A16, LoRA, I2V, FL2VA, multiple images,
+The development build accepts experimental W4A16 with a matching packed H3 checkpoint and `--quant dit=w4a16`.
+SM70 does not support LoRA, I2V, FL2VA, multiple images,
 video or audio references, or first/last-frame conditioning. See the [full limits](docs/SM70.md#supported-operation)
 before using upstream examples.
 
