@@ -27,7 +27,6 @@ namespace tela::engine::split {
 namespace fs = std::filesystem;
 
 Safetensors open_artifact(const fs::path& path) {
-  constexpr std::size_t k_max_bytes = std::size_t(1) << 30;
   constexpr std::size_t k_max_header_bytes = 64 << 10;
   if (path.extension() != ".safetensors" || !fs::is_regular_file(path) || fs::file_size(path) > k_max_bytes)
     throw std::runtime_error("expected a single .safetensors artifact up to 1 GiB");
@@ -62,7 +61,6 @@ Geometry geometry(const Safetensors& st) {
   const int t = int(dims[1]), h = int(dims[2]), w = int(dims[3]);
   vae::check_fp16_decode_shape(t, h, w);
   const int frames = vae::decode_frame_count(t);
-  constexpr std::size_t k_max_rgb_bytes = std::size_t(3) << 30;
   if (t < 2 || latent_frames(frames) != t || h % model::patch || w % model::patch ||
       std::size_t(frames) * h * w * 16 * 16 * 3 > k_max_rgb_bytes)
     throw std::runtime_error("invalid or oversized H3 video geometry");

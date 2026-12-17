@@ -265,7 +265,12 @@ class H3Pipeline final : public engine::Pipeline {
         const auto path = parse::path_from_utf8(s.eff.request);
         const bool worker = options_.stage.role == engine::RenderRole::denoise;
         s.request = worker ? engine::request::read_split(path) : engine::request::read(path, k_volta);
-        if (!k_volta && worker) engine::request::adapt_modern_text(s.request.text);
+        if (worker) {
+          log("schedule", std::format("source=request sampler={} nfe={} shift={:g}/{:g}",
+              parse::name_of(model::sampler_names, s.request.sampler),
+              model::nfe_count(s.request.sampler, s.request.sigmas), s.request.shift_video, s.request.shift_audio));
+          if constexpr (!k_volta) engine::request::adapt_modern_text(s.request.text);
+        }
         if constexpr (k_volta) {
           volta::prepare_request(s, options_);
           b.encode_ms = out.encode_ms = since_ms(start);
@@ -488,11 +493,11 @@ class H3Pipeline final : public engine::Pipeline {
 
     stage_weights(plan, next_overlay, next_eff, stage, stream, fn, ctx, weights_released, rebranch_started);
     stage_controlnet(stage, cn_bytes, stream, controlnet_released);
-    const char* head_src = model::apply_head_defaults(stage.next_options, model_.weights.head, model_.weights.has_audio);
-    build_default_knots(stage.next_options, head_src);
-    log_head_config(plan, stage.next_options, model_.weights);
-    warn_multistage_sampler_compat(stage.next_options, model_.weights);
     if (common.stage.role != engine::RenderRole::denoise) {
+      const char* head_src = model::apply_head_defaults(stage.next_options, model_.weights.head, model_.weights.has_audio);
+      build_default_knots(stage.next_options, head_src);
+      log_head_config(plan, stage.next_options, model_.weights);
+      warn_multistage_sampler_compat(stage.next_options, model_.weights);
       if (plan.reset_cache) stage.next_cache.emplace(model::conditioning_identity(stage.next_options));
       stage_codecs(plan, stage, stream);
     }

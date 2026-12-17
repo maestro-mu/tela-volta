@@ -5,6 +5,9 @@
 
 namespace tela::engine::split {
 
+inline constexpr std::size_t k_max_bytes = std::size_t(1) << 30;
+inline constexpr std::size_t k_max_rgb_bytes = std::size_t(3) << 30;
+
 struct Geometry {
   int t, h, w, frames, audio_t;
   int fps, rate, samples;

@@ -6,6 +6,7 @@
 
 #include <algorithm>
 
+#include <cmath>
 #include <cstdio>
 #include <fstream>
 #include <memory>
@@ -102,9 +103,15 @@ void policy(std::vector<std::string>& opts, bool prepare) {
   opts.insert(opts.end(), {"quant=dit=int8", "spark=off", "reuse=off", "cuda-graph=off",
                            "preview=off", "one-shot=on", "preload-codecs=off"});
   if (prepare) opts.push_back("quant=text=int8");
+  constexpr std::string_view revision = TELA_SOURCE_REVISION;
+  if (revision.size() != 40 || revision.find_first_not_of("0123456789abcdef") != std::string_view::npos)
+    throw std::runtime_error("set TELA_SOURCE_REVISION to the source commit at configure time");
   const auto checkpoint = path_from_utf8(find_option_value(opts, "checkpoint"));
   if (checkpoint.empty() || checkpoint.extension() != ".safetensors" || digest(checkpoint) != k_checkpoint)
     throw std::runtime_error("v1 requires the registered Eros-Max INT8 checkpoint");
+  for (auto& opt : opts)
+    if (parse::split_pair(opt, true).key == "checkpoint")
+      opt = "checkpoint=" + parse::utf8_from_path(fs::absolute(checkpoint));
 }
 
 void write_file(const fs::path& file, const void* data, std::size_t bytes) {
@@ -133,6 +140,9 @@ void verify_decode(const fs::path& path, const Geometry& shape, const fs::path& 
       result.at("job_sha256") != digest(dir / "job.json") || result.at("av") != identity(path) ||
       result.at("request") != job.at("request") || result.at("media") != media(shape) ||
       job.at("media") != media(shape) || job.at("model") != k_model || result.at("model") != k_model ||
+      job.at("source_commit") != result.at("source_commit") || job.at("text") != result.at("source_text") ||
+      job.at("sampler") != result.at("sampler") || job.at("nfe") != result.at("nfe") ||
+      job.at("profile") != result.at("profile") || job.at("family") != "h3" || job.at("format") != "request_v1" ||
       job.at("checkpoint_sha256") != k_checkpoint || result.at("checkpoint_sha256") != k_checkpoint ||
       job.at("video_vae_sha256") != k_video || job.at("audio_vae_sha256") != k_audio ||
       result.at("format") != "tela_av_latent_v1" || digest(video) != k_video || digest(audio) != k_audio)
@@ -166,7 +176,7 @@ void finish_prepare(Pending& request, const tela_inputs& in, const tela_outputs&
               job.at("job_id").get_ref<const std::string&>().c_str(), out.encode_ms, out.pack_ms, out.peak_bytes);
 }
 
-void denoise_options(std::vector<std::string>& options, const fs::path& request, const fs::path& av) {
+std::string denoise_options(std::vector<std::string>& options, const fs::path& request, const fs::path& av) {
   if (av.empty()) throw std::runtime_error("denoise requires -o <file.safetensors>");
   const auto dir = fs::absolute(av).parent_path();
   if (request.empty() || av.extension() != ".safetensors" || !fs::equivalent(fs::absolute(request).parent_path(), dir) ||
@@ -176,11 +186,16 @@ void denoise_options(std::vector<std::string>& options, const fs::path& request,
   if (job != describe(request, job.at("seed").get<std::uint64_t>(), job.at("requested_frames").get<int>()))
     throw std::runtime_error("Request mismatch or incompatible source revision");
   policy(options, false);
+  return Sha256{}.update_str(job.dump(2) + "\n").hex();
 }
 
-void finish_denoise(Pending& av, const tela_outputs& out, int cc) {
+void finish_denoise(Pending& av, const fs::path& request, std::string_view job_digest,
+                    const tela_outputs& out, int cc) {
   const auto dir = av.output().parent_path();
   const auto job = load(dir / "job.json");
+  if (digest(dir / "job.json") != job_digest || identity(request) != job.at("request") ||
+      job.at("nfe") != out.steps || !std::isfinite(out.sample_ms) || out.sample_ms < 0)
+    throw std::runtime_error("job changed or sampling incomplete");
   const auto shape = engine::split::read_av(av.path()).shape;
   if (job.at("media") != media(shape)) throw std::runtime_error("AV geometry does not match job");
 #if defined(TELA_VOLTA_DENSE)
@@ -188,7 +203,7 @@ void finish_denoise(Pending& av, const tela_outputs& out, int cc) {
 #else
   constexpr auto backend = "modern", weights = "W8A8", text = "BF16";
 #endif
-  const Json result{{"protocol", 1}, {"status", "ok"}, {"job_id", job.at("job_id")}, {"job_sha256", digest(dir / "job.json")},
+  const Json result{{"protocol", 1}, {"status", "ok"}, {"job_id", job.at("job_id")}, {"job_sha256", job_digest},
                     {"request", job.at("request")}, {"av", identity(av.path())}, {"format", "tela_av_latent_v1"},
                     {"media", media(shape)}, {"model", k_model}, {"checkpoint_sha256", k_checkpoint},
                     {"profile", job.at("profile")}, {"source_commit", TELA_SOURCE_REVISION}, {"backend", backend},
@@ -226,6 +241,7 @@ int decode(const std::vector<std::string>& args) {
   }
   if (latent.empty() || video.empty() || output.extension() != ".mp4" || device < 0)
     usage("decode requires --latent, --video-vae and -o <file.mp4>");
+  if (!raw.empty() && fs::exists(raw)) throw std::runtime_error("raw output directory exists");
   resolve_video_encode(encode, has_crf);
   Pending pending(output);
   const auto av = engine::split::read_av(latent);

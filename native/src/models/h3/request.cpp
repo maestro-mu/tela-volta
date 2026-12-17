@@ -176,13 +176,13 @@ std::vector<layout::Segment> read_segments(Reader& in, const char* name = "segme
   return segments;
 }
 
-std::vector<std::vector<float>> read_step_noise(Reader& in, const char* name, const Shape& latent) {
+std::vector<std::vector<float>> read_step_noise(Reader& in, const char* name, const Shape& latent, int count) {
   Shape expected = latent;
   expected.insert(expected.begin(), k_any);
   const auto stacked = in.take<float>(name, Dtype::f32, expected);
   const std::size_t each = floats_of(latent);
   if (each == 0) {
-    if (in.shape0(name) > model::dense::k_max_steps) in.fail(name, "has too many empty step noises");
+    if (in.shape0(name) != count) in.fail(name, "has inconsistent empty step noise count");
     return std::vector<std::vector<float>>(std::size_t(in.shape0(name)));
   }
   std::vector<std::vector<float>> noises;
@@ -245,12 +245,12 @@ static model::Request unpack(Reader in) {
   r.clean_audio = in.take<float>("clean_audio", Dtype::f32, audio);
   r.mask_video = in.take<float>("mask_video", Dtype::f32, video, true);
   r.mask_audio = in.take<float>("mask_audio", Dtype::f32, audio, true);
-  r.step_noise_video = read_step_noise(in, "step_noise_video", video);
-  r.step_noise_audio = read_step_noise(in, "step_noise_audio", audio);
-
   r.sigmas = in.take<float>("sigmas", Dtype::f32, {k_any});
   const auto sampler = in.take<char>("sampler", Dtype::u8, {k_any});
   r.sampler = parse::named("sampler", std::string_view(sampler.data(), sampler.size()), model::sampler_names);
+  const int count = model::noise_count(r.sampler, r.sigmas);
+  r.step_noise_video = read_step_noise(in, "step_noise_video", video, count);
+  r.step_noise_audio = read_step_noise(in, "step_noise_audio", audio, count);
   r.shift_video = in.scalar<float>("shift_video", Dtype::f32);
   r.shift_audio = in.scalar<float>("shift_audio", Dtype::f32);
   if (in.has("keyframe_until") && in.has("segments_no_kf") && in.has("positions_no_kf")) {

@@ -259,8 +259,7 @@ RenderCli parse_args(const std::vector<std::string>& args, engine::RenderRole ro
   if (role == engine::RenderRole::prepare) {
     cli.stage.has_reference = !cli.refs.sheets.empty();
     if (!cli.has_prompt || cli.spec.prompt.empty() || !is_latent_output_ext(cli.stage.output_request) ||
-        cli.refs.sheets.size() > 1 || !cli.refs.guides.empty() || !cli.refs.audios.empty() ||
-        (cli.spec.cfg != 0.f && cli.spec.cfg != 1.f))
+        cli.refs.sheets.size() > 1 || !cli.refs.guides.empty() || !cli.refs.audios.empty())
       usage("prepare requires --prompt, CFG1, at most one image and --output-request <file.safetensors>");
   }
   if (!cli.capture.empty()) {
@@ -567,8 +566,11 @@ std::string asset_stem(std::string_view spec) {
   return parse::utf8_from_path(parse::path_from_utf8(spec.substr(0, colon)).stem());
 }
 
-void run_request(const RenderCli& cli) {
-  const Safetensors request(parse::path_from_utf8(cli.request));
+void run_request(const RenderCli& cli, std::string_view job_digest = {}) {
+  std::optional<split::Pending> av;
+  if (cli.stage.role == engine::RenderRole::denoise) av.emplace(cli.output);
+  const auto path = parse::path_from_utf8(cli.request);
+  const Safetensors request(path);
   std::unique_ptr<PreviewHud> open_hud;
   if (is_preview_enabled(requested_preview_mode(cli.spec.options), 2))
     open_hud = std::make_unique<PreviewHud>(cli.output.filename().string(), cli.preview_scale);
@@ -580,10 +582,9 @@ void run_request(const RenderCli& cli) {
   const tela_outputs out = render_with_hud(engine, inputs, cli.output.filename().string(), cli.preview_scale, detach, had_preview);
   tela_output_spec spec{};
   tela_get_output_spec(engine.handle, &spec);
-  if (cli.stage.role == engine::RenderRole::denoise) {
-    split::Pending av(cli.output);
-    write_latent_output(engine.handle, out, spec, av.path(), &request);
-    split::finish_denoise(av, out, engine.handle->profile.facts.cc);
+  if (av) {
+    write_latent_output(engine.handle, out, spec, av->path(), &request);
+    split::finish_denoise(*av, path, job_digest, out, engine.handle->profile.facts.cc);
   } else {
     write_latent_output(engine.handle, out, spec, cli.output, &request);
   }
@@ -910,8 +911,8 @@ int run(const std::vector<std::string>& args, engine::RenderRole role) {
 #endif
   }
   if (role == engine::RenderRole::denoise) {
-    split::denoise_options(cli.spec.options, path_from_utf8(cli.request), cli.output);
-    run_request(cli);
+    const auto job_digest = split::denoise_options(cli.spec.options, path_from_utf8(cli.request), cli.output);
+    run_request(cli, job_digest);
     return 0;
   }
   if (cli.dry_run) {

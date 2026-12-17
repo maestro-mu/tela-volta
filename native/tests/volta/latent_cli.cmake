@@ -18,3 +18,18 @@ execute_process(COMMAND "${CLI}" render --dry-run --prompt test --decode off -o 
 if(rc EQUAL 0 OR NOT error MATCHES "--decode=off outputs latents")
   message(FATAL_ERROR "Expected --decode off with MP4 to fail before inference")
 endif()
+
+foreach(opt sampler steps knots shift cfg seed size frames ref text-encoder video-vae window-frames lora)
+  execute_process(COMMAND "${CLI}" denoise --request bad.safetensors --${opt} invalid -o ignored.safetensors
+    RESULT_VARIABLE rc ERROR_VARIABLE error)
+  if(rc EQUAL 0 OR NOT error MATCHES "unsupported split option --${opt}")
+    message(FATAL_ERROR "denoise did not reject --${opt} before reading inputs")
+  endif()
+endforeach()
+foreach(opt first-frame last-frame mask canvas dwd-adapter refmod upscaler)
+  execute_process(COMMAND "${CLI}" prepare --${opt} invalid
+    RESULT_VARIABLE rc ERROR_VARIABLE error)
+  if(rc EQUAL 0 OR NOT error MATCHES "unsupported split option --${opt}")
+    message(FATAL_ERROR "prepare did not reject --${opt}")
+  endif()
+endforeach()
