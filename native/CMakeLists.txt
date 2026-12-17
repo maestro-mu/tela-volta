@@ -506,6 +506,7 @@ add_library(tela_h3_pipeline STATIC
   src/models/h3/geometry.cpp
   src/models/h3/pack.cpp
   src/models/h3/request.cpp
+  src/models/h3/split.cpp
   src/models/h3/cache.cpp
   src/models/h3/sheets.cpp
   src/models/h3/audio_splice.cpp
@@ -630,6 +631,7 @@ set(_tela_serve_sources
 
 add_executable(tela-cli
   apps/tela/main.cpp
+  apps/tela/split.cpp
   apps/tela/render_spec.cpp
   apps/tela/render.cpp
   apps/tela/quantize.cpp
@@ -747,6 +749,7 @@ if(TELA_TESTS)
   tela_add_test(cpu sampler_oracle tests/cpu/sampler_oracle.cpp tela_h3_dit tela_engine)
   tela_add_test(cpu engine_pack tests/cpu/engine_pack.cpp tela_engine)
   tela_add_test(cpu engine_request tests/cpu/engine_request.cpp tela_engine)
+  tela_add_test(cpu split tests/cpu/split.cpp tela_engine)
   tela_add_test(cpu volta_contract tests/volta/contract.cpp tela_gpu)
   tela_add_test(cpu layout_regroup tests/cpu/layout_regroup.cpp tela_h3_dit)
   tela_add_test(cpu model_blob_store tests/cpu/model_blob_store.cpp tela_common tela_h3_pipeline)

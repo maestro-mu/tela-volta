@@ -25,6 +25,7 @@ int main(int argc, char** argv) {
       return 0;
     }
     const std::vector<std::string> rest(args.begin() + 2, args.end());
+    if (cmd == "decode") return tela::cli::split::decode(rest);
     if (cmd == "render") return tela::cli::render::run(rest);
     if (cmd == "refmod") return tela::cli::refmod::run(rest);
     if (cmd == "serve") return tela::cli::http::run(rest);
