@@ -29,8 +29,8 @@ void check_sampler(const model::Options& o, model::Sampler sampler, float cfg_sc
 }
 
 void check_options(model::Options& o) {
-  if (o.latent_upscaler.active() || o.stop_after_step || o.pack.resume_step || !o.is_decode)
-    throw std::runtime_error("Volta native: latent upscaler, stop-after-step, resume-step and decode=off are not supported");
+  if (o.latent_upscaler.active() || o.stop_after_step || o.pack.resume_step)
+    throw std::runtime_error("Volta native: latent upscaler, stop-after-step and resume-step are not supported");
   if (o.has_explicit_vae_encode_precision && o.is_vae_encode_int8)
     throw std::runtime_error("Volta native: video encoder requires --quant vae-video-enc=fp16");
   o.is_vae_encode_int8 = false;

@@ -52,6 +52,8 @@ int tela_set(tela_engine* engine, const char* const* options, int count) {
 int tela_render(tela_engine* engine, const tela_inputs* inputs, tela_outputs* outputs) {
   if (!engine) return guarded(open_error, [] { throw std::runtime_error("tela_render: no engine"); });
   return guarded(engine->error, [&] {
+    engine->last_result = {};
+    if (outputs) *outputs = {};
     if (!inputs || !outputs) throw std::runtime_error("tela_render: inputs and outputs must not be NULL");
     tela::engine::detail::render(*engine, *inputs, *outputs);
   });
