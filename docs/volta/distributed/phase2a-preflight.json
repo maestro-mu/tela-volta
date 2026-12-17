@@ -1,0 +1,301 @@
+{
+  "phase": "2A-0",
+  "date_jst": "2026-12-18",
+  "source_commit": "6a61335b17f886c943a4616af0d1898b73b9a542",
+  "branch": "feature/distributed-phase2a",
+  "status": "cpu_build_passed_gpu_pending_approval",
+  "source_modifications": false,
+  "build": {
+    "host": "sweet",
+    "cpu": "AMD EPYC 7402",
+    "host_ram_gib": 123,
+    "os": "Ubuntu Base 24.04.5 amd64",
+    "base_tar_sha256": "e77b6f10c2590cef872b33ee9f635a0e3fd1f57fb074c0e52b5c7f56147a0c86",
+    "isolation": "bubblewrap, no NVIDIA devices or host CUDA mounts, no network",
+    "gpus_visible": 0,
+    "configuration": "Release",
+    "cc": 120,
+    "cuda": "13.2.1",
+    "nvcc": "13.2.78",
+    "gcc": "13.3.0",
+    "cmake": "4.2.3",
+    "ninja": "1.11.1",
+    "ccache": "4.9.1",
+    "cache_hits": 0,
+    "cache_misses": 195,
+    "glibc": "2.39",
+    "targets": [
+      "tela-cli",
+      "test_split",
+      "test_engine_request"
+    ],
+    "parallel": 4,
+    "commands_by_arch": {
+      "sm_120": 60,
+      "sm_120f": 4
+    },
+    "cuda_compat_sources": 0,
+    "tela_embedded_images": {
+      "elf": 57,
+      "ptx": 53
+    },
+    "vendored_git_trees": {
+      "cutlass": "6dd99aa75c3ff14a86a7708feb165fd72a340ead",
+      "cpp-httplib": "bd7ffa2b1a4c54323cea35f68bfe2dce9081e015",
+      "nlohmann": "4cec6d769e1b02ff54ad47bca0b0826a17851703"
+    },
+    "configure_s": 2.7,
+    "generate_s": 0.3,
+    "build_wall_s": 276.59,
+    "gnu_time_max_rss_kib": 1392676,
+    "gnu_time_swaps": 0,
+    "build_exit": 0,
+    "build_dir_apparent_bytes": 208778363,
+    "ptxas_local_memory_warnings": 6,
+    "strict_hot_exit": 1
+  },
+  "cpu_ctest": {
+    "pass": 2,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 0.81,
+    "engine_request_s": 0.62,
+    "split_s": 0.18
+  },
+  "runtime": {
+    "image": "nvidia/cuda:13.2.1-runtime-ubuntu24.04",
+    "index": "sha256:4c17c2e7474ca1d470428b25e87e95756f51e7da3b663859894a03bc5a7ebdae",
+    "amd64_manifest": "sha256:285c50be684df76df5cd0e3162687e74b7b67add47134ff55075e3a9cfa94044",
+    "image_config": "sha256:3cadc350f0463fef70c40b57f5560478ea71f00bb602abe06c5edeb926aea622",
+    "compressed_bytes": 1480420257,
+    "rootfs_apparent_bytes": 2350224812,
+    "os": "Ubuntu 24.04.4 amd64",
+    "glibc": "2.39",
+    "cuda_runtime": "13.2.75",
+    "cublas": "13.4.0.1",
+    "matching_library_sha256": {
+      "libcudart.so.13": "c7eaa64c99c20484b7401352aff99a8c5ab947abaab3a9bbb70142312da1fe18",
+      "libcublasLt.so.13": "ac76bbb85d74313bba0d71029c71389616205f4018c8ff31d57c38f6e61100bd"
+    },
+    "cpu_only_checks_passed": [
+      "ldd",
+      "tela --help",
+      "test_split",
+      "test_engine_request"
+    ],
+    "driver_loaded": false,
+    "gpu_inference": false
+  },
+  "artifacts": {
+    "phase2a-lf.tgz": {
+      "bytes": 12813801,
+      "sha256": "089e19c555ad2ab1be9c1330c61cd2c98dc2b6d47e0080da2b8fef97274f123b"
+    },
+    "redist.json": {
+      "bytes": 51742,
+      "sha256": "a4cd46534f04a2be56e57a0300012b584276e8783333663ee56c9e8457a02783"
+    },
+    "work/build-sm120/CMakeCache.txt": {
+      "bytes": 28500,
+      "sha256": "d66cfb0f0343fcd28487840cc770f5baf8109b740931468332753584f5049016"
+    },
+    "work/build-sm120/compile_commands.json": {
+      "bytes": 268052,
+      "sha256": "f5a75803a93f4ce4fef2be6233d9ab6b17fb51c8331d516c46176f8de8ee711a"
+    },
+    "work/build-sm120/tela": {
+      "bytes": 54087768,
+      "sha256": "c40c1039ec6786c30b5482f1e0d6444f8aab4262fe35aaa125a7f4f01e56f262"
+    },
+    "work/build-sm120/test_split": {
+      "bytes": 773720,
+      "sha256": "016c531f27145edbee7d7f5112b46d52151e01863d0beceb27ec9c6d13ad3cd0"
+    },
+    "work/build-sm120/test_engine_request": {
+      "bytes": 1166048,
+      "sha256": "1a27ef2aac146a4e1bdc0af0d087bfd14c6b03433212e54e12e399a005f82e58"
+    },
+    "logs/build.log": {
+      "bytes": 26041,
+      "sha256": "8cfd3b09262feb987106d4030aaf5cc2c589e7930350038a2606394f19ad5dd5"
+    },
+    "logs/kit.log": {
+      "bytes": 1432,
+      "sha256": "14ae5039d7a786405104e2f350d92b061f5d0d78dd327aa3459a9e1ccbae363d"
+    },
+    "logs/commands.txt": {
+      "bytes": 126694,
+      "sha256": "eb908817c30d07922ac24876b93e2c7b3081c9d1f1b016ce2260a5b0aee10b06"
+    },
+    "logs/runtime.log": {
+      "bytes": 1823,
+      "sha256": "71f16a8ea146b2f3c57dae92c8265e4c02b148fba0bb56dce2f30803708baa51"
+    },
+    "logs/spills.json": {
+      "bytes": 3018,
+      "sha256": "44ee4128ec288096345006245a1c9f2f7816a2f1feab568366559de03d234f4f"
+    },
+    "work/build-sm120/Testing/Temporary/LastTest.log": {
+      "bytes": 1203,
+      "sha256": "aa4bf6e0ed600da2b53634227abc7c565a23e8d31f7dfb48649eda126e458bfd"
+    }
+  },
+  "spill_audit": {
+    "targets": 64,
+    "arches": [
+      "sm_120",
+      "sm_120f"
+    ],
+    "total_entries": 1442,
+    "hot_spill_count": 1,
+    "cold_spill_count": 5,
+    "spills": [
+      {
+        "file": "CMakeFiles/tela_kernels.dir/src/kernels/linear/calibrate_int4.cu.o",
+        "arch": "sm_120",
+        "name": "tela::linear::int4::quantize_weighted_clip_kernel<128>",
+        "regs": 64,
+        "smem": 0,
+        "stack": 40,
+        "local": 0,
+        "stl": 5,
+        "ldl": 1,
+        "hot": false,
+        "allowlisted": true
+      },
+      {
+        "file": "CMakeFiles/tela_kernels.dir/src/kernels/linear/calibrate_int4.cu.o",
+        "arch": "sm_120",
+        "name": "tela::linear::int4::quantize_weighted_clip_kernel<256>",
+        "regs": 48,
+        "smem": 0,
+        "stack": 40,
+        "local": 0,
+        "stl": 5,
+        "ldl": 1,
+        "hot": false,
+        "allowlisted": true
+      },
+      {
+        "file": "CMakeFiles/tela_kernels.dir/src/kernels/linear/calibrate_int4.cu.o",
+        "arch": "sm_120",
+        "name": "tela::linear::int4::quantize_weighted_clip_kernel<64>",
+        "regs": 64,
+        "smem": 0,
+        "stack": 40,
+        "local": 0,
+        "stl": 5,
+        "ldl": 1,
+        "hot": false,
+        "allowlisted": true
+      },
+      {
+        "file": "CMakeFiles/tela_qwen3vl.dir/src/models/qwen3vl/kernels/vision.cu.o",
+        "arch": "sm_120",
+        "name": "tela::text_encoder::build_rope_kernel",
+        "regs": 30,
+        "smem": 0,
+        "stack": 40,
+        "local": 0,
+        "stl": 2,
+        "ldl": 3,
+        "hot": false,
+        "allowlisted": true
+      },
+      {
+        "file": "CMakeFiles/tela_h3_video_vae.dir/src/models/h3/kernels/video_vae_patch.cu.o",
+        "arch": "sm_120",
+        "name": "tela::vae::build_rope_kernel",
+        "regs": 22,
+        "smem": 0,
+        "stack": 32,
+        "local": 0,
+        "stl": 48,
+        "ldl": 72,
+        "hot": false,
+        "allowlisted": true
+      },
+      {
+        "file": "CMakeFiles/tela_kernels.dir/src/kernels/attn/dense.cu.o",
+        "arch": "sm_120",
+        "name": "tela::attn::attend_dense<tela::attn::PvF16, 12, 3>",
+        "regs": 168,
+        "smem": 1024,
+        "stack": 8,
+        "local": 0,
+        "stl": 1,
+        "ldl": 1,
+        "hot": true,
+        "allowlisted": false
+      }
+    ]
+  },
+  "checkpoint": {
+    "repository": "TenStrip/10Eros-Max",
+    "revision": "e2411fbe43e7a4629e271aba9aad68fe3a5c0137",
+    "file": "10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+    "lfs_bytes": 20197375632,
+    "lfs_sha256": "267331410282a5dab628632d62db1fbac4e96f4e3f8d488099cf33a58bb8e1d2",
+    "metadata_only": true,
+    "downloaded": false,
+    "estimated_seconds_by_mbps": {
+      "35": 4616.54,
+      "100": 1615.79,
+      "500": 323.16,
+      "1000": 161.58
+    }
+  },
+  "phase2a1_job": null,
+  "blackwell_results": null,
+  "comparison": null,
+  "provider_example": {
+    "runpod": {
+      "read_only": true,
+      "pods": 0,
+      "network_volumes": 0,
+      "paid_resources_created": 0,
+      "actual_cost_usd": 0,
+      "approved": false,
+      "secure": true,
+      "minimum_host_ram_gb": 48,
+      "min_host_cuda": "13.2",
+      "proposed_only": {
+        "gpu_count": 1,
+        "container_disk_gb": 50,
+        "volume_disk_gb": 0,
+        "network_volume_gb": 0,
+        "max_elapsed_minutes": 120,
+        "stop_after_minutes": 105,
+        "begin_cleanup_minutes": 90,
+        "proposed_budget_usd": 4,
+        "disk_usd_per_gb_month": 0.1,
+        "estimated_month_hours": 720,
+        "estimates": [
+          {
+            "gpu": "NVIDIA GeForce RTX 5090",
+            "secure_usd_per_hour": 1.39,
+            "including_disk_2h_usd": 2.7939
+          },
+          {
+            "gpu": "NVIDIA RTX PRO 4500 Blackwell",
+            "secure_usd_per_hour": 0.72,
+            "including_disk_2h_usd": 1.4539
+          },
+          {
+            "gpu": "NVIDIA RTX PRO 4500 Blackwell Server Edition",
+            "secure_usd_per_hour": 0.72,
+            "including_disk_2h_usd": 1.4539
+          }
+        ]
+      },
+      "catalog_example_jst": "2026-12-18 02:33",
+      "catalog_gpu_example": "NVIDIA RTX PRO 4500 Blackwell",
+      "catalog_secure_example": {
+        "region": "EU-RO-1",
+        "stock": "LOW",
+        "min_host_ram_gb": 62,
+        "min_vcpu": 28
+      }
+    }
+  }
+}
