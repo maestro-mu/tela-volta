@@ -15,6 +15,7 @@ if not __debug__:
     raise RuntimeError("Run without -O")
 
 RATIOS = (1., .975, .95, .925, .90, .85, .80)
+EXTENDED = RATIOS + (.775, .750, .700)
 MAXIMUM = (153, 191, 36, 134)
 MIDDLE = (104, 85, 22, 103)
 INDICES = MAXIMUM + MIDDLE
@@ -45,7 +46,7 @@ def candidate(raw, base, ratio):
     return scale, q, rounded.ne(q).sum(-1)
 
 
-def search(raw, z=None):
+def search(raw, z=None, *, extended=False):
     """One output tile, one multiplier at a time. Never use evaluation rows here."""
     if not torch.isfinite(raw).all() or (z is not None and not torch.isfinite(z).all()):
         raise ValueError("non-finite search input")
@@ -54,7 +55,12 @@ def search(raw, z=None):
     if z is not None:
         methods["C"] = z
     winners = {}
-    for j, ratio in enumerate(RATIOS):
+    grid = EXTENDED if extended else RATIOS
+    for j, ratio in enumerate(grid):
+        if j == len(RATIOS):
+            # Freeze the seven-candidate result. Updates below use out-of-place where().
+            winners["X"] = winners["B"]
+            methods = {"X": None}
         scale, q, clipped = candidate(raw, base, ratio)
         delta = q * scale.unsqueeze(-1) - raw
         if not j:
@@ -70,15 +76,17 @@ def search(raw, z=None):
                 better = score < best  # ordered nearest to 1.0, keep the earlier tie
                 winners[method] = initial, torch.where(better, score, best), torch.where(better, j, choice)
 
-    ratios = raw.new_tensor(RATIOS)
+    ratios = raw.new_tensor(grid)
     for method, (initial, best, choice) in winners.items():
         scale, q, clipped = candidate(raw, base, ratios[choice])
-        actual = loss(q * scale.unsqueeze(-1) - raw, methods[method])
+        actual = loss(q * scale.unsqueeze(-1) - raw, z if method == "C" else None)
+        if method == "X":
+            assert (actual <= winners["B"][1]).all()
         assert torch.equal(best, actual) and (actual <= initial).all()
         yield method, pack(q), scale, choice, clipped, (initial.sum().item(), actual.sum().item())
 
 
-def quantize(w, row_scale, items, calibration):
+def quantize(w, row_scale, items, calibration, *, extended=False):
     """Return packed CPU arrays and per-method counters, without saving weights."""
     def gpu(x):
         return torch.tensor(x, dtype=torch.float64, device="cuda")
@@ -91,16 +99,17 @@ def quantize(w, row_scale, items, calibration):
     smooth, down, up = (gpu(real(items[s])) for s in ("smooth_scale", "lora_down", "lora_up"))
     z = None if calibration is None else activation_groups(gpu(calibration), smooth, h)
     results, counters = {}, {}
+    bins = len(EXTENDED if extended else RATIOS)
     for lo in range(0, n, CHUNK):
         sl = slice(lo, lo + CHUNK)
         target = ((gpu(w[sl]) * gpu(row_scale[sl])).view(-1, G) @ inverse).view(-1, k)
         residual = target * smooth - up[sl] @ down
         raw = (residual.view(-1, G) @ h).view(len(target), -1, G)
-        for method, code, scale, choice, clipped, scores in search(raw, z):
+        for method, code, scale, choice, clipped, scores in search(raw, z, extended=extended):
             if method not in results:
                 results[method] = np.empty_like(items["q_weight"], subok=False), np.empty_like(
                     items["w_scale"], subok=False)
-                counters[method] = dict(clipped=0, histogram=np.zeros(len(RATIOS), dtype=int),
+                counters[method] = dict(clipped=0, histogram=np.zeros(bins, dtype=int),
                                         initial=0., selected=0.)
             out_q, out_s = results[method]
             out_q[sl], out_s[sl] = code.cpu().numpy(), scale.cpu().numpy()
@@ -110,7 +119,7 @@ def quantize(w, row_scale, items, calibration):
                         raise ValueError(f"baseline mismatch {key} rows {sl}")
             c = counters[method]
             c["clipped"] += clipped.sum().item()
-            c["histogram"] += np.bincount(choice.cpu().numpy().ravel(), minlength=len(RATIOS))
+            c["histogram"] += np.bincount(choice.cpu().numpy().ravel(), minlength=bins)
             if scores:
                 c["initial"] += scores[0]
                 c["selected"] += scores[1]
@@ -252,7 +261,7 @@ def fixed_columns(n):
     return np.unique(np.r_[0, 1, 7, 8, 31, 32, 255, 256, np.linspace(0, n-1, 64, dtype=int)])
 
 
-def measure(v, i, doc, history, rms, count, calibration):
+def measure(v, i, doc, history, rms, count, calibration, *, extended=False):
     inputs = v.arrays(i)
     info = v.provenance(i, rms, count, inputs)
     assert all(doc[key] == value for key, value in info.items()), i
@@ -264,7 +273,7 @@ def measure(v, i, doc, history, rms, count, calibration):
     fixed = fixed_columns(n)
     assert len(fixed) == int(history[i, "both"]["cols"])
     start = time.perf_counter()
-    results, counters, timing = quantize(w, scales, items, calibration)
+    results, counters, timing = quantize(w, scales, items, calibration, extended=extended)
     hashes = {m: v.check(i, dict(items, q_weight=q, w_scale=s)) for m, (q, s) in results.items()}
     assert hashes["A"] == doc["outputs"]
     for h in hashes.values():
@@ -291,7 +300,7 @@ def measure(v, i, doc, history, rms, count, calibration):
                                  scene=scene, method=method, scope=scope, rows=len(base), cols=len(cols), k=k,
                                  **stats, improvement_pct=improvement(stats["rel_l2"], a["rel_l2"]),
                                  clip_rate=c["clipped"]/(n*k),
-                                 **{f"groups_{r:.3f}": num for r, num in zip(RATIOS, c["histogram"])}))
+                                 **{f"groups_{r:.3f}": num for r, num in zip(EXTENDED, c["histogram"])}))
     timing["wall_seconds"] = time.perf_counter() - start
     return rows, dict(index=i, stem=stem, **timing, **checks, search=counters, outputs=hashes)
 
