@@ -1,0 +1,89 @@
+{
+  "w8": {
+    "sha256": "f97b7f3ced4a50563c93bc1fd0b4fa6373a9c4b81597c3f9533be41556c53d9e",
+    "rgb": "9126f4019345460345f88dee2f32cf25df75f76b62703a33a1ca3e61f8674be9",
+    "pcm": "d136bbb8268369cc4160230e5693f1726007c21ed5ce563643f5d54f6b4ba089",
+    "video": "h264",
+    "audio": "aac",
+    "size": [
+      320,
+      192
+    ],
+    "frames": 22,
+    "fps": 24,
+    "seconds": 0.916667,
+    "audio_s": 0.925,
+    "skew_ms": 8.333333333333414,
+    "samples": 29696,
+    "rate": 32000,
+    "channels": 2,
+    "rms": [
+      0.0019970112030289065,
+      0.0020725974720935307
+    ],
+    "peak": 0.009075412526726723,
+    "clips": 0,
+    "silent_blocks": 0,
+    "std_min": 55.9328381693248,
+    "frame_mad_mean": 1.4645740327380952,
+    "frame_mad_max": 2.133468967013889
+  },
+  "old": {
+    "sha256": "4cb167b5c85f676145576a28a674e37a1e75ce17e5c7f22596ce9c2d6f38d329",
+    "rgb": "71b24f4e6d140ed45e14f370f446b4a7c67b2d33dacd53c6190a94dde7bae778",
+    "pcm": "dad29ade969125bc9f6baa25102b8f5bce733e4a4a6dd3a0e276560a9251b9c3",
+    "video": "h264",
+    "audio": "aac",
+    "size": [
+      320,
+      192
+    ],
+    "frames": 22,
+    "fps": 24,
+    "seconds": 0.916667,
+    "audio_s": 0.925,
+    "skew_ms": 8.333333333333414,
+    "samples": 29696,
+    "rate": 32000,
+    "channels": 2,
+    "rms": [
+      0.0022575530425888034,
+      0.002297970812325271
+    ],
+    "peak": 0.008993457071483135,
+    "clips": 0,
+    "silent_blocks": 0,
+    "std_min": 54.487819221746655,
+    "frame_mad_mean": 1.4731471147486772,
+    "frame_mad_max": 2.2374891493055555
+  },
+  "new": {
+    "sha256": "93f1bf846df182aa7ad245dd853ad5ffe32446b7fd8c6a92dd02bae5fa2bfe85",
+    "rgb": "ac3f12eebb40ca738ea01ead32c1fe57108e2366cf731db9ecf540e1d8729496",
+    "pcm": "945bbe9b6eacad2c77a6c780adda321416150ce58d0e3931c6626c5665b0776d",
+    "video": "h264",
+    "audio": "aac",
+    "size": [
+      320,
+      192
+    ],
+    "frames": 22,
+    "fps": 24,
+    "seconds": 0.916667,
+    "audio_s": 0.925,
+    "skew_ms": 8.333333333333414,
+    "samples": 29696,
+    "rate": 32000,
+    "channels": 2,
+    "rms": [
+      0.003698594394784381,
+      0.004622947889796398
+    ],
+    "peak": 0.0239133108407259,
+    "clips": 0,
+    "silent_blocks": 0,
+    "std_min": 57.69646192516646,
+    "frame_mad_mean": 1.251828342013889,
+    "frame_mad_max": 2.226220703125
+  }
+}

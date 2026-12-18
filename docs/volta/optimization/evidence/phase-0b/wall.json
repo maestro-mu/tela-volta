@@ -1,0 +1,24 @@
+{
+  "wall_s": 30.855929106,
+  "exit": 0,
+  "begin_ns": 446757428154334,
+  "end_ns": 446788284083440,
+  "leak_mib": 0,
+  "device_mib": 25183.75,
+  "process_mib": 24146.0,
+  "rss_kib": 11282744,
+  "swap_kib": 0,
+  "perf": {
+    "prompt_ms": 2472.898,
+    "sheet_ms": 0.001,
+    "pack_ms": 5.207,
+    "dit_load_ms": 1612.662,
+    "dit_upload_ms": 889.652,
+    "denoise_ms": 23192.072,
+    "video_decode_ms": 1328.206,
+    "audio_decode_ms": 480.469,
+    "encode_ms": 2472.991346,
+    "sample_ms": 24859.150055,
+    "decode_ms": 1808.674972
+  }
+}

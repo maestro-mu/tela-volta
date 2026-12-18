@@ -1,0 +1,89 @@
+{
+  "request_matches": true,
+  "status": [
+    [
+      0,
+      0,
+      0,
+      0,
+      82
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      82
+    ],
+    [
+      2,
+      0,
+      0,
+      0,
+      82
+    ],
+    [
+      3,
+      0,
+      0,
+      0,
+      82
+    ],
+    [
+      4,
+      0,
+      0,
+      0,
+      82
+    ],
+    [
+      5,
+      0,
+      0,
+      0,
+      82
+    ],
+    [
+      6,
+      0,
+      0,
+      0,
+      82
+    ],
+    [
+      7,
+      0,
+      0,
+      0,
+      82
+    ]
+  ],
+  "metrics": {
+    "audio_scale": 4.0,
+    "refiner": 82.0,
+    "rows": 585.0,
+    "forwards": 8.0,
+    "spark_hits": 0.0,
+    "spark_misses": 0.0,
+    "checkpoint_ms": 7.87504,
+    "refiner_ms": 12.9233,
+    "weight_bytes": 11014242304.0,
+    "weight_transfer_bytes": 11012964448.0,
+    "arena_bytes": 16064776.0,
+    "scratch_bytes": 478477568.0,
+    "ring_bytes": 0.0,
+    "load_ms": 1612.66,
+    "wall_ms": 23192.1,
+    "total_bytes": 34072559616.0,
+    "free_peak": 21433155584.0
+  },
+  "files": {
+    "hidden.f32": "90f83961914ed6e03223c495cf21aaf07f70530702536e8f7d8948a7cc745d11",
+    "out38.f32": "c12a7448824953a070efff312d5882ebce8cdb3b88e99bda92deb1f518fbab4f",
+    "gate38.f32": "9c0d72c666e9fa6e097acfee338185de04ca7a255d8ad5f86bad7c0f4b8f07a2",
+    "post.f32": "2131de9963f745d5b1be3a922390a9e1797a28eeec3beee64bdcc3d407c80d1a",
+    "samples.f32": "83d68395b3a7d97b4511b8cfe71fc21e3d12423e11251ed27d8e7bbbfdd99bb7"
+  },
+  "ops": "9ac0675c17386869fc9a4c1550caad00879cae08308052abf63c8b7e96b0a9ae",
+  "status_count": 2011
+}
