@@ -1,0 +1,32 @@
+{
+  "base": "8fb7f589ca0efac1e9b42aa6a67a2784d4bc0b9c",
+  "source": "267331410282a5dab628632d62db1fbac4e96f4e3f8d488099cf33a58bb8e1d2",
+  "old_w4": "2d0b65215537d6fcc5d4b0a740b23e5641e3652345d93c5fea1208506a0605cd",
+  "method": "B",
+  "ratios": [
+    1.0,
+    0.975,
+    0.95,
+    0.925,
+    0.9,
+    0.85,
+    0.8
+  ],
+  "screen": "b6cd8f8b0531f7ff428618d75770063a83dc2af32a5e5b3f3975708f39d03a5e",
+  "ledger": "30afd041fac7462902d02ee8694b678d6b0661f6c9c5c79ba8d0f05eba35ca5d",
+  "scripts": {
+    "w4_all.py": "eb9a5be9bbdabab1510ba8a84fbb334a8df222c6199172fe45217c428248174c",
+    "w4_quality.py": "25a8728c38318dd550e47dccb1b22b868d094ea4b533f8a3cffaa27bbda36cc7",
+    "convert.py": "5dbc0f875afddf3adf2378025b65358a5da43a3e8c8f243053dbd6bd5a55dbcd"
+  },
+  "torch": "2.10.0+cu126",
+  "numpy": "2.5.4",
+  "size": 11003369336,
+  "sha256": "ff4a21bfae593fd731302549116e6ae033e63a5bc4dfa47fec7a7d7abfbc02e3",
+  "name": "eros-v1-orthfix-w4-r32-phase0b.safetensors",
+  "unchanged": 948,
+  "changed": 400,
+  "loader": "w4 payload=10085734400 mapped=11014242304 ring=0 transfer=11012964448 workspace_102=369353984 workspace_734=512140544 workspace_30950=7564058112",
+  "inspect_sha256": "770239fcd247bb6a2c714459a93f16d865379ca96f4fd6bce5a0fdf5fbc0e635",
+  "audit_seconds": 37.834539656993
+}
