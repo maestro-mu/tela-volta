@@ -1,0 +1,21 @@
+{
+  "path": "scripts/volta/eros/i16e_compare.py",
+  "before": "224987e91f842ae9c4f8f326c0e1330652b3716d094c46f94929056389b8953d",
+  "after": "bf1d908f9bce652b6f584f58f824ce9d083d2139f5a486140b77e9930afa436e",
+  "change": "Check legacy W8 and A against their recorded stats instead of requiring the later audio_scale field. No CUDA or render changes.",
+  "pilot_recheck": {
+    "path": "scripts/volta/eros/i16e_linear.py",
+    "before": "e0b89ebcea93f24f601f0264a545781b806304934d7746ba5741df99bde03589",
+    "after": "8550344f647513c40c49643cc1037aed2401dba727d18ae42378276f51538e0f",
+    "before_results": "7d87da214a0dec120862016d71944f5e63f2a627be80af0e780bca20667d0ef6",
+    "after_results": "b0e1ac034eb087db9ec395e6e53a639ce8c86cab75c8b5cfd82f3c47ce1e0384",
+    "change": "Use FP64 for the CUDA output norm in the cosine denominator. Repeated the eight Linear checks with the finalized file. Only implementation.cosine changed."
+  },
+  "initial_disk_available": 15573209088,
+  "initial_ram_available": 127955968000,
+  "initial_swap_used": 0,
+  "initial_device_mib": 658,
+  "after_media_disk_available": 2689163264,
+  "after_media_swap_used": 0,
+  "after_media_device_mib": 658
+}
