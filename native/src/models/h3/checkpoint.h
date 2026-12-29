@@ -10,8 +10,11 @@ std::string_view detect_root(const Safetensors& file);
 }
 
 namespace tela::model::checkpoint {
+inline constexpr std::string_view i16e_format = "tela_w4_i16e_v1";
+
 struct PackedProjection {
   const TensorView &codes, &scales, &smooth, &down, &up;
+  const TensorView* global_scale = nullptr;
 };
 PackedProjection packed_projection(const Safetensors& file, const lora::Linear& lin);
 ProjectionFormats stored_formats(const Safetensors& file, const H3Linears& linears);

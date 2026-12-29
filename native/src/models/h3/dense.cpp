@@ -331,6 +331,8 @@ Block::Block(Shape shape, const model::Block& weights, gpu::BlockPolicy backend,
     if (w.rows != want[i].rows || w.cols != want[i].cols || !weights.branch[i].empty())
       throw std::runtime_error("Dense DiT block: weight topology or LoRA unavailable");
     if (backend.storage == linear::Format::int4) {
+      if (w.group_size != actual.front().group_size)
+        throw std::runtime_error("Dense DiT block: mixed W4 scale widths");
       for (auto r : linear::compat::w4::regions(w)) read(r.pointer, r.bytes);
       if (w.bias) read(w.bias, std::size_t(w.rows) * sizeof(__nv_bfloat16));
       continue;

@@ -58,7 +58,7 @@ void check_packed_projection() {
     const Safetensors file(path);
     const auto p = model::checkpoint::packed_projection(file, lin);
     check::require(p.codes.bytes == 256 && p.scales.bytes == 4 && p.smooth.bytes == 512 &&
-                   p.down.bytes == data.size() && p.up.bytes == 128, "packed projection extents");
+                   p.down.bytes == data.size() && p.up.bytes == 128 && !p.global_scale, "packed projection extents");
   };
   inspect(fields);
   for (std::size_t i = 0; i < fields.size(); ++i) {
@@ -73,6 +73,148 @@ void check_packed_projection() {
     t.shape.push_back(1);
     check::require(!check::error_of([&] { inspect(invalid); }).empty(), "packed shape mismatch");
   }
+}
+
+using Fields = std::vector<std::pair<std::string, TensorView>>;
+
+void add_fixed_fields(Fields& fields) {
+  static const std::array<std::byte, model::curve_rows * model::curve_dim * 2> zeros{};
+  const auto add = [&](const std::string& name, int n, int k = 0) {
+    std::vector<std::int64_t> shape{n};
+    if (k) shape.push_back(k);
+    const auto bytes = std::size_t(n) * (k ? k : 1) * 2;
+    check::require(bytes <= zeros.size(), "fixed test field bounds");
+    fields.push_back({name, {Dtype::bf16, shape, zeros.data(), bytes}});
+  };
+  add("adaln_t_table", model::curve_rows, model::curve_dim);
+  add("rope.inv_freq", model::rope_freqs);
+  add("final_layer.norm.weight", model::hidden);
+  add("token_refiner.final_norm.weight", model::hidden);
+  add("condition.weight", 1, 1);
+  add("condition.bias", 1);
+  for (int i = 0; i < model::block_count + model::refiner_block_count; ++i) {
+    const auto at = i < model::block_count ? "blocks." + std::to_string(i) + "." :
+        "token_refiner.blocks." + std::to_string(i - model::block_count) + ".";
+    add(at + "norm1.weight", model::hidden);
+    add(at + "norm2.weight", model::hidden);
+    add(at + "attn.q_norm.weight", model::head_dim);
+    add(at + "attn.k_norm.weight", model::head_dim);
+  }
+}
+
+void check_packed_header(const std::filesystem::path& path, const model::H3Linears& lines) {
+  std::string valid;
+  {
+    const os::MappedFile file(path);
+    valid.resize(file.size());
+    std::memcpy(valid.data(), file.data(), valid.size());
+  }
+  const auto corrupt = [&](std::string_view before, std::string_view after, std::string_view reason) {
+    std::string bytes = valid;
+    const auto pos = bytes.find(before);
+    check::require(pos != std::string::npos && before.size() == after.size(), "header mutation");
+    bytes.replace(pos, before.size(), after);
+    check::write_text(path, bytes);
+    const auto error = check::error_of([&] { model::checkpoint::stored_formats(Safetensors(path), lines); });
+    check::require(error.find(reason) != std::string::npos, "wrong I16E rejection: " + error);
+  };
+  corrupt("walsh_size", "group_size", "duplicate JSON key");
+  corrupt("norm2.weight", "norm1.weight", "duplicate JSON key");
+  corrupt(R"("data_offsets":[0,4])", R"("data_offsets":[1,5])", "discontiguous");
+  corrupt(R"("data_offsets":[0,4])", R"("data_offsets":[0,5])", "data_offsets");
+}
+
+void check_i16e() {
+  check::ScratchDir tmp("h3-i16e");
+  const auto path = tmp.dir / "packed.safetensors";
+  const model::H3Linears lines{.all = {{"proj", 2, 256}, {"condition", 1, 1}},
+                               .block_gemms_count = 1, .condition_idx = 1};
+  std::array<std::byte, 256> codes{};
+  std::array<std::byte, 32> scales{};
+  scales.fill(std::byte{126});
+  scales.back() = std::byte{};
+  codes[0] = std::byte{0x87};
+  float g = .25f;
+  std::array<std::uint16_t, 256> smooth{};
+  smooth.fill(0x3f80);
+  std::array<std::uint16_t, 32 * 256> down{};
+  std::array<std::uint16_t, 2 * 32> up{};
+  Fields fields{
+      {"proj.q_weight", {Dtype::u8, {2, 128}, codes.data(), codes.size()}},
+      {"proj.w_scale", {Dtype::u8, {2, 16}, scales.data(), scales.size()}},
+      {"proj.global_scale", {Dtype::f32, {1}, std::as_bytes(std::span(&g, 1)).data(), sizeof(g)}},
+      {"proj.smooth_scale", {Dtype::bf16, {256}, std::as_bytes(std::span(smooth)).data(), sizeof(smooth)}},
+      {"proj.lora_down", {Dtype::bf16, {32, 256}, std::as_bytes(std::span(down)).data(), sizeof(down)}},
+      {"proj.lora_up", {Dtype::bf16, {2, 32}, std::as_bytes(std::span(up)).data(), sizeof(up)}}};
+  add_fixed_fields(fields);
+  std::vector<std::pair<std::string, std::string>> meta{
+      {"format", "tela_w4_i16e_v1"}, {"group_size", "16"}, {"rank", "32"}, {"walsh_size", "256"},
+      {"hadamard", "walsh"}, {"symmetric_7", "False"}, {"self_contained", "true"}};
+  const auto load = [&] { return model::checkpoint::stored_formats(Safetensors(path), lines).blocks; };
+  const auto reject = [&] {
+    write_safetensors(path, fields, meta);
+    check::require(!check::error_of(load).empty(), "accepted corrupt I16E");
+  };
+  write_safetensors(path, fields, meta);
+  check::require(load() == linear::Format::int4, "valid I16E");
+  {
+    const Safetensors file(path);
+    const auto p = model::checkpoint::packed_projection(file, lines.all.front());
+    check::require(p.global_scale == &file.at("proj.global_scale") && p.scales.bytes == 32, "I16E scales");
+  }
+  check_packed_header(path, lines);
+  for (auto& [name, value] : meta) {
+    const auto original = value;
+    value = "invalid";
+    reject();
+    value = original;
+  }
+  meta.emplace_back("transform", "convrot");
+  reject();
+  meta.pop_back();
+  const Dtype bad[] = {Dtype::i8, Dtype::f8_e4m3, Dtype::i32, Dtype::f16, Dtype::f16, Dtype::f16};
+  for (std::size_t i = 0; i < std::size(bad); ++i) {
+    auto& field = fields[i];
+    const auto original = field;
+    field.first += ".missing";
+    reject();
+    field.first = original.first;
+    field.second.dtype = bad[i];
+    reject();
+    field = original;
+    field.second.shape.push_back(1);
+    reject();
+    field = original;
+  }
+  for (const auto s : {127, 128, 255}) {
+    scales.back() = static_cast<std::byte>(s);
+    reject();
+  }
+  scales.back() = std::byte{};
+  for (const auto nibble : {1, 0x80}) {
+    codes.back() = static_cast<std::byte>(nibble);
+    reject();
+  }
+  codes.back() = std::byte{};
+  for (float bad_g : {0.f, -1.f, std::numeric_limits<float>::infinity(), std::numeric_limits<float>::quiet_NaN()}) {
+    g = bad_g;
+    reject();
+  }
+  g = .25f;
+  for (auto* value : {&smooth.back(), &down.back(), &up.back()}) {
+    const auto original = *value;
+    *value = 0x7fc0;
+    reject();
+    *value = original;
+  }
+  smooth.back() = 0;
+  reject();
+  smooth.back() = 0x3f80;
+  fields.push_back({"proj.extra", fields[0].second});
+  reject();
+  fields.pop_back();
+  write_safetensors(path, fields, meta);
+  check::require(load() == linear::Format::int4, "I16E reload");
 }
 
 void check_latents() {
@@ -163,9 +305,11 @@ void check_h3_specs() {
     const std::pair<std::string, TensorView> tensors[] = {
         {"blocks.0.attn.qkv_proj.q_weight", {Dtype::u8, {1}, &value, 1}},
         {audio, {Dtype::i8, {1}, &value, 1}}};
-    const std::pair<std::string, std::string> meta[] = {{"format", "tela_w4a4_v1"}};
-    write_safetensors(path, tensors, meta);
-    check::require(family.probe(Safetensors(path)).has_value(), "declared W4 family");
+    for (const char* format : {"tela_w4a4_v1", "tela_w4_i16e_v1"}) {
+      const std::pair<std::string, std::string> meta[] = {{"format", format}};
+      write_safetensors(path, tensors, meta);
+      check::require(family.probe(Safetensors(path)).has_value(), "declared W4 family");
+    }
     engine::Options options;
     bool loras = false;
     check::require(engine::apply_option(options, "quant", "dit=w4a16", loras) &&
@@ -201,6 +345,7 @@ int main() {
     check::require(audio[0] == 1.5f && audio[1] == -3.f, "preserve DiT result for repeat decode");
     check_int8();
     check_packed_projection();
+    check_i16e();
     {
       model::Request r;
       r.video_t=1; r.video_h=2; r.video_w=2; r.audio_t=1;

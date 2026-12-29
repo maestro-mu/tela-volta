@@ -59,14 +59,20 @@ linear::Weight load_stored_linear(const Load& l, const lora::Linear& linear, For
       return dst;
     };
     linear::Weight w{.codes = store(p.codes), .rows = linear.rows, .cols = linear.cols};
-    w.w_scale = static_cast<const __half*>(store(p.scales));
+    if (p.global_scale) {
+      w.block_scale = static_cast<const std::uint8_t*>(store(p.scales));
+      w.scale = static_cast<float*>(store(*p.global_scale));
+      w.group_size = w4::i16e_group;
+    } else {
+      w.w_scale = static_cast<const __half*>(store(p.scales));
+      w.group_size = w4::group;
+    }
     w.smooth_scale = static_cast<const __nv_bfloat16*>(store(p.smooth));
     w.lora_down = static_cast<const __nv_bfloat16*>(store(p.down));
     w.lora_up = static_cast<const __nv_bfloat16*>(store(p.up));
     w.rank = w4::rank;
-    w.group_size = w4::group;
     w.hadamard = w4::walsh;
-    w.scale_stride = linear.cols / w4::group;
+    w.scale_stride = linear.cols / w.group_size;
     return w;
   }
   if (l.block_host_direct && l.block_borrow && l.checkpoint_owner) {

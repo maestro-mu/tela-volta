@@ -18,6 +18,7 @@
 #include "lora/lora.h"
 #include "models/common/sampler.h"
 #include "models/common/vram.h"
+#include "models/h3/checkpoint.h"
 #include "models/h3/controlnet.h"
 #include "models/h3/dit_graph.h"
 #include "models/h3/dwd_head.h"
@@ -87,7 +88,8 @@ void quantize_model(const engine::Options&, const fs::path&, cudaStream_t, tela_
 
 std::optional<engine::ModelSpec> probe(const Safetensors& st) {
   const auto& meta = st.metadata();
-  const bool packed = meta.contains("format") && meta.at("format") == "tela_w4a4_v1" &&
+  const bool packed = meta.contains("format") &&
+                      (meta.at("format") == "tela_w4a4_v1" || meta.at("format") == model::checkpoint::i16e_format) &&
                       st.has("blocks.0.attn.qkv_proj.q_weight");
   if ((!packed && !st.has("blocks.0.attn.qkv_proj.weight")) || !st.has("audio_patch_proj.weight")) return std::nullopt;
   return model_spec(ModelVariant::video_only);
