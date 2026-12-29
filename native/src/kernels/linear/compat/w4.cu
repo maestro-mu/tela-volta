@@ -78,12 +78,25 @@ struct Precision {
   }
 };
 
-__global__ void unpack(W4 src, Expanded dst, int count, int k, Precision precision, unsigned* status) {
+__device__ float e4m3(unsigned bits) {
+  const unsigned e = bits >> 3;
+  return e ? __uint_as_float(((e + 120) << 23) | ((bits & 7) << 20)) : float(bits) * 0x1p-9f;
+}
+
+__global__ void unpack(W4 src, const std::uint8_t* local, Expanded dst, int count, int k,
+                       Precision precision, unsigned* status) {
   const int i = (blockIdx.x * threads + threadIdx.x) * 8;
   if (i >= count) return;
   const auto v = reinterpret_cast<const unsigned*>(src.packed)[i / 8];
-  const float s = power_scale(__half2float(src.scale[i / group]), -dst.we[i / k]);
   unsigned bad = 0;
+  float s;
+  if (local) {
+    const unsigned bits = local[i / i16e_group];
+    if (bits > 126 || (!bits && v)) bad |= a16::invalid_scale;
+    s = e4m3(bits);
+  } else {
+    s = power_scale(__half2float(src.scale[i / group]), -dst.we[i / k]);
+  }
   struct alignas(16) Eight { __half h[8]; };
   Eight out;
 #pragma unroll
@@ -216,10 +229,19 @@ __global__ void normalize_up(W4 src, Expanded dst, int m, int n, unsigned* statu
   }
 }
 
-__global__ void restore(float* y, const int* xe, const int* we, int count, int n, unsigned* status) {
+__global__ void restore(float* y, const int* xe, const int* we, const float* global,
+                        int count, int n, unsigned* status) {
   const int i = blockIdx.x * threads + threadIdx.x;
   if (i >= count) return;
-  const float v = y[i], out = power_scale(v, xe[i / n] + we[i % n]);
+  const float v = y[i];
+  float out;
+  if (global) {
+    const float g = *global;
+    if (!isfinite(g) || g <= 0) atomicOr(status, unsigned(a16::invalid_scale));
+    out = __double2float_rn(scalbn(double(v) * g, xe[i / n]));
+  } else {
+    out = power_scale(v, xe[i / n] + we[i % n]);
+  }
   if (!isfinite(out)) atomicOr(status, unsigned(a16::overflow));
   if (v != 0 && out == 0) atomicOr(status, unsigned(a16::range_loss));
   y[i] = out;
@@ -239,21 +261,26 @@ int grid(int count) { return (count + threads - 1) / threads; }
 
 }
 
-std::array<kernels::Region, 5> regions(const Weight& w) {
-  if (w.rows <= 0 || w.cols <= 0 || w.cols % group || w.rank != rank || w.group_size != group ||
-      w.hadamard != walsh || w.scale_stride != w.cols / group || w.block_scale || w.scale)
-    throw std::runtime_error("W4A16: expected raw Walsh group 256 rank 32 without ConvRot");
+Regions regions(const Weight& w) {
+  const bool i16e = w.group_size == i16e_group;
+  if (w.rows <= 0 || w.cols <= 0 || w.cols % group || w.rank != rank || w.hadamard != walsh ||
+      (!i16e && w.group_size != group) || w.scale_stride != w.cols / w.group_size ||
+      (i16e ? w.w_scale || !w.scale || !w.block_scale : !w.w_scale || w.block_scale || w.scale))
+    throw std::runtime_error("W4A16: expected Walsh 256 rank 32 with FP16/256 or E4M3/16 and global scale");
   const std::size_t n = w.rows, k = w.cols;
-  const std::array<kernels::Region, 5> views{{
-      {w.codes, n * k / 2}, {w.w_scale, n * (k / group) * sizeof(__half)}, {w.smooth_scale, k * sizeof(BF)},
-      {w.lora_down, rank * k * sizeof(BF)}, {w.lora_up, n * rank * sizeof(BF)}}};
-  for (std::size_t i = 0; i < views.size(); ++i) {
-    kernels::end(views[i]);
-    kernels::aligned(views[i].pointer, i ? 2 : 4);
-    for (std::size_t j = 0; j < i; ++j) kernels::disjoint(views[i], views[j]);
-    if (w.bias) kernels::disjoint(views[i], {w.bias, n * sizeof(BF)});
+  const auto local = i16e ? kernels::Region{w.block_scale, n * (k / i16e_group)}
+                          : kernels::Region{w.w_scale, n * (k / group) * sizeof(__half)};
+  const Regions regions{{{{w.codes, n * k / 2}, local, {w.smooth_scale, k * sizeof(BF)},
+                          {w.lora_down, rank * k * sizeof(BF)}, {w.lora_up, n * rank * sizeof(BF)},
+                          {w.scale, i16e ? sizeof(float) : 0}}}};
+  const std::array alignment{4, i16e ? 1 : 2, 2, 2, 2, 4};
+  for (auto it = regions.begin(); it != regions.end(); ++it) {
+    kernels::end(*it);
+    kernels::aligned(it->pointer, alignment[it - regions.begin()]);
+    for (auto j = regions.begin(); j != it; ++j) kernels::disjoint(*it, *j);
+    if (w.bias) kernels::disjoint(*it, {w.bias, n * sizeof(BF)});
   }
-  return views;
+  return regions;
 }
 
 std::size_t scratch_bytes(a16::Plan p) {
@@ -295,9 +322,11 @@ void multiply(a16::Plan p, const Weight& w, a16::Binding binding, const float* x
   auto stream = binding.stream;
   CUDA_CHECK(cudaMemsetAsync(status, 0, sizeof(unsigned), stream));
   if (p.warnings) CUDA_CHECK(cudaMemsetAsync(p.warnings, 0, sizeof(unsigned), stream));
-  scales<<<n, 32, 0, stream>>>(src.scale, b.we, k / group, status);
-  CUDA_CHECK(cudaGetLastError());
-  unpack<<<grid(n * k / 8), threads, 0, stream>>>(src, b, n * k, k, precision, status);
+  if (!w.block_scale) {
+    scales<<<n, 32, 0, stream>>>(src.scale, b.we, k / group, status);
+    CUDA_CHECK(cudaGetLastError());
+  }
+  unpack<<<grid(n * k / 8), threads, 0, stream>>>(src, w.block_scale, b, n * k, k, precision, status);
   CUDA_CHECK(cudaGetLastError());
   record(trace.weights, stream);
   for (int row = 0; row < s.m;) {
@@ -311,7 +340,7 @@ void multiply(a16::Plan p, const Weight& w, a16::Binding binding, const float* x
     dense_gemm({.w = b.w, .x = b.x, .y = product, .m = m, .n = n, .k = k, .ab_type = CUDA_R_16F,
                 .workspace = b.ws, .workspace_bytes = p.workspace_bytes}, stream);
     record(events.product, stream);
-    restore<<<grid(m * n), threads, 0, stream>>>(product, b.xe, b.we, m * n, n, status);
+    restore<<<grid(m * n), threads, 0, stream>>>(product, b.xe, b.we, w.scale, m * n, n, status);
     CUDA_CHECK(cudaGetLastError());
     normalize_down<<<rank, threads, 0, stream>>>(src, b, m, k, status);
     CUDA_CHECK(cudaGetLastError());

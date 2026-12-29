@@ -19,12 +19,16 @@ using BF = __nv_bfloat16;
 struct Packed {
   oracle::Buffer<std::uint8_t> codes;
   oracle::Buffer<__half> scale;
+  oracle::Buffer<std::uint8_t> local;
+  oracle::Buffer<float> global;
   oracle::Buffer<BF> smooth, down, up;
   linear::Weight weight;
 
-  explicit Packed(int n, int k = 256)
+  explicit Packed(int n, int k = 256, bool i16e = false)
       : codes(std::vector<std::uint8_t>(n * k / 2, 0x11)),
         scale(std::vector<__half>(n * k / 256, __float2half(1.f / 4096))),
+        local(std::vector<std::uint8_t>(n * k / 16, 56)),
+        global(std::vector<float>{1.f / 4096}),
         smooth(std::vector<BF>(k, __float2bfloat16(1.f))),
         down(std::vector<BF>(32 * k, __float2bfloat16(0.f))),
         up(std::vector<BF>(32 * n, __float2bfloat16(1.f / 32))),
@@ -33,12 +37,19 @@ struct Packed {
                .hadamard = w4::walsh, .scale_stride = k / 256} {
     const auto value = __float2bfloat16(.125f);
     CUDA_CHECK(cudaMemcpy(down.pointer + 1, &value, sizeof(value), cudaMemcpyHostToDevice));
+    if (i16e) {
+      weight.w_scale = nullptr;
+      weight.scale = global.pointer;
+      weight.block_scale = local.pointer;
+      weight.group_size = w4::i16e_group;
+      weight.scale_stride = k / weight.group_size;
+    }
   }
 };
 
-void projection(bool oom) {
+void projection(bool oom, bool i16e) {
   constexpr int m = 17, k = 512, n = 31;
-  Packed packed(n, k);
+  Packed packed(n, k, i16e);
   auto& w = packed.weight;
   nn::f32::Linear layer{w, linear::Format::int4, 7};
   std::vector<float> input(m * k, 0.f);
@@ -67,6 +78,33 @@ void projection(bool oom) {
   check::require(!run()[0] && y.download()[0] == 3.f / 256 && c.total_bytes() == measure.total_bytes(),
                  "packed main + smooth residual and exact workspace");
   const auto golden = y.download();
+  if (i16e) {
+    oracle::Buffer<BF> bias(std::vector<BF>(n, __float2bfloat16(.5f)));
+    layer.weight.bias = bias.pointer;
+    check::require(!run()[0] && y.download()[0] == .5f + 3.f / 256, "global scales only the main product");
+    layer.weight = w;
+    for (auto bad : {0.f, -1.f, std::numeric_limits<float>::infinity(), std::numeric_limits<float>::quiet_NaN()}) {
+      CUDA_CHECK(cudaMemcpy(w.scale, &bad, sizeof(float), cudaMemcpyHostToDevice));
+      check::require(run()[0] & a16::invalid_scale, "invalid global");
+    }
+    const float g = 1.f / 4096;
+    CUDA_CHECK(cudaMemcpy(w.scale, &g, sizeof(float), cudaMemcpyHostToDevice));
+    for (int bad : {0, 127, 128, 255}) {
+      CUDA_CHECK(cudaMemset(packed.local.pointer, bad, 1));
+      check::require(run()[0] & a16::invalid_scale, "invalid scale/code");
+    }
+    CUDA_CHECK(cudaMemset(packed.local.pointer, 56, 1));
+    layer.weight.w_scale = packed.scale.pointer;
+    check::require(!check::error_of([&] { call(c); }).empty(), "mixed scale formats");
+    layer.weight = w;
+    layer.weight.block_scale = packed.codes.pointer;
+    check::require(!check::error_of([&] { call(c); }).empty(), "local/code overlap");
+    layer.weight = w;
+    input[0] = std::numeric_limits<float>::quiet_NaN();
+    check::require(run()[0] & a16::nonfinite, "I16E NaN");
+    input[0] = 1.f;
+    check::require(!run()[0] && y.download() == golden, "I16E recovery");
+  }
   if (oom) {
     Arena impossible;
     std::size_t available = 0, total = 0;
@@ -127,12 +165,12 @@ void projection(bool oom) {
   }
 }
 
-void block() {
+void block(bool i16e) {
   constexpr int m = 17;
   const dense::Shape shape{.rows = m, .hidden = 256, .heads = 2, .ffn = 256, .chunk_rows = 7,
                            .path = linear::Path::w4a16};
   auto stream = gpu::Stream::create(true, true);
-  Packed qkv(768), out(256), fc1(512), fc2(256);
+  Packed qkv(768, 256, i16e), out(256, 256, i16e), fc1(512, 256, i16e), fc2(256, 256, i16e);
   std::vector<float> h(m * 256), table(6 * 256);
   for (std::size_t i = 0; i < h.size(); ++i) h[i] = float(int(i % 31) - 15) / 16;
   for (int i = 0; i < 256; ++i) table[512 + i] = table[1280 + i] = .25f;
@@ -160,11 +198,14 @@ void block() {
   }
   check::require(!check::error_of([&] { b.run(7, 3, 3, true); }).empty() &&
                  !check::error_of([&] { b.run(7, 2, 4); }).empty(), "stale graph and workspace");
-  CUDA_CHECK(cudaMemsetAsync(qkv.scale.pointer, 0, sizeof(__half), stream));
+  if (i16e) CUDA_CHECK(cudaMemsetAsync(qkv.global.pointer, 0, sizeof(float), stream));
+  else CUDA_CHECK(cudaMemsetAsync(qkv.scale.pointer, 0, sizeof(__half), stream));
   restore(); b.reset(); b.run(7, 2, 3, true);
   check::require(b.finish().linear & a16::invalid_scale, "poisoned scale survives later projections");
   const auto one = __float2half(1.f / 4096);
-  CUDA_CHECK(cudaMemcpyAsync(qkv.scale.pointer, &one, sizeof(one), cudaMemcpyHostToDevice, stream));
+  const float g = 1.f / 4096;
+  if (i16e) CUDA_CHECK(cudaMemcpyAsync(qkv.global.pointer, &g, sizeof(g), cudaMemcpyHostToDevice, stream));
+  else CUDA_CHECK(cudaMemcpyAsync(qkv.scale.pointer, &one, sizeof(one), cudaMemcpyHostToDevice, stream));
   restore(); b.run(7, 2, 3);
   check::require(!b.finish().ok(), "sticky status until explicit reset");
   restore(); b.reset(); b.run(7, 2, 3, true);
@@ -175,7 +216,9 @@ void block() {
 
 int main(int argc, char** argv) {
   return check::run("volta_w4a16", [&] {
-    projection(argc == 1);
-    if (argc != 2 || std::string_view(argv[1]) != "--linear") block();
+    for (bool i16e : {false, true}) {
+      projection(argc == 1, i16e);
+      if (argc != 2 || std::string_view(argv[1]) != "--linear") block(i16e);
+    }
   });
 }
