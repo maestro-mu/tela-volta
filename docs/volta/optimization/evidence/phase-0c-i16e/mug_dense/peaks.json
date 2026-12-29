@@ -1,0 +1,125 @@
+{
+  "W8": {
+    "frame": {
+      "t": 8,
+      "x": 92,
+      "value": -5.864997863769531,
+      "channel": "Y",
+      "support": 0.6041666865348816,
+      "gap": 24,
+      "y0": 0,
+      "y1": 1152,
+      "qualifying_frames": 139,
+      "qualifying_columns": 5,
+      "peak_occurrences": 110
+    },
+    "local": {
+      "t": 21,
+      "x": 569,
+      "value": -88.34349822998047,
+      "channel": "Y",
+      "support": 1.0,
+      "gap": 24,
+      "y0": 672,
+      "y1": 768,
+      "qualifying_frames": 141,
+      "qualifying_columns": 488,
+      "peak_occurrences": 141
+    },
+    "steam": {
+      "t": 52,
+      "x": 178,
+      "value": -45.35100555419922,
+      "channel": "Y",
+      "support": 1.0,
+      "gap": 12,
+      "y0": 324,
+      "y1": 384,
+      "qualifying_frames": 141,
+      "qualifying_columns": 221,
+      "peak_occurrences": 141
+    }
+  },
+  "A": {
+    "frame": {
+      "t": 14,
+      "x": 147,
+      "value": -16.79800796508789,
+      "channel": "Y",
+      "support": 0.6041666865348816,
+      "gap": 24,
+      "y0": 0,
+      "y1": 1152,
+      "qualifying_frames": 141,
+      "qualifying_columns": 42,
+      "peak_occurrences": 95
+    },
+    "local": {
+      "t": 56,
+      "x": 566,
+      "value": -81.12200927734375,
+      "channel": "Y",
+      "support": 1.0,
+      "gap": 24,
+      "y0": 672,
+      "y1": 768,
+      "qualifying_frames": 141,
+      "qualifying_columns": 480,
+      "peak_occurrences": 141
+    },
+    "steam": {
+      "t": 106,
+      "x": 447,
+      "value": -44.621498107910156,
+      "channel": "Y",
+      "support": 1.0,
+      "gap": 12,
+      "y0": 468,
+      "y1": 528,
+      "qualifying_frames": 141,
+      "qualifying_columns": 217,
+      "peak_occurrences": 141
+    }
+  },
+  "I16E": {
+    "frame": {
+      "t": 110,
+      "x": 33,
+      "value": 19.30850601196289,
+      "channel": "Y",
+      "support": 0.640625,
+      "gap": 24,
+      "y0": 0,
+      "y1": 1152,
+      "qualifying_frames": 141,
+      "qualifying_columns": 13,
+      "peak_occurrences": 141
+    },
+    "local": {
+      "t": 94,
+      "x": 584,
+      "value": -109.28350830078125,
+      "channel": "Y",
+      "support": 1.0,
+      "gap": 24,
+      "y0": 672,
+      "y1": 768,
+      "qualifying_frames": 141,
+      "qualifying_columns": 502,
+      "peak_occurrences": 141
+    },
+    "steam": {
+      "t": 58,
+      "x": 179,
+      "value": -44.03548812866211,
+      "channel": "Y",
+      "support": 1.0,
+      "gap": 12,
+      "y0": 252,
+      "y1": 312,
+      "qualifying_frames": 141,
+      "qualifying_columns": 197,
+      "peak_occurrences": 141
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "window": [
+    {
+      "x_range": [
+        80,
+        106
+      ],
+      "signed_peak": 0.0
+    },
+    {
+      "x_range": [
+        110,
+        135
+      ],
+      "signed_peak": 0.0
+    },
+    {
+      "x_range": [
+        140,
+        160
+      ],
+      "signed_peak": 0.0
+    }
+  ],
+  "waves": [
+    {
+      "x_range": [
+        215,
+        270
+      ],
+      "frames": 0,
+      "rate": 0.0,
+      "runs": [],
+      "longest": 0
+    },
+    {
+      "x_range": [
+        290,
+        345
+      ],
+      "frames": 0,
+      "rate": 0.0,
+      "runs": [],
+      "longest": 0
+    },
+    {
+      "x_range": [
+        365,
+        425
+      ],
+      "frames": 0,
+      "rate": 0.0,
+      "runs": [],
+      "longest": 0
+    }
+  ]
+}

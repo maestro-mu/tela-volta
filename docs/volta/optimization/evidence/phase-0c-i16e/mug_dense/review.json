@@ -1,0 +1,328 @@
+{
+  "order": [
+    "W8",
+    "A",
+    "I16E"
+  ],
+  "inputs": {
+    "W8": "/home/mune/tela-phase4f1c/review/20261216-175225.RGf2UQ/01_dense_w8.mp4",
+    "A": "/home/mune/tela-phase4f1c/review/20261216-175225.RGf2UQ/02_dense_w4.mp4",
+    "I16E": "/home/mune/tela-phase0c-i16e.9oYLgEdO/review/mug_dense_I16E_observed.mp4"
+  },
+  "crops": {
+    "W8_frame": [
+      8,
+      0,
+      384,
+      320,
+      384
+    ],
+    "W8_local": [
+      21,
+      320,
+      528,
+      320,
+      384
+    ],
+    "W8_steam": [
+      52,
+      18,
+      162,
+      320,
+      384
+    ],
+    "A_frame": [
+      14,
+      0,
+      384,
+      320,
+      384
+    ],
+    "A_local": [
+      56,
+      320,
+      528,
+      320,
+      384
+    ],
+    "A_steam": [
+      106,
+      287,
+      306,
+      320,
+      384
+    ],
+    "I16E_frame": [
+      110,
+      0,
+      384,
+      320,
+      384
+    ],
+    "I16E_local": [
+      94,
+      320,
+      528,
+      320,
+      384
+    ],
+    "I16E_steam": [
+      58,
+      19,
+      90,
+      320,
+      384
+    ],
+    "steam_0": [
+      0,
+      160,
+      120,
+      320,
+      408
+    ],
+    "steam_5": [
+      5,
+      160,
+      120,
+      320,
+      408
+    ],
+    "steam_17": [
+      17,
+      160,
+      120,
+      320,
+      408
+    ],
+    "steam_24": [
+      24,
+      160,
+      120,
+      320,
+      408
+    ],
+    "steam_35": [
+      35,
+      160,
+      120,
+      320,
+      408
+    ],
+    "steam_39": [
+      39,
+      160,
+      120,
+      320,
+      408
+    ],
+    "steam_70": [
+      70,
+      160,
+      120,
+      320,
+      408
+    ],
+    "steam_120": [
+      120,
+      160,
+      120,
+      320,
+      408
+    ],
+    "steam_140": [
+      140,
+      160,
+      120,
+      320,
+      408
+    ],
+    "window_24": [
+      24,
+      0,
+      0,
+      272,
+      1152
+    ],
+    "window_120": [
+      120,
+      0,
+      0,
+      272,
+      1152
+    ]
+  },
+  "files": {
+    "A_frame.png": {
+      "bytes": 6685,
+      "sha256": "c24cf31ec89f4dfa2231dc2ea8e4ad23a40d836ec37fedca7a468b83a6b8da6d"
+    },
+    "A_intro.png": {
+      "bytes": 2029895,
+      "sha256": "59f71d2a80390cd37100a7ec00716e79c038e3b3ec77b4182567133edfa28ad4"
+    },
+    "A_local.png": {
+      "bytes": 66878,
+      "sha256": "009cda7d03f70de32fe009e144a5f2de57364e7b496c801013d96f2513dd9ff8"
+    },
+    "A_steam.png": {
+      "bytes": 16626,
+      "sha256": "c1ae62053999ccfc6b2fd7b6c7d8e599f671257d5eec6825d9836990171d530d"
+    },
+    "I16E_frame.png": {
+      "bytes": 2886,
+      "sha256": "0fbc3123dfa3ef652424b6479990b9bf73db7e3cbcb18b4faff805b7974bd94e"
+    },
+    "I16E_intro.png": {
+      "bytes": 2366339,
+      "sha256": "2f697a97649972feb3d716df4f2b1966030ef942735a90fd9474d11886dcabe0"
+    },
+    "I16E_local.png": {
+      "bytes": 79818,
+      "sha256": "7183ac09aa7ad97e91523d17d6d8dbff67a9d38048b1ab5397c7fe8befb72a24"
+    },
+    "I16E_steam.png": {
+      "bytes": 23375,
+      "sha256": "4a01c88c19e1438dbb74d4da6c8bdbf8f9bb270e42aa13c59edfec77601bffee"
+    },
+    "W8_frame.png": {
+      "bytes": 1509,
+      "sha256": "f48f06f609b8b3ea1e50f5fba3b46075d8a9d64c08e93ecf052fb8fb24d2c282"
+    },
+    "W8_intro.png": {
+      "bytes": 2102123,
+      "sha256": "68e25bcbda3e5f40d343ac7064c6d679572a01bb4513385ee13c94f537804f80"
+    },
+    "W8_local.png": {
+      "bytes": 72295,
+      "sha256": "9b8dd431d28ea0ee6c934cb774c86200a9b36ec59322e032e77530046cb26c76"
+    },
+    "W8_steam.png": {
+      "bytes": 20743,
+      "sha256": "85e15d773235691f87ba141fb1dade76299c1fc5cd281f797cb89200defdca50"
+    },
+    "compare_silent.json": {
+      "bytes": 676,
+      "sha256": "ffc4d03ac8810756ba73485f5124cfc2f8c48fe952711a2ddf7d6f2c7a702c52"
+    },
+    "compare_silent.mp4": {
+      "bytes": 5057479,
+      "sha256": "ac6ec4798b1f71a65e5efef81be9b4bbc44a0d3f4ded6684f2fd4b9060e4b32b"
+    },
+    "crop_A_frame.png": {
+      "bytes": 228713,
+      "sha256": "3e855a210f506d0aaf1436612fd59a7f19616456decf9d4963372158f65a2c38"
+    },
+    "crop_A_local.png": {
+      "bytes": 352766,
+      "sha256": "89da66f3c43529bfe108ff5d5009cbec2eab0d90541a264a4d7023dceaf3b5c5"
+    },
+    "crop_A_steam.png": {
+      "bytes": 324806,
+      "sha256": "39bc48ddbf6a4604869f599a8c59561c7d02f6ba6ef4434957d9f76ac9cead2c"
+    },
+    "crop_I16E_frame.png": {
+      "bytes": 259280,
+      "sha256": "9b42f9197e379519988e252a6393f22e088de81a0b6e43ab75efe0f49d23f2ae"
+    },
+    "crop_I16E_local.png": {
+      "bytes": 355270,
+      "sha256": "de82c47a839bf3d586244ad2512c5d9f04561b7d03d501c881d1a8742a547685"
+    },
+    "crop_I16E_steam.png": {
+      "bytes": 210709,
+      "sha256": "ae66387ce866286aadda2355e3609a85109716057b6a8729499067a26ed2a9a8"
+    },
+    "crop_W8_frame.png": {
+      "bytes": 210203,
+      "sha256": "277e789df8dde26b7fcf3029d9fdbaf64cc2ee599d822c6191bc1885112f6ec6"
+    },
+    "crop_W8_local.png": {
+      "bytes": 336524,
+      "sha256": "b6e968993ce43f4d1380c350ecdfcd5d5d194f83dd79d66273d11e6ca5907f7f"
+    },
+    "crop_W8_steam.png": {
+      "bytes": 210998,
+      "sha256": "a52ac98ebfe349b58fb9837218e27865d8bf291170d9de11713dc0219b2b754e"
+    },
+    "crop_steam_0.png": {
+      "bytes": 180996,
+      "sha256": "0072d4f95a0d21e80e8487cb1b11c5483441d2565f0a06019bbf8861214cb517"
+    },
+    "crop_steam_120.png": {
+      "bytes": 257019,
+      "sha256": "b1904fa1a0fe07cfc197c233e085d490920a4e486188d817a787229730b08080"
+    },
+    "crop_steam_140.png": {
+      "bytes": 251166,
+      "sha256": "773640d7f081a5f5b69e18194c55ad0ec76620118c2a8ae7cd41c55a6e2deb90"
+    },
+    "crop_steam_17.png": {
+      "bytes": 256020,
+      "sha256": "fcf98764a01b274f1055ac0be7939a97e84fbf86fe90338cfca632a84a6e65a7"
+    },
+    "crop_steam_24.png": {
+      "bytes": 252122,
+      "sha256": "2cab55eb3a1fe7f88279ffc7324ea884e0ffae2006ed65b7835c0e8ad8fcd274"
+    },
+    "crop_steam_35.png": {
+      "bytes": 276701,
+      "sha256": "80b040d39e22bcc8b97dd34bdab2b639233a5de22b99ea47d12251004b4e6251"
+    },
+    "crop_steam_39.png": {
+      "bytes": 274895,
+      "sha256": "637973297b9123bdd1e68805030f6c75ff7122a93a1aa9d74f76605a60ae793b"
+    },
+    "crop_steam_5.png": {
+      "bytes": 226128,
+      "sha256": "ae71dc00b434ac576fdd2953646e6753cb70f9a7ed45853826c7158f735b17b7"
+    },
+    "crop_steam_70.png": {
+      "bytes": 268644,
+      "sha256": "739fed986880d6882faed57d4b9be74058ce576ed683375c8e481087f6ff1a7e"
+    },
+    "crop_window_120.png": {
+      "bytes": 644199,
+      "sha256": "d07d390a78503dcdaf011d0443bd0c021219e68c3d64575453268d96e7c835bf"
+    },
+    "crop_window_24.png": {
+      "bytes": 587334,
+      "sha256": "f38babbf84e22b134953febd0c0e28e749ee44cfe621a04a9b5b994b1d11ecce"
+    },
+    "frame_000.png": {
+      "bytes": 1237942,
+      "sha256": "380088697008e3530a64a47dc7e25ad9f605359c431e41a816bdb87419c8765f"
+    },
+    "frame_035.png": {
+      "bytes": 1629419,
+      "sha256": "6152feea6c48613077f6da3383945d5a411237b638bebabc88273f73c7227da8"
+    },
+    "frame_070.png": {
+      "bytes": 1660508,
+      "sha256": "e9b27ae7b62e6bcc7a454e49c8071970775559c9a41905806bd9f0edfc4559c5"
+    },
+    "frame_105.png": {
+      "bytes": 1680138,
+      "sha256": "f1635b5e9c8ffc866a2af76d45aaeafe9f54cbe544a5dc30fee8c686e34f4162"
+    },
+    "frame_140.png": {
+      "bytes": 1659361,
+      "sha256": "5f4083f3858034704a1b46bb77ac60047fdb09e4944be8e3414bd95e20d53a97"
+    },
+    "heat_frame.png": {
+      "bytes": 13235,
+      "sha256": "9e232ac95581640bb2b461ecab71e4da4eb5b80b15dccccba616d29df131501e"
+    },
+    "heat_local.png": {
+      "bytes": 222127,
+      "sha256": "c74bb661e5fbe1f89c100708f1ec9d88431680d4df74b0be0ba3e5d745a9d8e7"
+    },
+    "heat_steam.png": {
+      "bytes": 62759,
+      "sha256": "bf6f13e6e5439bd17e7fcfd231b342b33b1f5ebfea3fe972de97473f41a63b4c"
+    },
+    "same_gain.wav": {
+      "bytes": 4778076,
+      "sha256": "ee0e7d4f5c90d8a7f879a485e0bd6224e688fce09c7ebb6db5339cbb710177e0"
+    }
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "W8": {
+    "samples": 188416,
+    "channels": [
+      {
+        "rms": 0.008265220597783764,
+        "peak": 0.25080376863479614,
+        "first100": 0.00034212361788377166,
+        "clips": 0,
+        "silent": [],
+        "low": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9
+        ],
+        "db_w8": 0.0
+      },
+      {
+        "rms": 0.008146236904019149,
+        "peak": 0.2437542825937271,
+        "first100": 0.00033115397673100233,
+        "clips": 0,
+        "silent": [],
+        "low": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9
+        ],
+        "db_w8": 0.0
+      }
+    ],
+    "pcm": "4e27314cf20ed12e3c308ded938eae955a0dcea180ba03126b1f142a4a51e0d5",
+    "start": [
+      0.0,
+      0.0
+    ],
+    "duration": [
+      5.875,
+      5.875
+    ],
+    "start_delta_ms": 0.0,
+    "end_delta_ms": 0.0,
+    "pcm_end_delta_ms": 12.9999999999999,
+    "pts_sha": "4a1c60b45760d3b3c64b381ba65ed4dfdba95e1cc7ce3097bb6ecf31a1f4f9ce",
+    "time_base": [
+      "1/12288",
+      "1/32000"
+    ],
+    "pts_count": [
+      141,
+      184
+    ],
+    "video": "h264",
+    "fps": 24,
+    "audio": "aac",
+    "rate": 32000,
+    "width": 640,
+    "height": 1152,
+    "sha256": "bc26ec757260eb7af37b651c5598ad7ebc7782d156fd71160ca6d37c02af03af",
+    "path": "/home/mune/tela-phase4f1c/review/20261216-175225.RGf2UQ/01_dense_w8.mp4",
+    "rgb": "59c092b7d988791d4b6425aa6310ec63d80f526159285d18def2b047c6b59397",
+    "frame_mad_mean": 0.9074299452039932,
+    "frame_mad_max": 1.3584431966145833,
+    "motion_peak_frame": 69
+  },
+  "A": {
+    "samples": 188416,
+    "channels": [
+      {
+        "rms": 0.0033488463555592075,
+        "peak": 0.021021956577897072,
+        "first100": 0.0010360950836911798,
+        "clips": 0,
+        "silent": [],
+        "low": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "db_w8": -7.847184533678766
+      },
+      {
+        "rms": 0.0033790469702003486,
+        "peak": 0.021645527333021164,
+        "first100": 0.0009543396299704909,
+        "clips": 0,
+        "silent": [],
+        "low": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "db_w8": -7.643256142627987
+      }
+    ],
+    "pcm": "c9b5f1d8eb5bc40c2ae74fe19d218411412b1cdf3581ef96ed2d29d95f462aa6",
+    "start": [
+      0.0,
+      0.0
+    ],
+    "duration": [
+      5.875,
+      5.875
+    ],
+    "start_delta_ms": 0.0,
+    "end_delta_ms": 0.0,
+    "pcm_end_delta_ms": 12.9999999999999,
+    "pts_sha": "4a1c60b45760d3b3c64b381ba65ed4dfdba95e1cc7ce3097bb6ecf31a1f4f9ce",
+    "time_base": [
+      "1/12288",
+      "1/32000"
+    ],
+    "pts_count": [
+      141,
+      184
+    ],
+    "video": "h264",
+    "fps": 24,
+    "audio": "aac",
+    "rate": 32000,
+    "width": 640,
+    "height": 1152,
+    "sha256": "fcdd26e5ccee14c09b15db511905b96fc9ce96754ef1d949a12311df3191fd05",
+    "path": "/home/mune/tela-phase4f1c/review/20261216-175225.RGf2UQ/02_dense_w4.mp4",
+    "rgb": "42a4f3f69c7cd45ca5633132ebcbefaae0231633aef66fba461a6f0ead6c7c4a",
+    "frame_mad_mean": 0.9064002530536953,
+    "frame_mad_max": 1.6220526801215278,
+    "motion_peak_frame": 69
+  },
+  "I16E": {
+    "samples": 188416,
+    "channels": [
+      {
+        "rms": 0.007511073019540258,
+        "peak": 0.04564378038048744,
+        "first100": 0.0007383751217275858,
+        "clips": 0,
+        "silent": [],
+        "low": [
+          0,
+          1,
+          2,
+          3,
+          57
+        ],
+        "db_w8": -0.8310493059996342
+      },
+      {
+        "rms": 0.007566109139458757,
+        "peak": 0.05060504749417305,
+        "first100": 0.0008254785789176822,
+        "clips": 0,
+        "silent": [],
+        "low": [
+          0,
+          1,
+          2,
+          3,
+          57
+        ],
+        "db_w8": -0.6416886844676533
+      }
+    ],
+    "pcm": "15c015c9fb3a042e92556a2d49df377c146b5394ab6ff27a2be3620b5e765cf0",
+    "start": [
+      0.0,
+      0.0
+    ],
+    "duration": [
+      5.875,
+      5.875
+    ],
+    "start_delta_ms": 0.0,
+    "end_delta_ms": 0.0,
+    "pcm_end_delta_ms": 12.9999999999999,
+    "pts_sha": "4a1c60b45760d3b3c64b381ba65ed4dfdba95e1cc7ce3097bb6ecf31a1f4f9ce",
+    "time_base": [
+      "1/12288",
+      "1/32000"
+    ],
+    "pts_count": [
+      141,
+      184
+    ],
+    "video": "h264",
+    "fps": 24,
+    "audio": "aac",
+    "rate": 32000,
+    "width": 640,
+    "height": 1152,
+    "sha256": "da37396c3fab60c7a70a64840579b5a224da39ed4051a0ffbaf8c0daa5f963dc",
+    "path": "/home/mune/tela-phase0c-i16e.9oYLgEdO/review/mug_dense_I16E_observed.mp4",
+    "rgb": "8abf3a9bbdce4835bae1e874f47d980ca7e85fcdab2d0220d28fe9cb4d30fd29",
+    "frame_mad_mean": 1.1297401743086557,
+    "frame_mad_max": 1.7065117730034722,
+    "motion_peak_frame": 69
+  }
+}

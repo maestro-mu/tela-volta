@@ -1,0 +1,125 @@
+{
+  "W8": {
+    "frame": {
+      "t": 0,
+      "x": 0,
+      "value": 0.0,
+      "channel": "Y",
+      "support": 0.0,
+      "gap": 0,
+      "y0": 0,
+      "y1": 0,
+      "qualifying_frames": 0,
+      "qualifying_columns": 0,
+      "peak_occurrences": 0
+    },
+    "local": {
+      "t": 51,
+      "x": 380,
+      "value": 190.18499755859375,
+      "channel": "Y",
+      "support": 1.0,
+      "gap": 24,
+      "y0": 288,
+      "y1": 384,
+      "qualifying_frames": 141,
+      "qualifying_columns": 598,
+      "peak_occurrences": 24
+    },
+    "steam": {
+      "t": 29,
+      "x": 427,
+      "value": 202.5240020751953,
+      "channel": "Y",
+      "support": 0.8500000238418579,
+      "gap": 12,
+      "y0": 276,
+      "y1": 336,
+      "qualifying_frames": 141,
+      "qualifying_columns": 320,
+      "peak_occurrences": 66
+    }
+  },
+  "A": {
+    "frame": {
+      "t": 0,
+      "x": 0,
+      "value": 0.0,
+      "channel": "Y",
+      "support": 0.0,
+      "gap": 0,
+      "y0": 0,
+      "y1": 0,
+      "qualifying_frames": 0,
+      "qualifying_columns": 0,
+      "peak_occurrences": 0
+    },
+    "local": {
+      "t": 37,
+      "x": 401,
+      "value": -121.32501220703125,
+      "channel": "Y",
+      "support": 0.71875,
+      "gap": 24,
+      "y0": 48,
+      "y1": 144,
+      "qualifying_frames": 141,
+      "qualifying_columns": 614,
+      "peak_occurrences": 44
+    },
+    "steam": {
+      "t": 97,
+      "x": 231,
+      "value": -141.63848876953125,
+      "channel": "Y",
+      "support": 1.0,
+      "gap": 12,
+      "y0": 120,
+      "y1": 180,
+      "qualifying_frames": 141,
+      "qualifying_columns": 320,
+      "peak_occurrences": 134
+    }
+  },
+  "I16E": {
+    "frame": {
+      "t": 0,
+      "x": 0,
+      "value": 0.0,
+      "channel": "Y",
+      "support": 0.0,
+      "gap": 0,
+      "y0": 0,
+      "y1": 0,
+      "qualifying_frames": 0,
+      "qualifying_columns": 0,
+      "peak_occurrences": 0
+    },
+    "local": {
+      "t": 50,
+      "x": 394,
+      "value": 208.5,
+      "channel": "R-G",
+      "support": 0.84375,
+      "gap": 24,
+      "y0": 144,
+      "y1": 240,
+      "qualifying_frames": 141,
+      "qualifying_columns": 464,
+      "peak_occurrences": 46
+    },
+    "steam": {
+      "t": 46,
+      "x": 383,
+      "value": 222.7080078125,
+      "channel": "Y",
+      "support": 1.0,
+      "gap": 12,
+      "y0": 288,
+      "y1": 348,
+      "qualifying_frames": 137,
+      "qualifying_columns": 320,
+      "peak_occurrences": 95
+    }
+  }
+}

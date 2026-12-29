@@ -1,0 +1,286 @@
+{
+  "W8": {
+    "samples": 188416,
+    "channels": [
+      {
+        "rms": 0.0060796735982868765,
+        "peak": 0.1560790240764618,
+        "first100": 0.00032755048596300185,
+        "clips": 0,
+        "silent": [],
+        "low": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "db_w8": 0.0
+      },
+      {
+        "rms": 0.006030494727488923,
+        "peak": 0.15012481808662415,
+        "first100": 0.0003827036125585437,
+        "clips": 0,
+        "silent": [],
+        "low": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "db_w8": 0.0
+      }
+    ],
+    "pcm": "ba382654ffc03bbc48ff397b284cb23cd12a2d0b8009c9b397007ad14d370449",
+    "start": [
+      0.0,
+      0.0
+    ],
+    "duration": [
+      5.875,
+      5.875
+    ],
+    "start_delta_ms": 0.0,
+    "end_delta_ms": 0.0,
+    "pcm_end_delta_ms": 12.9999999999999,
+    "pts_sha": "4a1c60b45760d3b3c64b381ba65ed4dfdba95e1cc7ce3097bb6ecf31a1f4f9ce",
+    "time_base": [
+      "1/12288",
+      "1/32000"
+    ],
+    "pts_count": [
+      141,
+      184
+    ],
+    "video": "h264",
+    "fps": 24,
+    "audio": "aac",
+    "rate": 32000,
+    "width": 640,
+    "height": 1152,
+    "sha256": "b44d8834ee3b894da87bac62acbf2daa0247b5708173b4edb02b1ab4960cc84b",
+    "path": "/home/mune/tela-phase4f1c/review/20261216-175225.RGf2UQ/03_spark_cache_w8.mp4",
+    "rgb": "ee05761d27ced2972e6069dafc074b31999fed79404a112f527fe702eefded67",
+    "frame_mad_mean": 0.8994573748553242,
+    "frame_mad_max": 1.4217574508101851,
+    "motion_peak_frame": 56,
+    "regular_match": {
+      "sha256": true,
+      "pcm": true,
+      "rgb": true,
+      "pts": true
+    }
+  },
+  "A": {
+    "samples": 188416,
+    "channels": [
+      {
+        "rms": 0.0039919104774518484,
+        "peak": 0.03301169350743294,
+        "first100": 0.0005876575014553964,
+        "clips": 0,
+        "silent": [],
+        "low": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "db_w8": -3.6539894105538777
+      },
+      {
+        "rms": 0.004038620085521025,
+        "peak": 0.033246561884880066,
+        "first100": 0.0005860426463186741,
+        "clips": 0,
+        "silent": [],
+        "low": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "db_w8": -3.4823988248331466
+      }
+    ],
+    "pcm": "e104a2d8ecf2a8a18ff95c57222aa368b419aa5336f9560528ba46f0a9665275",
+    "start": [
+      0.0,
+      0.0
+    ],
+    "duration": [
+      5.875,
+      5.875
+    ],
+    "start_delta_ms": 0.0,
+    "end_delta_ms": 0.0,
+    "pcm_end_delta_ms": 12.9999999999999,
+    "pts_sha": "4a1c60b45760d3b3c64b381ba65ed4dfdba95e1cc7ce3097bb6ecf31a1f4f9ce",
+    "time_base": [
+      "1/12288",
+      "1/32000"
+    ],
+    "pts_count": [
+      141,
+      184
+    ],
+    "video": "h264",
+    "fps": 24,
+    "audio": "aac",
+    "rate": 32000,
+    "width": 640,
+    "height": 1152,
+    "sha256": "495c6b0242757d8027e2d5491ee32b26be4134b8434295d13d5ca9c5a832a0a4",
+    "path": "/home/mune/tela-phase4f1c/review/20261216-175225.RGf2UQ/04_spark_cache_w4.mp4",
+    "rgb": "961d48bc7ea9e2deb95b2c60181f8646c4a6cbfc697a6e1f046caa8e79756e70",
+    "frame_mad_mean": 0.8475540661685681,
+    "frame_mad_max": 1.5292973271122685,
+    "motion_peak_frame": 68
+  },
+  "B": {
+    "samples": 188416,
+    "channels": [
+      {
+        "rms": 0.0023777383941068824,
+        "peak": 0.01912444271147251,
+        "first100": 0.00173228420317173,
+        "clips": 0,
+        "silent": [],
+        "low": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "db_w8": -8.154323864710367
+      },
+      {
+        "rms": 0.0024010105990344846,
+        "peak": 0.018674233928322792,
+        "first100": 0.0018163248896598816,
+        "clips": 0,
+        "silent": [],
+        "low": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "db_w8": -7.999177297560246
+      }
+    ],
+    "pcm": "1dacbca1953d18258e0412372884fc1105fd211fd52b8f2697b6c67e291d352e",
+    "start": [
+      0.0,
+      0.0
+    ],
+    "duration": [
+      5.875,
+      5.875
+    ],
+    "start_delta_ms": 0.0,
+    "end_delta_ms": 0.0,
+    "pcm_end_delta_ms": 12.9999999999999,
+    "pts_sha": "4a1c60b45760d3b3c64b381ba65ed4dfdba95e1cc7ce3097bb6ecf31a1f4f9ce",
+    "time_base": [
+      "1/12288",
+      "1/32000"
+    ],
+    "pts_count": [
+      141,
+      184
+    ],
+    "video": "h264",
+    "fps": 24,
+    "audio": "aac",
+    "rate": 32000,
+    "width": 640,
+    "height": 1152,
+    "sha256": "769635988f1ce8839dfdc9e1e952191fa39726d62a579f190ef0de36596b5535",
+    "path": "/home/mune/red-mug-20261218-145653.qF2l7JxN/05_spark_cache_w4_phase0b.mp4",
+    "rgb": "d2fe0b7bd35a860d1143381d610f2df81edde48e898e298668b16cf31fa0891c",
+    "frame_mad_mean": 0.7995530773344495,
+    "frame_mad_max": 1.485422996238426,
+    "motion_peak_frame": 51
+  },
+  "I16E": {
+    "samples": 188416,
+    "channels": [
+      {
+        "rms": 0.007550987916951961,
+        "peak": 0.04322848096489906,
+        "first100": 0.0008274811552837491,
+        "clips": 0,
+        "silent": [],
+        "low": [
+          0,
+          1,
+          57
+        ],
+        "db_w8": 1.882470230897817
+      },
+      {
+        "rms": 0.007625889786742626,
+        "peak": 0.045567840337753296,
+        "first100": 0.0008095103548839688,
+        "clips": 0,
+        "silent": [],
+        "low": [
+          0,
+          1,
+          2,
+          57
+        ],
+        "db_w8": 2.038751644918345
+      }
+    ],
+    "pcm": "c9bfce47426e668a5308b0629eda33677b6f30f8bf15fce128342e3bffa9287e",
+    "start": [
+      0.0,
+      0.0
+    ],
+    "duration": [
+      5.875,
+      5.875
+    ],
+    "start_delta_ms": 0.0,
+    "end_delta_ms": 0.0,
+    "pcm_end_delta_ms": 12.9999999999999,
+    "pts_sha": "4a1c60b45760d3b3c64b381ba65ed4dfdba95e1cc7ce3097bb6ecf31a1f4f9ce",
+    "time_base": [
+      "1/12288",
+      "1/32000"
+    ],
+    "pts_count": [
+      141,
+      184
+    ],
+    "video": "h264",
+    "fps": 24,
+    "audio": "aac",
+    "rate": 32000,
+    "width": 640,
+    "height": 1152,
+    "sha256": "611da21266c50c5dac8b338a629f34d75f98a8b1f55421b7b43d33e2e1b8c167",
+    "path": "/home/mune/tela-phase0c-i16e.9oYLgEdO/review/mug_spark_cache_I16E_observed.mp4",
+    "rgb": "81180f58acec4f767239f4a634f0479c34532f921ef21eb4029578a2bd05d626",
+    "frame_mad_mean": 1.0665586182932374,
+    "frame_mad_max": 1.7381519458912038,
+    "motion_peak_frame": 35,
+    "regular_match": {
+      "sha256": true,
+      "pcm": true,
+      "rgb": true,
+      "pts": true
+    }
+  }
+}

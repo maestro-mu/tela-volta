@@ -1,0 +1,707 @@
+{
+  "runs": [
+    {
+      "name": "mug_dense_I16E_observed",
+      "wall": {
+        "wall_s": 1236.876597041,
+        "exit": 0,
+        "begin_ns": 348189115698080,
+        "end_ns": 349425992295121,
+        "leak_mib": 0,
+        "device_mib": 25115.75,
+        "process_mib": 24184.0,
+        "rss_kib": 12460684,
+        "swap_kib": 0,
+        "perf": {
+          "prompt_ms": 2615.567,
+          "sheet_ms": 331.328,
+          "pack_ms": 323.352,
+          "dit_load_ms": 2626.034,
+          "dit_upload_ms": 1222.965,
+          "denoise_ms": 1195641.765,
+          "video_decode_ms": 30213.602,
+          "audio_decode_ms": 721.317,
+          "encode_ms": 2946.99272,
+          "sample_ms": 1198812.226287,
+          "decode_ms": 30934.918304
+        }
+      },
+      "samples": 59362,
+      "median_ms": 20.665402999999998,
+      "max_ms": 81.418109,
+      "idle_mib": 658.0,
+      "peak_stage": "text",
+      "stages": [
+        {
+          "stage": "startup",
+          "start_ns": 348189115698080,
+          "end_ns": 348189203382778,
+          "samples": 5,
+          "device_mib": 931.75,
+          "process_mib": 0.0,
+          "rss_kib": 165320.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "check",
+          "start_ns": 348189203382778,
+          "end_ns": 348190366322903,
+          "samples": 56,
+          "device_mib": 931.75,
+          "process_mib": 0.0,
+          "rss_kib": 603864.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "setup",
+          "start_ns": 348190366322903,
+          "end_ns": 348190516280921,
+          "samples": 7,
+          "device_mib": 1239.75,
+          "process_mib": 308.0,
+          "rss_kib": 627036.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "check",
+          "start_ns": 348190516280921,
+          "end_ns": 348191658681341,
+          "samples": 55,
+          "device_mib": 1239.75,
+          "process_mib": 308.0,
+          "rss_kib": 743116.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "setup",
+          "start_ns": 348191658681341,
+          "end_ns": 348191791829753,
+          "samples": 6,
+          "device_mib": 1239.75,
+          "process_mib": 308.0,
+          "rss_kib": 763832.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "encode",
+          "start_ns": 348191791829753,
+          "end_ns": 348191791876395,
+          "samples": 0,
+          "device_mib": null,
+          "process_mib": null,
+          "rss_kib": null,
+          "swap_kib": null
+        },
+        {
+          "stage": "text",
+          "start_ns": 348191791876395,
+          "end_ns": 348194407444392,
+          "samples": 124,
+          "device_mib": 25115.75,
+          "process_mib": 24184.0,
+          "rss_kib": 763832.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "video_encode",
+          "start_ns": 348194407444392,
+          "end_ns": 348194738800912,
+          "samples": 16,
+          "device_mib": 1843.75,
+          "process_mib": 912.0,
+          "rss_kib": 1117600.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "pack",
+          "start_ns": 348194738800912,
+          "end_ns": 348195077218170,
+          "samples": 17,
+          "device_mib": 1243.75,
+          "process_mib": 312.0,
+          "rss_kib": 1117600.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "load",
+          "start_ns": 348195077218170,
+          "end_ns": 348195540982733,
+          "samples": 22,
+          "device_mib": 1243.75,
+          "process_mib": 312.0,
+          "rss_kib": 1117600.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "load_check",
+          "start_ns": 348195540982733,
+          "end_ns": 348196677587182,
+          "samples": 55,
+          "device_mib": 1243.75,
+          "process_mib": 312.0,
+          "rss_kib": 1117600.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "load_rest",
+          "start_ns": 348196677587182,
+          "end_ns": 348198165940574,
+          "samples": 72,
+          "device_mib": 13447.75,
+          "process_mib": 12516.0,
+          "rss_kib": 12460684.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "dit",
+          "start_ns": 348198165940574,
+          "end_ns": 349393839934313,
+          "samples": 57403,
+          "device_mib": 20715.75,
+          "process_mib": 19784.0,
+          "rss_kib": 12460684.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "release",
+          "start_ns": 349393839934313,
+          "end_ns": 349393874418225,
+          "samples": 1,
+          "device_mib": 20369.75,
+          "process_mib": 19784.0,
+          "rss_kib": 12460684.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "decode",
+          "start_ns": 349393874418225,
+          "end_ns": 349393874450237,
+          "samples": 0,
+          "device_mib": null,
+          "process_mib": null,
+          "rss_kib": null,
+          "swap_kib": null
+        },
+        {
+          "stage": "video_decode",
+          "start_ns": 349393874450237,
+          "end_ns": 349424088052211,
+          "samples": 1431,
+          "device_mib": 6681.75,
+          "process_mib": 6096.0,
+          "rss_kib": 12460684.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "audio_decode",
+          "start_ns": 349424088052211,
+          "end_ns": 349424802657298,
+          "samples": 35,
+          "device_mib": 5521.75,
+          "process_mib": 4936.0,
+          "rss_kib": 12460684.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "mux",
+          "start_ns": 349424802657298,
+          "end_ns": 349425992295121,
+          "samples": 57,
+          "device_mib": 899.75,
+          "process_mib": 314.0,
+          "rss_kib": 12460684.0,
+          "swap_kib": 0.0
+        }
+      ]
+    },
+    {
+      "name": "mug_spark_cache_I16E_observed",
+      "wall": {
+        "wall_s": 646.011493459,
+        "exit": 0,
+        "begin_ns": 349428972388168,
+        "end_ns": 350074983881627,
+        "leak_mib": 0,
+        "device_mib": 24769.75,
+        "process_mib": 24184.0,
+        "rss_kib": 12794232,
+        "swap_kib": 0,
+        "perf": {
+          "prompt_ms": 2848.088,
+          "sheet_ms": 204.771,
+          "pack_ms": 326.984,
+          "dit_load_ms": 6681.251,
+          "dit_upload_ms": 5170.223,
+          "denoise_ms": 600395.96,
+          "video_decode_ms": 30181.658,
+          "audio_decode_ms": 709.662,
+          "encode_ms": 3052.963362,
+          "sample_ms": 607613.919715,
+          "decode_ms": 30891.32031
+        }
+      },
+      "samples": 30957,
+      "median_ms": 20.656233999999998,
+      "max_ms": 80.30308699999999,
+      "idle_mib": 312.0,
+      "peak_stage": "text",
+      "stages": [
+        {
+          "stage": "startup",
+          "start_ns": 349428972388168,
+          "end_ns": 349429070074087,
+          "samples": 5,
+          "device_mib": 585.75,
+          "process_mib": 0.0,
+          "rss_kib": 164772.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "check",
+          "start_ns": 349429070074087,
+          "end_ns": 349430350015016,
+          "samples": 62,
+          "device_mib": 585.75,
+          "process_mib": 0.0,
+          "rss_kib": 588544.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "setup",
+          "start_ns": 349430350015016,
+          "end_ns": 349430490702883,
+          "samples": 7,
+          "device_mib": 893.75,
+          "process_mib": 308.0,
+          "rss_kib": 629092.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "check",
+          "start_ns": 349430490702883,
+          "end_ns": 349431634495499,
+          "samples": 55,
+          "device_mib": 893.75,
+          "process_mib": 308.0,
+          "rss_kib": 742500.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "setup",
+          "start_ns": 349431634495499,
+          "end_ns": 349431769820864,
+          "samples": 7,
+          "device_mib": 893.75,
+          "process_mib": 308.0,
+          "rss_kib": 770440.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "encode",
+          "start_ns": 349431769820864,
+          "end_ns": 349431769875946,
+          "samples": 0,
+          "device_mib": null,
+          "process_mib": null,
+          "rss_kib": null,
+          "swap_kib": null
+        },
+        {
+          "stage": "text",
+          "start_ns": 349431769875946,
+          "end_ns": 349434617964792,
+          "samples": 137,
+          "device_mib": 24769.75,
+          "process_mib": 24184.0,
+          "rss_kib": 768400.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "video_encode",
+          "start_ns": 349434617964792,
+          "end_ns": 349434822760945,
+          "samples": 10,
+          "device_mib": 1099.75,
+          "process_mib": 514.0,
+          "rss_kib": 1119408.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "pack",
+          "start_ns": 349434822760945,
+          "end_ns": 349435164764679,
+          "samples": 17,
+          "device_mib": 897.75,
+          "process_mib": 312.0,
+          "rss_kib": 1119408.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "load",
+          "start_ns": 349435164764679,
+          "end_ns": 349435678845532,
+          "samples": 25,
+          "device_mib": 907.75,
+          "process_mib": 322.0,
+          "rss_kib": 1119408.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "load_check",
+          "start_ns": 349435678845532,
+          "end_ns": 349436830701310,
+          "samples": 56,
+          "device_mib": 907.75,
+          "process_mib": 322.0,
+          "rss_kib": 1315008.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "load_rest",
+          "start_ns": 349436830701310,
+          "end_ns": 349442309778161,
+          "samples": 266,
+          "device_mib": 13121.75,
+          "process_mib": 12536.0,
+          "rss_kib": 12794232.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "dit",
+          "start_ns": 349442309778161,
+          "end_ns": 350042739128798,
+          "samples": 28768,
+          "device_mib": 20389.75,
+          "process_mib": 19804.0,
+          "rss_kib": 12794232.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "release",
+          "start_ns": 350042739128798,
+          "end_ns": 350042763830545,
+          "samples": 1,
+          "device_mib": 13121.75,
+          "process_mib": 12536.0,
+          "rss_kib": 12794232.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "decode",
+          "start_ns": 350042763830545,
+          "end_ns": 350042763860346,
+          "samples": 0,
+          "device_mib": null,
+          "process_mib": null,
+          "rss_kib": null,
+          "swap_kib": null
+        },
+        {
+          "stage": "video_decode",
+          "start_ns": 350042763860346,
+          "end_ns": 350072945519156,
+          "samples": 1442,
+          "device_mib": 6683.75,
+          "process_mib": 6098.0,
+          "rss_kib": 12794232.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "audio_decode",
+          "start_ns": 350072945519156,
+          "end_ns": 350073648785352,
+          "samples": 34,
+          "device_mib": 1261.75,
+          "process_mib": 676.0,
+          "rss_kib": 12794232.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "mux",
+          "start_ns": 350073648785352,
+          "end_ns": 350074983881627,
+          "samples": 65,
+          "device_mib": 899.75,
+          "process_mib": 314.0,
+          "rss_kib": 12794232.0,
+          "swap_kib": 0.0
+        }
+      ]
+    },
+    {
+      "name": "boat_dense_I16E_observed",
+      "wall": {
+        "wall_s": 1239.343611829,
+        "exit": 0,
+        "begin_ns": 350077847909418,
+        "end_ns": 351317191521247,
+        "leak_mib": 0,
+        "device_mib": 24731.75,
+        "process_mib": 24146.0,
+        "rss_kib": 12430700,
+        "swap_kib": 0,
+        "perf": {
+          "prompt_ms": 2483.304,
+          "sheet_ms": 0.0,
+          "pack_ms": 322.568,
+          "dit_load_ms": 2501.156,
+          "dit_upload_ms": 1056.546,
+          "denoise_ms": 1198595.002,
+          "video_decode_ms": 30195.778,
+          "audio_decode_ms": 704.932,
+          "encode_ms": 2483.395825,
+          "sample_ms": 1201611.495732,
+          "decode_ms": 30900.709879
+        }
+      },
+      "samples": 59656,
+      "median_ms": 20.647866,
+      "max_ms": 96.333463,
+      "idle_mib": 312.0,
+      "peak_stage": "text",
+      "stages": [
+        {
+          "stage": "startup",
+          "start_ns": 350077847909418,
+          "end_ns": 350077944472404,
+          "samples": 5,
+          "device_mib": 585.75,
+          "process_mib": 0.0,
+          "rss_kib": 165896.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "check",
+          "start_ns": 350077944472404,
+          "end_ns": 350079102470367,
+          "samples": 56,
+          "device_mib": 585.75,
+          "process_mib": 0.0,
+          "rss_kib": 595476.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "setup",
+          "start_ns": 350079102470367,
+          "end_ns": 350079252670478,
+          "samples": 7,
+          "device_mib": 893.75,
+          "process_mib": 308.0,
+          "rss_kib": 629944.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "check",
+          "start_ns": 350079252670478,
+          "end_ns": 350080399223752,
+          "samples": 55,
+          "device_mib": 893.75,
+          "process_mib": 308.0,
+          "rss_kib": 732960.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "setup",
+          "start_ns": 350080399223752,
+          "end_ns": 350080533422573,
+          "samples": 7,
+          "device_mib": 893.75,
+          "process_mib": 308.0,
+          "rss_kib": 771332.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "encode",
+          "start_ns": 350080533422573,
+          "end_ns": 350080533467585,
+          "samples": 0,
+          "device_mib": null,
+          "process_mib": null,
+          "rss_kib": null,
+          "swap_kib": null
+        },
+        {
+          "stage": "text",
+          "start_ns": 350080533467585,
+          "end_ns": 350083016796157,
+          "samples": 119,
+          "device_mib": 24731.75,
+          "process_mib": 24146.0,
+          "rss_kib": 769592.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "pack",
+          "start_ns": 350083016796157,
+          "end_ns": 350083353559321,
+          "samples": 17,
+          "device_mib": 1465.75,
+          "process_mib": 880.0,
+          "rss_kib": 769592.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "load",
+          "start_ns": 350083353559321,
+          "end_ns": 350083806914229,
+          "samples": 22,
+          "device_mib": 897.75,
+          "process_mib": 312.0,
+          "rss_kib": 769592.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "load_check",
+          "start_ns": 350083806914229,
+          "end_ns": 350084940915147,
+          "samples": 55,
+          "device_mib": 897.75,
+          "process_mib": 312.0,
+          "rss_kib": 958320.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "load_rest",
+          "start_ns": 350084940915147,
+          "end_ns": 350086306724671,
+          "samples": 66,
+          "device_mib": 13097.75,
+          "process_mib": 12512.0,
+          "rss_kib": 12430700.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "dit",
+          "start_ns": 350086306724671,
+          "end_ns": 351284932794693,
+          "samples": 57723,
+          "device_mib": 20329.75,
+          "process_mib": 19744.0,
+          "rss_kib": 12430700.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "release",
+          "start_ns": 351284932794693,
+          "end_ns": 351284950882230,
+          "samples": 0,
+          "device_mib": null,
+          "process_mib": null,
+          "rss_kib": null,
+          "swap_kib": null
+        },
+        {
+          "stage": "decode",
+          "start_ns": 351284950882230,
+          "end_ns": 351284950913071,
+          "samples": 0,
+          "device_mib": null,
+          "process_mib": null,
+          "rss_kib": null,
+          "swap_kib": null
+        },
+        {
+          "stage": "video_decode",
+          "start_ns": 351284950913071,
+          "end_ns": 351315146691288,
+          "samples": 1426,
+          "device_mib": 6681.75,
+          "process_mib": 6096.0,
+          "rss_kib": 12430700.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "audio_decode",
+          "start_ns": 351315146691288,
+          "end_ns": 351315845205047,
+          "samples": 33,
+          "device_mib": 1259.75,
+          "process_mib": 674.0,
+          "rss_kib": 12430700.0,
+          "swap_kib": 0.0
+        },
+        {
+          "stage": "mux",
+          "start_ns": 351315845205047,
+          "end_ns": 351317191521247,
+          "samples": 65,
+          "device_mib": 897.75,
+          "process_mib": 312.0,
+          "rss_kib": 12430700.0,
+          "swap_kib": 0.0
+        }
+      ]
+    },
+    {
+      "name": "mug_spark_cache_W8_normal",
+      "wall": {
+        "wall_s": 356.25128002,
+        "exit": 0,
+        "begin_ns": 351320427555727,
+        "end_ns": 351676678835747,
+        "leak_mib": 0,
+        "device_mib": 28099.75,
+        "process_mib": 27514.0,
+        "rss_kib": 20730648,
+        "swap_kib": 0,
+        "perf": {
+          "prompt_ms": 2609.617,
+          "sheet_ms": 204.228,
+          "pack_ms": 325.061,
+          "dit_load_ms": 16432.0,
+          "dit_upload_ms": 16003.553,
+          "denoise_ms": 303966.958,
+          "video_decode_ms": 30286.241,
+          "audio_decode_ms": 710.552,
+          "encode_ms": 2813.905338,
+          "sample_ms": 320503.727259,
+          "decode_ms": 30996.793745
+        }
+      },
+      "samples": 16977,
+      "median_ms": 20.661229,
+      "max_ms": 87.620046,
+      "idle_mib": 312.0,
+      "peak_stage": null,
+      "stages": []
+    },
+    {
+      "name": "mug_spark_cache_I16E_normal",
+      "wall": {
+        "wall_s": 354.484648072,
+        "exit": 0,
+        "begin_ns": 351679292700359,
+        "end_ns": 352033777348431,
+        "leak_mib": 0,
+        "device_mib": 24769.75,
+        "process_mib": 24184.0,
+        "rss_kib": 12793816,
+        "swap_kib": 0,
+        "perf": {
+          "prompt_ms": 2661.672,
+          "sheet_ms": 204.281,
+          "pack_ms": 323.465,
+          "dit_load_ms": 3058.393,
+          "dit_upload_ms": 1558.985,
+          "denoise_ms": 313244.309,
+          "video_decode_ms": 30247.277,
+          "audio_decode_ms": 708.954,
+          "encode_ms": 2866.018269,
+          "sample_ms": 316382.815553,
+          "decode_ms": 30956.230616
+        }
+      },
+      "samples": 16886,
+      "median_ms": 20.66069,
+      "max_ms": 49.253980999999996,
+      "idle_mib": 312.0,
+      "peak_stage": null,
+      "stages": []
+    }
+  ],
+  "wall_ratio": 0.9950410509461164,
+  "denoise_ratio": 1.0305209193165004,
+  "process_saving_mib": 3330.0,
+  "device_saving_mib": 3330.0,
+  "weights_saving_bytes": 8141144064
+}

@@ -1,0 +1,1256 @@
+{
+  "base": "7012c2d35ff22e6970fe23322f8fa42b7dcdcdf2",
+  "assets": {
+    "source.tgz": "2a26b5a94d646460fa87c21e319d3c974f77cbd638b53aeb60074717114b478a",
+    "tela": "a7b737f2e3954b32a08a71de383c44f29d02e76c232eda317bc8ca1879e341a8",
+    "libtela.so": "6beabce3b165b8d375373dabfd4190b2e6c366753b5a021c1a74f21c86e7c7ba",
+    "eros-v1-orthfix-i16e-r32.safetensors": "33d395a7fb77644f165d946357d90e41fbf317e99459e80aa4f85976bebdb1e0",
+    "10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors": "267331410282a5dab628632d62db1fbac4e96f4e3f8d488099cf33a58bb8e1d2",
+    "eros-v1-orthfix-w4-r32.safetensors": "2d0b65215537d6fcc5d4b0a740b23e5641e3652345d93c5fea1208506a0605cd",
+    "eros-v1-orthfix-w4-r32-phase0b.safetensors": "ff4a21bfae593fd731302549116e6ae033e63a5bc4dfa47fec7a7d7abfbc02e3",
+    "qwen3vl_32b_minimax_h3_int8_convrot.safetensors": "bc2ced0fbea64757fa9acddccfc0b3f4819d1dcf1da6c124d690d368be283923",
+    "minimax_h3_video_vae_fp16.safetensors": "7c1f131492e7eddacaac9069a61b81bdd39de5cc96561e677c5eab1cdce5e522",
+    "minimax_h3_audio_vae_fp32.safetensors": "8e505d95dd1561d47abd43d4238fd40d9bb1ae9e147ed0a4cba778d76ae4db48",
+    "prompt.txt": "bddd32637ed4a236f79031b15a0f8d7461a39e6b91a2e248eaa3418741519771",
+    "reference.png": "fedc5b65b2987e09797a979c5f04020c2bb309cc8a3a96d33583025b16b486fa",
+    "volta_t2va.txt": "b6ea131695fd5a8d35926d607b6a4722c114230acf9c8722e4fd31bbaa3b1990",
+    "MANIFEST.json": "bcf4baf543f424a695ad596fe608b90f543055c162d797dcf5dec73354dab2cb",
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "tokenizer_config.json": "c2da771801886ad9ae98181793ffd3dfb7f1af30f6f7c6a4e15d7dbba52e2399",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "models": {
+    "W8": {
+      "path": "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+      "size": 20197375632,
+      "sha256": "267331410282a5dab628632d62db1fbac4e96f4e3f8d488099cf33a58bb8e1d2",
+      "mtime_ns": 1796293404815041092,
+      "format": null
+    },
+    "A": {
+      "path": "/home/mune/tela-phase4f1c/private/eros-v1-orthfix-w4-r32.safetensors",
+      "size": 11003369336,
+      "sha256": "2d0b65215537d6fcc5d4b0a740b23e5641e3652345d93c5fea1208506a0605cd",
+      "mtime_ns": 1797410970659121902,
+      "format": "tela_w4a4_v1"
+    },
+    "B": {
+      "path": "/home/mune/tela-phase0b.Xp4EBwjs/work/eros-v1-orthfix-w4-r32-phase0b.safetensors",
+      "size": 11003369336,
+      "sha256": "ff4a21bfae593fd731302549116e6ae033e63a5bc4dfa47fec7a7d7abfbc02e3",
+      "mtime_ns": 1797561554578419786,
+      "format": "tela_w4a4_v1"
+    },
+    "I16E": {
+      "path": "/home/mune/tela-phase0b-i16e.gm4RnLjo/read/work/eros-v1-orthfix-i16e-r32.safetensors",
+      "size": 12057087128,
+      "sha256": "33d395a7fb77644f165d946357d90e41fbf317e99459e80aa4f85976bebdb1e0",
+      "mtime_ns": 1798527581675483459,
+      "format": "tela_w4_i16e_v1"
+    }
+  },
+  "commands": {
+    "mug_dense": {
+      "W8": [
+        "render",
+        "--checkpoint",
+        "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+        "--models",
+        "/home/mune/ComfyUI/models",
+        "--sampler",
+        "lcm",
+        "--knots",
+        "1,0.9882352948188782,0.9729729890823364,0.9523809552192688,0.9230769276618958,0.8780487775802612,0.800000011920929,0.6315789222717285,0",
+        "--cfg",
+        "1",
+        "--shift",
+        "12/3",
+        "--spark",
+        "off",
+        "--reuse",
+        "off",
+        "--audio",
+        "generate",
+        "--lora",
+        "none",
+        "--quant",
+        "dit=int8",
+        "--quant",
+        "text=int8",
+        "--quant",
+        "vae-video-dec=fp16",
+        "--cuda-graph",
+        "off",
+        "--encode-cache",
+        "off",
+        "--prompt",
+        "<UTF8 bytes from fixture/prompt.txt including final newline>",
+        "--ref",
+        "/home/mune/tela-phase3b3-3/fixture/reference.png:320x192",
+        "--seed",
+        "703033",
+        "--size",
+        "640x1152",
+        "--frames",
+        "141",
+        "-o"
+      ],
+      "A": [
+        "render",
+        "--checkpoint",
+        "/home/mune/tela-phase4f1c/private/eros-v1-orthfix-w4-r32.safetensors",
+        "--models",
+        "/home/mune/ComfyUI/models",
+        "--sampler",
+        "lcm",
+        "--knots",
+        "1,0.9882352948188782,0.9729729890823364,0.9523809552192688,0.9230769276618958,0.8780487775802612,0.800000011920929,0.6315789222717285,0",
+        "--cfg",
+        "1",
+        "--shift",
+        "12/3",
+        "--spark",
+        "off",
+        "--reuse",
+        "off",
+        "--audio",
+        "generate",
+        "--lora",
+        "none",
+        "--quant",
+        "dit=w4a16",
+        "--quant",
+        "text=int8",
+        "--quant",
+        "vae-video-dec=fp16",
+        "--cuda-graph",
+        "off",
+        "--encode-cache",
+        "off",
+        "--prompt",
+        "<UTF8 bytes from fixture/prompt.txt including final newline>",
+        "--ref",
+        "/home/mune/tela-phase3b3-3/fixture/reference.png:320x192",
+        "--seed",
+        "703033",
+        "--size",
+        "640x1152",
+        "--frames",
+        "141",
+        "-o"
+      ],
+      "I16E": [
+        "render",
+        "--checkpoint",
+        "/home/mune/tela-phase0b-i16e.gm4RnLjo/read/work/eros-v1-orthfix-i16e-r32.safetensors",
+        "--models",
+        "/home/mune/ComfyUI/models",
+        "--sampler",
+        "lcm",
+        "--knots",
+        "1,0.9882352948188782,0.9729729890823364,0.9523809552192688,0.9230769276618958,0.8780487775802612,0.800000011920929,0.6315789222717285,0",
+        "--cfg",
+        "1",
+        "--shift",
+        "12/3",
+        "--spark",
+        "off",
+        "--reuse",
+        "off",
+        "--audio",
+        "generate",
+        "--lora",
+        "none",
+        "--quant",
+        "dit=w4a16",
+        "--quant",
+        "text=int8",
+        "--quant",
+        "vae-video-dec=fp16",
+        "--cuda-graph",
+        "off",
+        "--encode-cache",
+        "off",
+        "--prompt",
+        "<UTF8 bytes from fixture/prompt.txt including final newline>",
+        "--ref",
+        "/home/mune/tela-phase3b3-3/fixture/reference.png:320x192",
+        "--seed",
+        "703033",
+        "--size",
+        "640x1152",
+        "--frames",
+        "141",
+        "-o"
+      ]
+    },
+    "mug_spark_cache": {
+      "W8": [
+        "render",
+        "--checkpoint",
+        "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+        "--models",
+        "/home/mune/ComfyUI/models",
+        "--sampler",
+        "lcm",
+        "--knots",
+        "1,0.9882352948188782,0.9729729890823364,0.9523809552192688,0.9230769276618958,0.8780487775802612,0.800000011920929,0.6315789222717285,0",
+        "--cfg",
+        "1",
+        "--shift",
+        "12/3",
+        "--spark",
+        "on",
+        "--reuse",
+        "off",
+        "--audio",
+        "generate",
+        "--lora",
+        "none",
+        "--quant",
+        "dit=int8",
+        "--quant",
+        "text=int8",
+        "--quant",
+        "vae-video-dec=fp16",
+        "--cuda-graph",
+        "off",
+        "--encode-cache",
+        "off",
+        "--prompt",
+        "<UTF8 bytes from fixture/prompt.txt including final newline>",
+        "--ref",
+        "/home/mune/tela-phase3b3-3/fixture/reference.png:320x192",
+        "--seed",
+        "703033",
+        "--size",
+        "640x1152",
+        "--frames",
+        "141",
+        "--spark-reblock-reuse",
+        "on",
+        "--spark-warmup",
+        "0.2",
+        "--spark-topk",
+        "0.2",
+        "--spark-min-rows",
+        "12288",
+        "--spark-tau",
+        "1",
+        "-o"
+      ],
+      "A": [
+        "render",
+        "--checkpoint",
+        "/home/mune/tela-phase4f1c/private/eros-v1-orthfix-w4-r32.safetensors",
+        "--models",
+        "/home/mune/ComfyUI/models",
+        "--sampler",
+        "lcm",
+        "--knots",
+        "1,0.9882352948188782,0.9729729890823364,0.9523809552192688,0.9230769276618958,0.8780487775802612,0.800000011920929,0.6315789222717285,0",
+        "--cfg",
+        "1",
+        "--shift",
+        "12/3",
+        "--spark",
+        "on",
+        "--reuse",
+        "off",
+        "--audio",
+        "generate",
+        "--lora",
+        "none",
+        "--quant",
+        "dit=w4a16",
+        "--quant",
+        "text=int8",
+        "--quant",
+        "vae-video-dec=fp16",
+        "--cuda-graph",
+        "off",
+        "--encode-cache",
+        "off",
+        "--prompt",
+        "<UTF8 bytes from fixture/prompt.txt including final newline>",
+        "--ref",
+        "/home/mune/tela-phase3b3-3/fixture/reference.png:320x192",
+        "--seed",
+        "703033",
+        "--size",
+        "640x1152",
+        "--frames",
+        "141",
+        "--spark-reblock-reuse",
+        "on",
+        "--spark-warmup",
+        "0.2",
+        "--spark-topk",
+        "0.2",
+        "--spark-min-rows",
+        "12288",
+        "--spark-tau",
+        "1",
+        "-o"
+      ],
+      "I16E": [
+        "render",
+        "--checkpoint",
+        "/home/mune/tela-phase0b-i16e.gm4RnLjo/read/work/eros-v1-orthfix-i16e-r32.safetensors",
+        "--models",
+        "/home/mune/ComfyUI/models",
+        "--sampler",
+        "lcm",
+        "--knots",
+        "1,0.9882352948188782,0.9729729890823364,0.9523809552192688,0.9230769276618958,0.8780487775802612,0.800000011920929,0.6315789222717285,0",
+        "--cfg",
+        "1",
+        "--shift",
+        "12/3",
+        "--spark",
+        "on",
+        "--reuse",
+        "off",
+        "--audio",
+        "generate",
+        "--lora",
+        "none",
+        "--quant",
+        "dit=w4a16",
+        "--quant",
+        "text=int8",
+        "--quant",
+        "vae-video-dec=fp16",
+        "--cuda-graph",
+        "off",
+        "--encode-cache",
+        "off",
+        "--prompt",
+        "<UTF8 bytes from fixture/prompt.txt including final newline>",
+        "--ref",
+        "/home/mune/tela-phase3b3-3/fixture/reference.png:320x192",
+        "--seed",
+        "703033",
+        "--size",
+        "640x1152",
+        "--frames",
+        "141",
+        "--spark-reblock-reuse",
+        "on",
+        "--spark-warmup",
+        "0.2",
+        "--spark-topk",
+        "0.2",
+        "--spark-min-rows",
+        "12288",
+        "--spark-tau",
+        "1",
+        "-o"
+      ],
+      "B": [
+        "render",
+        "--checkpoint",
+        "/home/mune/tela-phase0b.Xp4EBwjs/work/eros-v1-orthfix-w4-r32-phase0b.safetensors",
+        "--models",
+        "/home/mune/ComfyUI/models",
+        "--sampler",
+        "lcm",
+        "--knots",
+        "1,0.9882352948188782,0.9729729890823364,0.9523809552192688,0.9230769276618958,0.8780487775802612,0.800000011920929,0.6315789222717285,0",
+        "--cfg",
+        "1",
+        "--shift",
+        "12/3",
+        "--spark",
+        "on",
+        "--reuse",
+        "off",
+        "--audio",
+        "generate",
+        "--lora",
+        "none",
+        "--quant",
+        "dit=w4a16",
+        "--quant",
+        "text=int8",
+        "--quant",
+        "vae-video-dec=fp16",
+        "--cuda-graph",
+        "off",
+        "--encode-cache",
+        "off",
+        "--prompt",
+        "<UTF8 bytes from fixture/prompt.txt including final newline>",
+        "--ref",
+        "/home/mune/tela-phase3b3-3/fixture/reference.png:320x192",
+        "--seed",
+        "703033",
+        "--size",
+        "640x1152",
+        "--frames",
+        "141",
+        "--spark-reblock-reuse",
+        "on",
+        "--spark-warmup",
+        "0.2",
+        "--spark-topk",
+        "0.2",
+        "--spark-min-rows",
+        "12288",
+        "--spark-tau",
+        "1",
+        "-o"
+      ]
+    },
+    "boat_dense": {
+      "W8": [
+        "render",
+        "--checkpoint",
+        "/home/mune/ComfyUI/models/diffusion_models/10Eros_Max_8stepTurbo_v1.0_ref2va_orthfix_int8.safetensors",
+        "--models",
+        "/home/mune/ComfyUI/models",
+        "--sampler",
+        "lcm",
+        "--knots",
+        "1,0.9882352948188782,0.9729729890823364,0.9523809552192688,0.9230769276618958,0.8780487775802612,0.800000011920929,0.6315789222717285,0",
+        "--cfg",
+        "1",
+        "--shift",
+        "12/3",
+        "--spark",
+        "off",
+        "--reuse",
+        "off",
+        "--audio",
+        "generate",
+        "--lora",
+        "none",
+        "--quant",
+        "dit=int8",
+        "--quant",
+        "text=int8",
+        "--quant",
+        "vae-video-dec=fp16",
+        "--cuda-graph",
+        "off",
+        "--encode-cache",
+        "off",
+        "--prompt",
+        "@/home/mune/tela-phase4f1c/source/native/tests/fixtures/volta_t2va.txt",
+        "--seed",
+        "702026",
+        "--size",
+        "640x1152",
+        "--frames",
+        "141",
+        "-o"
+      ],
+      "A": [
+        "render",
+        "--checkpoint",
+        "/home/mune/tela-phase4f1c/private/eros-v1-orthfix-w4-r32.safetensors",
+        "--models",
+        "/home/mune/ComfyUI/models",
+        "--sampler",
+        "lcm",
+        "--knots",
+        "1,0.9882352948188782,0.9729729890823364,0.9523809552192688,0.9230769276618958,0.8780487775802612,0.800000011920929,0.6315789222717285,0",
+        "--cfg",
+        "1",
+        "--shift",
+        "12/3",
+        "--spark",
+        "off",
+        "--reuse",
+        "off",
+        "--audio",
+        "generate",
+        "--lora",
+        "none",
+        "--quant",
+        "dit=w4a16",
+        "--quant",
+        "text=int8",
+        "--quant",
+        "vae-video-dec=fp16",
+        "--cuda-graph",
+        "off",
+        "--encode-cache",
+        "off",
+        "--prompt",
+        "@/home/mune/tela-phase4f1c/source/native/tests/fixtures/volta_t2va.txt",
+        "--seed",
+        "702026",
+        "--size",
+        "640x1152",
+        "--frames",
+        "141",
+        "-o"
+      ],
+      "I16E": [
+        "render",
+        "--checkpoint",
+        "/home/mune/tela-phase0b-i16e.gm4RnLjo/read/work/eros-v1-orthfix-i16e-r32.safetensors",
+        "--models",
+        "/home/mune/ComfyUI/models",
+        "--sampler",
+        "lcm",
+        "--knots",
+        "1,0.9882352948188782,0.9729729890823364,0.9523809552192688,0.9230769276618958,0.8780487775802612,0.800000011920929,0.6315789222717285,0",
+        "--cfg",
+        "1",
+        "--shift",
+        "12/3",
+        "--spark",
+        "off",
+        "--reuse",
+        "off",
+        "--audio",
+        "generate",
+        "--lora",
+        "none",
+        "--quant",
+        "dit=w4a16",
+        "--quant",
+        "text=int8",
+        "--quant",
+        "vae-video-dec=fp16",
+        "--cuda-graph",
+        "off",
+        "--encode-cache",
+        "off",
+        "--prompt",
+        "@/home/mune/tela-phase4f1c/source/native/tests/fixtures/volta_t2va.txt",
+        "--seed",
+        "702026",
+        "--size",
+        "640x1152",
+        "--frames",
+        "141",
+        "-o"
+      ]
+    }
+  },
+  "controls": {
+    "mug_dense": {
+      "W8": {
+        "movie": "/home/mune/tela-phase4f1c/review/20261216-175225.RGf2UQ/01_dense_w8.mp4",
+        "folder": "/home/mune/tela-phase4f1c/private/mug_observed_01_dense_w8",
+        "binary": "96ad32ea322a491edf7184c786791e45992a830e5f355ea4a94a5691139f951c",
+        "sha256": "bc26ec757260eb7af37b651c5598ad7ebc7782d156fd71160ca6d37c02af03af",
+        "ops": "02658f8e1f43dc9d19a2f3d253f94a3524714d6804acae56cfb408db7240ad94",
+        "post": "5e7782551f96646d770b9671994d9a77b2db6f8a616b2ea153d5c1c393d73ece",
+        "request": [
+          [
+            "text",
+            "921600",
+            "f91d2d42351ab19a9cd4af1f71b79766cf45e33d3612bc942cf47f050a2fac7c"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "bd9ecaad60f1ee27b1cd3c75dc0cc78cd9ad2e20c7815f76ae089fdac616c9e9"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "bdc7480d204dda210ffcd334cae9400fca5c220b0a45f7c08ec694b44dd5ab1f"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "8e74a1a2b11d35f888957647aba806c2b5e6d08dc2a4364ccb1cc3dc9cec00b2"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "d5677e490b400d035ad2af02c4717c57e37344d5e92e9028ee8a632097ef8cda"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "75a61953b6662bc2509597dbe2fb617424f5342eaeb3b1863342796fbd017597"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "c083c422e2b6c04b51f6b3eb8f6a2455f04972c437435cf71bb9f897b713f57c"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "5d43f263757190090235ec407fb686574c1fc70dc9b61e8940d579714f014632"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "7d2ce3bcf1ffbf1515475e0cf9e0f335a679a17ba5733fad603a29af848c4174"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "1a65acb0b66015784479bd5b4607e08d2a5b42eb065f3e596463de909057eff0"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "ee60acd8e9e103019ddc886d734645d25241e6f3ce9e13caf041f141680d7964"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "a0dea830e13cad1835ad9321d1ba2adefa1e9dda8871083ca11b3718449e1c94"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "90b5f2b092d8244cd8c6b68945be6c3c40682a33fbe702c755c60d7bcca143f2"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "2c0192316f614ec344900ff15be35730f3b323302ed8e33ff38d2dc47eeeca8f"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "1de9269a58fc96f2d4d2dd1f8ca68854723f8fe4a436add73f6ebd787840f3ad"
+          ],
+          [
+            "video",
+            "2903040",
+            "147b506ea0abf28fb77202ef77fe2da91731fe18be9b66d300c4c1d76fac3c17"
+          ],
+          [
+            "audio",
+            "15040",
+            "3d44f71f463ff80582c61dbb9bad840a11a5b2fc8e0a2108cf217b042857bbb9"
+          ],
+          [
+            "cond_video",
+            "5760",
+            "792712e17f9326f91863e721a2b47b611fb3667bd1d79bdf03517b25d6e6beaf"
+          ],
+          [
+            "noise_video",
+            "2903040",
+            "147b506ea0abf28fb77202ef77fe2da91731fe18be9b66d300c4c1d76fac3c17"
+          ],
+          [
+            "noise_audio",
+            "15040",
+            "3d44f71f463ff80582c61dbb9bad840a11a5b2fc8e0a2108cf217b042857bbb9"
+          ],
+          [
+            "sigmas",
+            "9",
+            "0065740df9b67deec207c8a160d2c5d8c73d0be9c37fa96993a43e807aaa49f5"
+          ]
+        ]
+      },
+      "A": {
+        "movie": "/home/mune/tela-phase4f1c/review/20261216-175225.RGf2UQ/02_dense_w4.mp4",
+        "folder": "/home/mune/tela-phase4f1c/private/mug_observed_02_dense_w4",
+        "binary": "96ad32ea322a491edf7184c786791e45992a830e5f355ea4a94a5691139f951c",
+        "sha256": "fcdd26e5ccee14c09b15db511905b96fc9ce96754ef1d949a12311df3191fd05",
+        "ops": "c32018b18028252e43f5f9f067b92daa9ab0e21cc3ed0023ac1ea4b8532ce60f",
+        "post": "8070e96a968450fab4978dc4e8ee3a386a628c140cacd67025989bb32692bdf7",
+        "request": [
+          [
+            "text",
+            "921600",
+            "f91d2d42351ab19a9cd4af1f71b79766cf45e33d3612bc942cf47f050a2fac7c"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "bd9ecaad60f1ee27b1cd3c75dc0cc78cd9ad2e20c7815f76ae089fdac616c9e9"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "bdc7480d204dda210ffcd334cae9400fca5c220b0a45f7c08ec694b44dd5ab1f"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "8e74a1a2b11d35f888957647aba806c2b5e6d08dc2a4364ccb1cc3dc9cec00b2"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "d5677e490b400d035ad2af02c4717c57e37344d5e92e9028ee8a632097ef8cda"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "75a61953b6662bc2509597dbe2fb617424f5342eaeb3b1863342796fbd017597"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "c083c422e2b6c04b51f6b3eb8f6a2455f04972c437435cf71bb9f897b713f57c"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "5d43f263757190090235ec407fb686574c1fc70dc9b61e8940d579714f014632"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "7d2ce3bcf1ffbf1515475e0cf9e0f335a679a17ba5733fad603a29af848c4174"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "1a65acb0b66015784479bd5b4607e08d2a5b42eb065f3e596463de909057eff0"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "ee60acd8e9e103019ddc886d734645d25241e6f3ce9e13caf041f141680d7964"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "a0dea830e13cad1835ad9321d1ba2adefa1e9dda8871083ca11b3718449e1c94"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "90b5f2b092d8244cd8c6b68945be6c3c40682a33fbe702c755c60d7bcca143f2"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "2c0192316f614ec344900ff15be35730f3b323302ed8e33ff38d2dc47eeeca8f"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "1de9269a58fc96f2d4d2dd1f8ca68854723f8fe4a436add73f6ebd787840f3ad"
+          ],
+          [
+            "video",
+            "2903040",
+            "147b506ea0abf28fb77202ef77fe2da91731fe18be9b66d300c4c1d76fac3c17"
+          ],
+          [
+            "audio",
+            "15040",
+            "3d44f71f463ff80582c61dbb9bad840a11a5b2fc8e0a2108cf217b042857bbb9"
+          ],
+          [
+            "cond_video",
+            "5760",
+            "792712e17f9326f91863e721a2b47b611fb3667bd1d79bdf03517b25d6e6beaf"
+          ],
+          [
+            "noise_video",
+            "2903040",
+            "147b506ea0abf28fb77202ef77fe2da91731fe18be9b66d300c4c1d76fac3c17"
+          ],
+          [
+            "noise_audio",
+            "15040",
+            "3d44f71f463ff80582c61dbb9bad840a11a5b2fc8e0a2108cf217b042857bbb9"
+          ],
+          [
+            "sigmas",
+            "9",
+            "0065740df9b67deec207c8a160d2c5d8c73d0be9c37fa96993a43e807aaa49f5"
+          ]
+        ]
+      }
+    },
+    "mug_spark_cache": {
+      "W8": {
+        "movie": "/home/mune/tela-phase4f1c/review/20261216-175225.RGf2UQ/03_spark_cache_w8.mp4",
+        "folder": "/home/mune/tela-phase4f1c/private/mug_observed_03_spark_cache_w8",
+        "binary": "96ad32ea322a491edf7184c786791e45992a830e5f355ea4a94a5691139f951c",
+        "sha256": "b44d8834ee3b894da87bac62acbf2daa0247b5708173b4edb02b1ab4960cc84b",
+        "ops": "1349ad2b8f46b1e87795c1ef6b308a03e078ee690ea4a21f9a4aba073ce29d4d",
+        "post": "61168cf8c140784aee1cc9f8593ab6b23b1151434db7471f6fba31c4e4f9ee11",
+        "request": [
+          [
+            "text",
+            "921600",
+            "f91d2d42351ab19a9cd4af1f71b79766cf45e33d3612bc942cf47f050a2fac7c"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "bd9ecaad60f1ee27b1cd3c75dc0cc78cd9ad2e20c7815f76ae089fdac616c9e9"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "bdc7480d204dda210ffcd334cae9400fca5c220b0a45f7c08ec694b44dd5ab1f"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "8e74a1a2b11d35f888957647aba806c2b5e6d08dc2a4364ccb1cc3dc9cec00b2"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "d5677e490b400d035ad2af02c4717c57e37344d5e92e9028ee8a632097ef8cda"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "75a61953b6662bc2509597dbe2fb617424f5342eaeb3b1863342796fbd017597"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "c083c422e2b6c04b51f6b3eb8f6a2455f04972c437435cf71bb9f897b713f57c"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "5d43f263757190090235ec407fb686574c1fc70dc9b61e8940d579714f014632"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "7d2ce3bcf1ffbf1515475e0cf9e0f335a679a17ba5733fad603a29af848c4174"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "1a65acb0b66015784479bd5b4607e08d2a5b42eb065f3e596463de909057eff0"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "ee60acd8e9e103019ddc886d734645d25241e6f3ce9e13caf041f141680d7964"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "a0dea830e13cad1835ad9321d1ba2adefa1e9dda8871083ca11b3718449e1c94"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "90b5f2b092d8244cd8c6b68945be6c3c40682a33fbe702c755c60d7bcca143f2"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "2c0192316f614ec344900ff15be35730f3b323302ed8e33ff38d2dc47eeeca8f"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "1de9269a58fc96f2d4d2dd1f8ca68854723f8fe4a436add73f6ebd787840f3ad"
+          ],
+          [
+            "video",
+            "2903040",
+            "147b506ea0abf28fb77202ef77fe2da91731fe18be9b66d300c4c1d76fac3c17"
+          ],
+          [
+            "audio",
+            "15040",
+            "3d44f71f463ff80582c61dbb9bad840a11a5b2fc8e0a2108cf217b042857bbb9"
+          ],
+          [
+            "cond_video",
+            "5760",
+            "792712e17f9326f91863e721a2b47b611fb3667bd1d79bdf03517b25d6e6beaf"
+          ],
+          [
+            "noise_video",
+            "2903040",
+            "147b506ea0abf28fb77202ef77fe2da91731fe18be9b66d300c4c1d76fac3c17"
+          ],
+          [
+            "noise_audio",
+            "15040",
+            "3d44f71f463ff80582c61dbb9bad840a11a5b2fc8e0a2108cf217b042857bbb9"
+          ],
+          [
+            "sigmas",
+            "9",
+            "0065740df9b67deec207c8a160d2c5d8c73d0be9c37fa96993a43e807aaa49f5"
+          ]
+        ]
+      },
+      "A": {
+        "movie": "/home/mune/tela-phase4f1c/review/20261216-175225.RGf2UQ/04_spark_cache_w4.mp4",
+        "folder": "/home/mune/tela-phase4f1c/private/mug_observed_04_spark_cache_w4",
+        "binary": "96ad32ea322a491edf7184c786791e45992a830e5f355ea4a94a5691139f951c",
+        "sha256": "495c6b0242757d8027e2d5491ee32b26be4134b8434295d13d5ca9c5a832a0a4",
+        "ops": "dccd49d30fbaaeb2dcbb0634755370bf1f02a77132d2e606240d1e8398c8369c",
+        "post": "e369a99a39ede7ac427505ff1c4e8dbb852870aaff7739038cc58efca2cc72b3",
+        "request": [
+          [
+            "text",
+            "921600",
+            "f91d2d42351ab19a9cd4af1f71b79766cf45e33d3612bc942cf47f050a2fac7c"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "bd9ecaad60f1ee27b1cd3c75dc0cc78cd9ad2e20c7815f76ae089fdac616c9e9"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "bdc7480d204dda210ffcd334cae9400fca5c220b0a45f7c08ec694b44dd5ab1f"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "8e74a1a2b11d35f888957647aba806c2b5e6d08dc2a4364ccb1cc3dc9cec00b2"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "d5677e490b400d035ad2af02c4717c57e37344d5e92e9028ee8a632097ef8cda"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "75a61953b6662bc2509597dbe2fb617424f5342eaeb3b1863342796fbd017597"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "c083c422e2b6c04b51f6b3eb8f6a2455f04972c437435cf71bb9f897b713f57c"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "5d43f263757190090235ec407fb686574c1fc70dc9b61e8940d579714f014632"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "7d2ce3bcf1ffbf1515475e0cf9e0f335a679a17ba5733fad603a29af848c4174"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "1a65acb0b66015784479bd5b4607e08d2a5b42eb065f3e596463de909057eff0"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "ee60acd8e9e103019ddc886d734645d25241e6f3ce9e13caf041f141680d7964"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "a0dea830e13cad1835ad9321d1ba2adefa1e9dda8871083ca11b3718449e1c94"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "90b5f2b092d8244cd8c6b68945be6c3c40682a33fbe702c755c60d7bcca143f2"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "2c0192316f614ec344900ff15be35730f3b323302ed8e33ff38d2dc47eeeca8f"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "1de9269a58fc96f2d4d2dd1f8ca68854723f8fe4a436add73f6ebd787840f3ad"
+          ],
+          [
+            "video",
+            "2903040",
+            "147b506ea0abf28fb77202ef77fe2da91731fe18be9b66d300c4c1d76fac3c17"
+          ],
+          [
+            "audio",
+            "15040",
+            "3d44f71f463ff80582c61dbb9bad840a11a5b2fc8e0a2108cf217b042857bbb9"
+          ],
+          [
+            "cond_video",
+            "5760",
+            "792712e17f9326f91863e721a2b47b611fb3667bd1d79bdf03517b25d6e6beaf"
+          ],
+          [
+            "noise_video",
+            "2903040",
+            "147b506ea0abf28fb77202ef77fe2da91731fe18be9b66d300c4c1d76fac3c17"
+          ],
+          [
+            "noise_audio",
+            "15040",
+            "3d44f71f463ff80582c61dbb9bad840a11a5b2fc8e0a2108cf217b042857bbb9"
+          ],
+          [
+            "sigmas",
+            "9",
+            "0065740df9b67deec207c8a160d2c5d8c73d0be9c37fa96993a43e807aaa49f5"
+          ]
+        ]
+      },
+      "B": {
+        "movie": "/home/mune/red-mug-20261218-145653.qF2l7JxN/05_spark_cache_w4_phase0b.mp4",
+        "sha256": "769635988f1ce8839dfdc9e1e952191fa39726d62a579f190ef0de36596b5535",
+        "settings": {
+          "steps": 8,
+          "rows": 30950,
+          "dense": 2,
+          "spark": 6,
+          "topk": 0.2,
+          "hit": 150,
+          "miss": 150,
+          "fallback": false
+        },
+        "base": "424c1c11efa6b69fb9286b4a80e12cd26ed6c6eb",
+        "command_sha": "9ecdaf0af29bd8d08a97874b361f04d8951c579ce8bd9953af68256d76e50ccb",
+        "summary_sha": "76506b0927a73d825d3c09d93e836d16aeadf6270a5ffb42783b94e8572110bf",
+        "binary": "25e428c0b7236c17d0f7973e16c8be49cded12eb08649f70b88dde5cb917ff73",
+        "post": null
+      }
+    },
+    "boat_dense": {
+      "W8": {
+        "movie": "/home/mune/tela-phase4f1c/review/20261216-175225.RGf2UQ/boat/observed/01_dense_w8.mp4",
+        "folder": "/home/mune/tela-phase4f1c/private/boat_observed_01_dense_w8",
+        "binary": "96ad32ea322a491edf7184c786791e45992a830e5f355ea4a94a5691139f951c",
+        "sha256": "616809fb4f50028897688a4bbef116862402276e7c1415b4e20119fff2e7db92",
+        "ops": "740b56e07cd2086e57969b4b61615393dcdd28015f1179ff77a2d594c42b902f",
+        "post": "33f49b993c465a36082d735d7be365e0570548f5743da482b352714f3a1da23d",
+        "request": [
+          [
+            "text",
+            "465920",
+            "8992710926bb2ad87c0ce7028633a1c129c2e02f8fe70b14816f0c9d12da7770"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "e7018db3da59b29e01dd5e69a38c821bba9002374d1e957e084b5ce35f6cffb5"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "5d5145b395742d3104ce39292bf7d727583e9bff2fec7b4975c1f346b4d899dd"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "85c9b0913063f2a4d6eaaaf3bc64a190633e2e0f4a3c2d0413c1c76aa732b9c3"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "f05bcc768c68b0c8ef782433ab2fa7d2b7217f00d4cd5c814c46697c01442fa7"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "4b4be7562b6689276622d04efd857098ad1d1abee79fa8e87e5273ccf5065a6a"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "972e2a9e5f68cfce0f2e7146aabb848c9425ce2766136668d5bd37f6c5bcdeda"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "c32d332e05eeedcfe92cc9fa6924ec5a9329e7d520a54bd99bf3f4d1f10e9f0e"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "6f23cb34478eeda19f2a4a99cdf5576713a232e68cb53e87776b428ff41a3369"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "92554c923e3f9c1713986c61b25b909cd01681aae86f09f580dd7692bbe76fb6"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "43bc824866f85a66d4111f44503b093c2470f85ddad7785baae16c136e7610d4"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "7f8631c1270ccff2e872fc30a3003236b217943915837f8e22309c5f2ecd089d"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "6bbb9fec8027f564a36ce3b8e5af3840fe36b7acd45ba758c4e8febb925c520d"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "b82a7e01542cf5a5878a9aed150f2e062ddb9f4d2cbf3bf6bc896fff5a3034c4"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "eac26287cd759d5ebb8de26ecafbcc35e5b19193d280c83eb23b0a774f717a77"
+          ],
+          [
+            "video",
+            "2903040",
+            "5939244d919663c5f448d8b145cc2718da2ee3b1d38bbe72cf439463931a6773"
+          ],
+          [
+            "audio",
+            "15040",
+            "baede7547e24ba0dfaf394ecfd71a13af677acdcdb3cbea0da4ab1cd836618d8"
+          ],
+          [
+            "cond_video",
+            "0",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          [
+            "noise_video",
+            "2903040",
+            "5939244d919663c5f448d8b145cc2718da2ee3b1d38bbe72cf439463931a6773"
+          ],
+          [
+            "noise_audio",
+            "15040",
+            "baede7547e24ba0dfaf394ecfd71a13af677acdcdb3cbea0da4ab1cd836618d8"
+          ],
+          [
+            "sigmas",
+            "9",
+            "0065740df9b67deec207c8a160d2c5d8c73d0be9c37fa96993a43e807aaa49f5"
+          ]
+        ]
+      },
+      "A": {
+        "movie": "/home/mune/tela-phase4f1c/review/20261216-175225.RGf2UQ/boat/observed/02_dense_w4.mp4",
+        "folder": "/home/mune/tela-phase4f1c/private/boat_observed_02_dense_w4",
+        "binary": "96ad32ea322a491edf7184c786791e45992a830e5f355ea4a94a5691139f951c",
+        "sha256": "b3c61d4930621943566f7ff9b8138bfcfe45c40632786f8fc3dda5c813202e6c",
+        "ops": "42a6f3e7e4a96ae0a460046812e164500757bc5ad20a48a3295d3fbb57d7db50",
+        "post": "24ad14759eb60ad01d9c7e8fc992144098f0d710e7941257ccf3c784da20b4a5",
+        "request": [
+          [
+            "text",
+            "465920",
+            "8992710926bb2ad87c0ce7028633a1c129c2e02f8fe70b14816f0c9d12da7770"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "e7018db3da59b29e01dd5e69a38c821bba9002374d1e957e084b5ce35f6cffb5"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "5d5145b395742d3104ce39292bf7d727583e9bff2fec7b4975c1f346b4d899dd"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "85c9b0913063f2a4d6eaaaf3bc64a190633e2e0f4a3c2d0413c1c76aa732b9c3"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "f05bcc768c68b0c8ef782433ab2fa7d2b7217f00d4cd5c814c46697c01442fa7"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "4b4be7562b6689276622d04efd857098ad1d1abee79fa8e87e5273ccf5065a6a"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "972e2a9e5f68cfce0f2e7146aabb848c9425ce2766136668d5bd37f6c5bcdeda"
+          ],
+          [
+            "step_video",
+            "2903040",
+            "c32d332e05eeedcfe92cc9fa6924ec5a9329e7d520a54bd99bf3f4d1f10e9f0e"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "6f23cb34478eeda19f2a4a99cdf5576713a232e68cb53e87776b428ff41a3369"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "92554c923e3f9c1713986c61b25b909cd01681aae86f09f580dd7692bbe76fb6"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "43bc824866f85a66d4111f44503b093c2470f85ddad7785baae16c136e7610d4"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "7f8631c1270ccff2e872fc30a3003236b217943915837f8e22309c5f2ecd089d"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "6bbb9fec8027f564a36ce3b8e5af3840fe36b7acd45ba758c4e8febb925c520d"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "b82a7e01542cf5a5878a9aed150f2e062ddb9f4d2cbf3bf6bc896fff5a3034c4"
+          ],
+          [
+            "step_audio",
+            "15040",
+            "eac26287cd759d5ebb8de26ecafbcc35e5b19193d280c83eb23b0a774f717a77"
+          ],
+          [
+            "video",
+            "2903040",
+            "5939244d919663c5f448d8b145cc2718da2ee3b1d38bbe72cf439463931a6773"
+          ],
+          [
+            "audio",
+            "15040",
+            "baede7547e24ba0dfaf394ecfd71a13af677acdcdb3cbea0da4ab1cd836618d8"
+          ],
+          [
+            "cond_video",
+            "0",
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ],
+          [
+            "noise_video",
+            "2903040",
+            "5939244d919663c5f448d8b145cc2718da2ee3b1d38bbe72cf439463931a6773"
+          ],
+          [
+            "noise_audio",
+            "15040",
+            "baede7547e24ba0dfaf394ecfd71a13af677acdcdb3cbea0da4ab1cd836618d8"
+          ],
+          [
+            "sigmas",
+            "9",
+            "0065740df9b67deec207c8a160d2c5d8c73d0be9c37fa96993a43e807aaa49f5"
+          ]
+        ]
+      }
+    }
+  },
+  "deps": {
+    "1cat": "d02a050666497ba88c9c048f656f46ae544fc170",
+    "cutlass": "da5e086dab31d63815acafdac9a9c5893b1c69e2"
+  },
+  "git_source_matches_native_ignoring_crlf": true
+}

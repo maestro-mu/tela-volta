@@ -1,0 +1,320 @@
+{
+  "started": {
+    "start": "2026-12-29T17:30:31.895716+09:00",
+    "tag": "boat_dense_I16E_observed",
+    "free": 115141140480,
+    "required": 1426249472,
+    "idle": "312, 0",
+    "binary": "ff053b3b82e8112b22add5b1fb910ae56b471e417998bc4402d3b6189986b140",
+    "command": [
+      "observed/tela",
+      "render",
+      "--checkpoint",
+      "/home/mune/tela-phase0b-i16e.gm4RnLjo/read/work/eros-v1-orthfix-i16e-r32.safetensors",
+      "--models",
+      "/home/mune/ComfyUI/models",
+      "--sampler",
+      "lcm",
+      "--knots",
+      "1,0.9882352948188782,0.9729729890823364,0.9523809552192688,0.9230769276618958,0.8780487775802612,0.800000011920929,0.6315789222717285,0",
+      "--cfg",
+      "1",
+      "--shift",
+      "12/3",
+      "--spark",
+      "off",
+      "--reuse",
+      "off",
+      "--audio",
+      "generate",
+      "--lora",
+      "none",
+      "--quant",
+      "dit=w4a16",
+      "--quant",
+      "text=int8",
+      "--quant",
+      "vae-video-dec=fp16",
+      "--cuda-graph",
+      "off",
+      "--encode-cache",
+      "off",
+      "--prompt",
+      "@/home/mune/tela-phase4f1c/source/native/tests/fixtures/volta_t2va.txt",
+      "--seed",
+      "702026",
+      "--size",
+      "640x1152",
+      "--frames",
+      "141",
+      "-o",
+      "/home/mune/tela-phase0c-i16e.9oYLgEdO/review/boat_dense_I16E_observed.mp4"
+    ],
+    "argv_sha": "e767b116c386a45027c0d839c1aca5fe2907502c7656e6fd843058f03e2a0b28",
+    "capture": "/home/mune/tela-phase0c-i16e.9oYLgEdO/data/boat_dense_I16E_observed",
+    "driver_sha": "d153d1844ebbbaf4a8caff1e485e1c2b9f086e10cd2186f58517cf8082e15a17"
+  },
+  "wall": {
+    "wall_s": 1239.343611829,
+    "exit": 0,
+    "begin_ns": 350077847909418,
+    "end_ns": 351317191521247,
+    "leak_mib": 0,
+    "device_mib": 24731.75,
+    "process_mib": 24146.0,
+    "rss_kib": 12430700,
+    "swap_kib": 0,
+    "perf": {
+      "prompt_ms": 2483.304,
+      "sheet_ms": 0.0,
+      "pack_ms": 322.568,
+      "dit_load_ms": 2501.156,
+      "dit_upload_ms": 1056.546,
+      "denoise_ms": 1198595.002,
+      "video_decode_ms": 30195.778,
+      "audio_decode_ms": 704.932,
+      "encode_ms": 2483.395825,
+      "sample_ms": 1201611.495732,
+      "decode_ms": 30900.709879
+    }
+  },
+  "checked": "2026-12-29T17:51:11.603819+09:00",
+  "path": "/home/mune/tela-phase0c-i16e.9oYLgEdO/review/boat_dense_I16E_observed.mp4",
+  "sha256": "1f9996f5c87feb857da0126b2c0bda9419e4be53ff111f6e22221ea39ffcbf12",
+  "stats": {
+    "inputs": [
+      [
+        "text",
+        "465920",
+        "8992710926bb2ad87c0ce7028633a1c129c2e02f8fe70b14816f0c9d12da7770"
+      ],
+      [
+        "step_video",
+        "2903040",
+        "e7018db3da59b29e01dd5e69a38c821bba9002374d1e957e084b5ce35f6cffb5"
+      ],
+      [
+        "step_video",
+        "2903040",
+        "5d5145b395742d3104ce39292bf7d727583e9bff2fec7b4975c1f346b4d899dd"
+      ],
+      [
+        "step_video",
+        "2903040",
+        "85c9b0913063f2a4d6eaaaf3bc64a190633e2e0f4a3c2d0413c1c76aa732b9c3"
+      ],
+      [
+        "step_video",
+        "2903040",
+        "f05bcc768c68b0c8ef782433ab2fa7d2b7217f00d4cd5c814c46697c01442fa7"
+      ],
+      [
+        "step_video",
+        "2903040",
+        "4b4be7562b6689276622d04efd857098ad1d1abee79fa8e87e5273ccf5065a6a"
+      ],
+      [
+        "step_video",
+        "2903040",
+        "972e2a9e5f68cfce0f2e7146aabb848c9425ce2766136668d5bd37f6c5bcdeda"
+      ],
+      [
+        "step_video",
+        "2903040",
+        "c32d332e05eeedcfe92cc9fa6924ec5a9329e7d520a54bd99bf3f4d1f10e9f0e"
+      ],
+      [
+        "step_audio",
+        "15040",
+        "6f23cb34478eeda19f2a4a99cdf5576713a232e68cb53e87776b428ff41a3369"
+      ],
+      [
+        "step_audio",
+        "15040",
+        "92554c923e3f9c1713986c61b25b909cd01681aae86f09f580dd7692bbe76fb6"
+      ],
+      [
+        "step_audio",
+        "15040",
+        "43bc824866f85a66d4111f44503b093c2470f85ddad7785baae16c136e7610d4"
+      ],
+      [
+        "step_audio",
+        "15040",
+        "7f8631c1270ccff2e872fc30a3003236b217943915837f8e22309c5f2ecd089d"
+      ],
+      [
+        "step_audio",
+        "15040",
+        "6bbb9fec8027f564a36ce3b8e5af3840fe36b7acd45ba758c4e8febb925c520d"
+      ],
+      [
+        "step_audio",
+        "15040",
+        "b82a7e01542cf5a5878a9aed150f2e062ddb9f4d2cbf3bf6bc896fff5a3034c4"
+      ],
+      [
+        "step_audio",
+        "15040",
+        "eac26287cd759d5ebb8de26ecafbcc35e5b19193d280c83eb23b0a774f717a77"
+      ],
+      [
+        "video",
+        "2903040",
+        "5939244d919663c5f448d8b145cc2718da2ee3b1d38bbe72cf439463931a6773"
+      ],
+      [
+        "audio",
+        "15040",
+        "baede7547e24ba0dfaf394ecfd71a13af677acdcdb3cbea0da4ab1cd836618d8"
+      ],
+      [
+        "cond_video",
+        "0",
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      [
+        "noise_video",
+        "2903040",
+        "5939244d919663c5f448d8b145cc2718da2ee3b1d38bbe72cf439463931a6773"
+      ],
+      [
+        "noise_audio",
+        "15040",
+        "baede7547e24ba0dfaf394ecfd71a13af677acdcdb3cbea0da4ab1cd836618d8"
+      ],
+      [
+        "sigmas",
+        "9",
+        "0065740df9b67deec207c8a160d2c5d8c73d0be9c37fa96993a43e807aaa49f5"
+      ]
+    ],
+    "steps": [
+      [
+        0,
+        0,
+        0,
+        0,
+        82
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        82
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        82
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        82
+      ],
+      [
+        4,
+        0,
+        0,
+        0,
+        82
+      ],
+      [
+        5,
+        0,
+        0,
+        0,
+        82
+      ],
+      [
+        6,
+        0,
+        0,
+        0,
+        82
+      ],
+      [
+        7,
+        0,
+        0,
+        0,
+        82
+      ]
+    ],
+    "metrics": {
+      "audio_scale": 4.0,
+      "refiner": 82.0,
+      "rows": 30801.0,
+      "forwards": 8.0,
+      "spark_hits": 0.0,
+      "spark_misses": 0.0,
+      "checkpoint_ms": 8.8668,
+      "refiner_ms": 14.3913,
+      "weight_bytes": 12067012608.0,
+      "weight_transfer_bytes": 12066661248.0,
+      "arena_bytes": 723707400.0,
+      "scratch_bytes": 7582838784.0,
+      "ring_bytes": 0.0,
+      "load_ms": 2501.16,
+      "wall_ms": 1198600.0,
+      "total_bytes": 34072559616.0,
+      "free_peak": 13042450432.0
+    },
+    "post": "062a879f852bde34c936cd5a3e559ad31f07a869b6a12d7feaddea6ad599338b"
+  },
+  "files": {
+    "cli.log": "02a8261303e91481123fcd145bba5c3117eb2e0ffead06b614d1eed1fc719ad4",
+    "ended.json": "98dd545e048329b6a0e5e9e126f94ff84d97c2464dc942915dd859ee03df299d",
+    "nvml.csv": "bac7016449dc211b02c8f684b122294887bd353629adf0e8d02f6db755456167",
+    "ops.csv": "2b747e42b65a402f483806636df6664087c26625f93b6a9bd5f3bad4300ab34e",
+    "post.f32": "062a879f852bde34c936cd5a3e559ad31f07a869b6a12d7feaddea6ad599338b",
+    "stages.csv": "4fdbc0af8d8f9ea183c25a20d0bee1c0db8e1bb745d5d224469b962c603f8717",
+    "started.json": "2cd3e7ac87594fc86eb2ff0ee10800ee75428caeff44d1226ef0c15cf551a1ef",
+    "stats.txt": "70102335e5e28ad8f123d544addcaee5efb9f6cf9b12b6a5ec91ff006b00c4fc",
+    "wall.json": "42cee988f38b51047663618dcf07ac83a2f670b7bc70173622fc0bae85a3c2c7"
+  },
+  "cli": [
+    "schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)",
+    "schedule source=explicit --knots steps=8 shift=12/3 s0=(1.0000,1.0000) s1=(0.9882,0.9545)",
+    "cache prompt=miss sheet=miss guide=miss sound=miss",
+    "[tela:perf] prompt_ms=2483.304 sheet_ms=0.000",
+    "[tela:perf] pack_ms=322.568 dit_load_ms=2501.156 dit_upload_ms=1056.546 denoise_ms=1198595.002 video_decode_ms=30195.778 audio_decode_ms=704.932",
+    "[tela:perf] backend=volta_native dit=W4A16 text=W8A16 state=fp32 video_vae=fp16 audio_vae=fp32",
+    "clip i=1/1 guide=none out=/home/mune/tela-phase0c-i16e.9oYLgEdO/review/boat_dense_I16E_observed.mp4 hit=0 encode_ms=2483.395825 sample_ms=1201611.495732 decode_ms=30900.709879 s=1236.427199"
+  ],
+  "media": {
+    "sha256": "1f9996f5c87feb857da0126b2c0bda9419e4be53ff111f6e22221ea39ffcbf12",
+    "rgb": "0682f722c5ea9555b27e0b5f13a1547be035bab180e6bfe449812d07884aefd5",
+    "pcm": "5ac918c0bc7489fa7fb455157eee5252628ea0df86d80b2ed9f79c2da467a911",
+    "video": "h264",
+    "audio": "aac",
+    "size": [
+      640,
+      1152
+    ],
+    "frames": 141,
+    "fps": 24,
+    "seconds": 5.875,
+    "audio_s": 5.875,
+    "skew_ms": 0.0,
+    "samples": 188416,
+    "rate": 32000,
+    "channels": 2,
+    "rms": [
+      0.0016558335330522742,
+      0.001601633263534002
+    ],
+    "peak": 0.007998245768249035,
+    "clips": 0,
+    "silent_blocks": 0,
+    "std_min": 44.41264121288783,
+    "frame_mad_mean": 2.7593111197658313,
+    "frame_mad_max": 4.252376754195602
+  }
+}

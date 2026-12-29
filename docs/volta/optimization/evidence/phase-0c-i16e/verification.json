@@ -1,0 +1,510 @@
+{
+  "job": "/home/mune/tela-phase0c-i16e.9oYLgEdO",
+  "runs": [
+    {
+      "tag": "mug_dense_I16E_observed",
+      "ended": {
+        "end": "2026-12-29T17:19:40.419383+09:00",
+        "exit": 0,
+        "bytes": 1366791
+      },
+      "lock": {
+        "before": "idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']",
+        "after": "idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 312']",
+        "command": "locked /tmp/tela-volta-phase2a.lock /home/mune/venvs/comfy-v100/bin/python -B /home/mune/tela-phase0c-i16e.9oYLgEdO/source/scripts/volta/eros/i16e_full.py launch 0",
+        "sha256": "e31c1c5906caf888c457c6976c578031e85af97025c3951989d8f22448d50836"
+      },
+      "confirmed_sha": "9f465f4da9cf635b47c18bf331e36d7201f067168de9005e74aef1e9b18407f6"
+    },
+    {
+      "tag": "mug_spark_cache_I16E_observed",
+      "ended": {
+        "end": "2026-12-29T17:30:29.340106+09:00",
+        "exit": 0,
+        "bytes": 1368001
+      },
+      "lock": {
+        "before": "idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 312']",
+        "after": "idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 312']",
+        "command": "locked /tmp/tela-volta-phase2a.lock /home/mune/venvs/comfy-v100/bin/python -B /home/mune/tela-phase0c-i16e.9oYLgEdO/source/scripts/volta/eros/i16e_full.py launch 1",
+        "sha256": "d41703483f5d315ed69dc7949053cf2be196989a1e6b7a024535ec8ea0527711"
+      },
+      "confirmed_sha": "176d3b4dc99e90f9fbbf27260cfbdfe37edb9e1a9ba564be12b32a733b899ef1"
+    },
+    {
+      "tag": "boat_dense_I16E_observed",
+      "ended": {
+        "end": "2026-12-29T17:51:11.603417+09:00",
+        "exit": 0,
+        "bytes": 3783461
+      },
+      "lock": {
+        "before": "idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 312']",
+        "after": "idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 312']",
+        "command": "locked /tmp/tela-volta-phase2a.lock /home/mune/venvs/comfy-v100/bin/python -B /home/mune/tela-phase0c-i16e.9oYLgEdO/source/scripts/volta/eros/i16e_full.py launch 2",
+        "sha256": "fba1b45be815f78a0813e149587a59a938b8902225b681e2da1fddd0a3f021ea"
+      },
+      "confirmed_sha": "0acc1a5b512142c423da65b77e2c2b149d62d8e6351f68b9edce6a75a8d44805"
+    },
+    {
+      "tag": "mug_spark_cache_W8_normal",
+      "ended": {
+        "end": "2026-12-29T17:57:10.977713+09:00",
+        "exit": 0,
+        "bytes": 1261675
+      },
+      "lock": {
+        "before": "idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 312']",
+        "after": "idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 312']",
+        "command": "locked /tmp/tela-volta-phase2a.lock /home/mune/venvs/comfy-v100/bin/python -B /home/mune/tela-phase0c-i16e.9oYLgEdO/source/scripts/volta/eros/i16e_full.py launch 3",
+        "sha256": "f86b6944389d8a8d7b1bc871be6a2d8876def2b0728bc3a53032eb00fdea1ff6"
+      },
+      "confirmed_sha": "8f9a6b7b7df264443eea076ea407ea7232545c470f1f9c5aa41fce2f64148a93"
+    },
+    {
+      "tag": "mug_spark_cache_I16E_normal",
+      "ended": {
+        "end": "2026-12-29T18:03:08.106152+09:00",
+        "exit": 0,
+        "bytes": 1368001
+      },
+      "lock": {
+        "before": "idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 312']",
+        "after": "idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 312']",
+        "command": "locked /tmp/tela-volta-phase2a.lock /home/mune/venvs/comfy-v100/bin/python -B /home/mune/tela-phase0c-i16e.9oYLgEdO/source/scripts/volta/eros/i16e_full.py launch 4",
+        "sha256": "a25d23edfd5445d1127b49d074138ce17b7e61614df39928a5f88251abbfc147"
+      },
+      "confirmed_sha": "68c3aff25542ac0304c60c7acc2b677352f1bcc08fa7deb20fac18ed861a7c2a"
+    }
+  ],
+  "smoke": {
+    "before": "idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']",
+    "after": "idle ['Tesla V100-PCIE-32GB, 580.196.07, 32768, 658']",
+    "command": "locked /tmp/tela-volta-phase2a.lock python3 -B /home/mune/tela-phase0c-i16e.9oYLgEdO/source/scripts/volta/eros/i16e_full_observe.py smoke",
+    "sha256": "51a1b8e99204761e5624e813857ea3164e107e1b0ec130cd3ce0db0b9f22c341"
+  },
+  "versions": {
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "pillow": "13.0.0",
+    "ffmpeg": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers",
+    "ffprobe": "ffprobe version 8.0.1-3ubuntu2 Copyright (c) 2007-2025 the FFmpeg developers",
+    "g++-14": "g++-14 (Ubuntu 14.3.0-14ubuntu1.1) 14.3.0",
+    "nvcc": "Cuda compilation tools, release 12.9, V12.9.86",
+    "cmake": "cmake version 4.2.3"
+  },
+  "profiles": {
+    "mug_dense": {
+      "W8": {
+        "x_range": [
+          0,
+          640
+        ],
+        "signed_peak": -5.864997863769531,
+        "t": 8,
+        "x": 92,
+        "x0": 91,
+        "x1": 93,
+        "width": 3,
+        "channel": 0,
+        "gap": 24,
+        "support": 0.6041666865348816,
+        "bins_96px": [
+          -5.999998092651367,
+          -8.401996612548828,
+          -10.6300048828125,
+          -8.754997253417969,
+          -6.858001708984375,
+          -14.216997146606445,
+          -6.576000213623047,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frames": 110,
+        "rate": 0.7801418439716312,
+        "runs": [
+          [
+            1,
+            1
+          ],
+          [
+            4,
+            13
+          ],
+          [
+            20,
+            37
+          ],
+          [
+            41,
+            46
+          ],
+          [
+            49,
+            49
+          ],
+          [
+            56,
+            59
+          ],
+          [
+            63,
+            92
+          ],
+          [
+            94,
+            107
+          ],
+          [
+            109,
+            113
+          ],
+          [
+            115,
+            120
+          ],
+          [
+            124,
+            124
+          ],
+          [
+            126,
+            126
+          ],
+          [
+            128,
+            140
+          ]
+        ],
+        "longest": 30
+      },
+      "A": {
+        "x_range": [
+          0,
+          640
+        ],
+        "signed_peak": -16.79800796508789,
+        "t": 14,
+        "x": 147,
+        "x0": 147,
+        "x1": 156,
+        "width": 10,
+        "channel": 0,
+        "gap": 24,
+        "support": 0.6041666865348816,
+        "bins_96px": [
+          -35.722999572753906,
+          -40.712005615234375,
+          -18.868995666503906,
+          -19.868995666503906,
+          -20.928993225097656,
+          -18.14600372314453,
+          -2.753002166748047,
+          0.0,
+          0.0,
+          0.0,
+          -0.45349884033203125,
+          0.0
+        ],
+        "frames": 95,
+        "rate": 0.6737588652482269,
+        "runs": [
+          [
+            2,
+            2
+          ],
+          [
+            6,
+            16
+          ],
+          [
+            18,
+            28
+          ],
+          [
+            37,
+            38
+          ],
+          [
+            41,
+            44
+          ],
+          [
+            46,
+            60
+          ],
+          [
+            75,
+            75
+          ],
+          [
+            79,
+            81
+          ],
+          [
+            85,
+            129
+          ],
+          [
+            139,
+            140
+          ]
+        ],
+        "longest": 45
+      },
+      "I16E": {
+        "x_range": [
+          0,
+          640
+        ],
+        "signed_peak": 19.30850601196289,
+        "t": 110,
+        "x": 33,
+        "x0": 27,
+        "x1": 39,
+        "width": 13,
+        "channel": 0,
+        "gap": 24,
+        "support": 0.640625,
+        "bins_96px": [
+          22.487998962402344,
+          30.884490966796875,
+          35.80799865722656,
+          28.10699462890625,
+          21.531005859375,
+          21.117996215820312,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.3665008544921875,
+          0.0
+        ],
+        "frames": 141,
+        "rate": 1.0,
+        "runs": [
+          [
+            0,
+            140
+          ]
+        ],
+        "longest": 141
+      }
+    },
+    "mug_spark_cache": {
+      "W8": {
+        "x_range": [
+          0,
+          640
+        ],
+        "signed_peak": 3.2880020141601562,
+        "t": 15,
+        "x": 127,
+        "x0": 126,
+        "x1": 127,
+        "width": 2,
+        "channel": 0,
+        "gap": 24,
+        "support": 0.6119791865348816,
+        "bins_96px": [
+          4.227996826171875,
+          5.227996826171875,
+          6.485996246337891,
+          4.0,
+          3.2880020141601562,
+          0.0,
+          7.964500427246094,
+          10.917999267578125,
+          6.917999267578125,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frames": 21,
+        "rate": 0.14893617021276595,
+        "runs": [
+          [
+            4,
+            9
+          ],
+          [
+            11,
+            16
+          ],
+          [
+            18,
+            25
+          ],
+          [
+            36,
+            36
+          ]
+        ],
+        "longest": 8
+      },
+      "A": {
+        "x_range": [
+          0,
+          640
+        ],
+        "signed_peak": -19.108497619628906,
+        "t": 120,
+        "x": 152,
+        "x0": 149,
+        "x1": 158,
+        "width": 10,
+        "channel": 0,
+        "gap": 24,
+        "support": 0.640625,
+        "bins_96px": [
+          -21.712005615234375,
+          -26.917999267578125,
+          -26.918004989624023,
+          -20.00000762939453,
+          -21.011001586914062,
+          -20.934497833251953,
+          -5.562999725341797,
+          0.0,
+          0.0,
+          0.0,
+          -2.2280006408691406,
+          0.0
+        ],
+        "frames": 130,
+        "rate": 0.9219858156028369,
+        "runs": [
+          [
+            0,
+            60
+          ],
+          [
+            72,
+            140
+          ]
+        ],
+        "longest": 69
+      },
+      "B": {
+        "x_range": [
+          0,
+          640
+        ],
+        "signed_peak": 0.0
+      },
+      "I16E": {
+        "x_range": [
+          0,
+          640
+        ],
+        "signed_peak": 19.772003173828125,
+        "t": 0,
+        "x": 27,
+        "x0": 24,
+        "x1": 33,
+        "width": 10,
+        "channel": 0,
+        "gap": 24,
+        "support": 0.6536458134651184,
+        "bins_96px": [
+          22.0,
+          31.808006286621094,
+          31.53099822998047,
+          29.178009033203125,
+          24.699989318847656,
+          21.499008178710938,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "frames": 141,
+        "rate": 1.0,
+        "runs": [
+          [
+            0,
+            140
+          ]
+        ],
+        "longest": 141
+      }
+    },
+    "boat_dense": {
+      "W8": {
+        "x_range": [
+          0,
+          640
+        ],
+        "signed_peak": 0.0
+      },
+      "A": {
+        "x_range": [
+          0,
+          640
+        ],
+        "signed_peak": 0.0
+      },
+      "I16E": {
+        "x_range": [
+          0,
+          640
+        ],
+        "signed_peak": 0.0
+      }
+    }
+  },
+  "scripts": {
+    "i16e_full.py": "d153d1844ebbbaf4a8caff1e485e1c2b9f086e10cd2186f58517cf8082e15a17",
+    "i16e_full_audit.py": "4ac4c8369a9cf9a084d7d0f791dc83b4b8b2c082baaa4a7fb0a39636ab21ff68",
+    "i16e_full_inputs.py": "71ea95e85a9527e0e536a75972598d326477bb1d50e42e0d24d7cfe500e5b530",
+    "i16e_full_observe.py": "2fff3143d13a95bcbf8243c8e494edd75c6280b0c316b30e3d3133d73f133ab6",
+    "i16e_full_regions.py": "efd2fafc8499b07220947e31a0e579b14817908f3a9decc6a495837833fea153",
+    "i16e_full_review.py": "907255b544457c1e6ca0fe80ffc36dc58c59467417785075c1f302f057129e0a",
+    "i16e_full_screen.py": "425f7b791327731bdfb5e93a937d1d85d24f827a100f1a354e6dc84b7beb247d",
+    "i16e_full_tables.py": "25f4557201021396414056471d9a5eae5b7c4e746ad97e59e15cbae76d8d628e",
+    "i16e_stripes.py": "7d452f8deab323b186889e3d5b4d38dd7703eb7086a2ed77953c6e896edc5c9f"
+  },
+  "evidence": {
+    "boat_dense/latent.csv": "f966b0cf4834fec5dd7252a11477afb6fa37c5eee6b1e505ac1488d55bcaff10",
+    "boat_dense/media.json": "c0db75f35c4406bc8a7c4866ba5993eb2d06f91460b44412a1d3a8166871e474",
+    "boat_dense/metrics.json": "89dde3e2ffe7dc18b78449e3b5e230c760afcb0239949094f477194c30645b60",
+    "boat_dense/peaks.json": "f56a259fc28032e5543779a048179ee1754c541546f7e2c7498ee213780b0710",
+    "boat_dense/review.json": "c94aa60aa34a88f55f5d4636f80790096128872a32675478a6b256f09233bde1",
+    "boat_dense/stripes.csv": "231abd83844e3581e492c037fd492e9c9a2010a1679d04fdd78f5354f263ae2c",
+    "boat_dense/warnings.csv": "d0e93878cfcba28a748217cf9dfaca59213c88246075ad6f52055de9643a3f21",
+    "boat_dense_I16E_observed.json": "0acc1a5b512142c423da65b77e2c2b149d62d8e6351f68b9edce6a75a8d44805",
+    "build.json": "e70209c1084d05582d2f406ec53dce8c96ed098f4430dbf0c8441cb255a50f97",
+    "detector.json": "d808fb276deda4fe9d2eac732c5ce4b74d77fdb023a072189260f4353f0c98f5",
+    "inputs.json": "c52dfff7efa83887e40a2726099823b805e68acfccfb3b1360925fa4df5c27d0",
+    "mug_dense/latent.csv": "5aea297b8537e328f3c9139826a601283a4a63f1ebbedf64ee946456265384a2",
+    "mug_dense/media.json": "800891810c629e304c6984df23b48e52e3b0cf4c2e6d1dcc17dbf8a21b21a1c5",
+    "mug_dense/metrics.json": "2485b2e3b2240d7e1f18988020e4caefc41a8e822a63b7cf4c8d70b5d3d985c2",
+    "mug_dense/peaks.json": "fb97e0dfa9b58ed0fe92c33f933e4b88501bc1d58bad5f15825a17b609baba65",
+    "mug_dense/regions.json": "6a693a4400625f7e5c820e4fa73f692eb9eb7780e087cc6942999f64956f5fc0",
+    "mug_dense/review.json": "d42fe0b1ef07bc943bcd4ba1c3172994502a7c09b3cebf06b4896ab08738347f",
+    "mug_dense/stripes.csv": "2dcbba07f572ad79961d0f137fe6e98decd2093b1c421a5b9214f03360efaacd",
+    "mug_dense/strokes.csv": "cb518fc17f348727a9c071b7c37da31e51ec92161c5d9fdc54ad443ad3f2ee73",
+    "mug_dense/warnings.csv": "8ee16e48f112bd64bb68f86907815b6d29269514769332e6a4bf92279565c114",
+    "mug_dense_I16E_observed.json": "9f465f4da9cf635b47c18bf331e36d7201f067168de9005e74aef1e9b18407f6",
+    "mug_spark_cache/latent.csv": "f699f1cf565ce98c7082968196a8b45149a2847edffb6615a98250816546b2de",
+    "mug_spark_cache/media.json": "39518dc876180b75b2e02013c48d5e87659517411763038dbf0ef0ea56ec83cf",
+    "mug_spark_cache/metrics.json": "301fbd1875b36bd1bc77ed20108da29b988e9b3656e15a05ec921beda94d46da",
+    "mug_spark_cache/peaks.json": "d703e5cab898b376b6c70f1b0981221e69d507e76966f64a9059f571e7ccce80",
+    "mug_spark_cache/regions.json": "cb16946abfa97c459338ab2d1d5542a8b9750eed1c330bd40c8a0ebdf1a4dd4a",
+    "mug_spark_cache/review.json": "0a771f16d393fff3b7fd4d678942eba16766f085d81b2c5d6de38b2a970d361f",
+    "mug_spark_cache/stripes.csv": "1121067fd9cdc4340a68582e41e25bba51d8acb2c6fed4300350b232e62236fd",
+    "mug_spark_cache/strokes.csv": "855fe728bb0ed0d2619e3ae522e469c06814230deccabcb4abdd29dcdbfde963",
+    "mug_spark_cache/warnings.csv": "4cd319c2216cbe0fe82b5ae061b2e9a4162682d0372a731a46ecad70a8f8206d",
+    "mug_spark_cache_I16E_normal.json": "68c3aff25542ac0304c60c7acc2b677352f1bcc08fa7deb20fac18ed861a7c2a",
+    "mug_spark_cache_I16E_observed.json": "176d3b4dc99e90f9fbbf27260cfbdfe37edb9e1a9ba564be12b32a733b899ef1",
+    "mug_spark_cache_W8_normal.json": "8f9a6b7b7df264443eea076ea407ea7232545c470f1f9c5aa41fce2f64148a93",
+    "old_decode.json": "0ec5532a306abbfa2c3b9d96f385675968f78ef88c3f4a6e4f6f608695a1b8ac",
+    "regions.json": "dd205de3ad6e0558b8129cf90e1fd517540b3404aca32f641d8ac7d0aac20c00",
+    "resources.json": "c55cc92563fb9434d537aac36c958772f0d7a128b20749f2b862f9207656bea7"
+  }
+}

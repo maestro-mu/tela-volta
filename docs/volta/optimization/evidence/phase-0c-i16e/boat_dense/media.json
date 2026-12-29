@@ -1,0 +1,222 @@
+{
+  "W8": {
+    "samples": 188416,
+    "channels": [
+      {
+        "rms": 0.0010918523905983954,
+        "peak": 0.005774821154773235,
+        "first100": 0.0027174167335033417,
+        "clips": 0,
+        "silent": [],
+        "low": [
+          0,
+          3,
+          4,
+          5,
+          10,
+          11,
+          14,
+          16,
+          19,
+          20,
+          22,
+          23,
+          24,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          37,
+          38,
+          40
+        ],
+        "db_w8": 0.0
+      },
+      {
+        "rms": 0.0010983199707802955,
+        "peak": 0.0060316757299005985,
+        "first100": 0.0028955559246242046,
+        "clips": 0,
+        "silent": [],
+        "low": [
+          0,
+          3,
+          5,
+          10,
+          11,
+          14,
+          16,
+          19,
+          20,
+          22,
+          23,
+          24,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          35,
+          37
+        ],
+        "db_w8": 0.0
+      }
+    ],
+    "pcm": "258c6fec92a6c0176e14aab7288fff63f6c4d3549e2b9393e8c4a2d386124b30",
+    "start": [
+      0.0,
+      0.0
+    ],
+    "duration": [
+      5.875,
+      5.875
+    ],
+    "start_delta_ms": 0.0,
+    "end_delta_ms": 0.0,
+    "pcm_end_delta_ms": 12.9999999999999,
+    "pts_sha": "4a1c60b45760d3b3c64b381ba65ed4dfdba95e1cc7ce3097bb6ecf31a1f4f9ce",
+    "time_base": [
+      "1/12288",
+      "1/32000"
+    ],
+    "pts_count": [
+      141,
+      184
+    ],
+    "video": "h264",
+    "fps": 24,
+    "audio": "aac",
+    "rate": 32000,
+    "width": 640,
+    "height": 1152,
+    "sha256": "616809fb4f50028897688a4bbef116862402276e7c1415b4e20119fff2e7db92",
+    "path": "/home/mune/tela-phase4f1c/review/20261216-175225.RGf2UQ/boat/observed/01_dense_w8.mp4",
+    "rgb": "6605f4ba14a5463067799ce5a15946313f9a63b8de012512dff7adc6af52ed28",
+    "frame_mad_mean": 2.804407910543775,
+    "frame_mad_max": 4.533040364583333,
+    "motion_peak_frame": 94
+  },
+  "A": {
+    "samples": 188416,
+    "channels": [
+      {
+        "rms": 0.002190135461017006,
+        "peak": 0.013924112543463707,
+        "first100": 0.004327227361500263,
+        "clips": 0,
+        "silent": [],
+        "low": [],
+        "db_w8": 6.04614095381626
+      },
+      {
+        "rms": 0.0021916511731337345,
+        "peak": 0.013229827396571636,
+        "first100": 0.004109462723135948,
+        "clips": 0,
+        "silent": [],
+        "low": [],
+        "db_w8": 6.000851036315749
+      }
+    ],
+    "pcm": "f2c1006f3cae2e7d9ffd28958fc9a1873afcb092b8364265a5ecb0fec0189b72",
+    "start": [
+      0.0,
+      0.0
+    ],
+    "duration": [
+      5.875,
+      5.875
+    ],
+    "start_delta_ms": 0.0,
+    "end_delta_ms": 0.0,
+    "pcm_end_delta_ms": 12.9999999999999,
+    "pts_sha": "4a1c60b45760d3b3c64b381ba65ed4dfdba95e1cc7ce3097bb6ecf31a1f4f9ce",
+    "time_base": [
+      "1/12288",
+      "1/32000"
+    ],
+    "pts_count": [
+      141,
+      184
+    ],
+    "video": "h264",
+    "fps": 24,
+    "audio": "aac",
+    "rate": 32000,
+    "width": 640,
+    "height": 1152,
+    "sha256": "b3c61d4930621943566f7ff9b8138bfcfe45c40632786f8fc3dda5c813202e6c",
+    "path": "/home/mune/tela-phase4f1c/review/20261216-175225.RGf2UQ/boat/observed/02_dense_w4.mp4",
+    "rgb": "fea8f11dc579a28e1922557f6142aef83ff54098008980aa90b69c69efbaadb8",
+    "frame_mad_mean": 2.358505962714947,
+    "frame_mad_max": 3.6710706922743057,
+    "motion_peak_frame": 26
+  },
+  "I16E": {
+    "samples": 188416,
+    "channels": [
+      {
+        "rms": 0.0016558335330521781,
+        "peak": 0.007156390696763992,
+        "first100": 0.004578564316034317,
+        "clips": 0,
+        "silent": [],
+        "low": [],
+        "db_w8": 3.6170548825040463
+      },
+      {
+        "rms": 0.0016016332635339144,
+        "peak": 0.007998245768249035,
+        "first100": 0.004597872029989958,
+        "clips": 0,
+        "silent": [],
+        "low": [
+          27
+        ],
+        "db_w8": 3.2766839883356025
+      }
+    ],
+    "pcm": "5ac918c0bc7489fa7fb455157eee5252628ea0df86d80b2ed9f79c2da467a911",
+    "start": [
+      0.0,
+      0.0
+    ],
+    "duration": [
+      5.875,
+      5.875
+    ],
+    "start_delta_ms": 0.0,
+    "end_delta_ms": 0.0,
+    "pcm_end_delta_ms": 12.9999999999999,
+    "pts_sha": "4a1c60b45760d3b3c64b381ba65ed4dfdba95e1cc7ce3097bb6ecf31a1f4f9ce",
+    "time_base": [
+      "1/12288",
+      "1/32000"
+    ],
+    "pts_count": [
+      141,
+      184
+    ],
+    "video": "h264",
+    "fps": 24,
+    "audio": "aac",
+    "rate": 32000,
+    "width": 640,
+    "height": 1152,
+    "sha256": "1f9996f5c87feb857da0126b2c0bda9419e4be53ff111f6e22221ea39ffcbf12",
+    "path": "/home/mune/tela-phase0c-i16e.9oYLgEdO/review/boat_dense_I16E_observed.mp4",
+    "rgb": "0682f722c5ea9555b27e0b5f13a1547be035bab180e6bfe449812d07884aefd5",
+    "frame_mad_mean": 2.7593111197658313,
+    "frame_mad_max": 4.252376754195602,
+    "motion_peak_frame": 98
+  }
+}

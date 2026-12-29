@@ -1,0 +1,72 @@
+{
+  "hashes": {
+    "observed/codecs_fp32.cpp": "feb177de9ea5a842987e638a69a7e24e904a0a917a824f056b3339a20a78366c",
+    "observed/codecs_fp32.o": "3d4f31d43ce2f4e85369ef96f044138f88aa3973e9302037bdc1ba3b4f3e56a6",
+    "observed/dense.cpp": "b0114234b3de61fef8ad28e6ee5425ded00f6bbd9c9bfb2886e338d8c2e12bcc",
+    "observed/dense.o": "6f46588f626a07c9ec6148549094ba3e9bae4261e2f91f240e3ca986080857e9",
+    "observed/dit_fp32.cpp": "47cd8f5d8b7b62396a593cd850221f16e54c055741d34e74022d396e97015169",
+    "observed/dit_fp32.o": "8e0023e6dcf57e3cf281ff97b2091b44a2760fe72762e1e050904093dbd695aa",
+    "observed/dit_render_fp32.cpp": "d1bd79e98e70d0de764e1d63656eda9366c30ca99289eff180d039a10a297921",
+    "observed/dit_render_fp32.o": "208b53d7c3c0f461accbc19f056962df43f452ba1059fe7c1ae769c605e84830",
+    "observed/linear.cpp": "c62b1e4ec9d4a8910a4c0b07458b8ef71ddac5161362049c3baf414ad355d1f0",
+    "observed/linear.o": "c928f4810468c998a29b5198b1c39c060c0314f17b1fb5c24f93bedd1c79443b",
+    "observed/observe.h": "2df3752f9ddb1d46dc6eb1613b8efa15ea8801a17afa1b178345440c09d5aebb",
+    "observed/relink.py": "1708dbeebf1e2cb77f761a7ae4082fa7d973d9cfb4ab35c6f944cfa98b835c4b",
+    "observed/smoke": "b66d506fca325839bc70cb1a2ac20dda635d2f1b944de8fba23849b7c37983bf",
+    "observed/smoke.cpp": "5892c83dabb1f6c83b6822718b59e971df7546dc689a7af8be34486978c2fa38",
+    "observed/tela": "ff053b3b82e8112b22add5b1fb910ae56b471e417998bc4402d3b6189986b140",
+    "observed/volta.cpp": "6adf1827022712dc70fb5e4bb181b37e313a63c3f8152a1e854ce8dfe77c099a",
+    "observed/volta.o": "7b3299af876186a9a90e919462b324d4a4013c593d8f2208473908627586eeb3",
+    "build/tela": "a7b737f2e3954b32a08a71de383c44f29d02e76c232eda317bc8ca1879e341a8",
+    "build/libtela.so": "6beabce3b165b8d375373dabfd4190b2e6c366753b5a021c1a74f21c86e7c7ba"
+  },
+  "libraries": {
+    "build/tela": [
+      "linux-vdso.so.1",
+      "libcudart.so.12 => /usr/local/cuda-12.9/lib64/libcudart.so.12",
+      "libcublas.so.12 => /usr/local/cuda-12.9/lib64/libcublas.so.12",
+      "libcublasLt.so.12 => /usr/local/cuda-12.9/lib64/libcublasLt.so.12",
+      "libstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6",
+      "libm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6",
+      "libgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+      "libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6",
+      "/lib64/ld-linux-x86-64.so.2",
+      "libdl.so.2 => /usr/lib/x86_64-linux-gnu/libdl.so.2",
+      "libpthread.so.0 => /usr/lib/x86_64-linux-gnu/libpthread.so.0",
+      "librt.so.1 => /usr/lib/x86_64-linux-gnu/librt.so.1"
+    ],
+    "build/libtela.so": [
+      "linux-vdso.so.1",
+      "libcudart.so.12 => /usr/local/cuda-12.9/lib64/libcudart.so.12",
+      "libcublas.so.12 => /usr/local/cuda-12.9/lib64/libcublas.so.12",
+      "libcublasLt.so.12 => /usr/local/cuda-12.9/lib64/libcublasLt.so.12",
+      "libstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6",
+      "libm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6",
+      "libgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+      "libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6",
+      "/lib64/ld-linux-x86-64.so.2",
+      "libdl.so.2 => /usr/lib/x86_64-linux-gnu/libdl.so.2",
+      "libpthread.so.0 => /usr/lib/x86_64-linux-gnu/libpthread.so.0",
+      "librt.so.1 => /usr/lib/x86_64-linux-gnu/librt.so.1"
+    ],
+    "observed/tela": [
+      "linux-vdso.so.1",
+      "libcudart.so.12 => /usr/local/cuda-12.9/lib64/libcudart.so.12",
+      "libcublas.so.12 => /usr/local/cuda-12.9/lib64/libcublas.so.12",
+      "libcublasLt.so.12 => /usr/local/cuda-12.9/lib64/libcublasLt.so.12",
+      "libstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6",
+      "libm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6",
+      "libgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+      "libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6",
+      "/lib64/ld-linux-x86-64.so.2",
+      "libdl.so.2 => /usr/lib/x86_64-linux-gnu/libdl.so.2",
+      "libpthread.so.0 => /usr/lib/x86_64-linux-gnu/libpthread.so.0",
+      "librt.so.1 => /usr/lib/x86_64-linux-gnu/librt.so.1"
+    ]
+  },
+  "smoke": {
+    "exit": 0,
+    "ordered_steps": 8,
+    "bytes": 160
+  }
+}
